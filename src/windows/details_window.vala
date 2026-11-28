@@ -2137,6 +2137,8 @@ namespace AppManager {
         // and turns the icon badge gold.
         private Adw.PreferencesGroup build_checksum_group() {
             var group = new Adw.PreferencesGroup();
+            group.title = _("Verification");
+            group.description = _("Enter the SHA256 checksum the developer publishes to confirm this AppImage is the exact file they released. A match adds a golden checkmark to the app icon until the file is updated or replaced.");
             var row = new Adw.EntryRow();
             row.title = _("SHA256 Checksum");
             row.add_prefix(new Gtk.Image.from_icon_name("channel-secure-symbolic"));
