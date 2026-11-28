@@ -65,6 +65,9 @@ namespace AppManager {
         
         // Verification state tracking
         private VerificationState verification_state = VerificationState.UNVERIFIED;
+        // Hash the user typed in the Verify dialog and matched. An appimg:// link's own
+        // hash also sets VERIFIED but is not this, so it never makes the badge gold.
+        private string? user_verified_sha256 = null;
         private Gtk.Overlay app_icon_overlay;
         private Gtk.Image verification_badge;
         private Gtk.Button verify_button;
@@ -664,6 +667,12 @@ namespace AppManager {
             if (error != null) {
                 handle_install_failure(error.message, staged_dir_capture);
             } else if (record != null) {
+                // Only for the file the typed hash matched, and only while it stays an AppImage.
+                if (user_verified_sha256 != null && record.mode == InstallMode.PORTABLE
+                    && record.source_checksum == user_verified_sha256) {
+                    record.verified_sha256 = user_verified_sha256;
+                    registry.update(record);
+                }
                 handle_install_success(record, existing_target != null, intent, staged_dir_capture);
             }
         }
@@ -1409,8 +1418,10 @@ namespace AppManager {
             var actual_hash = metadata.checksum.down();
             
             if (hash.down() == actual_hash) {
+                user_verified_sha256 = actual_hash;
                 set_verification_state(VerificationState.VERIFIED);
             } else {
+                user_verified_sha256 = null;
                 set_verification_state(VerificationState.FAILED);
             }
         }

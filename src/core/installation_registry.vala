@@ -397,6 +397,7 @@ namespace AppManager.Core {
                     record.zsync_release_tag = null;
                     record.last_modified = null;
                     record.content_length = 0;
+                    record.verified_sha256 = null;
                 }
                 record.file_fingerprint = fingerprint;
                 save_unlocked();

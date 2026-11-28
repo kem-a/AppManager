@@ -487,6 +487,7 @@ namespace AppManager.Core {
                 // sets it after a successful zsync update; for other upgrade paths
                 // (manual reinstall, release-based update) it stays null so the
                 // next probe recomputes it from the actual installed file.
+                // verified_sha256 is not carried either: a verification covers one file.
                 
                 // Carry over custom values from old record (user customizations survive updates)
                 record.custom_name = old_record.custom_name;

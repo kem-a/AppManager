@@ -72,6 +72,10 @@ namespace AppManager.Core {
         // size:mtime:inode of the portable AppImage when last read. A change means the
         // file was replaced outside AppManager, e.g. by the app's own updater (issue #219).
         public string? file_fingerprint { get; set; }
+
+        // SHA-256 the user entered and Verify matched to this file (golden badge). Never
+        // carried to a new record, so an update, extraction or restore clears it.
+        public string? verified_sha256 { get; set; }
         
         // Original values captured from AppImage's .desktop during install/update
         // original_name is the name AppManager assigns at install (base name, plus the
@@ -452,6 +456,10 @@ namespace AppManager.Core {
             }
             builder.set_member_name("file_fingerprint");
             builder.add_string_value(file_fingerprint ?? "");
+            if (verified_sha256 != null) {
+                builder.set_member_name("verified_sha256");
+                builder.add_string_value(verified_sha256);
+            }
             
             // Original values from AppImage's .desktop
             builder.set_member_name("original_name");
@@ -848,6 +856,8 @@ namespace AppManager.Core {
             record.zsync_release_tag = zsync_release_tag == "" ? null : zsync_release_tag;
             var file_fingerprint = obj.get_string_member_with_default("file_fingerprint", "");
             record.file_fingerprint = file_fingerprint == "" ? null : file_fingerprint;
+            var verified_sha256 = obj.get_string_member_with_default("verified_sha256", "");
+            record.verified_sha256 = verified_sha256 == "" ? null : verified_sha256;
             
             // Original values from AppImage's .desktop
             var original_name = obj.get_string_member_with_default("original_name", "");

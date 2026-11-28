@@ -25,14 +25,18 @@ namespace AppManager.Utils {
             return image;
         }
 
-        // Checkmark for the bottom-right corner of an app icon: installed from AppHub.
-        public static Gtk.Image apphub_badge(int pixel_size) {
-            var image = new Gtk.Image.from_icon_name("verify-ok");
+        // Checkmark for the bottom-right corner of an app icon: gold once the user
+        // verified its SHA256, blue when installed from AppHub, else none.
+        public static Gtk.Image? app_badge(InstallationRecord record, int pixel_size) {
+            bool verified = record.verified_sha256 != null;
+            if (!verified && record.apphub_id == null) return null;
+            var image = new Gtk.Image.from_icon_name(verified ? "verify-gold" : "verify-ok");
             image.pixel_size = pixel_size;
             image.halign = Gtk.Align.END;
             image.valign = Gtk.Align.END;
-            image.tooltip_text = _("From AppHub");
-            image.update_property(Gtk.AccessibleProperty.LABEL, _("From AppHub"), -1);
+            var label = verified ? _("SHA256 verified") : _("From AppHub");
+            image.tooltip_text = label;
+            image.update_property(Gtk.AccessibleProperty.LABEL, label, -1);
             return image;
         }
 

@@ -54,6 +54,8 @@ namespace AppManager {
         private Gtk.Widget? header_icon = null;
         private Gtk.Overlay? header_icon_overlay = null;
         private Gtk.Image? header_badge = null;
+        // Resets the SHA256 row of an open Privacy & Security page to the current record.
+        private UpdateFunc? sync_checksum_row = null;
         private Gtk.Image header_shield;
         // Typed text not yet saved. Focus passing through a row is not an edit.
         private bool unsaved_edits = false;
@@ -146,6 +148,7 @@ namespace AppManager {
             // Rebuild the entire UI with fresh data
             this.child = null;
             build_ui();
+            if (sync_checksum_row != null) sync_checksum_row();
         }
 
         /**
@@ -2182,7 +2185,9 @@ namespace AppManager {
                     spinner.visible = false;
                     button.sensitive = true;
                     // An update replaced the record meanwhile: its file was not the one hashed.
-                    if (target != record) return;
+                    // Mid-upgrade the old record is unregistered, and saving it would bring it back.
+                    var live = registry.lookup_by_installed_path(target.installed_path);
+                    if (target != record || live == null || live.id != target.id) return;
                     if (actual != entered) {
                         row.add_css_class("error");
                         show_toast(_("SHA256 hash does not match. Verification failed."));
@@ -2197,6 +2202,18 @@ namespace AppManager {
             row.changed.connect(() => { row.remove_css_class("error"); });
             row.entry_activated.connect(() => { verify(); });
             button.clicked.connect(() => { verify(); });
+            // An update while this page is open swaps in a new, unverified record.
+            sync_checksum_row = () => {
+                if (record.verified_sha256 != null) {
+                    show_verified();
+                    return;
+                }
+                row.text = "";
+                row.editable = true;
+                button.visible = true;
+                check.visible = false;
+                check.paintable = null;
+            };
             if (record.verified_sha256 != null) show_verified();
             return group;
         }

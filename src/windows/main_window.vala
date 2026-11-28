@@ -727,7 +727,8 @@ namespace AppManager {
                 row.add_prefix(text_box);
                 var icon_overlay = new Gtk.Overlay();
                 icon_overlay.set_child(icon_image);
-                if (record.apphub_id != null) icon_overlay.add_overlay(UiUtils.apphub_badge(16));
+                var badge = UiUtils.app_badge(record, 16);
+                if (badge != null) icon_overlay.add_overlay(badge);
                 // add_prefix prepends, so add the icon last to keep it first.
                 row.add_prefix(icon_overlay);
 
@@ -826,9 +827,10 @@ namespace AppManager {
                 update_dot.set_valign(Gtk.Align.END);
                 update_dot.set_tooltip_text(_("Update available"));
                 overlay.add_overlay(update_dot);
-            } else if (record.apphub_id != null) {
+            } else {
                 // Same corner as the update state, which takes precedence while shown.
-                overlay.add_overlay(UiUtils.apphub_badge(24));
+                var badge = UiUtils.app_badge(record, 24);
+                if (badge != null) overlay.add_overlay(badge);
             }
             cell_box.tooltip_text = failed_update_keys.get(state_key);
 
