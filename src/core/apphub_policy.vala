@@ -255,6 +255,7 @@ namespace AppManager.Core {
                 }
                 record.sandbox_media_names = names.to_array();
             }
+            SandboxConfig.adopt_imported_rules(record);
             record.apphub_policy_customized = false;
         }
 

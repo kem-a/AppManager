@@ -291,19 +291,54 @@ namespace AppManager.Core {
                 case "online-accounts":
                     return name in SandboxDbusProxy.ONLINE_ACCOUNTS_NAMES
                         || name.has_prefix(SandboxDbusProxy.EVOLUTION_DATASERVER_NAMESPACE + ".");
+                case "system-authentication": return name == "org.freedesktop.PolicyKit1";
             }
             return false;
         }
 
         /**
+         * The inverse of the AppHub export (AppHubSubmission.sandbox_policy_json): a
+         * bus rule that stands for a switch turns the switch on and leaves the list, so
+         * only access no switch covers stays additional. Contacts or Settings alone do
+         * not mean Online accounts, and login1 stays as written (decided 2026-11-26).
+         * Returns true when the record changed.
+         */
+        public static bool adopt_imported_rules(InstallationRecord r) {
+            var services = new Gee.HashSet<string>();
+            foreach (var rule in r.sandbox_session_rules ?? new string[0]) {
+                if (!rule.has_prefix("talk:")) continue;
+                var name = rule.substring(5);
+                if (name == "org.freedesktop.Notifications") services.add("notifications");
+                else if (name == "org.kde.StatusNotifierWatcher") services.add("system-tray");
+                else if (name in SandboxDbusProxy.KEYRING_NAMES) services.add("keyring");
+                else if (name == "org.gnome.OnlineAccounts"
+                    || name.has_prefix(SandboxDbusProxy.EVOLUTION_DATASERVER_NAMESPACE + ".")) services.add("online-accounts");
+            }
+            foreach (var rule in r.sandbox_system_rules ?? new string[0]) {
+                switch (rule.has_prefix("talk:") ? rule.substring(5) : "") {
+                    case "org.bluez": services.add("bluetooth"); break;
+                    case "org.freedesktop.GeoClue2": services.add("location"); break;
+                    case "org.freedesktop.NetworkManager": services.add("network-information"); break;
+                    case "org.freedesktop.PolicyKit1": services.add("system-authentication"); break;
+                }
+            }
+            foreach (var service in services) set_service_access(r, service, true);
+            // The export writes processes "full" for System authentication, which shares them itself.
+            if ("system-authentication" in services) r.sandbox_share_processes = false;
+            return services.size > 0;
+        }
+
+        /**
          * Imported session rules worth listing as additional access. A legacy v1
          * template spells the desktop baseline out as exact rules; those that the
-         * Notifications switch or the automatic tray and MPRIS grants already give
-         * are left out. Display only: the runtime grant is the same either way.
+         * Notifications switch or the automatic tray, MPRIS and app identity grants
+         * already give are left out. Display only: the runtime grant is the same
+         * either way, since any session rule brings the automatic identity along.
          */
         public static string[] additional_session_rules(InstallationRecord r) {
             var list = new Gee.ArrayList<string>();
             var media_names = SandboxIdentity.media_names_for(r);
+            var own_names = SandboxIdentity.own_names_for(r);
             foreach (var rule in r.sandbox_session_rules ?? new string[0]) {
                 int colon = rule.index_of_char(':');
                 var name = rule.substring(colon + 1);
@@ -311,6 +346,7 @@ namespace AppManager.Core {
                 if (talk && name == "org.freedesktop.Notifications" && service_enabled(r, "notifications")) continue;
                 if (talk && name == "org.kde.StatusNotifierWatcher" && r.sandbox_allow_tray) continue;
                 if (r.sandbox_allow_media_controls && name in media_names) continue;
+                if (rule.has_prefix("own:") && (name in own_names || name == r.apphub_id)) continue;
                 list.add(rule);
             }
             return list.to_array();
@@ -340,7 +376,7 @@ namespace AppManager.Core {
             // A user override replaces equivalent imported rules, rather than leaving
             // an invisible grant behind an Off switch. Unrelated rules stay intact.
             var session = new Gee.ArrayList<string>();
-            bool system_service = service in new string[] { "bluetooth", "location", "network-information" };
+            bool system_service = service in new string[] { "bluetooth", "location", "network-information", "system-authentication" };
             foreach (var rule in r.sandbox_session_rules ?? new string[0]) {
                 if (system_service || !service_rule_matches(r, service, rule)) session.add(rule);
             }
@@ -463,7 +499,8 @@ namespace AppManager.Core {
          * every launch, so the next start picks it up.
          *
          * Returns true when a record was modified - an app id was assigned to one that
-         * had none - and the registry therefore needs persisting. Without that the id
+         * had none, or imported rules became switches - and the registry therefore
+         * needs persisting. Without that the id
          * would be generated afresh on every start, and the Wayland security context
          * keyed by it would stop identifying the app.
          */
@@ -479,6 +516,8 @@ namespace AppManager.Core {
             bool changed = false;
             var live = new Gee.HashSet<string>();
             foreach (var record in ordered) {
+                // Records imported by an older build still hold rules a switch now stands for.
+                if (adopt_imported_rules(record)) changed = true;
                 if (record.sandbox_enabled()) {
                     if (record.sandbox_app_id == null || record.sandbox_app_id.strip() == "") {
                         SandboxIdentity.ensure_app_id(record, records);
