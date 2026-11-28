@@ -52,6 +52,8 @@ namespace AppManager {
         private string exec_path;
         private HashTable<string, string> desktop_props;
         private Gtk.Widget? header_icon = null;
+        private Gtk.Overlay? header_icon_overlay = null;
+        private Gtk.Image? header_badge = null;
         private Gtk.Image header_shield;
         // Typed text not yet saved. Focus passing through a row is not an edit.
         private bool unsaved_edits = false;
@@ -171,6 +173,14 @@ namespace AppManager {
             if (unsaved_edits) persist_record_and_refresh_desktop();
         }
 
+        // Verify turns the badge gold, or adds one to an app that had none.
+        private void refresh_header_badge() {
+            if (header_icon_overlay == null) return;
+            if (header_badge != null) header_icon_overlay.remove_overlay(header_badge);
+            header_badge = UiUtils.app_badge(record, 32);
+            if (header_badge != null) header_icon_overlay.add_overlay(header_badge);
+        }
+
         // GTK keeps an entry focused when a click lands on empty space. Drop it there,
         // so the click ends the edit (and saves it). Clicks on widgets claim the event first.
         private static void drop_focus_on_empty_click(Gtk.Widget page) {
@@ -256,6 +266,8 @@ namespace AppManager {
             
             // App icon on the left
             header_icon = null;
+            header_icon_overlay = null;
+            header_badge = null;
             if (record.icon_path != null && record.icon_path.strip() != "") {
                 var icon_image = UiUtils.load_app_icon(record.icon_path);
                 if (icon_image != null) {
@@ -264,7 +276,8 @@ namespace AppManager {
                     var icon_overlay = new Gtk.Overlay();
                     icon_overlay.set_valign(Gtk.Align.START);
                     icon_overlay.set_child(icon_image);
-                    if (record.apphub_id != null) icon_overlay.add_overlay(UiUtils.apphub_badge(32));
+                    header_icon_overlay = icon_overlay;
+                    refresh_header_badge();
                     header_box.append(icon_overlay);
                 }
             }
@@ -409,11 +422,20 @@ namespace AppManager {
             if (metadata == null || window == null) {
                 return;
             }
-            // Origin as the file declares it, like the drop window.
-            var origin = Updater.normalize_update_url(metadata.update_info);
-            var scheme = origin != null ? Uri.peek_scheme(origin) : null;
-            if (scheme != "https" && scheme != "http") {
-                origin = null;
+            // Origin as the file declares it, like the drop window. Its download link
+            // is not kept, so fall back to the update link, then AppHub.
+            string? origin = null;
+            string?[] candidates = { metadata.update_info, record.get_effective_update_link() };
+            foreach (var candidate in candidates) {
+                var url = Updater.normalize_update_url(candidate);
+                var scheme = url != null ? Uri.peek_scheme(url) : null;
+                if (scheme == "https" || scheme == "http") {
+                    origin = url;
+                    break;
+                }
+            }
+            if (origin == null && record.apphub_id != null) {
+                origin = _("AppHub");
             }
             Gdk.Paintable? icon = null;
             var image = header_icon as Gtk.Image;
@@ -1234,6 +1256,9 @@ namespace AppManager {
 
             bool supported = Core.SandboxConfig.supports_record(record);
             bool available = AppPaths.sandbox_available;
+
+            // An extracted app has no AppImage file left to hash.
+            if (record.mode == InstallMode.PORTABLE) prefs_page.add(build_checksum_group());
 
             // Say plainly why the controls are dead rather than just greying them out.
             if (!supported || !available) {
@@ -2103,6 +2128,93 @@ namespace AppManager {
                 }
             });
             dialog.present(this);
+        }
+
+        // The user's SHA256 for the AppImage file. A match stays until the file changes
+        // and turns the icon badge gold.
+        private Adw.PreferencesGroup build_checksum_group() {
+            var group = new Adw.PreferencesGroup();
+            var row = new Adw.EntryRow();
+            row.title = _("SHA256 Checksum");
+            row.add_prefix(new Gtk.Image.from_icon_name("channel-secure-symbolic"));
+            var spinner = new Adw.Spinner();
+            spinner.visible = false;
+            row.add_suffix(spinner);
+            var check = new Gtk.Image();
+            check.pixel_size = 20;
+            check.valign = Gtk.Align.CENTER;
+            check.visible = false;
+            // Plays on every map, so a reopened page shows the finished checkmark too.
+            check.map.connect(() => {
+                var svg = check.paintable as Gtk.Svg;
+                if (svg == null) return;
+                svg.set_frame_clock(check.get_frame_clock());
+                svg.play();
+            });
+            row.add_suffix(check);
+            var button = new Gtk.Button.with_label(_("Verify"));
+            button.add_css_class("pill");
+            button.add_css_class("open-button");
+            button.valign = Gtk.Align.CENTER;
+            row.add_suffix(button);
+            group.add(row);
+
+            UpdateFunc show_verified = () => {
+                row.text = record.verified_sha256;
+                row.editable = false;
+                button.visible = false;
+                try {
+                    check.paintable = new Gtk.Svg.from_bytes(GLib.resources_lookup_data("/com/github/AppManager/test-passed.svg", GLib.ResourceLookupFlags.NONE));
+                    check.visible = true;
+                } catch (Error e) {
+                    warning("Failed to load verified checkmark: %s", e.message);
+                }
+            };
+            UpdateFunc verify = () => {
+                var entered = row.text.strip().down();
+                if (entered.has_prefix("sha256:")) entered = entered.substring(7).strip();
+                if (entered == "" || spinner.visible || !row.editable) return;
+                var target = record;
+                spinner.visible = true;
+                button.sensitive = false;
+                hash_file_async.begin(target.installed_path, (obj, res) => {
+                    var actual = hash_file_async.end(res);
+                    spinner.visible = false;
+                    button.sensitive = true;
+                    // An update replaced the record meanwhile: its file was not the one hashed.
+                    if (target != record) return;
+                    if (actual != entered) {
+                        row.add_css_class("error");
+                        show_toast(_("SHA256 hash does not match. Verification failed."));
+                        return;
+                    }
+                    record.verified_sha256 = actual;
+                    registry.update(record);
+                    refresh_header_badge();
+                    show_verified();
+                });
+            };
+            row.changed.connect(() => { row.remove_css_class("error"); });
+            row.entry_activated.connect(() => { verify(); });
+            button.clicked.connect(() => { verify(); });
+            if (record.verified_sha256 != null) show_verified();
+            return group;
+        }
+
+        // Large AppImages take a second or more to hash.
+        private async string? hash_file_async(string path) {
+            SourceFunc callback = hash_file_async.callback;
+            string? checksum = null;
+            new Thread<void>("appmgr-verify", () => {
+                try {
+                    checksum = AppManager.Utils.FileUtils.compute_checksum(path);
+                } catch (Error e) {
+                    warning("Failed to hash %s: %s", path, e.message);
+                }
+                Idle.add((owned) callback);
+            });
+            yield;
+            return checksum;
         }
 
         private async Core.FlathubPermissions? lookup_flathub(owned string[] ids) throws Error {
