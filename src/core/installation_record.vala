@@ -109,6 +109,8 @@ namespace AppManager.Core {
         public string? custom_update_link { get; set; }
         // Filename glob for release sources that publish several AppImages per architecture.
         public string? update_asset_pattern { get; set; }
+        // Release tag glob for repositories that publish several channels (desktop-v*, cli-v*).
+        public string? update_tag_pattern { get; set; }
         public string? custom_web_page { get; set; }
         // Boolean toggle overrides. Only set when the user deviates from the default,
         // so they survive updates. Stored as "true"/"false"; null means "use default".
@@ -365,6 +367,7 @@ namespace AppManager.Core {
                    custom_startup_wm_class != null ||
                    custom_update_link != null ||
                    update_asset_pattern != null ||
+                   update_tag_pattern != null ||
                    custom_web_page != null ||
                    custom_no_display != null ||
                    custom_add_to_path != null ||
@@ -579,6 +582,10 @@ namespace AppManager.Core {
             if (update_asset_pattern != null) {
                 builder.set_member_name("update_asset_pattern");
                 builder.add_string_value(update_asset_pattern);
+            }
+            if (update_tag_pattern != null) {
+                builder.set_member_name("update_tag_pattern");
+                builder.add_string_value(update_tag_pattern);
             }
             if (custom_web_page != null) {
                 builder.set_member_name("custom_web_page");
@@ -1005,6 +1012,9 @@ namespace AppManager.Core {
             }
             if (update_asset_pattern == null && obj.has_member("update_asset_pattern")) {
                 update_asset_pattern = obj.get_string_member("update_asset_pattern");
+            }
+            if (update_tag_pattern == null && obj.has_member("update_tag_pattern")) {
+                update_tag_pattern = obj.get_string_member("update_tag_pattern");
             }
             if (custom_web_page == null && obj.has_member("custom_web_page")) {
                 custom_web_page = obj.get_string_member("custom_web_page");

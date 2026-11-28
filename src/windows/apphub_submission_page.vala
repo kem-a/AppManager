@@ -10,6 +10,7 @@ namespace AppManager {
         private Adw.ComboRow metadata_kind;
         private Adw.SwitchRow upstream_row;
         private Adw.EntryRow evidence_row;
+        private Adw.EntryRow tags_row;
         private Gtk.TextView manual_editor;
         private Gtk.TextView media_editor;
         private Gtk.TextView policy_editor;
@@ -41,6 +42,11 @@ namespace AppManager {
             source_row.title = _("Update source");
             source_row.subtitle = Markup.escape_text(update_url);
             group.add(source_row);
+            tags_row = entry(_("Optional tag glob, ex. %s").printf("desktop-v*"), record.update_tag_pattern ?? "");
+            tags_row.tooltip_text = _("Optional release tag pattern that picks one channel when a repository publishes several");
+            try { tags_row.visible = AppHubSource.parse(update_url).kind != "feed"; }
+            catch (Error e) { tags_row.visible = false; }
+            group.add(tags_row);
             group.add(id_row);
             group.add(slug_row);
             metadata_kind = new Adw.ComboRow();
@@ -142,6 +148,7 @@ namespace AppManager {
             slug_row.notify["text"].connect(reset_review);
             metadata_row.notify["text"].connect(reset_review);
             evidence_row.notify["text"].connect(reset_review);
+            tags_row.notify["text"].connect(reset_review);
             policy_editor.buffer.changed.connect(reset_review);
             assets_editor.buffer.changed.connect(reset_review);
             manual_editor.buffer.changed.connect(reset_review);
@@ -261,7 +268,7 @@ namespace AppManager {
             var manifest = AppHubSubmission.build_manifest(id_row.text.strip(), metadata_kind.selected == 1 ? metadata_row.text.strip() : "", source, policy_editor.buffer.text);
             AppHubSubmission.complete_manifest(manifest, metadata_kind.selected == 2 ? manual_editor.buffer.text : null,
                 upstream_row.active ? evidence_row.text.strip() : null, assets_editor.buffer.text,
-                metadata_kind.selected == 1 ? media_editor.buffer.text : null);
+                metadata_kind.selected == 1 ? media_editor.buffer.text : null, tags_row.visible ? tags_row.text : null);
             return manifest;
         }
 
@@ -276,7 +283,7 @@ namespace AppManager {
             busy = true;
             action.sensitive = false;
             // Freeze input, while retaining scrolling and back navigation.
-            foreach (var row in new Gtk.Widget[] { id_row, slug_row, metadata_row, metadata_kind, upstream_row, evidence_row, policy_editor, assets_editor, manual_editor, media_editor }) row.sensitive = false;
+            foreach (var row in new Gtk.Widget[] { id_row, slug_row, metadata_row, metadata_kind, upstream_row, evidence_row, tags_row, policy_editor, assets_editor, manual_editor, media_editor }) row.sensitive = false;
             spinner.visible = true;
             AppHubMatch? found = null;
             string? failure = null;
@@ -299,7 +306,7 @@ namespace AppManager {
             yield;
             busy = false;
             spinner.visible = false;
-            foreach (var row in new Gtk.Widget[] { id_row, slug_row, metadata_row, metadata_kind, upstream_row, evidence_row, policy_editor, assets_editor, manual_editor, media_editor }) row.sensitive = true;
+            foreach (var row in new Gtk.Widget[] { id_row, slug_row, metadata_row, metadata_kind, upstream_row, evidence_row, tags_row, policy_editor, assets_editor, manual_editor, media_editor }) row.sensitive = true;
             if (cancel.is_cancelled()) { check_access(); return; }
             action.sensitive = true;
             if (failure != null) {

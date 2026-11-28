@@ -7,6 +7,13 @@ namespace AppManager.Core {
         public string? current_version { get; protected set; }
         // Filename glob that picks one AppImage when a release has several.
         public string? asset_pattern { get; protected set; }
+        // Release tag glob that picks one channel when a repository publishes several.
+        public string? tag_pattern { get; protected set; }
+
+        // A channel can sit behind releases of the other channels.
+        protected int release_page_size() {
+            return tag_pattern != null ? 30 : 10;
+        }
     }
 
     public class DirectUrlSource : UpdateSource {
@@ -40,16 +47,18 @@ namespace AppManager.Core {
         public string? release_tag { get; private set; }
 
         public GithubSource(string owner, string repo, string? current_version,
-                            string? release_tag = null, string? asset_pattern = null) {
+                            string? release_tag = null, string? asset_pattern = null, string? tag_pattern = null) {
             Object();
             this.owner = owner;
             this.repo = repo;
             this.current_version = current_version;
             this.release_tag = release_tag;
             this.asset_pattern = asset_pattern;
+            this.tag_pattern = tag_pattern;
         }
 
-        public static GithubSource? parse(string url, string? record_version, string? asset_pattern = null) {
+        public static GithubSource? parse(string url, string? record_version, string? asset_pattern = null,
+                                          string? tag_pattern = null) {
             try {
                 var uri = GLib.Uri.parse(url, GLib.UriFlags.NONE);
                 var host = uri.get_host();
@@ -63,14 +72,14 @@ namespace AppManager.Core {
                 var segments = tokenize_path(path);
                 if (segments.length < 2) return null;
 
-                return new GithubSource(segments[0], segments[1], VersionUtils.sanitize(record_version), null, asset_pattern);
+                return new GithubSource(segments[0], segments[1], VersionUtils.sanitize(record_version), null, asset_pattern, tag_pattern);
             } catch (Error e) {
                 return null;
             }
         }
 
         public string releases_api_url() {
-            return "https://api.github.com/repos/%s/%s/releases?per_page=10".printf(owner, repo);
+            return "https://api.github.com/repos/%s/%s/releases?per_page=%d".printf(owner, repo, release_page_size());
         }
     }
 
@@ -81,7 +90,7 @@ namespace AppManager.Core {
         private string project_path;
 
         public GitlabSource(string scheme, string host, int port, string project_path, string? current_version,
-                            string? asset_pattern = null) {
+                            string? asset_pattern = null, string? tag_pattern = null) {
             Object();
             this.scheme = scheme;
             this.host = host;
@@ -89,9 +98,11 @@ namespace AppManager.Core {
             this.project_path = project_path;
             this.current_version = current_version;
             this.asset_pattern = asset_pattern;
+            this.tag_pattern = tag_pattern;
         }
 
-        public static GitlabSource? parse(string url, string? record_version, string? asset_pattern = null) {
+        public static GitlabSource? parse(string url, string? record_version, string? asset_pattern = null,
+                                          string? tag_pattern = null) {
             try {
                 var uri = GLib.Uri.parse(url, GLib.UriFlags.NONE);
                 var host = uri.get_host();
@@ -117,7 +128,7 @@ namespace AppManager.Core {
                     project_builder.append(segments[i]);
                 }
 
-                return new GitlabSource(scheme, host, port, project_builder.str, VersionUtils.sanitize(record_version), asset_pattern);
+                return new GitlabSource(scheme, host, port, project_builder.str, VersionUtils.sanitize(record_version), asset_pattern, tag_pattern);
             } catch (Error e) {
                 return null;
             }
@@ -133,7 +144,7 @@ namespace AppManager.Core {
             }
             builder.append("/api/v4/projects/");
             builder.append(GLib.Uri.escape_string(project_path, null, true));
-            builder.append("/releases?per_page=10");
+            builder.append("/releases?per_page=%d".printf(release_page_size()));
             return builder.str;
         }
     }

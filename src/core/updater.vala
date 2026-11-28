@@ -383,7 +383,8 @@ namespace AppManager.Core {
         // ─────────────────────────────────────────────────────────────────────
 
         private UpdateSource? resolve_update_source(string update_url, string? record_version, bool include_prerelease = false,
-                                                    GLib.Cancellable? cancellable = null, string? asset_pattern = null) throws Error {
+                                                    GLib.Cancellable? cancellable = null, string? asset_pattern = null,
+                                                    string? tag_pattern = null) throws Error {
             var resolved_zsync_source = resolve_zsync_source(update_url, include_prerelease, cancellable, record_version);
             if (resolved_zsync_source != null) {
                 return resolved_zsync_source;
@@ -394,12 +395,12 @@ namespace AppManager.Core {
                 return null;
             }
 
-            var github = GithubSource.parse(normalized, record_version, asset_pattern);
+            var github = GithubSource.parse(normalized, record_version, asset_pattern, tag_pattern);
             if (github != null) {
                 return github;
             }
 
-            var gitlab = GitlabSource.parse(normalized, record_version, asset_pattern);
+            var gitlab = GitlabSource.parse(normalized, record_version, asset_pattern, tag_pattern);
             if (gitlab != null) {
                 return gitlab;
             }
@@ -453,7 +454,8 @@ namespace AppManager.Core {
             }
             var update_url = read_update_url(record);
             if (update_url == null || update_url.strip() == "") return null;
-            return resolve_update_source(update_url, record.version, record.prerelease_enabled, cancellable, record.update_asset_pattern);
+            return resolve_update_source(update_url, record.version, record.prerelease_enabled, cancellable, record.update_asset_pattern,
+                                         record.update_tag_pattern);
         }
 
         /**
@@ -724,8 +726,10 @@ namespace AppManager.Core {
                 }
 
                 var asset = select_appimage_asset(release.assets);
-                if (asset == null) {
-                    return new UpdateProbeResult(record, false, release.version, UpdateSkipReason.MISSING_ASSET, missing_asset_message(release_source));
+                // With a tag glob this is the channel's newest release. Scheduled checks still
+                // report it, so the update fails with the reason and a badge (renamed files).
+                if (asset == null && (strict || release_source.tag_pattern == null)) {
+                    return new UpdateProbeResult(record, false, release.version, UpdateSkipReason.MISSING_ASSET, missing_asset_message(release_source, release));
                 }
                 // Only the Test button reports this here. Scheduled checks still find the
                 // update, and the update itself then fails with the reason and a badge.
@@ -820,9 +824,15 @@ namespace AppManager.Core {
                 int top;
                 var candidates = select_appimage_assets(release.assets, get_system_arch(), out top);
                 if (candidates.size == 0) {
+                    var missing = missing_asset_message(release_source, release);
+                    if (release_source.tag_pattern != null) {
+                        record_failed(record, missing);
+                        log_update_event(record, "FAILED", missing);
+                        return new UpdateResult(record, UpdateStatus.FAILED, missing, latest);
+                    }
                     record_skipped(record, UpdateSkipReason.MISSING_ASSET);
                     log_update_event(record, "SKIP", "no matching AppImage for " + get_system_arch());
-                    return new UpdateResult(record, UpdateStatus.SKIPPED, missing_asset_message(release_source), latest, UpdateSkipReason.MISSING_ASSET);
+                    return new UpdateResult(record, UpdateStatus.SKIPPED, missing, latest, UpdateSkipReason.MISSING_ASSET);
                 }
                 // Builds of the same app pass the identity check alike, so the first one
                 // would be installed silently (Bitwarden bit- and oss-).
@@ -1159,7 +1169,7 @@ namespace AppManager.Core {
          *   2. AppImage with no architecture (assumes x86_64 default)
          *   3. Single AppImage (if only one exists)
          */
-        private ReleaseAsset? select_appimage_asset(ArrayList<ReleaseAsset> assets) {
+        private static ReleaseAsset? select_appimage_asset(ArrayList<ReleaseAsset> assets) {
             int top;
             var ranked = select_appimage_assets(assets, get_system_arch(), out top);
             return ranked.size > 0 ? ranked[0] : null;
@@ -1233,7 +1243,13 @@ namespace AppManager.Core {
             return _("Release %s has %d AppImages for %s: %s. Enter an asset pattern in App Updates.").printf(release.tag_name ?? "", top, arch, listed);
         }
 
-        private static string missing_asset_message(ReleaseSource source) {
+        private static string missing_asset_message(ReleaseSource source, ReleaseInfo release) {
+            if (source.tag_pattern != null && source.asset_pattern != null) {
+                return _("Release %s has no AppImage matching %s").printf(release.tag_name ?? "", source.asset_pattern);
+            }
+            if (source.tag_pattern != null) {
+                return _("Release %s has no AppImage").printf(release.tag_name ?? "");
+            }
             if (source.asset_pattern != null) {
                 return _("No AppImage in the recent releases matches the asset pattern %s").printf(source.asset_pattern);
             }
@@ -1411,7 +1427,8 @@ namespace AppManager.Core {
             }
         }
 
-        private ReleaseInfo? find_release_with_appimage(Json.Array array, ParseReleaseFunc parser, bool include_prerelease = false) {
+        internal static ReleaseInfo? find_release_with_appimage(Json.Array array, ParseReleaseFunc parser, bool include_prerelease = false,
+                                                                string? tag_pattern = null) throws Error {
             ReleaseInfo? fallback = null;
             for (uint i = 0; i < array.get_length(); i++) {
                 var node = array.get_element(i);
@@ -1422,14 +1439,24 @@ namespace AppManager.Core {
                 
                 // Skip pre-releases unless opted in
                 if (release.prerelease && !include_prerelease) continue;
+
+                // The channel's newest release counts even without a matching AppImage,
+                // so renamed files are reported instead of an older build looking current.
+                if (tag_pattern != null) {
+                    if (release.tag_name != null && pattern_matches_zsync(tag_pattern, release.tag_name)) return release;
+                    continue;
+                }
                 
                 if (fallback == null) fallback = release;
                 if (select_appimage_asset(release.assets) != null) return release;
             }
+            if (tag_pattern != null) {
+                throw new IOError.NOT_FOUND(_("No recent release has a tag matching %s").printf(tag_pattern));
+            }
             return fallback;
         }
 
-        private delegate ReleaseInfo? ParseReleaseFunc(Json.Object obj);
+        internal delegate ReleaseInfo? ParseReleaseFunc(Json.Object obj);
 
         private ReleaseInfo? fetch_github_release(GithubSource source, GLib.Cancellable? cancellable, bool include_prerelease = false) throws Error {
             if (source.release_tag != null && source.release_tag != "latest") {
@@ -1448,7 +1475,7 @@ namespace AppManager.Core {
             var root = fetch_json(source.releases_api_url(), "application/vnd.github+json", cancellable);
             if (root == null || root.get_node_type() != Json.NodeType.ARRAY) return null;
             return find_release_with_appimage(root.get_array(),
-                (obj) => parse_github_release(obj, source.asset_pattern), include_prerelease);
+                (obj) => parse_github_release(obj, source.asset_pattern), include_prerelease, source.tag_pattern);
         }
 
         private ReleaseInfo? parse_github_release(Json.Object obj, string? asset_pattern = null) {
@@ -1491,7 +1518,8 @@ namespace AppManager.Core {
             if (root == null) return null;
             
             if (root.get_node_type() == Json.NodeType.ARRAY) {
-                return find_release_with_appimage(root.get_array(), (obj) => parse_gitlab_release(obj, source.asset_pattern), true);
+                return find_release_with_appimage(root.get_array(), (obj) => parse_gitlab_release(obj, source.asset_pattern), true,
+                                                  source.tag_pattern);
             } else if (root.get_node_type() == Json.NodeType.OBJECT) {
                 return parse_gitlab_release(root.get_object(), source.asset_pattern);
             }

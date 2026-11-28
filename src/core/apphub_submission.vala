@@ -161,40 +161,33 @@ namespace AppManager.Core {
             }
             var src = obj.get_object_member("releaseSource");
             var provider = src.get_string_member("type");
-            Json.Node releases;
+            string? tags = src.has_member("tags") ? src.get_string_member("tags") : null;
+            string repo = "";
             if (provider == "github") {
-                var repo = "/repos/" + src.get_string_member("repository");
+                repo = "/repos/" + src.get_string_member("repository");
                 var info = github.require("GET", repo, null, cancel).get_object();
                 if (SubmissionJson.boolean(info, "private", true)) throw new IOError.INVALID_ARGUMENT(_("AppHub cannot list a private release repository."));
-                releases = github.require("GET", repo + "/releases?per_page=100", null, cancel);
-            } else if (provider == "gitlab") {
-                releases = parse_json(fetch("https://gitlab.com/api/v4/projects/" + Uri.escape_string(src.get_string_member("repository"), null, false) + "/releases?per_page=100", cancel, RELEASE_LIST_LIMIT));
-            } else if (provider == "codeberg") {
-                releases = parse_json(fetch("https://codeberg.org/api/v1/repos/" + src.get_string_member("repository") + "/releases?limit=100", cancel, RELEASE_LIST_LIMIT));
-            } else {
-                var feed = parse_json(fetch(src.get_string_member("url"), cancel));
-                releases = SubmissionJson.member(SubmissionJson.object(feed), "releases");
             }
-            if (releases == null || releases.get_node_type() != Json.NodeType.ARRAY)
-                throw new IOError.INVALID_DATA(_("The source did not return a release list."));
-            // AppHub uses only the newest stable release. Forges are ordered by publication date, not API order.
+            // AppHub reads every page when tags are set; the first page with a stable match is enough here.
             Json.Object? latest = null;
-            string latest_date = "";
-            foreach (var release_node in releases.get_array().get_elements()) {
-                var release = SubmissionJson.object(release_node);
-                if (provider == "feed") {
-                    if (release.get_string_member_with_default("version", "") == "" || release.get_string_member_with_default("publishedAt", "") == "") continue;
-                    latest = release;
-                    break;
+            for (int page = 1; latest == null && page <= (tags != null ? 10 : 1); page++) {
+                Json.Node releases;
+                if (provider == "github") {
+                    releases = github.require("GET", repo + "/releases?per_page=100&page=%d".printf(page), null, cancel);
+                } else if (provider == "gitlab") {
+                    releases = parse_json(fetch("https://gitlab.com/api/v4/projects/" + Uri.escape_string(src.get_string_member("repository"), null, false) + "/releases?per_page=100&page=%d".printf(page), cancel, RELEASE_LIST_LIMIT));
+                } else if (provider == "codeberg") {
+                    releases = parse_json(fetch("https://codeberg.org/api/v1/repos/" + src.get_string_member("repository") + "/releases?limit=100&page=%d".printf(page), cancel, RELEASE_LIST_LIMIT));
+                } else {
+                    var feed = parse_json(fetch(src.get_string_member("url"), cancel));
+                    releases = SubmissionJson.member(SubmissionJson.object(feed), "releases");
                 }
-                if (SubmissionJson.boolean(release, "draft") || SubmissionJson.boolean(release, "prerelease")
-                    || SubmissionJson.boolean(release, "upcoming_release")) continue;
-                var date = release.get_string_member_with_default(provider == "gitlab" ? "released_at" : "published_at", "");
-                if (date != null && date > latest_date) {
-                    latest = release;
-                    latest_date = date;
-                }
+                if (releases == null || releases.get_node_type() != Json.NodeType.ARRAY)
+                    throw new IOError.INVALID_DATA(_("The source did not return a release list."));
+                if (releases.get_array().get_length() == 0) break;
+                latest = latest_release(releases.get_array(), provider, tags);
             }
+            if (latest == null && tags != null) throw new IOError.INVALID_DATA(_("No stable release has a tag matching %s.").printf(tags));
             if (latest == null) throw new IOError.INVALID_DATA(_("The release source has no stable release."));
             var tag = SubmissionJson.text(latest, provider == "feed" ? "version" : "tag_name");
             if (provider != "feed") {
@@ -213,6 +206,28 @@ namespace AppManager.Core {
                 return;
             }
             throw new IOError.INVALID_DATA(_("The latest stable release %s does not publish an AppImage. AppHub uses only the newest stable release of a source.").printf(tag));
+        }
+
+        // AppHub uses only the newest stable release of the tagged channel. Forges are ordered by publication date, not API order.
+        private static Json.Object? latest_release(Json.Array releases, string provider, string? tags) throws Error {
+            Json.Object? latest = null;
+            string latest_date = "";
+            foreach (var release_node in releases.get_elements()) {
+                var release = SubmissionJson.object(release_node);
+                if (provider == "feed") {
+                    if (release.get_string_member_with_default("version", "") == "" || release.get_string_member_with_default("publishedAt", "") == "") continue;
+                    return release;
+                }
+                if (SubmissionJson.boolean(release, "draft") || SubmissionJson.boolean(release, "prerelease")
+                    || SubmissionJson.boolean(release, "upcoming_release")) continue;
+                if (tags != null && !glob_match(tags, release.get_string_member_with_default("tag_name", ""))) continue;
+                var date = release.get_string_member_with_default(provider == "gitlab" ? "released_at" : "published_at", "");
+                if (date != null && date > latest_date) {
+                    latest = release;
+                    latest_date = date;
+                }
+            }
+            return latest;
         }
 
         private const string[] ARCHITECTURES = { "x86_64", "i686", "aarch64", "armv7l", "riscv64", "ppc64le", "s390x" };
@@ -287,9 +302,16 @@ namespace AppManager.Core {
             }
         }
 
-        public static void complete_manifest(Json.Node manifest, string? manual, string? evidence, string assets_json, string? media_json = null) throws Error {
+        public static void complete_manifest(Json.Node manifest, string? manual, string? evidence, string assets_json, string? media_json = null,
+                                             string? tags = null) throws Error {
             var obj = manifest.get_object();
             var id = manifest_id(obj);
+            if (tags != null && tags.strip() != "") {
+                var source = SubmissionJson.child(obj, "releaseSource");
+                if (SubmissionJson.text(source, "type") == "feed") throw new IOError.INVALID_ARGUMENT(_("Release tags apply to GitHub, GitLab, and Codeberg sources only."));
+                if (tags.strip().length > 200) throw new IOError.INVALID_ARGUMENT(_("The release tag glob is longer than 200 characters."));
+                source.set_string_member("tags", tags.strip());
+            }
             if (manual != null) {
                 var node = parse_json(manual);
                 var source = SubmissionJson.object(node);

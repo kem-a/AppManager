@@ -852,9 +852,17 @@ namespace AppManager {
             }
             update_group.add(update_row);
 
-            // Picks one AppImage from GitHub or GitLab releases; zsync and direct links name one file.
-            var asset_row = build_asset_pattern_row();
-            asset_row.visible = !has_zsync && is_release_link(update_row.text);
+            // Pick a channel and one AppImage from GitHub or GitLab releases; zsync and direct links name one file.
+            var tag_row = build_glob_row(_("Optional tag glob, ex. %s").printf("desktop-v*"),
+                _("Optional release tag pattern that picks one channel when a repository publishes several"),
+                "user-bookmarks-symbolic", record.update_tag_pattern, (value) => { record.update_tag_pattern = value; });
+            var asset_row = build_glob_row(_("Optional glob, ex. %s").printf("oss-Bitwarden-*-x86_64.AppImage"),
+                _("Optional filename pattern that picks one AppImage when a release has several"),
+                "edit-find-symbolic", record.update_asset_pattern, (value) => { record.update_asset_pattern = value; });
+            var release_link = !has_zsync && is_release_link(update_row.text);
+            tag_row.visible = release_link;
+            asset_row.visible = release_link;
+            update_group.add(tag_row);
             update_group.add(asset_row);
             update_group.add(build_check_row());
 
@@ -862,7 +870,9 @@ namespace AppManager {
             sync_updates_switch(enable_updates_row, update_row.text);
             update_row.changed.connect(() => {
                 sync_updates_switch(enable_updates_row, update_row.text);
-                asset_row.visible = !has_zsync && is_release_link(update_row.text);
+                var link_is_release = !has_zsync && is_release_link(update_row.text);
+                tag_row.visible = link_is_release;
+                asset_row.visible = link_is_release;
                 clear_test_result();
             });
             prerelease_row.sensitive = enable_updates_row.active;
@@ -914,16 +924,18 @@ namespace AppManager {
             return normalized != null && (GithubSource.parse(normalized, null) != null || GitlabSource.parse(normalized, null) != null);
         }
 
-        private Adw.EntryRow build_asset_pattern_row() {
+        private delegate void GlobSetter(string? value);
+
+        private Adw.EntryRow build_glob_row(string title, string tooltip, string icon, string? text, owned GlobSetter set_value) {
             var row = new Adw.EntryRow();
-            row.title = _("Optional glob, ex. %s").printf("oss-Bitwarden-*-x86_64.AppImage");
-            row.tooltip_text = _("Optional filename pattern that picks one AppImage when a release has several");
-            row.add_prefix(new Gtk.Image.from_icon_name("edit-find-symbolic"));
-            row.text = record.update_asset_pattern ?? "";
-            // Kept in the record while typing, so Test uses the typed pattern; saved on leave or Enter.
+            row.title = title;
+            row.tooltip_text = tooltip;
+            row.add_prefix(new Gtk.Image.from_icon_name(icon));
+            row.text = text ?? "";
+            // Kept in the record while typing, so Test uses the typed glob; saved on leave or Enter.
             row.changed.connect(() => {
                 var value = row.text.strip();
-                record.update_asset_pattern = value == "" ? null : value;
+                set_value(value == "" ? null : value);
                 unsaved_edits = true;
                 clear_test_result();
             });
