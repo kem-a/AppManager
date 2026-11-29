@@ -37,6 +37,22 @@ namespace AppManager.Core {
             }
         }
 
+        // Freedesktop main categories; Audio and Video count as AudioVideo.
+        public const string[] MAIN_CATEGORIES = {
+            "AudioVideo", "Development", "Education", "Game", "Graphics", "Network",
+            "Office", "Science", "Settings", "System", "Utility"
+        };
+
+        public static string[] main_categories(string? categories) {
+            string[] result = {};
+            foreach (var part in (categories ?? "").split(";")) {
+                var name = part.strip();
+                if (name == "Audio" || name == "Video") name = "AudioVideo";
+                if (name in MAIN_CATEGORIES && !(name in result)) result += name;
+            }
+            return result;
+        }
+
         public void load(string path) throws Error {
             file_path = path;
             key_file.load_from_file(path, KeyFileFlags.KEEP_COMMENTS | KeyFileFlags.KEEP_TRANSLATIONS);

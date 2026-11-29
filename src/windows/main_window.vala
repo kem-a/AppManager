@@ -51,6 +51,18 @@ namespace AppManager {
         private GLib.Menu? fullscreen_menu_section;
         private Adw.Banner? fuse_banner;
         private string current_search_query = "";
+        private Gtk.ToggleButton? sidebar_button;
+        private Adw.OverlaySplitView? split_view;
+        private Adw.Breakpoint? sidebar_breakpoint;
+        private int content_min_width = -1;
+        private Gtk.ListBox? filter_list;
+        private Gee.HashMap<string, FilterRow> filter_rows = new Gee.HashMap<string, FilterRow>();
+        private string current_filter = "all";
+        private string category_signature = "";
+        private bool syncing_filter_rows = false;
+        // Desktop file -> Categories for records installed before they were tracked.
+        private Gee.HashMap<string, string> legacy_categories = new Gee.HashMap<string, string>();
+        private const string[] FIXED_FILTERS = { "all", "manual", "auto", "unverified", "extracted", "wont-update" };
         private bool has_installations = true;
         private StagedUpdatesManager staged_updates;
 
@@ -268,7 +280,14 @@ namespace AppManager {
             content_overlay.add_overlay(hint_box);
 
             var root_toolbar = create_toolbar_with_header(content_overlay, true);
-            root_page = new Adw.NavigationPage(root_toolbar, "main");
+            split_view = new Adw.OverlaySplitView();
+            split_view.sidebar = build_filter_sidebar();
+            split_view.content = root_toolbar;
+            split_view.bind_property("show-sidebar", sidebar_button, "active",
+                GLib.BindingFlags.BIDIRECTIONAL | GLib.BindingFlags.SYNC_CREATE);
+            update_size_limits();
+
+            root_page = new Adw.NavigationPage(split_view, "main");
             root_page.title = _("AppManager");
             navigation_view.add(root_page);
 
@@ -494,9 +513,13 @@ namespace AppManager {
             var all_records = with_updating_records(registry.list());
             has_installations = all_records.length > 0;
             update_fuse_banner(all_records);
+            update_filter_rows(all_records);
             var filtered_list = new Gee.ArrayList<InstallationRecord>();
 
             foreach (var record in all_records) {
+                if (!matches_filter(record, current_filter)) {
+                    continue;
+                }
                 if (current_search_query != "") {
                     var name = record.name ?? "";
                     if (!name.down().contains(current_search_query)) {
@@ -521,7 +544,7 @@ namespace AppManager {
             update_clear_button_visibility();
 
             if (filtered_list.size == 0) {
-                var message = current_search_query != "" ? _("No results found") : _("No AppImage apps installed");
+                var message = (current_search_query != "" || current_filter != "all") ? _("No results found") : _("No AppImage apps installed");
                 show_empty_state(message);
                 return;
             }
@@ -621,6 +644,170 @@ namespace AppManager {
             }
             var base_title = _("My Apps");
             apps_title_label.set_text(count > 0 ? "%s (%d)".printf(base_title, count) : base_title);
+        }
+
+        private Gtk.Widget build_filter_sidebar() {
+            filter_list = new Gtk.ListBox();
+            filter_list.add_css_class("navigation-sidebar");
+            filter_list.set_header_func(update_filter_header);
+            add_filter_row("all", _("All"), 0);
+            add_filter_row("manual", _("Manually Verified"), 2);
+            add_filter_row("auto", _("Auto Verified"), 2);
+            add_filter_row("unverified", _("Unverified"), 2);
+            add_filter_row("extracted", _("Extracted"), 2);
+            add_filter_row("wont-update", _("Won't Update"), 3);
+            sync_filter_selection();
+            // Only activation (click, Enter) picks a filter. Focus moves select rows too,
+            // e.g. AdwBreakpointBin replaying focus when the sidebar unfolds.
+            filter_list.row_selected.connect(sync_filter_selection);
+            filter_list.row_activated.connect((row) => {
+                current_filter = ((FilterRow) row).key;
+                sync_filter_selection();
+                if (split_view.collapsed) split_view.show_sidebar = false;
+                refresh_installations();
+            });
+
+            var scroll = new Gtk.ScrolledWindow();
+            scroll.hscrollbar_policy = Gtk.PolicyType.NEVER;
+            scroll.vexpand = true;
+            scroll.child = filter_list;
+
+            var header = new Adw.HeaderBar();
+            header.show_title = false;
+            var toolbar = new Adw.ToolbarView();
+            toolbar.add_top_bar(header);
+            toolbar.content = scroll;
+            return toolbar;
+        }
+
+        private void sync_filter_selection() {
+            var row = filter_rows[current_filter];
+            if (syncing_filter_rows || filter_list.get_selected_row() == row) return;
+            syncing_filter_rows = true;
+            filter_list.select_row(row);
+            syncing_filter_rows = false;
+        }
+
+        private void add_filter_row(string key, string title, int section, int position = -1) {
+            var row = new FilterRow(key, title, section);
+            filter_rows[key] = row;
+            filter_list.insert(row, position);
+        }
+
+        private void update_filter_header(Gtk.ListBoxRow row, Gtk.ListBoxRow? before) {
+            var current = (FilterRow) row;
+            var previous = before as FilterRow;
+            if (previous == null || previous.section == current.section) {
+                row.set_header(null);
+            } else if (current.section == 1) {
+                var label = new Gtk.Label(_("Categories"));
+                label.add_css_class("heading");
+                label.halign = Gtk.Align.START;
+                label.margin_start = 12;
+                label.margin_top = 12;
+                label.margin_bottom = 6;
+                row.set_header(label);
+            } else {
+                row.set_header(new Gtk.Separator(Gtk.Orientation.HORIZONTAL));
+            }
+        }
+
+        // Counts ignore the search, so the sidebar always describes every app.
+        private void update_filter_rows(InstallationRecord[] records) {
+            var counts = new Gee.HashMap<string, int>();
+            foreach (var record in records) {
+                foreach (var key in FIXED_FILTERS) {
+                    if (matches_filter(record, key)) counts[key] = counts[key] + 1;
+                }
+                foreach (var category in record_main_categories(record)) {
+                    counts["category:" + category] = counts["category:" + category] + 1;
+                }
+            }
+
+            var categories = new Gee.ArrayList<string>();
+            foreach (var key in counts.keys) {
+                if (key.has_prefix("category:")) categories.add(key);
+            }
+            categories.sort((a, b) => {
+                if (a == "category:Other") return 1;
+                if (b == "category:Other") return -1;
+                return category_label(a.substring(9)).collate(category_label(b.substring(9)));
+            });
+
+            var signature = string.joinv(",", categories.to_array());
+            if (signature != category_signature) {
+                category_signature = signature;
+                syncing_filter_rows = true;
+                foreach (var key in filter_rows.keys.to_array()) {
+                    if (!key.has_prefix("category:")) continue;
+                    filter_list.remove(filter_rows[key]);
+                    filter_rows.unset(key);
+                }
+                for (int i = 0; i < categories.size; i++) {
+                    add_filter_row(categories[i], category_label(categories[i].substring(9)), 1, i + 1);
+                }
+                syncing_filter_rows = false;
+                if (!filter_rows.has_key(current_filter)) current_filter = "all";
+                sync_filter_selection();
+            }
+
+            foreach (var row in filter_rows.values) {
+                row.count = counts[row.key];
+            }
+        }
+
+        private bool matches_filter(InstallationRecord record, string filter) {
+            switch (filter) {
+                case "all":
+                    return true;
+                case "manual":
+                    return record.verified_sha256 != null;
+                case "auto":
+                    return record.verified_sha256 == null && record.apphub_id != null;
+                case "unverified":
+                    return record.verified_sha256 == null && record.apphub_id == null;
+                case "extracted":
+                    return record.mode == InstallMode.EXTRACTED;
+                case "wont-update":
+                    return !record.updates_enabled || !record.has_update_source(record.get_effective_update_link());
+                default:
+                    return filter.substring(9) in record_main_categories(record);
+            }
+        }
+
+        private string[] record_main_categories(InstallationRecord record) {
+            string? categories = null;
+            if (record.original_categories != null || record.custom_categories != null) {
+                categories = record.get_effective_categories();
+            } else if (record.desktop_file != null) {
+                // Installed before Categories were tracked: the desktop file holds the bundled value.
+                categories = legacy_categories[record.desktop_file];
+                if (categories == null) {
+                    // Keep the entry alive: on a temporary, Vala frees it before `??` copies the value.
+                    var entry = new DesktopEntry(record.desktop_file);
+                    categories = entry.categories ?? "";
+                    legacy_categories[record.desktop_file] = categories;
+                }
+            }
+            var main = DesktopEntry.main_categories(categories);
+            return main.length > 0 ? main : new string[] { "Other" };
+        }
+
+        private static string category_label(string category) {
+            switch (category) {
+                case "AudioVideo": return _("Audio & Video");
+                case "Development": return _("Development");
+                case "Education": return _("Education");
+                case "Game": return _("Games");
+                case "Graphics": return _("Graphics");
+                case "Network": return _("Internet");
+                case "Office": return _("Office");
+                case "Science": return _("Science");
+                case "Settings": return _("Settings");
+                case "System": return _("System");
+                case "Utility": return _("Utilities");
+                default: return _("Other");
+            }
         }
 
         private void sort_records(Gee.ArrayList<InstallationRecord> records) {
@@ -1157,6 +1344,11 @@ namespace AppManager {
             var header = new Adw.HeaderBar();
 
             if (include_menu_button) {
+                sidebar_button = new Gtk.ToggleButton();
+                sidebar_button.icon_name = "sidebar-show-symbolic";
+                sidebar_button.tooltip_text = _("Filters");
+                header.pack_start(sidebar_button);
+
                 search_button = new Gtk.ToggleButton();
                 search_button.icon_name = "system-search-symbolic";
                 search_button.tooltip_text = _("Search");
@@ -2009,6 +2201,29 @@ namespace AppManager {
                 && updating_records.is_empty
                 && single_probe_count == 0;
             clear_updates_button.set_visible(idle && pending_update_keys.size > 0);
+            update_size_limits();
+        }
+
+        // A window with breakpoints may shrink below its content, and the header grows with the
+        // update state. Follow its minimum, and fold the sidebar before it squeezes the content.
+        private void update_size_limits() {
+            if (split_view == null) return;
+            int min_width, min_height;
+            split_view.content.measure(Gtk.Orientation.HORIZONTAL, -1, out min_width, null, null, null);
+            if (min_width == content_min_width) return;
+            content_min_width = min_width;
+            split_view.content.measure(Gtk.Orientation.VERTICAL, -1, out min_height, null, null, null);
+            set_size_request(min_width, min_height);
+            var condition = new Adw.BreakpointCondition.length(Adw.BreakpointConditionLengthType.MAX_WIDTH,
+                min_width + split_view.max_sidebar_width, Adw.LengthUnit.PX);
+            if (sidebar_breakpoint == null) {
+                // Collapsing hides the sidebar behind the header toggle, unfolding shows it again.
+                sidebar_breakpoint = new Adw.Breakpoint((owned) condition);
+                sidebar_breakpoint.add_setter(split_view, "collapsed", true);
+                add_breakpoint(sidebar_breakpoint);
+            } else {
+                sidebar_breakpoint.condition = condition;
+            }
         }
 
         private void update_update_button_sensitive(bool force_busy = false) {
@@ -2772,6 +2987,33 @@ namespace AppManager {
             bottom_sheet.open = false;
             bottom_bar_widget.visible = false;
             push_page(details_window);
+        }
+    }
+
+    // Sidebar filter row; section changes draw a separator or the Categories heading.
+    private class FilterRow : Gtk.ListBoxRow {
+        public string key;
+        public int section;
+        private Gtk.Label count_label;
+
+        public int count {
+            set { count_label.label = value.to_string(); }
+        }
+
+        public FilterRow(string key, string title, int section) {
+            this.key = key;
+            this.section = section;
+            var title_label = new Gtk.Label(title);
+            title_label.halign = Gtk.Align.START;
+            title_label.hexpand = true;
+            title_label.ellipsize = Pango.EllipsizeMode.END;
+            count_label = new Gtk.Label(null);
+            count_label.add_css_class("dim-label");
+            count_label.add_css_class("numeric");
+            var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            box.append(title_label);
+            box.append(count_label);
+            this.child = box;
         }
     }
 }

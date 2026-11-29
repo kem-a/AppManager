@@ -1434,8 +1434,8 @@ namespace AppManager {
         private void update_verification_ui() {
             switch (verification_state) {
                 case VerificationState.VERIFIED:
-                    // Show verified badge using bundled icon
-                    verification_badge.set_from_icon_name("verify-ok");
+                    // Gold when the user's own hash matched, blue for an appimg:// link's hash
+                    verification_badge.set_from_icon_name(user_verified_sha256 != null ? "verify-gold" : "verify-ok");
                     verification_badge.visible = true;
                     verification_banner.revealed = false;
                     // Re-enable drag if it was disabled
@@ -1491,7 +1491,7 @@ namespace AppManager {
                 badge.valign = Gtk.Align.END;
                 
                 if (verification_state == VerificationState.VERIFIED) {
-                    badge.set_from_icon_name("verify-ok");
+                    badge.set_from_icon_name(user_verified_sha256 != null ? "verify-gold" : "verify-ok");
                     overlay.add_overlay(badge);
                 } else {
                     // Show warning badge for unverified apps

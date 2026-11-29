@@ -341,6 +341,11 @@ namespace AppManager.Core {
             return get_effective(custom_categories, original_categories);
         }
 
+        public bool has_update_source(string? link) {
+            if (zsync_update_info != null && zsync_update_info.strip() != "") return true;
+            return link != null && DirectUrlSource.parse(link.strip()) != null;
+        }
+
         public string? get_effective_icon_name() {
             return get_effective(custom_icon_name, original_icon_name);
         }
