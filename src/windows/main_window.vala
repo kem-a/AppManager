@@ -61,7 +61,7 @@ namespace AppManager {
         private bool syncing_filter_rows = false;
         // Desktop file -> Categories for records installed before they were tracked.
         private Gee.HashMap<string, string> legacy_categories = new Gee.HashMap<string, string>();
-        private const string[] FIXED_FILTERS = { "all", "manual", "auto", "unverified", "extracted", "wont-update", "updates" };
+        private const string[] FIXED_FILTERS = { "all", "apphub", "manual", "auto", "unverified", "unsandboxed", "extracted", "wont-update", "updates" };
         private bool has_installations = true;
         private StagedUpdatesManager staged_updates;
 
@@ -74,6 +74,8 @@ namespace AppManager {
         private Gtk.Label? apps_title_label;
         private Gtk.Label? launch_hint_label;
         private string view_mode = "list";
+        private string grid_icon_size = "medium";
+        private const string[] GRID_ICON_SIZES = { "small", "medium", "large" };
         private string sort_mode = "default";
         private bool size_sort_ascending = false;
         private bool name_sort_ascending = true;
@@ -113,6 +115,10 @@ namespace AppManager {
             this.view_mode = settings.get_string("app-list-view-mode");
             if (this.view_mode != "list" && this.view_mode != "grid") {
                 this.view_mode = "list";
+            }
+            this.grid_icon_size = settings.get_string("app-grid-icon-size");
+            if (this.grid_icon_size != "large" && this.grid_icon_size != "medium" && this.grid_icon_size != "small") {
+                this.grid_icon_size = "medium";
             }
             this.sort_mode = settings.get_string("app-list-sort-mode");
             if (this.sort_mode != "default" && this.sort_mode != "name" && this.sort_mode != "size") {
@@ -563,9 +569,11 @@ namespace AppManager {
             filter_list.add_css_class("navigation-sidebar");
             filter_list.set_header_func(update_filter_header);
             add_filter_row("all", _("All"), "view-app-grid-symbolic", 0);
+            add_filter_row("apphub", "AppHub", "system-software-install-symbolic", 0);
             add_filter_row("manual", _("Manually Verified"), "application-certificate-symbolic", 2);
             add_filter_row("auto", _("Auto Verified"), "object-select-symbolic", 2);
             add_filter_row("unverified", _("Unverified"), "dialog-question-symbolic", 2);
+            add_filter_row("unsandboxed", _("Not sandboxed"), "security-low-symbolic", 2);
             add_filter_row("extracted", _("Extracted"), "folder-symbolic", 2);
             add_filter_row("wont-update", _("Updates disabled"), "action-unavailable-symbolic", 3);
             add_filter_row("updates", _("Updates"), "software-update-available-symbolic", 3);
@@ -710,7 +718,7 @@ namespace AppManager {
                 }
                 for (int i = 0; i < categories.size; i++) {
                     var category = categories[i].substring(9);
-                    add_filter_row(categories[i], category_label(category), category_icon(category), 1, i + 1);
+                    add_filter_row(categories[i], category_label(category), category_icon(category), 1, i + 2);
                 }
                 syncing_filter_rows = false;
                 if (!filter_rows.has_key(current_filter)) current_filter = "all";
@@ -719,6 +727,12 @@ namespace AppManager {
 
             foreach (var row in filter_rows.values) {
                 row.count = counts[row.key];
+                // Like categories, an entry shows only while some app matches it.
+                row.visible = row.key == "all" || counts[row.key] > 0;
+            }
+            if (!filter_rows[current_filter].visible) {
+                current_filter = "all";
+                sync_filter_selection();
             }
         }
 
@@ -726,12 +740,17 @@ namespace AppManager {
             switch (filter) {
                 case "all":
                     return true;
+                case "apphub":
+                    // Origin, kept across updates; the blue badge is "auto".
+                    return record.apphub_id != null;
                 case "manual":
                     return record.verified_sha256 != null;
                 case "auto":
                     return record.verified_sha256 == null && record.apphub_verified_sha256 != null;
                 case "unverified":
                     return record.verified_sha256 == null && record.apphub_verified_sha256 == null;
+                case "unsandboxed":
+                    return !record.sandbox_enabled();
                 case "extracted":
                     return record.mode == InstallMode.EXTRACTED;
                 case "wont-update":
@@ -977,17 +996,25 @@ namespace AppManager {
             cell_box.set_halign(Gtk.Align.CENTER);
             cell_box.set_valign(Gtk.Align.START);
 
+            // The label caps set the column width, so they shrink with the icon.
+            int icon_size = 64, badge_size = 20, name_chars = 12, time_chars = 14;
+            if (grid_icon_size == "large") {
+                icon_size = 96; badge_size = 24; name_chars = 16; time_chars = 18;
+            } else if (grid_icon_size == "small") {
+                icon_size = 48; badge_size = 16; name_chars = 10;
+            }
+
             // Icon with overlay for status indicators
             var overlay = new Gtk.Overlay();
             overlay.set_halign(Gtk.Align.CENTER);
 
             Gtk.Image icon_image = null;
             if (record.icon_path != null && record.icon_path.strip() != "") {
-                icon_image = UiUtils.load_app_icon(record.icon_path, 96);
+                icon_image = UiUtils.load_app_icon(record.icon_path, icon_size);
             }
             if (icon_image == null) {
                 icon_image = new Gtk.Image.from_icon_name("application-x-executable-symbolic");
-                icon_image.set_pixel_size(96);
+                icon_image.set_pixel_size(icon_size);
             }
             overlay.set_child(icon_image);
 
@@ -1008,7 +1035,7 @@ namespace AppManager {
                 overlay.add_overlay(update_dot);
             } else {
                 // Same corner as the update state, which takes precedence while shown.
-                var badge = UiUtils.app_badge(record, 24);
+                var badge = UiUtils.app_badge(record, badge_size);
                 if (badge != null) overlay.add_overlay(badge);
             }
             cell_box.tooltip_text = failed_update_keys.get(state_key);
@@ -1018,7 +1045,10 @@ namespace AppManager {
             // App name label (same size as list view)
             var name_label = new Gtk.Label(record.name ?? _("Unknown"));
             name_label.set_ellipsize(Pango.EllipsizeMode.END);
-            name_label.set_max_width_chars(16);
+            name_label.set_wrap(true);
+            name_label.set_wrap_mode(Pango.WrapMode.WORD_CHAR);
+            name_label.set_lines(2);
+            name_label.set_max_width_chars(name_chars);
             name_label.set_justify(Gtk.Justification.CENTER);
             name_label.set_halign(Gtk.Align.CENTER);
             var name_box = build_app_name_box(name_label, record.sandbox_enabled());
@@ -1035,14 +1065,14 @@ namespace AppManager {
                 cell_box.append(size_label);
             }
 
-            // Install/update time line
-            var time_text = format_time_label(record);
+            // Install/update time line, left out of small cells
+            var time_text = grid_icon_size != "small" ? format_time_label(record) : null;
             if (time_text != null) {
                 var time_label = new Gtk.Label(time_text);
                 time_label.add_css_class("dim-label");
                 time_label.add_css_class("caption");
                 time_label.set_ellipsize(Pango.EllipsizeMode.END);
-                time_label.set_max_width_chars(18);
+                time_label.set_max_width_chars(time_chars);
                 time_label.set_halign(Gtk.Align.CENTER);
                 cell_box.append(time_label);
             }
@@ -1428,10 +1458,12 @@ namespace AppManager {
                 title_column.append(launch_hint_label);
 
                 // Split button: the main part toggles list/grid view, the
-                // dropdown holds the sort options.
+                // dropdown holds the sort options and the grid icon size.
                 view_sort_button = new Adw.SplitButton();
                 view_sort_button.add_css_class("flat");
-                view_sort_button.set_menu_model(build_sort_menu());
+                var sort_popover = new Gtk.PopoverMenu.from_model(build_sort_menu());
+                sort_popover.add_child(build_icon_size_row(), "icon-size");
+                view_sort_button.set_popover(sort_popover);
                 view_sort_button.set_dropdown_tooltip(_("Sort apps"));
                 update_view_toggle_icon();
                 view_sort_button.clicked.connect(() => {
@@ -1456,6 +1488,7 @@ namespace AppManager {
         }
 
         private void update_view_toggle_icon() {
+            update_grid_zoom_actions();
             if (view_sort_button == null) {
                 return;
             }
@@ -1470,7 +1503,16 @@ namespace AppManager {
 
         private GLib.MenuModel build_sort_menu() {
             var menu = new GLib.Menu();
-            menu.append(_("Default"), "win.sort::default");
+
+            var icon_size_section = new GLib.Menu();
+            var icon_size_item = new GLib.MenuItem(null, null);
+            icon_size_item.set_attribute_value("custom", new GLib.Variant.string("icon-size"));
+            icon_size_section.append_item(icon_size_item);
+            menu.append_section(null, icon_size_section);
+
+            var default_section = new GLib.Menu();
+            default_section.append(_("Default"), "win.sort::default");
+            menu.append_section(null, default_section);
 
             var name_section = new GLib.Menu();
             name_section.append(_("Name (A-Z)"), "win.sort::name-asc");
@@ -1483,6 +1525,60 @@ namespace AppManager {
             menu.append_section(null, size_section);
 
             return menu;
+        }
+
+        // "Icon Size" with zoom out/in buttons, as in Nautilus.
+        private Gtk.Widget build_icon_size_row() {
+            var row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
+            row.margin_start = 12;
+
+            var label = new Gtk.Label(_("Icon Size"));
+            label.hexpand = true;
+            label.xalign = 0;
+            row.append(label);
+
+            var zoom_out = new Gtk.Button.from_icon_name("zoom-out-symbolic");
+            zoom_out.tooltip_text = _("Zoom Out");
+            zoom_out.action_name = "win.grid-zoom-out";
+            zoom_out.add_css_class("flat");
+            zoom_out.add_css_class("circular");
+            row.append(zoom_out);
+
+            var zoom_in = new Gtk.Button.from_icon_name("zoom-in-symbolic");
+            zoom_in.tooltip_text = _("Zoom In");
+            zoom_in.action_name = "win.grid-zoom-in";
+            zoom_in.add_css_class("flat");
+            zoom_in.add_css_class("circular");
+            row.append(zoom_in);
+
+            return row;
+        }
+
+        private int grid_icon_size_index() {
+            for (int i = 0; i < GRID_ICON_SIZES.length; i++) {
+                if (GRID_ICON_SIZES[i] == grid_icon_size) return i;
+            }
+            return 1;
+        }
+
+        private void step_grid_icon_size(int step) {
+            var index = (grid_icon_size_index() + step).clamp(0, GRID_ICON_SIZES.length - 1);
+            grid_icon_size = GRID_ICON_SIZES[index];
+            settings.set_string("app-grid-icon-size", grid_icon_size);
+            update_grid_zoom_actions();
+            refresh_installations();
+        }
+
+        // The buttons grey out at either end and in list view.
+        private void update_grid_zoom_actions() {
+            if (window_actions == null) {
+                return;
+            }
+            var index = grid_icon_size_index();
+            var zoom_out = window_actions.lookup_action("grid-zoom-out") as GLib.SimpleAction;
+            var zoom_in = window_actions.lookup_action("grid-zoom-in") as GLib.SimpleAction;
+            if (zoom_out != null) zoom_out.set_enabled(view_mode == "grid" && index > 0);
+            if (zoom_in != null) zoom_in.set_enabled(view_mode == "grid" && index < GRID_ICON_SIZES.length - 1);
         }
 
         // The combined value (field + direction) the sort action exposes, so
@@ -1584,6 +1680,15 @@ namespace AppManager {
                 sort_action.set_state(param);
             });
             add_window_action(sort_action);
+
+            var zoom_out_action = new GLib.SimpleAction("grid-zoom-out", null);
+            zoom_out_action.activate.connect(() => step_grid_icon_size(-1));
+            add_window_action(zoom_out_action);
+
+            var zoom_in_action = new GLib.SimpleAction("grid-zoom-in", null);
+            zoom_in_action.activate.connect(() => step_grid_icon_size(1));
+            add_window_action(zoom_in_action);
+            update_grid_zoom_actions();
         }
 
         private void add_window_action(GLib.Action action) {

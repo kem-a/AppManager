@@ -71,6 +71,11 @@
       <summary>App list view mode</summary>
       <description>The layout mode for the app list. Either 'list' for a traditional list view or 'grid' for an icon grid view.</description>
     </key>
+    <key name="app-grid-icon-size" type="s">
+      <default>'medium'</default>
+      <summary>Grid view icon size</summary>
+      <description>The icon size in the grid view. Either 'large', 'medium' or 'small'.</description>
+    </key>
     <key name="app-list-sort-mode" type="s">
       <default>'default'</default>
       <summary>App list sort mode</summary>
