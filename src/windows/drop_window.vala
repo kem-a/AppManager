@@ -155,10 +155,11 @@ namespace AppManager {
 
         /**
          * The download landed: read its metadata and turn the window into a
-         * normal installer. A checksum matched during the download counts as
-         * a successful verification.
+         * normal installer. Only an AppHub catalog match counts as verified: a
+         * link's own sha256 comes from whoever wrote the link, so it only
+         * guards the download.
          */
-        public void download_completed(string path, string url, bool checksum_verified, AppHubPolicy? policy = null) {
+        public void download_completed(string path, string url, AppHubPolicy? policy = null) {
             downloading = false;
             download_policy = policy;
             download_url = url;
@@ -182,7 +183,7 @@ namespace AppManager {
             verify_button.set_sensitive(true);
 
             // Before check_compatibility(), which has the last word on the drag target.
-            if (checksum_verified) {
+            if (policy != null) {
                 set_verification_state(VerificationState.VERIFIED);
             }
             check_compatibility();

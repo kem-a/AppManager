@@ -597,6 +597,14 @@ namespace AppManager {
             links_list.row_activated.connect((row) => {
                 UiUtils.open_url(((FilterRow) row).key);
             });
+            // Keep the store names whole: measured once styled, so it follows the
+            // translation and text scale. The split view counts in sp.
+            links_list.realize.connect(() => {
+                int natural;
+                links_list.measure(Gtk.Orientation.HORIZONTAL, -1, null, out natural, null, null);
+                var px_per_sp = Adw.LengthUnit.SP.to_px(1.0, get_settings());
+                split_view.min_sidebar_width = double.max(split_view.min_sidebar_width, natural / px_per_sp);
+            });
 
             var sidebar_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
             sidebar_box.append(filter_list);
@@ -718,9 +726,9 @@ namespace AppManager {
                 case "manual":
                     return record.verified_sha256 != null;
                 case "auto":
-                    return record.verified_sha256 == null && record.apphub_id != null;
+                    return record.verified_sha256 == null && record.apphub_verified_sha256 != null;
                 case "unverified":
-                    return record.verified_sha256 == null && record.apphub_id == null;
+                    return record.verified_sha256 == null && record.apphub_verified_sha256 == null;
                 case "extracted":
                     return record.mode == InstallMode.EXTRACTED;
                 case "wont-update":

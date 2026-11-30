@@ -552,7 +552,7 @@ Examples:
             } else {
                 if (link.sandbox_policy != null) appimg_policies.set(downloaded_path, link.sandbox_policy);
                 if (window != null) {
-                    window.download_completed(downloaded_path, link.url, link.sha256 != null || link.sandbox_policy != null, link.sandbox_policy);
+                    window.download_completed(downloaded_path, link.url, link.sandbox_policy);
                 } else {
                     show_quick_install_dialog(downloaded_path, dialog);
                 }
@@ -646,11 +646,13 @@ Examples:
             // Extract app name and version from .desktop file
             string resolved_name = metadata.display_name;
             string? resolved_version = null;
+            bool is_self_app = false;
             string? temp_dir = null;
             try {
                 temp_dir = Utils.FileUtils.create_temp_dir("appmgr-quick-");
                 var desktop_file = AppImageAssets.extract_desktop_entry(appimage_path, temp_dir);
                 if (desktop_file != null) {
+                    is_self_app = Path.get_basename(desktop_file) == APPLICATION_ID + ".desktop";
                     var desktop_info = AppImageAssets.parse_desktop_file(desktop_file);
                     if (desktop_info.name != null && desktop_info.name.strip() != "") {
                         resolved_name = desktop_info.name.strip();
@@ -673,7 +675,7 @@ Examples:
                 var relation = quick_install_version_relation(existing, resolved_version);
                 quick_install_present_replace(appimage_path, existing, resolved_version, relation, reuse);
             } else {
-                quick_install_present_warning(appimage_path, resolved_name, reuse);
+                quick_install_present_warning(appimage_path, resolved_name, is_self_app, reuse);
             }
         }
 
@@ -739,30 +741,40 @@ Examples:
             badge.set_pixel_size(20);
             badge.halign = Gtk.Align.END;
             badge.valign = Gtk.Align.END;
-            badge.set_from_icon_name("verify-warning");
+            // An AppHub download matched the official catalog: same blue check as the app list.
+            badge.set_from_icon_name(appimg_policies.has_key(appimage_path) ? "verify-ok" : "verify-warning");
             overlay.add_overlay(badge);
 
             return overlay;
         }
 
-        private void quick_install_present_warning(string appimage_path, string app_name, DialogWindow? reuse = null) {
+        private void quick_install_present_warning(string appimage_path, string app_name, bool is_self_app, DialogWindow? reuse = null) {
             var title = _("Open %s?").printf(app_name);
             var dialog = reuse ?? new DialogWindow(this, this.get_active_window(), title, null);
             if (reuse != null) {
                 reuse.reset(title);
             }
 
+            bool from_apphub = appimg_policies.has_key(appimage_path);
+            // Same rule as the drop window's shield; AppManager never sandboxes itself.
+            if (AppPaths.sandbox_available && !is_self_app
+                && (from_apphub || settings.get_boolean("default-sandbox-enabled"))) {
+                dialog.set_title_prefix(UiUtils.sandbox_indicator());
+            }
+
             dialog.append_body(quick_install_build_icon_with_badge(appimage_path));
 
-            var warning_text = _("Origins of %s application can not be verified. Are you sure you want to open it?").printf(app_name);
-            var warning_markup = "<b>%s</b>".printf(GLib.Markup.escape_text(warning_text, -1));
-            dialog.append_body(UiUtils.create_wrapped_label(warning_markup, true));
+            if (!from_apphub) {
+                var warning_text = _("Origins of %s application can not be verified. Are you sure you want to open it?").printf(app_name);
+                var warning_markup = "<b>%s</b>".printf(GLib.Markup.escape_text(warning_text, -1));
+                dialog.append_body(UiUtils.create_wrapped_label(warning_markup, true));
+            }
             dialog.append_body(UiUtils.create_wrapped_label(_("Install the AppImage to add it to your applications."), false, true));
 
             // Run keeps the dialog open so the app can still be installed afterwards.
             dialog.add_option("run", _("Run"), false, false);
-            dialog.add_option("install", _("Install"));
-            dialog.add_option("cancel", _("Cancel"), true);
+            dialog.add_option("install", _("Install"), from_apphub);
+            dialog.add_option("cancel", _("Cancel"), !from_apphub);
 
             StandaloneRun? standalone_run = null;
             dialog.close_request.connect(() => {
