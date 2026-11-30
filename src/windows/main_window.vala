@@ -23,8 +23,6 @@ namespace AppManager {
         private Adw.NavigationView navigation_view;
         private Adw.NavigationPage? root_page;
         private Adw.ToastOverlay toast_overlay;
-        private Adw.BottomSheet bottom_sheet;
-        private Gtk.Widget bottom_bar_widget;
         private Gtk.Button? update_button;
         private Gtk.Button? cancel_button;
         private Gtk.Button? clear_updates_button;
@@ -62,7 +60,7 @@ namespace AppManager {
         private bool syncing_filter_rows = false;
         // Desktop file -> Categories for records installed before they were tracked.
         private Gee.HashMap<string, string> legacy_categories = new Gee.HashMap<string, string>();
-        private const string[] FIXED_FILTERS = { "all", "manual", "auto", "unverified", "extracted", "wont-update" };
+        private const string[] FIXED_FILTERS = { "all", "manual", "auto", "unverified", "extracted", "wont-update", "updates" };
         private bool has_installations = true;
         private StagedUpdatesManager staged_updates;
 
@@ -184,16 +182,8 @@ namespace AppManager {
             navigation_view = new Adw.NavigationView();
             navigation_view.pop_on_escape = true;
 
-            // Bottom sheet with "Get more ..." button
-            bottom_sheet = new Adw.BottomSheet();
-            bottom_sheet.set_content(navigation_view);
-            bottom_bar_widget = build_get_more_bottom_bar();
-            bottom_sheet.set_bottom_bar(bottom_bar_widget);
-            bottom_sheet.set_sheet(build_get_more_sheet());
-
-            // Toast overlay wraps bottom sheet so toasts appear above the bottom bar
             toast_overlay = new Adw.ToastOverlay();
-            toast_overlay.set_child(bottom_sheet);
+            toast_overlay.set_child(navigation_view);
             this.set_content(toast_overlay);
 
             general_page = new Adw.PreferencesPage();
@@ -291,13 +281,6 @@ namespace AppManager {
             root_page.title = _("AppManager");
             navigation_view.add(root_page);
 
-            // Show/hide bottom bar based on navigation depth
-            navigation_view.popped.connect(() => {
-                if (navigation_view.navigation_stack.get_n_items() == 1 && !_fullscreen_active) {
-                    bottom_bar_widget.visible = true;
-                }
-            });
-
             this.close_request.connect(() => {
                 if (import_in_progress) {
                     return true;
@@ -360,77 +343,6 @@ namespace AppManager {
             toast.set_button_label(button_label);
             toast_overlay.add_toast(toast);
             return toast;
-        }
-
-        private Gtk.Widget build_get_more_bottom_bar() {
-            var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
-            box.halign = Gtk.Align.CENTER;
-            box.valign = Gtk.Align.CENTER;
-            box.margin_top = 12;
-            box.margin_bottom = 12;
-            box.append(new Gtk.Image.from_icon_name("folder-download-symbolic"));
-            box.append(new Gtk.Label(_("Get more ...")));
-            return box;
-        }
-
-        private Gtk.Widget build_get_more_sheet() {
-            var sheet_toolbar = new Adw.ToolbarView();
-            var header = new Adw.HeaderBar();
-            header.show_title = false;
-            sheet_toolbar.add_top_bar(header);
-
-            var page = new Adw.PreferencesPage();
-            var links_group = new Adw.PreferencesGroup();
-            links_group.title = _("Find more AppImages");
-            links_group.description = _("Browse these sources to discover and download AppImages");
-
-            var apphub_row = new Adw.ActionRow();
-            apphub_row.title = "<b>%s</b>".printf(GLib.Markup.escape_text(_("AppHub (Recommended)")));
-            apphub_row.subtitle = "xlc-dev.github.io/apphub";
-            apphub_row.activatable = true;
-            apphub_row.add_suffix(new Gtk.Image.from_icon_name("external-link-symbolic"));
-            apphub_row.activated.connect(() => {
-                UiUtils.open_url("https://xlc-dev.github.io/apphub/");
-            });
-            links_group.add(apphub_row);
-
-            var pkgforge_row = new Adw.ActionRow();
-            pkgforge_row.title = "Anylinux AppImages";
-            pkgforge_row.subtitle = "pkgforge-dev.github.io";
-            pkgforge_row.activatable = true;
-            pkgforge_row.add_suffix(new Gtk.Image.from_icon_name("external-link-symbolic"));
-            pkgforge_row.activated.connect(() => {
-                UiUtils.open_url("https://pkgforge-dev.github.io/Anylinux-AppImages/");
-            });
-            links_group.add(pkgforge_row);
-
-            var appimage_catalog_row = new Adw.ActionRow();
-            appimage_catalog_row.title = "Portable Linux Apps";
-            appimage_catalog_row.subtitle = "portable-linux-apps.github.io";
-            appimage_catalog_row.activatable = true;
-            appimage_catalog_row.add_suffix(new Gtk.Image.from_icon_name("external-link-symbolic"));
-            appimage_catalog_row.activated.connect(() => {
-                UiUtils.open_url("https://portable-linux-apps.github.io//apps.html");
-            });
-            links_group.add(appimage_catalog_row);
-
-            page.add(links_group);
-
-            var import_group = new Adw.PreferencesGroup();
-            var import_row = new Adw.ActionRow();
-            import_row.title = _("Import AppImages from folder ...");
-            import_row.activatable = true;
-            import_row.add_prefix(new Gtk.Image.from_icon_name("folder-open-symbolic"));
-            import_row.add_suffix(new Gtk.Image.from_icon_name("go-next-symbolic"));
-            import_row.activated.connect(() => {
-                bottom_sheet.open = false;
-                present_import_folder_dialog();
-            });
-            import_group.add(import_row);
-            page.add(import_group);
-
-            sheet_toolbar.set_content(page);
-            return sheet_toolbar;
         }
 
         private void ensure_apps_group_present() {
@@ -558,9 +470,7 @@ namespace AppManager {
             var updates = new Gee.ArrayList<InstallationRecord>();
             var others = new Gee.ArrayList<InstallationRecord>();
             foreach (var record in sorted) {
-                var key = record_state_key(record);
-                var indicator = update_indicators.get(key);
-                if (pending_update_keys.contains(key) || (indicator != null && indicator.status.dismissing)) {
+                if (is_pending_update(record)) {
                     updates.add(record);
                 } else {
                     others.add(record);
@@ -650,12 +560,13 @@ namespace AppManager {
             filter_list = new Gtk.ListBox();
             filter_list.add_css_class("navigation-sidebar");
             filter_list.set_header_func(update_filter_header);
-            add_filter_row("all", _("All"), 0);
-            add_filter_row("manual", _("Manually Verified"), 2);
-            add_filter_row("auto", _("Auto Verified"), 2);
-            add_filter_row("unverified", _("Unverified"), 2);
-            add_filter_row("extracted", _("Extracted"), 2);
-            add_filter_row("wont-update", _("Won't Update"), 3);
+            add_filter_row("all", _("All"), "view-app-grid-symbolic", 0);
+            add_filter_row("manual", _("Manually Verified"), "application-certificate-symbolic", 2);
+            add_filter_row("auto", _("Auto Verified"), "object-select-symbolic", 2);
+            add_filter_row("unverified", _("Unverified"), "dialog-question-symbolic", 2);
+            add_filter_row("extracted", _("Extracted"), "folder-symbolic", 2);
+            add_filter_row("wont-update", _("Updates disabled"), "action-unavailable-symbolic", 3);
+            add_filter_row("updates", _("Updates"), "software-update-available-symbolic", 3);
             sync_filter_selection();
             // Only activation (click, Enter) picks a filter. Focus moves select rows too,
             // e.g. AdwBreakpointBin replaying focus when the sidebar unfolds.
@@ -667,10 +578,34 @@ namespace AppManager {
                 refresh_installations();
             });
 
+            // Store links live in their own list: they open a URL and never become the filter.
+            string[] store_titles = { _("AppHub (Recommended)"), "Anylinux AppImages", "Portable Linux Apps" };
+            string[] store_urls = {
+                "https://xlc-dev.github.io/apphub/",
+                "https://pkgforge-dev.github.io/Anylinux-AppImages/",
+                "https://portable-linux-apps.github.io//apps.html"
+            };
+            var links_list = new Gtk.ListBox();
+            links_list.add_css_class("navigation-sidebar");
+            links_list.selection_mode = Gtk.SelectionMode.NONE;
+            for (int i = 0; i < store_urls.length; i++) {
+                var link_row = new FilterRow(store_urls[i], store_titles[i], "external-link-symbolic", 0);
+                link_row.tooltip_text = store_urls[i];
+                links_list.append(link_row);
+            }
+            links_list.row_activated.connect((row) => {
+                UiUtils.open_url(((FilterRow) row).key);
+            });
+
+            var sidebar_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+            sidebar_box.append(filter_list);
+            sidebar_box.append(sidebar_heading(_("Find more AppImages")));
+            sidebar_box.append(links_list);
+
             var scroll = new Gtk.ScrolledWindow();
             scroll.hscrollbar_policy = Gtk.PolicyType.NEVER;
             scroll.vexpand = true;
-            scroll.child = filter_list;
+            scroll.child = sidebar_box;
 
             var header = new Adw.HeaderBar();
             header.show_title = false;
@@ -688,10 +623,20 @@ namespace AppManager {
             syncing_filter_rows = false;
         }
 
-        private void add_filter_row(string key, string title, int section, int position = -1) {
-            var row = new FilterRow(key, title, section);
+        private void add_filter_row(string key, string title, string icon_name, int section, int position = -1) {
+            var row = new FilterRow(key, title, icon_name, section);
             filter_rows[key] = row;
             filter_list.insert(row, position);
+        }
+
+        private static Gtk.Label sidebar_heading(string text) {
+            var label = new Gtk.Label(text);
+            label.add_css_class("heading");
+            label.halign = Gtk.Align.START;
+            label.margin_start = 12;
+            label.margin_top = 12;
+            label.margin_bottom = 6;
+            return label;
         }
 
         private void update_filter_header(Gtk.ListBoxRow row, Gtk.ListBoxRow? before) {
@@ -700,13 +645,7 @@ namespace AppManager {
             if (previous == null || previous.section == current.section) {
                 row.set_header(null);
             } else if (current.section == 1) {
-                var label = new Gtk.Label(_("Categories"));
-                label.add_css_class("heading");
-                label.halign = Gtk.Align.START;
-                label.margin_start = 12;
-                label.margin_top = 12;
-                label.margin_bottom = 6;
-                row.set_header(label);
+                row.set_header(sidebar_heading(_("Categories")));
             } else {
                 row.set_header(new Gtk.Separator(Gtk.Orientation.HORIZONTAL));
             }
@@ -744,7 +683,8 @@ namespace AppManager {
                     filter_rows.unset(key);
                 }
                 for (int i = 0; i < categories.size; i++) {
-                    add_filter_row(categories[i], category_label(categories[i].substring(9)), 1, i + 1);
+                    var category = categories[i].substring(9);
+                    add_filter_row(categories[i], category_label(category), category_icon(category), 1, i + 1);
                 }
                 syncing_filter_rows = false;
                 if (!filter_rows.has_key(current_filter)) current_filter = "all";
@@ -770,6 +710,8 @@ namespace AppManager {
                     return record.mode == InstallMode.EXTRACTED;
                 case "wont-update":
                     return !record.updates_enabled || !record.has_update_source(record.get_effective_update_link());
+                case "updates":
+                    return is_pending_update(record);
                 default:
                     return filter.substring(9) in record_main_categories(record);
             }
@@ -791,6 +733,30 @@ namespace AppManager {
             }
             var main = DesktopEntry.main_categories(categories);
             return main.length > 0 ? main : new string[] { "Other" };
+        }
+
+        // Pending, or still collapsing its ring after an update.
+        private bool is_pending_update(InstallationRecord record) {
+            var key = record_state_key(record);
+            var indicator = update_indicators.get(key);
+            return pending_update_keys.contains(key) || (indicator != null && indicator.status.dismissing);
+        }
+
+        private static string category_icon(string category) {
+            switch (category) {
+                case "AudioVideo": return "applications-multimedia-symbolic";
+                case "Development": return "applications-engineering-symbolic";
+                case "Education": return "emoji-objects-symbolic";
+                case "Game": return "applications-games-symbolic";
+                case "Graphics": return "applications-graphics-symbolic";
+                case "Network": return "network-workgroup-symbolic";
+                case "Office": return "x-office-document-symbolic";
+                case "Science": return "applications-science-symbolic";
+                case "Settings": return "preferences-system-symbolic";
+                case "System": return "applications-system-symbolic";
+                case "Utility": return "applications-utilities-symbolic";
+                default: return "emoji-symbols-symbolic";
+            }
         }
 
         private static string category_label(string category) {
@@ -1225,6 +1191,10 @@ namespace AppManager {
         private GLib.MenuModel build_menu_model() {
             var menu = new GLib.Menu();
 
+            var import_section = new GLib.Menu();
+            import_section.append(_("Import AppImages from folder ..."), "win.import_folder");
+            menu.append_section(null, import_section);
+
             fullscreen_menu_section = new GLib.Menu();
             fullscreen_menu_section.append(
                 _fullscreen_active ? _("Leave Fullscreen") : _("Fullscreen"),
@@ -1565,6 +1535,10 @@ namespace AppManager {
             update_apps_action.activate.connect(on_update_apps_accel);
             add_window_action(update_apps_action);
 
+            var import_folder_action = new GLib.SimpleAction("import_folder", null);
+            import_folder_action.activate.connect(present_import_folder_dialog);
+            add_window_action(import_folder_action);
+
             var show_menu_action = new GLib.SimpleAction("show_menu", null);
             show_menu_action.activate.connect(() => {
                 if (main_menu_button != null) {
@@ -1621,10 +1595,6 @@ namespace AppManager {
             _fullscreen_active = entering;
             update_fullscreen_menu_label();
             if (entering) {
-                // Hide bottom sheet bar
-                bottom_sheet.open = false;
-                bottom_bar_widget.visible = false;
-
                 // Save current view mode and switch to grid
                 pre_fullscreen_view_mode = view_mode;
                 if (view_mode != "grid") {
@@ -1643,11 +1613,6 @@ namespace AppManager {
                     view_sort_button.visible = false;
                 }
             } else {
-                // Restore bottom bar (only on main page)
-                if (navigation_view.navigation_stack.get_n_items() == 1) {
-                    bottom_bar_widget.visible = true;
-                }
-
                 // Restore previous view mode
                 if (pre_fullscreen_view_mode != view_mode) {
                     view_mode = pre_fullscreen_view_mode;
@@ -2984,13 +2949,12 @@ namespace AppManager {
                 }
             });
             active_details_window = details_window;
-            bottom_sheet.open = false;
-            bottom_bar_widget.visible = false;
             push_page(details_window);
         }
     }
 
     // Sidebar filter row; section changes draw a separator or the Categories heading.
+    // Store link rows reuse it with the URL as key.
     private class FilterRow : Gtk.ListBoxRow {
         public string key;
         public int section;
@@ -3000,10 +2964,13 @@ namespace AppManager {
             set { count_label.label = value.to_string(); }
         }
 
-        public FilterRow(string key, string title, int section) {
+        public FilterRow(string key, string title, string icon_name, int section) {
             this.key = key;
             this.section = section;
+            var icon = new Gtk.Image.from_icon_name(icon_name);
+            icon.add_css_class("filter-icon");
             var title_label = new Gtk.Label(title);
+            title_label.add_css_class("filter-title");
             title_label.halign = Gtk.Align.START;
             title_label.hexpand = true;
             title_label.ellipsize = Pango.EllipsizeMode.END;
@@ -3011,6 +2978,7 @@ namespace AppManager {
             count_label.add_css_class("dim-label");
             count_label.add_css_class("numeric");
             var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            box.append(icon);
             box.append(title_label);
             box.append(count_label);
             this.child = box;
