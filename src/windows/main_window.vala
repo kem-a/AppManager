@@ -1215,7 +1215,7 @@ namespace AppManager {
             var menu = new GLib.Menu();
 
             var import_section = new GLib.Menu();
-            import_section.append(_("Import AppImages from folder ..."), "win.import_folder");
+            import_section.append(_("Import AppImages..."), "win.import_folder");
             menu.append_section(null, import_section);
 
             fullscreen_menu_section = new GLib.Menu();
