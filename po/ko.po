@@ -2140,8 +2140,8 @@ msgid "AppHub (Recommended)"
 msgstr ""
 
 #: src/windows/main_window.vala:402
-msgid "Import AppImages from folder ..."
-msgstr "폴더에서 AppImages 가져오기 ..."
+msgid "Import AppImages..."
+msgstr "AppImages 가져오기..."
 
 #: src/windows/main_window.vala:442 src/windows/main_window.vala:524
 msgid "No AppImage apps installed"

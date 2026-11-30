@@ -2213,8 +2213,8 @@ msgid "AppHub (Recommended)"
 msgstr "AppHub (recomendado)"
 
 #: src/windows/main_window.vala:402
-msgid "Import AppImages from folder ..."
-msgstr "Importar AppImages de uma pasta ..."
+msgid "Import AppImages..."
+msgstr "Importar AppImages..."
 
 #: src/windows/main_window.vala:442 src/windows/main_window.vala:524
 msgid "No AppImage apps installed"
