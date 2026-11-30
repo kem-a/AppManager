@@ -54,6 +54,7 @@ namespace AppManager {
         private Adw.Breakpoint? sidebar_breakpoint;
         private int content_min_width = -1;
         private Gtk.ListBox? filter_list;
+        private Gtk.Widget? filter_sidebar;
         private Gee.HashMap<string, FilterRow> filter_rows = new Gee.HashMap<string, FilterRow>();
         private string current_filter = "all";
         private string category_signature = "";
@@ -612,7 +613,21 @@ namespace AppManager {
             var toolbar = new Adw.ToolbarView();
             toolbar.add_top_bar(header);
             toolbar.content = scroll;
+            filter_sidebar = toolbar;
+            // The binding goes away with the window; the settings object outlives it.
+            settings.bind("sidebar-accent-icons", this, "sidebar-accent-icons",
+                GLib.SettingsBindFlags.GET | GLib.SettingsBindFlags.NO_SENSITIVITY);
             return toolbar;
+        }
+
+        public bool sidebar_accent_icons {
+            set {
+                if (value) {
+                    filter_sidebar.add_css_class("accent-icons");
+                } else {
+                    filter_sidebar.remove_css_class("accent-icons");
+                }
+            }
         }
 
         private void sync_filter_selection() {

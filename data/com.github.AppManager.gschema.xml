@@ -131,5 +131,9 @@
       <summary>Folders granted to every sandboxed app</summary>
       <description>Folder paths every sandboxed app may read and write, in addition to its own permissions. Each entry may carry a ':rw' suffix for write access.</description>
     </key>
+    <key name="sidebar-accent-icons" type="b">
+      <default>true</default>
+      <summary>Color sidebar icons with the accent color</summary>
+    </key>
   </schema>
 </schemalist>

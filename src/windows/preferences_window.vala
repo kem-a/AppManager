@@ -127,6 +127,17 @@ namespace AppManager {
             install_group.add(sanitize_filenames_row);
             page.add(install_group);
 
+            var appearance_group = new Adw.PreferencesGroup();
+            appearance_group.title = _("Appearance");
+
+            var accent_icons_row = new Adw.SwitchRow();
+            accent_icons_row.title = _("Accent colored sidebar icons");
+            accent_icons_row.subtitle = _("Show the sidebar icons in the system accent color");
+            accent_icons_row.add_prefix(new Gtk.Image.from_icon_name("sidebar-show-symbolic"));
+            settings.bind("sidebar-accent-icons", accent_icons_row, "active", GLib.SettingsBindFlags.DEFAULT);
+            appearance_group.add(accent_icons_row);
+            page.add(appearance_group);
+
             // Automatic updates group
             var updates_group = new Adw.PreferencesGroup();
             updates_group.title = _("Automatic updates");
