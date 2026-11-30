@@ -184,7 +184,6 @@ namespace AppManager {
             navigation_view.pop_on_escape = true;
 
             toast_overlay = new Adw.ToastOverlay();
-            toast_overlay.set_child(navigation_view);
             this.set_content(toast_overlay);
 
             general_page = new Adw.PreferencesPage();
@@ -271,16 +270,18 @@ namespace AppManager {
             content_overlay.add_overlay(hint_box);
 
             var root_toolbar = create_toolbar_with_header(content_overlay, true);
-            split_view = new Adw.OverlaySplitView();
-            split_view.sidebar = build_filter_sidebar();
-            split_view.content = root_toolbar;
-            split_view.bind_property("show-sidebar", sidebar_button, "active",
-                GLib.BindingFlags.BIDIRECTIONAL | GLib.BindingFlags.SYNC_CREATE);
-            update_size_limits();
-
-            root_page = new Adw.NavigationPage(split_view, "main");
+            root_page = new Adw.NavigationPage(root_toolbar, "main");
             root_page.title = _("AppManager");
             navigation_view.add(root_page);
+
+            // Pages push inside the content, so the sidebar stays next to the details page.
+            split_view = new Adw.OverlaySplitView();
+            split_view.sidebar = build_filter_sidebar();
+            split_view.content = navigation_view;
+            split_view.bind_property("show-sidebar", sidebar_button, "active",
+                GLib.BindingFlags.BIDIRECTIONAL | GLib.BindingFlags.SYNC_CREATE);
+            toast_overlay.set_child(split_view);
+            update_size_limits();
 
             this.close_request.connect(() => {
                 if (import_in_progress) {
@@ -575,6 +576,8 @@ namespace AppManager {
             filter_list.row_activated.connect((row) => {
                 current_filter = ((FilterRow) row).key;
                 sync_filter_selection();
+                // The list is what a filter changes, so leave an open details page.
+                navigation_view.pop_to_page(root_page);
                 if (split_view.collapsed) split_view.show_sidebar = false;
                 refresh_installations();
             });
@@ -2197,10 +2200,10 @@ namespace AppManager {
         private void update_size_limits() {
             if (split_view == null) return;
             int min_width, min_height;
-            split_view.content.measure(Gtk.Orientation.HORIZONTAL, -1, out min_width, null, null, null);
+            root_page.child.measure(Gtk.Orientation.HORIZONTAL, -1, out min_width, null, null, null);
             if (min_width == content_min_width) return;
             content_min_width = min_width;
-            split_view.content.measure(Gtk.Orientation.VERTICAL, -1, out min_height, null, null, null);
+            root_page.child.measure(Gtk.Orientation.VERTICAL, -1, out min_height, null, null, null);
             set_size_request(min_width, min_height);
             var condition = new Adw.BreakpointCondition.length(Adw.BreakpointConditionLengthType.MAX_WIDTH,
                 min_width + split_view.max_sidebar_width, Adw.LengthUnit.PX);
