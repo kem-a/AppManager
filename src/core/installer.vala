@@ -527,6 +527,18 @@ namespace AppManager.Core {
                 // The catalog listed this exact file. Like verified_sha256, only while it stays an AppImage.
                 if (mode == InstallMode.PORTABLE) record.apphub_verified_sha256 = policy.sha256;
             }
+            // AppHub packages without update info update from their catalog URL.
+            // finalize_desktop_and_icon keeps this only when the package declares no link.
+            if (policy != null) {
+                record.original_update_link = policy.download_url;
+                // A direct-URL fingerprint belongs to the URL it was taken from.
+                if (old_record != null && old_record.original_update_link != policy.download_url) {
+                    record.last_modified = null;
+                    record.content_length = 0;
+                }
+            } else if (old_record != null && old_record.apphub_id != null) {
+                record.original_update_link = old_record.original_update_link;
+            }
 
             bool is_upgrade = (old_record != null);
 
@@ -1121,7 +1133,9 @@ namespace AppManager.Core {
                 record.original_categories = original_categories ?? "";
                 record.original_startup_wm_class = original_startup_wm_class ?? fallback_startup_wm_class;
                 record.original_commandline_args = original_exec_args;
-                record.original_update_link = original_update_url;
+                if (original_update_url != null && original_update_url.strip() != "") {
+                    record.original_update_link = original_update_url;
+                }
                 record.original_web_page = original_homepage;
                 record.zsync_update_info = zsync_info;  // Store zsync info if present
 

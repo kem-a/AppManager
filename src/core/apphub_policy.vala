@@ -17,6 +17,8 @@ namespace AppManager.Core {
         public string app_id { get; private set; }
         public string json { get; private set; }
         public string? sha256 { get; private set; }
+        // Catalog URL of the matched artifact, the update link when the package has none.
+        public string? download_url { get; private set; }
         public string? developer { get; private set; }
         public string? developer_url { get; private set; }
         public string? page_url { get; private set; }
@@ -302,6 +304,7 @@ namespace AppManager.Core {
                 object_value(app, "sandbox");
                 var result = new AppHubPolicy(string_value(app, "id"), app.get_member("sandbox"));
                 result.sha256 = sha256;
+                result.download_url = string_value(artifact, "url");
                 read_developer(app, result);
                 result.page_url = read_page_url(app);
                 return result;
