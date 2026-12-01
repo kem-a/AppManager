@@ -1215,18 +1215,30 @@ namespace AppManager {
             return row;
         }
 
-        private const string[] SANDBOX_DISPLAY_ORDER = { "legacy", "wayland-or-x11", "wayland", "x11", "none" };
+        // Most to least strict, then none.
+        private const string[] SANDBOX_DISPLAY_ORDER = { "wayland", "wayland-or-x11", "legacy", "x11", "none" };
+        private const int SANDBOX_DISPLAY_LEGACY = 2;
 
         private int sandbox_display_index(InstallationRecord r) {
             var display = r.sandbox_display ?? (r.sandbox_allow_x11 ? "legacy" : "wayland");
             for (int i = 0; i < SANDBOX_DISPLAY_ORDER.length; i++) {
                 if (SANDBOX_DISPLAY_ORDER[i] == display) return i;
             }
-            return 0;
+            return SANDBOX_DISPLAY_LEGACY;
         }
 
         private static string[] sandbox_display_labels() {
-            return { _("Wayland and X11"), _("Prefer Wayland, otherwise X11"), _("Wayland only"), _("X11 only"), _("None") };
+            return { _("Wayland"), _("Wayland or X11"), _("Legacy"), _("X11"), _("None") };
+        }
+
+        private static string[] sandbox_display_tooltips() {
+            return {
+                _("Wayland only. In an X11 session the app does not start."),
+                _("Wayland in a Wayland session, X11 in an X11 session. Never both."),
+                _("Both Wayland and X11. The app chooses, and X11 lets it read and control other X11 windows."),
+                _("X11 only. The app can read and control other X11 windows."),
+                _("No display. For command-line and background apps.")
+            };
         }
 
         private Adw.ComboRow build_folder_permission_row(string title, string icon_name, string location) {
@@ -1417,9 +1429,12 @@ namespace AppManager {
             display_row.title = _("Display");
             display_row.use_subtitle = true;
             display_row.subtitle_lines = 0;
-            display_row.tooltip_text = _("Prefer Wayland when available; otherwise use X11.");
             display_row.model = new Gtk.StringList(sandbox_display_labels());
             display_row.selected = sandbox_display_index(record);
+            display_row.tooltip_text = sandbox_display_tooltips()[display_row.selected];
+            display_row.notify["selected"].connect(() => {
+                display_row.tooltip_text = sandbox_display_tooltips()[display_row.selected];
+            });
             display_row.add_prefix(new Gtk.Image.from_icon_name("video-display-symbolic"));
             access_group.add(display_row);
 
