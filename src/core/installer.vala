@@ -524,6 +524,8 @@ namespace AppManager.Core {
                 record.apphub_developer = policy.developer;
                 record.apphub_developer_url = policy.developer_url;
                 record.apphub_page_url = policy.page_url;
+                // The catalog listed this exact file. Like verified_sha256, only while it stays an AppImage.
+                if (mode == InstallMode.PORTABLE) record.apphub_verified_sha256 = policy.sha256;
             }
 
             bool is_upgrade = (old_record != null);

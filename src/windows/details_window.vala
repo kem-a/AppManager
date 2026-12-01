@@ -759,7 +759,7 @@ namespace AppManager {
             row.subtitle = _("Edit app update details");
             row.add_prefix(new Gtk.Image.from_icon_name("software-update-available-symbolic"));
 
-            var status_label = new Gtk.Label(record.updates_enabled && has_update_source(record.get_effective_update_link()) ? _("On") : _("Off"));
+            var status_label = new Gtk.Label(record.updates_enabled && record.has_update_source(record.get_effective_update_link()) ? _("On") : _("Off"));
             status_label.add_css_class("dim-label");
             row.add_suffix(status_label);
             
@@ -998,13 +998,8 @@ namespace AppManager {
             if (test_passed || test_error != null) set_test_result(false);
         }
 
-        private bool has_update_source(string? link) {
-            if (record.zsync_update_info != null && record.zsync_update_info.strip() != "") return true;
-            return link != null && DirectUrlSource.parse(link.strip()) != null;
-        }
-
         private void sync_updates_switch(Adw.SwitchRow row, string? link) {
-            var available = has_update_source(link);
+            var available = record.has_update_source(link);
             // Sensitivity first: the notify handler skips saving while locked.
             row.sensitive = available;
             row.tooltip_text = available ? null : _("Enter valid update link below");

@@ -155,10 +155,11 @@ namespace AppManager {
 
         /**
          * The download landed: read its metadata and turn the window into a
-         * normal installer. A checksum matched during the download counts as
-         * a successful verification.
+         * normal installer. Only an AppHub catalog match counts as verified: a
+         * link's own sha256 comes from whoever wrote the link, so it only
+         * guards the download.
          */
-        public void download_completed(string path, string url, bool checksum_verified, AppHubPolicy? policy = null) {
+        public void download_completed(string path, string url, AppHubPolicy? policy = null) {
             downloading = false;
             download_policy = policy;
             download_url = url;
@@ -182,7 +183,7 @@ namespace AppManager {
             verify_button.set_sensitive(true);
 
             // Before check_compatibility(), which has the last word on the drag target.
-            if (checksum_verified) {
+            if (policy != null) {
                 set_verification_state(VerificationState.VERIFIED);
             }
             check_compatibility();
@@ -1434,8 +1435,8 @@ namespace AppManager {
         private void update_verification_ui() {
             switch (verification_state) {
                 case VerificationState.VERIFIED:
-                    // Show verified badge using bundled icon
-                    verification_badge.set_from_icon_name("verify-ok");
+                    // Gold when the user's own hash matched, blue for an appimg:// link's hash
+                    verification_badge.set_from_icon_name(user_verified_sha256 != null ? "verify-gold" : "verify-ok");
                     verification_badge.visible = true;
                     verification_banner.revealed = false;
                     // Re-enable drag if it was disabled
@@ -1491,7 +1492,7 @@ namespace AppManager {
                 badge.valign = Gtk.Align.END;
                 
                 if (verification_state == VerificationState.VERIFIED) {
-                    badge.set_from_icon_name("verify-ok");
+                    badge.set_from_icon_name(user_verified_sha256 != null ? "verify-gold" : "verify-ok");
                     overlay.add_overlay(badge);
                 } else {
                     // Show warning badge for unverified apps

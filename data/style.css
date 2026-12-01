@@ -182,3 +182,12 @@ menubutton.details-round-button > button {
 popover.details-delete-menu box:last-child > box > modelbutton:last-child {
     color: @destructive_color;
 }
+
+/* Filter sidebar: accent icons (Preferences toggle), bold title on the selected filter
+   (as in the kiwi Nautilus fix). */
+.accent-icons .filter-icon {
+    color: @accent_color;
+}
+.navigation-sidebar > row:selected .filter-title {
+    font-weight: 600;
+}

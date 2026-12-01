@@ -26,10 +26,10 @@ namespace AppManager.Utils {
         }
 
         // Checkmark for the bottom-right corner of an app icon: gold once the user
-        // verified its SHA256, blue when installed from AppHub, else none.
+        // verified its SHA256, blue when the AppHub catalog listed this exact file, else none.
         public static Gtk.Image? app_badge(InstallationRecord record, int pixel_size) {
             bool verified = record.verified_sha256 != null;
-            if (!verified && record.apphub_id == null) return null;
+            if (!verified && record.apphub_verified_sha256 == null) return null;
             var image = new Gtk.Image.from_icon_name(verified ? "verify-gold" : "verify-ok");
             image.pixel_size = pixel_size;
             image.halign = Gtk.Align.END;

@@ -76,6 +76,11 @@ namespace AppManager.Core {
         // SHA-256 the user entered and Verify matched to this file (golden badge). Never
         // carried to a new record, so an update, extraction or restore clears it.
         public string? verified_sha256 { get; set; }
+
+        // SHA-256 of this AppImage as listed by the AppHub catalog at install or update
+        // (blue badge). Unlike apphub_id, which keeps the sandbox template, it is never
+        // carried to a new record: an uncatalogued update loses it.
+        public string? apphub_verified_sha256 { get; set; }
         
         // Original values captured from AppImage's .desktop during install/update
         // original_name is the name AppManager assigns at install (base name, plus the
@@ -341,6 +346,11 @@ namespace AppManager.Core {
             return get_effective(custom_categories, original_categories);
         }
 
+        public bool has_update_source(string? link) {
+            if (zsync_update_info != null && zsync_update_info.strip() != "") return true;
+            return link != null && DirectUrlSource.parse(link.strip()) != null;
+        }
+
         public string? get_effective_icon_name() {
             return get_effective(custom_icon_name, original_icon_name);
         }
@@ -459,6 +469,10 @@ namespace AppManager.Core {
             if (verified_sha256 != null) {
                 builder.set_member_name("verified_sha256");
                 builder.add_string_value(verified_sha256);
+            }
+            if (apphub_verified_sha256 != null) {
+                builder.set_member_name("apphub_verified_sha256");
+                builder.add_string_value(apphub_verified_sha256);
             }
             
             // Original values from AppImage's .desktop
@@ -858,6 +872,8 @@ namespace AppManager.Core {
             record.file_fingerprint = file_fingerprint == "" ? null : file_fingerprint;
             var verified_sha256 = obj.get_string_member_with_default("verified_sha256", "");
             record.verified_sha256 = verified_sha256 == "" ? null : verified_sha256;
+            var apphub_verified_sha256 = obj.get_string_member_with_default("apphub_verified_sha256", "");
+            record.apphub_verified_sha256 = apphub_verified_sha256 == "" ? null : apphub_verified_sha256;
             
             // Original values from AppImage's .desktop
             var original_name = obj.get_string_member_with_default("original_name", "");

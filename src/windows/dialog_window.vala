@@ -8,6 +8,7 @@ namespace AppManager {
         private Gtk.Box body_box;
         private Gtk.Box action_box;
         private Gtk.Label title_label;
+        private Gtk.Box title_box;
         private bool actions_initialized = false;
 
         public DialogWindow(Application app, Gtk.Window? parent, string title, Gtk.Image? icon = null) {
@@ -31,7 +32,9 @@ namespace AppManager {
             header.margin_top = 20;
             title_label = new Gtk.Label(title);
             title_label.add_css_class("title-4");
-            header.set_title_widget(title_label);
+            title_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
+            title_box.append(title_label);
+            header.set_title_widget(title_box);
             toolbar_view.add_top_bar(header);
 
             var clamp = new Adw.Clamp();
@@ -61,12 +64,20 @@ namespace AppManager {
             body_box.append(widget);
         }
 
+        // Shown before the title, e.g. the sandbox shield. reset() removes it.
+        public void set_title_prefix(Gtk.Widget prefix) {
+            title_box.prepend(prefix);
+        }
+
         /**
          * Re-uses this dialog for the next step of a flow: swaps the title and
          * clears the body and buttons so the caller can rebuild them in place.
          */
         public void reset(string title, Gtk.Image? icon = null) {
             title_label.set_text(title);
+            while (title_box.get_first_child() != title_label) {
+                title_box.remove(title_box.get_first_child());
+            }
 
             var child = body_box.get_first_child();
             while (child != null) {
