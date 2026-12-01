@@ -18,20 +18,20 @@ msgstr ""
 
 #: src/application.vala:399
 msgid "Invalid install link"
-msgstr ""
+msgstr "Virheellinen asennuslinkki"
 
 #: src/application.vala:407 src/application.vala:547 src/application.vala:550
 #: src/windows/drop_window.vala:192
 msgid "Download failed"
-msgstr ""
+msgstr "Lataus epäonnistui"
 
 #: src/application.vala:462
 msgid "Downloading"
-msgstr ""
+msgstr "Ladataan"
 
 #: src/application.vala:469 src/application.vala:763
 msgid "Run"
-msgstr ""
+msgstr "Suorita"
 
 #: src/application.vala:471 src/application.vala:764
 #: src/windows/drop_window.vala:438
@@ -50,17 +50,17 @@ msgstr "Peruuta"
 
 #: src/application.vala:505
 msgid "Checking AppHub sandbox policy…"
-msgstr ""
+msgstr "Tarkistetaan AppHubin hiekkalaatikkokäytäntöä…"
 
 #: src/application.vala:509
 #, c-format
 msgid "Downloading %s of %s"
-msgstr ""
+msgstr "Ladataan %s / %s"
 
 #: src/application.vala:512
 #, c-format
 msgid "Downloading %s"
-msgstr ""
+msgstr "Ladataan %s"
 
 #: src/application.vala:514 src/windows/drop_window.vala:137
 #: src/windows/main_window.vala:2600
@@ -77,7 +77,7 @@ msgstr "Sulje"
 
 #: src/application.vala:585
 msgid "Cannot install from this location"
-msgstr ""
+msgstr "Tästä sijainnista ei voi asentaa"
 
 #: src/application.vala:586
 #, c-format
@@ -85,10 +85,12 @@ msgid ""
 "This AppImage is already inside the install folder (%s). Move it elsewhere "
 "first to install it."
 msgstr ""
+"Tämä AppImage on jo asennuskansiossa (%s). Siirrä se ensin muualle, jotta "
+"voit asentaa sen."
 
 #: src/application.vala:623
 msgid "Cannot read AppImage"
-msgstr ""
+msgstr "AppImagea ei voi lukea"
 
 #: src/application.vala:629
 msgid "Incompatible AppImage"
@@ -113,7 +115,8 @@ msgstr "Arkkitehtuuri ei täsmää"
 #: src/application.vala:640 src/windows/drop_window.vala:517
 #, c-format
 msgid "This app is built for %s and cannot run here"
-msgstr "Tämä sovellus on rakennettu %s, eikä sitä voi käyttää täällä"
+msgstr ""
+"Tämä sovellus on rakennettu arkkitehtuurille %s, eikä sitä voi käyttää täällä"
 
 #: src/application.vala:749 src/windows/drop_window.vala:425
 #, c-format
@@ -135,7 +138,7 @@ msgstr "Asenna AppImage lisätäksesi sen sovelluksiisi."
 #: src/application.vala:792 src/windows/drop_window.vala:573
 #, c-format
 msgid "Replace %s?"
-msgstr "Korvatanko %s?"
+msgstr "Korvataanko %s?"
 
 #: src/application.vala:803 src/windows/drop_window.vala:577
 #, c-format
@@ -143,6 +146,8 @@ msgid ""
 "An older item named \"%s\" already exists in this location. Do you want to "
 "replace it with newer one you're copying?"
 msgstr ""
+"Vanhempi kohde nimeltä \"%s\" on jo tässä sijainnissa. Haluatko korvata sen "
+"uudemmalla, jota kopioit?"
 
 #: src/application.vala:805 src/windows/drop_window.vala:579
 #, c-format
@@ -168,7 +173,7 @@ msgstr "Asennettu: %s | Tuleva: %s"
 
 #: src/application.vala:816 src/windows/drop_window.vala:590
 msgid "Keep Both"
-msgstr ""
+msgstr "Säilytä molemmat"
 
 #: src/application.vala:817 src/windows/drop_window.vala:591
 msgid "Stop"
@@ -217,7 +222,7 @@ msgstr "Hylkää"
 
 #: src/application.vala:1077
 msgid "Leftover portable folder found"
-msgstr ""
+msgstr "Jäljelle jäänyt siirrettävä kansio löytyi"
 
 #: src/application.vala:1078
 #, c-format
@@ -227,10 +232,15 @@ msgid ""
 "installed while this bug was active - move anything you need out of it (e.g. "
 "AppImages under its Applications subfolder), then delete it."
 msgstr ""
+"AppManagerin vierestä löytyi jäljelle jäänyt siirrettävä kansio (%s). "
+"AppManager ei tue siirrettävää tilaa itselleen. Kansiossa voi olla "
+"sovelluksia, jotka asennettiin tämän virheen ollessa voimassa - siirrä "
+"sieltä kaikki tarvitsemasi (esim. sen Applications-alikansion AppImaget) ja "
+"poista kansio sitten."
 
 #: src/application.vala:1080
 msgid "Ignore"
-msgstr ""
+msgstr "Ohita"
 
 #: src/application.vala:1081 src/core/installer.vala:1605
 #: src/core/installer.vala:1676 src/core/path_migration_service.vala:404
@@ -240,11 +250,11 @@ msgstr "Siirrä roskakoriin"
 
 #: src/application.vala:1353 src/application.vala:1492
 msgid "Restored"
-msgstr "Palauta oletus"
+msgstr "Palautettu"
 
 #: src/application.vala:1417
 msgid "Cannot move to trash"
-msgstr "Siirrä roskakoriin"
+msgstr "Roskakoriin ei voi siirtää"
 
 #: src/application.vala:1418
 #, c-format
@@ -254,6 +264,9 @@ msgid ""
 "\n"
 "This action cannot be undone."
 msgstr ""
+"%s ei voitu siirtää roskakoriin. Haluatko sen sijaan poistaa sen pysyvästi?\n"
+"\n"
+"Tätä toimintoa ei voi kumota."
 
 #: src/application.vala:1421 src/core/installer.vala:1605
 #: src/core/installer.vala:1676 src/core/path_migration_service.vala:404
@@ -276,9 +289,9 @@ msgid "Deleted permanently"
 msgstr "Poistettu pysyvästi"
 
 #: src/application.vala:1444 src/application.vala:1450
-#, fuzzy, c-format
+#, c-format
 msgid "%s moved to Trash"
-msgstr "Siirretty roskakoriin"
+msgstr "%s siirrettiin roskakoriin"
 
 #: src/application.vala:1445
 msgid "Undo"
@@ -286,7 +299,7 @@ msgstr "Kumoa"
 
 #: src/application.vala:1489
 msgid "Undo failed"
-msgstr "Poisto epäonnistui"
+msgstr "Kumoaminen epäonnistui"
 
 #: src/application.vala:1512
 msgid "Extraction is only available for portable installations."
@@ -316,162 +329,171 @@ msgstr "%s ei voitu purkaa: %s"
 
 #: src/core/appimg_link.vala:58 src/core/appimg_link.vala:62
 msgid "This is not a valid install link."
-msgstr ""
+msgstr "Tämä ei ole kelvollinen asennuslinkki."
 
 #: src/core/appimg_link.vala:73
 #, c-format
 msgid "Unsupported install link action “%s”."
-msgstr ""
+msgstr "Asennuslinkin toimintoa ”%s” ei tueta."
 
 #: src/core/appimg_link.vala:80
 msgid "The install link is malformed."
-msgstr ""
+msgstr "Asennuslinkki on virheellinen."
 
 #: src/core/appimg_link.vala:85
 msgid "The install link carries no download URL."
-msgstr ""
+msgstr "Asennuslinkissä ei ole latausosoitetta."
 
 #: src/core/appimg_link.vala:93
 msgid "The download URL in the install link is malformed."
-msgstr ""
+msgstr "Asennuslinkin latausosoite on virheellinen."
 
 #: src/core/appimg_link.vala:97
 #, c-format
 msgid "Only https downloads are allowed, but this link points to %s."
 msgstr ""
+"Vain https-lataukset ovat sallittuja, mutta tämä linkki osoittaa kohteeseen "
+"%s."
 
 #: src/core/appimg_link.vala:101
 msgid "The download URL in the install link has no host."
-msgstr ""
+msgstr "Asennuslinkin latausosoitteessa ei ole palvelinta."
 
 #: src/core/appimg_link.vala:112
 msgid "The install link carries an invalid AppHub application ID."
-msgstr ""
+msgstr "Asennuslinkissä on virheellinen AppHub-sovellustunniste."
 
 #: src/core/appimg_link.vala:120
 msgid "The install link carries a malformed SHA-256 checksum."
-msgstr ""
+msgstr "Asennuslinkissä on virheellinen SHA-256-tarkistussumma."
 
 #: src/core/appimg_link.vala:129
 msgid "The install link carries a malformed size."
-msgstr ""
+msgstr "Asennuslinkissä on virheellinen koko."
 
 #: src/core/appimg_link.vala:161
 #, c-format
 msgid "Download failed (HTTP %u)"
-msgstr ""
+msgstr "Lataus epäonnistui (HTTP %u)"
 
 #: src/core/appimg_link.vala:178
 msgid "The download is larger than the install link declared."
-msgstr ""
+msgstr "Ladattu tiedosto on suurempi kuin asennuslinkissä ilmoitettiin."
 
 #: src/core/appimg_link.vala:188
 msgid "The download is smaller than the install link declared."
-msgstr ""
+msgstr "Ladattu tiedosto on pienempi kuin asennuslinkissä ilmoitettiin."
 
 #: src/core/appimg_link.vala:192
 msgid "The downloaded file does not match the checksum in the install link."
-msgstr ""
+msgstr "Ladattu tiedosto ei vastaa asennuslinkin tarkistussummaa."
 
 #: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:477
 #: src/core/installer.vala:391 src/core/installer.vala:453
 msgid "The AppHub sandbox policy could not be matched to this download."
-msgstr ""
+msgstr "AppHubin hiekkalaatikkokäytäntöä ei voitu yhdistää tähän lataukseen."
 
 #: src/core/apphub_policy.vala:37
 #, c-format
 msgid "Invalid AppHub sandbox policy: %s"
-msgstr ""
+msgstr "Virheellinen AppHubin hiekkalaatikkokäytäntö: %s"
 
 #: src/core/apphub_policy.vala:153
 msgid ""
 "AppHub policy requires FUSE access inside the sandbox, which is not "
 "supported."
 msgstr ""
+"AppHub-käytäntö vaatii FUSE-käyttöoikeuden hiekkalaatikon sisällä, mitä ei "
+"tueta."
 
 #: src/core/apphub_policy.vala:289 src/core/apphub_policy.vala:299
 msgid "This AppHub artifact is not available for installation."
-msgstr ""
+msgstr "Tämä AppHub-julkaisutiedosto ei ole saatavilla asennettavaksi."
 
 #: src/core/apphub_policy.vala:344
 msgid "Unable to retrieve the AppHub sandbox policy."
-msgstr ""
+msgstr "AppHubin hiekkalaatikkokäytäntöä ei voitu hakea."
 
 #: src/core/apphub_submission.vala:12
 msgid "A valid update URL is required."
-msgstr ""
+msgstr "Kelvollinen päivitysosoite vaaditaan."
 
 #: src/core/apphub_submission.vala:15
 msgid "The update URL must be a public HTTPS release source."
-msgstr ""
+msgstr "Päivitysosoitteen on oltava julkinen HTTPS-julkaisulähde."
 
 #: src/core/apphub_submission.vala:24 src/core/apphub_submission.vala:30
 msgid "The update URL must identify a release repository."
-msgstr ""
+msgstr "Päivitysosoitteen on yksilöitävä julkaisurepositorio."
 
 #: src/core/apphub_submission.vala:33
 msgid "Invalid GitLab repository path."
-msgstr ""
+msgstr "Virheellinen GitLab-repositorion polku."
 
 #: src/core/apphub_submission.vala:42
 msgid ""
 "AppHub needs GitHub, GitLab.com, Codeberg, or a public AppHub JSON release "
 "feed. A direct AppImage or zsync URL is not sufficient."
 msgstr ""
+"AppHub tarvitsee GitHubin, GitLab.comin, Codebergin tai julkisen AppHubin "
+"JSON-julkaisusyötteen. Suora AppImage- tai zsync-osoite ei riitä."
 
 #: src/core/apphub_submission.vala:83
 msgid "Source and media URLs must use public HTTPS."
-msgstr ""
+msgstr "Lähde- ja mediaosoitteiden on käytettävä julkista HTTPS:ää."
 
 #: src/core/apphub_submission.vala:100
 msgid "AppHub sources must be publicly accessible."
-msgstr ""
+msgstr "AppHub-lähteiden on oltava julkisesti saatavilla."
 
 #: src/core/apphub_submission.vala:110
 msgid "Invalid source redirect."
-msgstr ""
+msgstr "Virheellinen lähteen uudelleenohjaus."
 
 #: src/core/apphub_submission.vala:115
 #, c-format
 msgid "Public source is unavailable (HTTP %u)."
-msgstr ""
+msgstr "Julkinen lähde ei ole saatavilla (HTTP %u)."
 
 #: src/core/apphub_submission.vala:120
 msgid "Public source response is too large."
-msgstr ""
+msgstr "Julkisen lähteen vastaus on liian suuri."
 
 #: src/core/apphub_submission.vala:129
 msgid "Too many source redirects."
-msgstr ""
+msgstr "Lähteellä on liian monta uudelleenohjausta."
 
 #: src/core/apphub_submission.vala:147
 msgid "Flathub did not return application metadata."
-msgstr ""
+msgstr "Flathub ei palauttanut sovelluksen metatietoja."
 
 #: src/core/apphub_submission.vala:152
 msgid "The MetaInfo XML does not identify this application."
-msgstr ""
+msgstr "MetaInfo-XML ei yksilöi tätä sovellusta."
 
 #: src/core/apphub_submission.vala:157
 msgid "The MetaInfo has no remote HTTPS icon. Add one under media overrides."
 msgstr ""
+"MetaInfossa ei ole etä-HTTPS-kuvaketta. Lisää se kohtaan mediaohitukset."
 
 #: src/core/apphub_submission.vala:160
 msgid ""
 "The MetaInfo has no remote HTTPS screenshots. Add them under media overrides."
 msgstr ""
+"MetaInfossa ei ole etä-HTTPS-kuvakaappauksia. Lisää ne kohtaan "
+"mediaohitukset."
 
 #: src/core/apphub_submission.vala:168
 msgid "AppHub cannot list a private release repository."
-msgstr ""
+msgstr "AppHub ei voi listata yksityistä julkaisurepositoriota."
 
 #: src/core/apphub_submission.vala:179
 msgid "The source did not return a release list."
-msgstr ""
+msgstr "Lähde ei palauttanut julkaisuluetteloa."
 
 #: src/core/apphub_submission.vala:198
 msgid "The release source has no stable release."
-msgstr ""
+msgstr "Julkaisulähteellä ei ole vakaata julkaisua."
 
 #: src/core/apphub_submission.vala:215 src/core/apphub_submission.vala:278
 #, c-format
@@ -479,6 +501,8 @@ msgid ""
 "The latest stable release %s does not publish an AppImage. AppHub uses only "
 "the newest stable release of a source."
 msgstr ""
+"Uusin vakaa julkaisu %s ei sisällä AppImagea. AppHub käyttää vain lähteen "
+"uusinta vakaata julkaisua."
 
 #: src/core/apphub_submission.vala:272
 #, c-format
@@ -486,6 +510,8 @@ msgid ""
 "The %s pattern %s matches %d files in the latest stable release %s. It must "
 "match exactly one."
 msgstr ""
+"%s-kuvio %s vastaa %d tiedostoa uusimmassa vakaassa julkaisussa %s. Sen on "
+"vastattava täsmälleen yhtä."
 
 #: src/core/apphub_submission.vala:273
 #, c-format
@@ -493,229 +519,252 @@ msgid ""
 "The latest stable release %s has %d AppImages for %s: %s. Add an "
 "architecture filename pattern that selects one."
 msgstr ""
+"Uusimmassa vakaassa julkaisussa %s on %d AppImagea arkkitehtuurille %s: %s. "
+"Lisää arkkitehtuurin tiedostonimikuvio, joka valitsee yhden."
 
 #: src/core/apphub_submission.vala:275
 #, c-format
 msgid "Two architecture patterns select %s."
-msgstr ""
+msgstr "Kaksi arkkitehtuurikuviota valitsee tiedoston %s."
 
 #: src/core/apphub_submission.vala:283
 msgid "Provide one to five public screenshots."
-msgstr ""
+msgstr "Anna yhdestä viiteen julkista kuvakaappausta."
 
 #: src/core/apphub_submission.vala:286
 msgid "Screenshot captions are required."
-msgstr ""
+msgstr "Kuvakaappausten kuvatekstit vaaditaan."
 
 #: src/core/apphub_submission.vala:297
 msgid "Manual metadata must use the same AppStream ID."
-msgstr ""
+msgstr "Manuaalisten metatietojen on käytettävä samaa AppStream-tunnistetta."
 
 #: src/core/apphub_submission.vala:299
 #, c-format
 msgid "Unknown manual source field: %s"
-msgstr ""
+msgstr "Tuntematon manuaalisen lähteen kenttä: %s"
 
 #: src/core/apphub_submission.vala:302
 #, c-format
 msgid "Manual metadata is missing: %s"
-msgstr ""
+msgstr "Manuaalisista metatiedoista puuttuu: %s"
 
 #: src/core/apphub_submission.vala:305
 msgid "Manual metadata needs a developer, description, and categories."
-msgstr ""
+msgstr "Manuaalisiin metatietoihin tarvitaan kehittäjä, kuvaus ja luokat."
 
 #: src/core/apphub_submission.vala:314
 msgid "Media overrides must be a JSON object."
-msgstr ""
+msgstr "Mediaohitusten on oltava JSON-objekti."
 
 #: src/core/apphub_submission.vala:318
 msgid "Media overrides need a public MetaInfo URL."
-msgstr ""
+msgstr "Mediaohitukset tarvitsevat julkisen MetaInfo-osoitteen."
 
 #: src/core/apphub_submission.vala:320
 #, c-format
 msgid "Unknown media field: %s"
-msgstr ""
+msgstr "Tuntematon mediakenttä: %s"
 
 #: src/core/apphub_submission.vala:337
 msgid "Architecture patterns must be a JSON object."
-msgstr ""
+msgstr "Arkkitehtuurikuvioiden on oltava JSON-objekti."
 
 #: src/core/apphub_submission.vala:342
 msgid "Invalid architecture filename pattern."
-msgstr ""
+msgstr "Virheellinen arkkitehtuurin tiedostonimikuvio."
 
 #: src/core/apphub_submission.vala:365
 msgid "Invalid GitHub blob identity."
-msgstr ""
+msgstr "Virheellinen GitHub-blobin tunniste."
 
 #: src/core/apphub_submission.vala:367
 msgid "Unexpected GitHub manifest encoding."
-msgstr ""
+msgstr "Odottamaton GitHub-manifestin koodaus."
 
 #: src/core/apphub_submission.vala:369
 msgid "AppHub manifest is too large."
-msgstr ""
+msgstr "AppHub-manifesti on liian suuri."
 
 #: src/core/apphub_submission.vala:385
 msgid ""
 "This app is already listed or proposed from another release source. Changing "
 "the source requires AppHub maintainer review."
 msgstr ""
+"Tämä sovellus on jo listattu tai ehdotettu toisesta julkaisulähteestä. "
+"Lähteen vaihtaminen vaatii AppHubin ylläpitäjän tarkistuksen."
 
 #: src/core/apphub_submission.vala:386
 msgid "This app already has an AppHub listing or submission."
-msgstr ""
+msgstr "Tällä sovelluksella on jo AppHub-listaus tai -ehdotus."
 
 #: src/core/apphub_submission.vala:396
 msgid "Incomplete GitHub tree response."
-msgstr ""
+msgstr "Puutteellinen GitHub-puuvastaus."
 
 #: src/core/apphub_submission.vala:397 src/core/apphub_submission.vala:440
 #: src/core/apphub_submission.vala:445
 msgid "AppHub duplicate check is incomplete. Please retry later."
 msgstr ""
+"AppHubin kaksoiskappaleiden tarkistus jäi kesken. Yritä myöhemmin uudelleen."
 
 #: src/core/apphub_submission.vala:412
 msgid ""
 "This release repository is already used by another AppStream ID. Submit only "
 "if it genuinely publishes a separate application."
 msgstr ""
+"Tätä julkaisurepositoriota käyttää jo toinen AppStream-tunniste. Lähetä "
+"vain, jos se todella julkaisee erillisen sovelluksen."
 
 #: src/core/apphub_submission.vala:419
 msgid "Invalid pull request number."
-msgstr ""
+msgstr "Virheellinen pull requestin numero."
 
 #: src/core/apphub_submission.vala:422
 msgid "An AppHub submission could not be checked. Please retry later."
-msgstr ""
+msgstr "AppHub-ehdotusta ei voitu tarkistaa. Yritä myöhemmin uudelleen."
 
 #: src/core/apphub_submission.vala:424
 msgid "Invalid pull request repository."
-msgstr ""
+msgstr "Virheellinen pull requestin repositorio."
 
 #: src/core/apphub_submission.vala:436
 msgid ""
 "Another submission uses this repository for a different AppStream ID. "
 "Confirm that your listing is a separate application."
 msgstr ""
+"Toinen ehdotus käyttää tätä repositoriota eri AppStream-tunnisteelle. "
+"Varmista, että listauksesi on erillinen sovellus."
 
 #: src/core/apphub_submission.vala:523
 #, c-format
 msgid "Custom folder: %s"
-msgstr ""
+msgstr "Mukautettu kansio: %s"
 
 #: src/core/apphub_submission.vala:558
 msgid ""
 "Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
 msgstr ""
+"Ilmoitusalueen kohteet rekisteröivät dynaamisia väylänimiä, joita AppHub-"
+"hiekkalaatikko v1 ei pysty ilmaisemaan."
 
 #: src/core/apphub_submission.vala:565
 msgid ""
 "Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
 "express."
 msgstr ""
+"Esteettömyys (AT-SPI) käyttää erillistä väylää, jota AppHub-hiekkalaatikko "
+"v1 ei pysty ilmaisemaan."
 
 #: src/core/apphub_submission.vala:586
 msgid ""
 "Sandboxing is currently off for this app; these values come from its saved "
 "permissions."
 msgstr ""
+"Hiekkalaatikko on tällä hetkellä pois käytöstä tälle sovellukselle; nämä "
+"arvot tulevat sen tallennetuista käyttöoikeuksista."
 
 #: src/core/apphub_submission.vala:588
 msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
-msgstr ""
+msgstr "Suojausavaimille (FIDO2) ei ole AppHub-hiekkalaatikko v1 -luokkaa."
 
 #: src/core/apphub_submission.vala:590
 msgid "Custom folder grants are not part of AppHub sandbox v1."
 msgstr ""
+"Mukautettujen kansioiden käyttöoikeudet eivät kuulu AppHub-hiekkalaatikko "
+"v1:een."
 
 #: src/core/apphub_submission.vala:598
 msgid "Enter a valid AppStream ID."
-msgstr ""
+msgstr "Anna kelvollinen AppStream-tunniste."
 
 #: src/core/apphub_submission.vala:606
 msgid "The MetaInfo URL must use public HTTPS."
-msgstr ""
+msgstr "MetaInfo-osoitteen on käytettävä julkista HTTPS:ää."
 
 #: src/core/apphub_submission.vala:620
 msgid "Use an AppHub sandbox v1 policy."
-msgstr ""
+msgstr "Käytä AppHub-hiekkalaatikko v1 -käytäntöä."
 
 #: src/core/apphub_submission.vala:633
 #: src/windows/apphub_submission_page.vala:260
 msgid "Use a lowercase listing slug with hyphens."
-msgstr ""
+msgstr "Käytä listauksen lyhytnimessä pieniä kirjaimia ja yhdysviivoja."
 
 #: src/core/apphub_submission.vala:645
 msgid "The application manifest exceeds AppHub's 64 KiB limit."
-msgstr ""
+msgstr "Sovelluksen manifesti ylittää AppHubin 64 KiB:n rajan."
 
 #: src/core/apphub_submission.vala:648
 msgid "That listing slug is already in use. Choose another."
-msgstr ""
+msgstr "Tämä listauksen lyhytnimi on jo käytössä. Valitse toinen."
 
 #: src/core/apphub_submission.vala:650
 msgid "Use a contributor account with its own AppHub fork."
-msgstr ""
+msgstr "Käytä osallistujatiliä, jolla on oma AppHub-forkki."
 
 #: src/core/apphub_submission.vala:664
 msgid "Your apphub repository is not a fork of xlc-dev/apphub."
-msgstr ""
+msgstr "Repositoriosi apphub ei ole repositorion xlc-dev/apphub forkki."
 
 #: src/core/apphub_submission.vala:672
 msgid "GitHub is still preparing your fork. Please retry shortly."
-msgstr ""
+msgstr "GitHub valmistelee vielä forkkiasi. Yritä hetken kuluttua uudelleen."
 
 #: src/core/apphub_submission.vala:687
 msgid ""
 "The submission branch has additional commits. Review it on GitHub before "
 "retrying."
 msgstr ""
+"Ehdotushaarassa on ylimääräisiä committeja. Tarkista se GitHubissa ennen "
+"kuin yrität uudelleen."
 
 #: src/core/apphub_submission.vala:691
 msgid ""
 "The submission branch contains other changes. Review it on GitHub before "
 "retrying."
 msgstr ""
+"Ehdotushaarassa on muita muutoksia. Tarkista se GitHubissa ennen kuin yrität "
+"uudelleen."
 
 #: src/core/apphub_submission.vala:696
 msgid "A previous submission exists. Review its outcome on GitHub."
-msgstr ""
+msgstr "Aiempi ehdotus on olemassa. Tarkista sen lopputulos GitHubissa."
 
 #: src/core/apphub_submission.vala:706
 msgid "The submission branch belongs to another app."
-msgstr ""
+msgstr "Ehdotushaara kuuluu toiselle sovellukselle."
 
 #: src/core/apphub_submission.vala:712
 msgid ""
 "A different manifest already exists on the submission branch. Review it on "
 "GitHub before retrying."
 msgstr ""
+"Ehdotushaarassa on jo eri manifesti. Tarkista se GitHubissa ennen kuin "
+"yrität uudelleen."
 
 #: src/core/apphub_submission.vala:726
 msgid "AppHub submission created."
-msgstr ""
+msgstr "AppHub-ehdotus luotu."
 
 #: src/core/github_client.vala:5
 msgid "Expected a JSON object in submission data."
-msgstr ""
+msgstr "Ehdotuksen tiedoissa odotettiin JSON-objektia."
 
 #: src/core/github_client.vala:9
 #, c-format
 msgid "Missing submission field: %s"
-msgstr ""
+msgstr "Ehdotuksesta puuttuu kenttä: %s"
 
 #: src/core/github_client.vala:14
 msgid "Expected a JSON array in submission data."
-msgstr ""
+msgstr "Ehdotuksen tiedoissa odotettiin JSON-taulukkoa."
 
 #: src/core/github_client.vala:20 src/core/github_client.vala:27
 #: src/core/github_client.vala:33
 #, c-format
 msgid "Invalid submission field: %s"
-msgstr ""
+msgstr "Virheellinen ehdotuksen kenttä: %s"
 
 #: src/core/github_client.vala:61
 #, c-format
@@ -724,54 +773,61 @@ msgstr "Tunnus on voimassa – %s / %s pyyntöä jäljellä"
 
 #: src/core/github_client.vala:201
 msgid "GitHub token use is disabled in Preferences."
-msgstr ""
+msgstr "GitHub-tunnuksen käyttö on poistettu käytöstä asetuksissa."
 
 #: src/core/github_client.vala:222
 msgid "GitHub response is too large."
-msgstr ""
+msgstr "GitHubin vastaus on liian suuri."
 
 #: src/core/github_client.vala:248
 msgid ""
 "GitHub token is invalid or expired. Test the corresponding token again in "
 "Preferences."
 msgstr ""
+"GitHub-tunnus on virheellinen tai vanhentunut. Testaa vastaava tunnus "
+"uudelleen asetuksissa."
 
 #: src/core/github_client.vala:249
 msgid ""
 "GitHub denied access or its rate limit was reached. Check token permissions "
 "and try again later."
 msgstr ""
+"GitHub esti pääsyn tai sen nopeusraja saavutettiin. Tarkista tunnuksen "
+"käyttöoikeudet ja yritä myöhemmin uudelleen."
 
 #: src/core/github_client.vala:250
 #, c-format
 msgid "GitHub request failed (HTTP %u). Please retry."
-msgstr ""
+msgstr "GitHub-pyyntö epäonnistui (HTTP %u). Yritä uudelleen."
 
 #: src/core/github_client.vala:257
 msgid "GitHub did not return a valid account."
-msgstr ""
+msgstr "GitHub ei palauttanut kelvollista tiliä."
 
 #: src/core/github_client.vala:259
 msgid ""
 "AppHub submissions require a classic GitHub token with public_repo scope (or "
 "repo scope)."
 msgstr ""
+"AppHub-ehdotukset vaativat perinteisen GitHub-tunnuksen, jolla on "
+"public_repo-oikeus (tai repo-oikeus)."
 
 #: src/core/github_client.vala:301
 msgid "Save and test the dedicated AppHub token to enable submissions."
 msgstr ""
+"Tallenna ja testaa erillinen AppHub-tunnus ottaaksesi ehdotukset käyttöön."
 
 #: src/core/github_client.vala:302
 msgid "Save and test a GitHub token for updates."
-msgstr ""
+msgstr "Tallenna ja testaa GitHub-tunnus päivityksiä varten."
 
 #: src/core/github_client.vala:310 src/core/github_client.vala:326
 msgid "Token use is disabled."
-msgstr ""
+msgstr "Tunnuksen käyttö on poistettu käytöstä."
 
 #: src/core/github_client.vala:326
 msgid "Testing GitHub authentication…"
-msgstr ""
+msgstr "Testataan GitHub-todennusta…"
 
 #: src/core/github_client.vala:338
 msgid "Token is valid"
@@ -780,13 +836,15 @@ msgstr "Tunnus on voimassa"
 #: src/core/github_client.vala:339
 #, c-format
 msgid "Authenticated as %s — AppHub submissions available."
-msgstr ""
+msgstr "Todennettu käyttäjänä %s – AppHub-ehdotukset käytettävissä."
 
 #: src/core/github_client.vala:340
 #, c-format
 msgid ""
 "Authenticated as %s. AppHub requires a classic token with public_repo scope."
 msgstr ""
+"Todennettu käyttäjänä %s. AppHub vaatii perinteisen tunnuksen, jolla on "
+"public_repo-oikeus."
 
 #: src/core/background_update_service.vala:355
 #: src/core/background_update_service.vala:513
@@ -801,7 +859,7 @@ msgstr "%d sovelluspäivitystä saatavilla"
 
 #: src/core/background_update_service.vala:407
 msgid "App updates failed"
-msgstr "Sovelluspäivityksiä saatavilla"
+msgstr "Sovelluspäivitykset epäonnistuivat"
 
 #: src/core/background_update_service.vala:408
 #, c-format
@@ -815,23 +873,24 @@ msgstr "Avaa AppManager"
 #: src/core/flathub_permissions.vala:49
 #, c-format
 msgid "Unable to retrieve Flathub permissions (HTTP %u)"
-msgstr ""
+msgstr "Flathub-käyttöoikeuksia ei voitu hakea (HTTP %u)"
 
 #: src/core/installer.vala:444
 msgid "AppHub sandbox policies require a portable installation."
-msgstr ""
+msgstr "AppHubin hiekkalaatikkokäytännöt vaativat siirrettävän asennuksen."
 
 #: src/core/installer.vala:445
 msgid "Install bubblewrap to apply the AppHub sandbox policy."
 msgstr ""
+"Asenna bubblewrap ottaaksesi AppHubin hiekkalaatikkokäytännön käyttöön."
 
 #: src/core/installer.vala:1196
 msgid "Unable to write the sandbox manifest."
-msgstr ""
+msgstr "Hiekkalaatikon manifestia ei voitu kirjoittaa."
 
 #: src/core/path_migration_service.vala:42
 msgid "Path must be absolute"
-msgstr "Polun on oltava ehdoton"
+msgstr "Polun on oltava absoluuttinen"
 
 #: src/core/path_migration_service.vala:47
 msgid "This is already the current directory"
@@ -856,16 +915,16 @@ msgstr "Virheellinen polku"
 
 #: src/core/path_migration_service.vala:72
 msgid "Parent directory does not exist"
-msgstr "Päähakemistoa ei ole olemassa"
+msgstr "Ylähakemistoa ei ole olemassa"
 
 #: src/core/path_migration_service.vala:77
 msgid "Cannot create directory: parent is not writable"
-msgstr "Hakemistoa ei voi luoda: vanhempi ei ole kirjoituskelpoinen"
+msgstr "Hakemistoa ei voi luoda: ylähakemistoon ei voi kirjoittaa"
 
 #: src/core/path_migration_service.vala:80
 #, c-format
 msgid "Cannot access parent directory: %s"
-msgstr "Päähakemistoon ei pääse: %s"
+msgstr "Ylähakemistoon ei pääse: %s"
 
 #: src/core/path_migration_service.vala:170
 #, c-format
@@ -916,11 +975,11 @@ msgstr "Jo ajan tasalla"
 #: src/core/updater.vala:2149
 #, c-format
 msgid "Updated to %s"
-msgstr "Päivitetty %s"
+msgstr "Päivitetty versioon %s"
 
 #: src/core/updater.vala:890 src/core/updater.vala:892
 msgid "App identity mismatch"
-msgstr "Arkkitehtuuri ei täsmää"
+msgstr "Sovellustunniste ei täsmää"
 
 #: src/core/updater.vala:907
 msgid "Update cancelled"
@@ -942,7 +1001,7 @@ msgstr "Päivitetty"
 #: src/core/updater.vala:1231
 #, c-format
 msgid "The asset pattern %s matches %d AppImages in release %s: %s"
-msgstr ""
+msgstr "Tiedostokuvio %s vastaa %d AppImagea julkaisussa %s: %s"
 
 #: src/core/updater.vala:1233
 #, c-format
@@ -950,11 +1009,14 @@ msgid ""
 "Release %s has %d AppImages for %s: %s. Enter an asset pattern in App "
 "Updates."
 msgstr ""
+"Julkaisussa %s on %d AppImagea arkkitehtuurille %s: %s. Anna tiedostokuvio "
+"kohdassa Sovelluspäivitykset."
 
 #: src/core/updater.vala:1238
 #, c-format
 msgid "No AppImage in the recent releases matches the asset pattern %s"
 msgstr ""
+"Mikään viimeaikaisten julkaisujen AppImage ei vastaa tiedostokuviota %s"
 
 #: src/core/updater.vala:1240
 #, c-format
@@ -988,14 +1050,14 @@ msgid ""
 "GitHub API rate limit exceeded. Add a token in Preferences → GitHub to "
 "increase your limit."
 msgstr ""
-"GitHub API:n nopeusraja ylitetty. Lisää token kohdassa Asetukset → GitHub "
-"lisätäksesi rajaasi."
+"GitHub API:n nopeusraja ylitetty. Lisää tunnus kohdassa Asetukset → GitHub "
+"nostaaksesi rajaasi."
 
 #: src/core/updater.vala:1407
 msgid ""
 "GitHub access forbidden (403). Your token may lack the required permissions."
 msgstr ""
-"GitHub-käyttö kielletty (403). Tunnukseltasi ei ehkä ole vaadittuja "
+"GitHub-käyttö kielletty (403). Tunnuksellasi ei ehkä ole vaadittuja "
 "käyttöoikeuksia."
 
 #: src/core/updater.vala:1410
@@ -1003,6 +1065,8 @@ msgid ""
 "GitHub repository or release asset not found (404). Check the address and "
 "your token's repository access."
 msgstr ""
+"GitHub-repositoriota tai julkaisutiedostoa ei löytynyt (404). Tarkista "
+"osoite ja tunnuksesi repositoriokäyttöoikeudet."
 
 #: src/core/updater.vala:1794
 msgid "Unknown zsync source type"
@@ -1026,7 +1090,7 @@ msgstr "Lataus-URL-osoitetta ei voi määrittää zsync-URL-osoitteesta"
 
 #: src/windows/app_image_info_window.vala:21
 msgid "AppImage Info"
-msgstr ""
+msgstr "AppImagen tiedot"
 
 #: src/windows/app_image_info_window.vala:81 src/windows/main_window.vala:2385
 msgid "General"
@@ -1034,16 +1098,16 @@ msgstr "Yleiset"
 
 #: src/windows/app_image_info_window.vala:83
 msgid "File"
-msgstr ""
+msgstr "Tiedosto"
 
 #: src/windows/app_image_info_window.vala:84
 #: src/windows/details_window.vala:1454 src/windows/details_window.vala:2150
 msgid "Location"
-msgstr ""
+msgstr "Sijainti"
 
 #: src/windows/app_image_info_window.vala:85
 msgid "Origin"
-msgstr ""
+msgstr "Alkuperä"
 
 #: src/windows/app_image_info_window.vala:85
 #: src/windows/app_image_info_window.vala:88
@@ -1053,51 +1117,51 @@ msgstr "Tuntematon"
 
 #: src/windows/app_image_info_window.vala:86
 msgid "Size"
-msgstr ""
+msgstr "Koko"
 
 #: src/windows/app_image_info_window.vala:87
 msgid "Type"
-msgstr ""
+msgstr "Tyyppi"
 
 #: src/windows/app_image_info_window.vala:88
 msgid "Architecture"
-msgstr ""
+msgstr "Arkkitehtuuri"
 
 #: src/windows/app_image_info_window.vala:99
 msgid "Integrity"
-msgstr ""
+msgstr "Eheys"
 
 #: src/windows/app_image_info_window.vala:101
 msgid "SHA-256"
-msgstr ""
+msgstr "SHA-256"
 
 #: src/windows/app_image_info_window.vala:108 src/windows/drop_window.vala:844
 msgid "Copy"
-msgstr ""
+msgstr "Kopioi"
 
 #: src/windows/app_image_info_window.vala:118
 msgid "Updates"
-msgstr ""
+msgstr "Päivitykset"
 
 #: src/windows/app_image_info_window.vala:121
 msgid "Update Type"
-msgstr ""
+msgstr "Päivitystyyppi"
 
 #: src/windows/app_image_info_window.vala:124
 msgid "Update URL"
-msgstr ""
+msgstr "Päivitysosoite"
 
 #: src/windows/app_image_info_window.vala:127
 msgid "Update Info"
-msgstr ""
+msgstr "Päivitystiedot"
 
 #: src/windows/app_image_info_window.vala:127
 msgid "Not available"
-msgstr ""
+msgstr "Ei saatavilla"
 
 #: src/windows/app_image_info_window.vala:170
 msgid "Filesystem"
-msgstr ""
+msgstr "Tiedostojärjestelmä"
 
 #: src/windows/details_window.vala:232
 #, c-format
@@ -1106,20 +1170,20 @@ msgstr "⚠️ '%s' ei ole $PATH-muuttujassa. Sovellus ei käynnisty päätteest
 
 #: src/windows/details_window.vala:237
 msgid "FUSE is missing, this app cannot run."
-msgstr ""
+msgstr "FUSE puuttuu, joten tätä sovellusta ei voi käynnistää."
 
 #: src/windows/details_window.vala:238 src/windows/main_window.vala:1209
 msgid "Learn more"
-msgstr ""
+msgstr "Lue lisää"
 
 #: src/windows/details_window.vala:299
 #, c-format
 msgid "By %s"
-msgstr ""
+msgstr "Tekijä: %s"
 
 #: src/windows/details_window.vala:357 src/windows/drop_window.vala:843
 msgid "Get Info"
-msgstr ""
+msgstr "Näytä tiedot"
 
 #: src/windows/details_window.vala:370 src/windows/main_window.vala:1176
 msgid "More actions"
@@ -1131,12 +1195,12 @@ msgstr "Päivitä"
 
 #: src/windows/details_window.vala:454 src/windows/details_window.vala:2704
 msgid "Clear"
-msgstr ""
+msgstr "Tyhjennä"
 
 #: src/windows/details_window.vala:595 src/windows/details_window.vala:1143
 #: src/windows/details_window.vala:1262 src/windows/drop_window.vala:925
 msgid "AppHub"
-msgstr ""
+msgstr "AppHub"
 
 #: src/windows/details_window.vala:610 src/windows/drop_window.vala:847
 msgid "Show in Files"
@@ -1168,7 +1232,7 @@ msgstr "Piilotettu"
 
 #: src/windows/details_window.vala:664
 msgid "Web"
-msgstr ""
+msgstr "Verkkosivu"
 
 #: src/windows/details_window.vala:693
 msgid "Command line arguments"
@@ -1176,28 +1240,28 @@ msgstr "Komentoriviargumentit"
 
 #: src/windows/details_window.vala:733 src/windows/details_window.vala:813
 msgid "App Updates"
-msgstr ""
+msgstr "Sovelluspäivitykset"
 
 #: src/windows/details_window.vala:734
 msgid "Edit app update details"
-msgstr ""
+msgstr "Muokkaa sovelluksen päivitystietoja"
 
 #: src/windows/details_window.vala:737 src/windows/details_window.vala:802
 #: src/windows/details_window.vala:2132
 msgid "On"
-msgstr ""
+msgstr "Päällä"
 
 #: src/windows/details_window.vala:737 src/windows/details_window.vala:802
 #: src/windows/details_window.vala:1138 src/windows/details_window.vala:1204
 #: src/windows/details_window.vala:1260 src/windows/details_window.vala:2133
 msgid "Off"
-msgstr ""
+msgstr "Pois"
 
 #: src/windows/details_window.vala:754
 #: src/windows/apphub_submission_page.vala:30
 #: src/windows/apphub_submission_page.vala:319
 msgid "Submit to AppHub"
-msgstr ""
+msgstr "Lähetä AppHubiin"
 
 #: src/windows/details_window.vala:780
 msgid ""
@@ -1223,11 +1287,11 @@ msgstr "Päivityslinkit"
 
 #: src/windows/details_window.vala:790
 msgid "Enable app updates"
-msgstr ""
+msgstr "Ota sovelluspäivitykset käyttöön"
 
 #: src/windows/details_window.vala:819
 msgid "Update details"
-msgstr ""
+msgstr "Päivitystiedot"
 
 #: src/windows/details_window.vala:829
 msgid "Pre-release Updates"
@@ -1244,16 +1308,18 @@ msgstr "Päivityslinkkiä hallinnoi upotettu zsync-päivitysmekanismi"
 #: src/windows/details_window.vala:919
 #, c-format
 msgid "Optional glob, ex. %s"
-msgstr ""
+msgstr "Valinnainen glob-kuvio, esim. %s"
 
 #: src/windows/details_window.vala:920
 msgid ""
 "Optional filename pattern that picks one AppImage when a release has several"
 msgstr ""
+"Valinnainen tiedostonimikuvio, joka valitsee yhden AppImagen, kun "
+"julkaisussa on useita"
 
 #: src/windows/details_window.vala:973
 msgid "Enter valid update link below"
-msgstr ""
+msgstr "Anna kelvollinen päivityslinkki alle"
 
 #: src/windows/details_window.vala:997
 msgid "Update Link"
@@ -1269,88 +1335,90 @@ msgstr "Avaa verkkosivu"
 
 #: src/windows/details_window.vala:1141 src/windows/details_window.vala:1260
 msgid "Standard"
-msgstr ""
+msgstr "Vakio"
 
 #: src/windows/details_window.vala:1142 src/windows/details_window.vala:1260
 msgid "Strict"
-msgstr ""
+msgstr "Tiukka"
 
 #: src/windows/details_window.vala:1144 src/windows/details_window.vala:1268
 #: src/windows/apphub_submission_page.vala:48
 msgid "Flathub"
-msgstr ""
+msgstr "Flathub"
 
 #: src/windows/details_window.vala:1145 src/windows/details_window.vala:1260
 msgid "Custom"
-msgstr ""
+msgstr "Mukautettu"
 
 #: src/windows/details_window.vala:1155
 msgid "Flathub permissions available"
-msgstr ""
+msgstr "Flathub-käyttöoikeudet saatavilla"
 
 #: src/windows/details_window.vala:1164 src/windows/details_window.vala:2006
 msgid "Privacy & Security"
-msgstr ""
+msgstr "Yksityisyys ja turvallisuus"
 
 #: src/windows/details_window.vala:1165
 msgid "Run this app isolated from the rest of your files"
-msgstr ""
+msgstr "Suorita tätä sovellusta eristettynä muista tiedostoistasi"
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland and X11"
-msgstr ""
+msgid "Legacy"
+msgstr "Perinteinen"
 
 #: src/windows/details_window.vala:1197
-msgid "Prefer Wayland, otherwise X11"
-msgstr ""
+msgid "Wayland or X11"
+msgstr "Wayland tai X11"
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland only"
-msgstr ""
+msgid "Wayland"
+msgstr "Wayland"
 
 #: src/windows/details_window.vala:1197
-msgid "X11 only"
-msgstr ""
+msgid "X11"
+msgstr "X11"
 
 #: src/windows/details_window.vala:1197
 msgid "None"
-msgstr ""
+msgstr "Ei mitään"
 
 #: src/windows/details_window.vala:1204 src/windows/details_window.vala:1598
 #: src/windows/details_window.vala:1701 src/windows/details_window.vala:2160
 #: src/windows/preferences_window.vala:562
 msgid "Read-only"
-msgstr ""
+msgstr "Vain luku"
 
 #: src/windows/details_window.vala:1204 src/windows/details_window.vala:1598
 #: src/windows/details_window.vala:1701 src/windows/details_window.vala:2160
 #: src/windows/preferences_window.vala:562
 msgid "Read and write"
-msgstr ""
+msgstr "Luku ja kirjoitus"
 
 #: src/windows/details_window.vala:1231
 msgid "Sandboxing is not available for this app"
-msgstr ""
+msgstr "Hiekkalaatikko ei ole käytettävissä tälle sovellukselle"
 
 #: src/windows/details_window.vala:1233
 msgid "Only apps installed in portable mode can be sandboxed."
 msgstr ""
+"Vain siirrettävässä tilassa asennettuja sovelluksia voi ajaa "
+"hiekkalaatikossa."
 
 #: src/windows/details_window.vala:1234
 msgid "AppManager cannot sandbox itself."
-msgstr ""
+msgstr "AppManager ei voi ajaa itseään hiekkalaatikossa."
 
 #: src/windows/details_window.vala:1236
 msgid "Sandboxing requires bubblewrap"
-msgstr ""
+msgstr "Hiekkalaatikko vaatii bubblewrapin"
 
 #: src/windows/details_window.vala:1237 src/windows/preferences_window.vala:415
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this."
-msgstr ""
+msgstr "Asenna bubblewrap- ja xdg-dbus-proxy-paketit käyttääksesi tätä."
 
 #: src/windows/details_window.vala:1245
 msgid "Sandbox"
-msgstr ""
+msgstr "Hiekkalaatikko"
 
 #: src/windows/details_window.vala:1246
 msgid ""
@@ -1359,24 +1427,31 @@ msgid ""
 "that need something you have not granted may fail to start or silently "
 "misbehave."
 msgstr ""
+"Hiekkalaatikossa ajettava sovellus saa oman kotikansion eikä voi lukea muuta "
+"kotikansiotasi. Vakio pitää verkon ja äänen toiminnassa; Tiukka poistaa "
+"molemmat. Sovellukset, jotka tarvitsevat jotain, mitä et ole sallinut, "
+"voivat jättää käynnistymättä tai toimia huomaamatta väärin."
 
 #: src/windows/details_window.vala:1249
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox's home folder."
 msgstr ""
+"Siirrettävät .home- ja .config-kansiot ovat käytettävissä vain, kun "
+"hiekkalaatikko on pois päältä. Sen ottaminen käyttöön siirtää niiden "
+"sisällön hiekkalaatikon kotikansioon."
 
 #: src/windows/details_window.vala:1257
 msgid "Profile"
-msgstr ""
+msgstr "Profiili"
 
 #: src/windows/details_window.vala:1339
 msgid "AppHub sandbox template"
-msgstr ""
+msgstr "AppHubin hiekkalaatikkomalli"
 
 #: src/windows/details_window.vala:1350 src/windows/preferences_window.vala:371
 msgid "Portable folders"
-msgstr ""
+msgstr "Siirrettävät kansiot"
 
 #: src/windows/details_window.vala:1351
 msgid ""
@@ -1384,90 +1459,116 @@ msgid ""
 "to the AppImage, so its data travels with the file. A sandboxed app never "
 "runs that runtime, so this and the sandbox are alternatives."
 msgstr ""
+"AppImage-ajoympäristö ohjaa sovelluksen koti- ja asetuskansiot AppImagen "
+"viereisiin kansioihin, joten sen tiedot kulkevat tiedoston mukana. "
+"Hiekkalaatikossa ajettava sovellus ei koskaan käytä tätä ajoympäristöä, "
+"joten tämä ja hiekkalaatikko ovat toistensa vaihtoehtoja."
 
 #: src/windows/details_window.vala:1354
-#, fuzzy
 msgid "Portable .home folder"
-msgstr "Siirrettävä"
+msgstr "Siirrettävä .home-kansio"
 
 #: src/windows/details_window.vala:1355
 msgid "Store the app's home directory in a .home folder next to the AppImage"
-msgstr ""
+msgstr "Tallenna sovelluksen kotihakemisto AppImagen viereen .home-kansioon"
 
 #: src/windows/details_window.vala:1360
-#, fuzzy
 msgid "Portable .config folder"
-msgstr "Siirrettävä"
+msgstr "Siirrettävä .config-kansio"
 
 #: src/windows/details_window.vala:1361
 msgid "Store the app's config in a .config folder next to the AppImage"
-msgstr ""
+msgstr "Tallenna sovelluksen asetukset AppImagen viereen .config-kansioon"
 
 #: src/windows/details_window.vala:1367
 msgid "Access"
-msgstr ""
+msgstr "Käyttöoikeudet"
 
 #: src/windows/details_window.vala:1371 src/windows/details_window.vala:2134
 msgid "Network"
-msgstr ""
+msgstr "Verkko"
 
 #: src/windows/details_window.vala:1375 src/windows/details_window.vala:2134
 msgid "Sound"
-msgstr ""
+msgstr "Ääni"
 
 #: src/windows/details_window.vala:1376
 msgid "Includes microphone: playback and recording share one connection."
-msgstr ""
+msgstr "Sisältää mikrofonin: toisto ja tallennus käyttävät samaa yhteyttä."
 
 #: src/windows/details_window.vala:1382 src/windows/details_window.vala:2146
 msgid "Display"
-msgstr ""
+msgstr "Näyttö"
 
-#: src/windows/details_window.vala:1385
-msgid "Prefer Wayland when available; otherwise use X11."
+#: src/windows/details_window.vala:1236
+msgid "Wayland only. In an X11 session the app does not start."
+msgstr "Vain Wayland. X11-istunnossa sovellus ei käynnisty."
+
+#: src/windows/details_window.vala:1236
+msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
+msgstr "Wayland Wayland-istunnossa, X11 X11-istunnossa. Ei koskaan molempia."
+
+#: src/windows/details_window.vala:1236
+msgid "Both Wayland and X11. The app chooses, and X11 lets it read and control other X11 windows."
 msgstr ""
+"Sekä Wayland että X11. Sovellus valitsee, ja X11:n kautta se voi lukea ja "
+"ohjata muita X11-ikkunoita."
+
+#: src/windows/details_window.vala:1236
+msgid "X11 only. The app can read and control other X11 windows."
+msgstr "Vain X11. Sovellus voi lukea ja ohjata muita X11-ikkunoita."
+
+#: src/windows/details_window.vala:1236
+msgid "No display. For command-line and background apps."
+msgstr "Ei näyttöä. Komentorivi- ja taustasovelluksille."
 
 #: src/windows/details_window.vala:1392 src/windows/details_window.vala:2134
 msgid "Full session bus"
-msgstr ""
+msgstr "Täysi istuntoväylä"
 
 #: src/windows/details_window.vala:1393
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
 msgstr ""
+"Suodattamaton pääsy työpöytäpalveluihin. Heikentää hiekkalaatikkoa, joten "
+"salli se vain luotettaville sovelluksille."
 
 #: src/windows/details_window.vala:1401 src/windows/details_window.vala:1562
 msgid "Devices"
-msgstr ""
+msgstr "Laitteet"
 
 #: src/windows/details_window.vala:1404 src/windows/details_window.vala:2135
 msgid "Hardware acceleration"
-msgstr ""
+msgstr "Laitteistokiihdytys"
 
 #: src/windows/details_window.vala:1405
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
 msgstr ""
+"Pääsy näytönohjaimeen. Ilman sitä useimmat sovellukset turvautuvat "
+"ohjelmistopohjaiseen piirtoon."
 
 #: src/windows/details_window.vala:1411 src/windows/details_window.vala:2135
 msgid "Camera"
-msgstr ""
+msgstr "Kamera"
 
 #: src/windows/details_window.vala:1412
 msgid "Direct device access."
-msgstr ""
+msgstr "Suora pääsy laitteeseen."
 
 #: src/windows/details_window.vala:1418 src/windows/details_window.vala:2135
 msgid "Game controllers"
-msgstr ""
+msgstr "Peliohjaimet"
 
 #: src/windows/details_window.vala:1419
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a "
 "gamepad."
 msgstr ""
+"Paljastaa myös näppäimistöt ja hiiret, joten salli se vain sovelluksille, "
+"jotka tarvitsevat peliohjainta."
 
 #: src/windows/details_window.vala:1425 src/windows/details_window.vala:2135
 msgid "Security keys"
@@ -1479,41 +1580,43 @@ msgstr "FIDO2- ja U2F-avaimet. Liitä avain ennen sovelluksen käynnistämistä.
 
 #: src/windows/details_window.vala:1432 src/windows/details_window.vala:2151
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 #: src/windows/details_window.vala:1439
 msgid "Services"
-msgstr ""
+msgstr "Palvelut"
 
 #: src/windows/details_window.vala:1442 src/windows/details_window.vala:2150
 msgid "Notifications"
-msgstr ""
+msgstr "Ilmoitukset"
 
 #: src/windows/details_window.vala:1448 src/windows/details_window.vala:2150
 msgid "Accessibility"
-msgstr ""
+msgstr "Esteettömyys"
 
 #: src/windows/details_window.vala:1448
 msgid "Connect to the desktop accessibility service through a filtered bus."
-msgstr ""
+msgstr "Yhdistä työpöydän esteettömyyspalveluun suodatetun väylän kautta."
 
 #: src/windows/details_window.vala:1454
 msgid ""
 "Reaches the system location service. AppManager alone enforces this - it "
 "does not appear in your desktop's location settings."
 msgstr ""
+"Käyttää järjestelmän sijaintipalvelua. Vain AppManager valvoo tätä - se ei "
+"näy työpöytäsi sijaintiasetuksissa."
 
 #: src/windows/details_window.vala:1460 src/windows/details_window.vala:2150
 msgid "Network information"
-msgstr ""
+msgstr "Verkkotiedot"
 
 #: src/windows/details_window.vala:1460
 msgid "Read network status and interface information from NetworkManager."
-msgstr ""
+msgstr "Lue verkon tila ja verkkoliitäntöjen tiedot NetworkManagerista."
 
 #: src/windows/details_window.vala:1466 src/windows/details_window.vala:2151
 msgid "Online accounts"
-msgstr ""
+msgstr "Verkkotilit"
 
 #: src/windows/details_window.vala:1466
 msgid ""
@@ -1521,20 +1624,27 @@ msgid ""
 "calendar and contact data. The app can reach every configured account, so "
 "grant it only to apps you trust."
 msgstr ""
+"Käytä GNOME Online Accounts -palvelua ja Evolution Data Serveriä "
+"sähköpostin, kalenterin ja yhteystietojen lukemiseen ja muuttamiseen. "
+"Sovellus pääsee kaikkiin määritettyihin tileihin, joten salli se vain "
+"luotettaville sovelluksille."
 
 #: src/windows/details_window.vala:1472 src/windows/details_window.vala:2151
 msgid "Keyring"
-msgstr ""
+msgstr "Avainnippu"
 
 #: src/windows/details_window.vala:1472
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
 msgstr ""
+"Tallenna kirjautumistiedot GNOME Keyringiin tai KWalletiin. Sovellus voi "
+"myös lukea kaikki sinne tallennetut salasanat, joten salli se vain "
+"luotettaville sovelluksille."
 
 #: src/windows/details_window.vala:1478 src/windows/details_window.vala:2151
 msgid "System authentication"
-msgstr ""
+msgstr "Järjestelmän todennus"
 
 #: src/windows/details_window.vala:1478
 msgid ""
@@ -1542,20 +1652,25 @@ msgid ""
 "other processes and read their command lines and environment, so grant it "
 "only to apps you trust."
 msgstr ""
+"Avaa lukitus järjestelmän salasanalla tai sormenjäljellä. Sovellus näkee "
+"myös muut prosessisi ja voi lukea niiden komentorivit ja ympäristön, joten "
+"salli se vain luotettaville sovelluksille."
 
 #: src/windows/details_window.vala:1484 src/windows/details_window.vala:2151
 msgid "Screenshots"
-msgstr ""
+msgstr "Kuvakaappaukset"
 
 #: src/windows/details_window.vala:1484
 msgid ""
 "Take screenshots with the desktop's screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
 msgstr ""
+"Ota kuvakaappauksia työpöydän kuvakaappaustyökalulla. Ne tallennetaan Kuvat-"
+"kansioon, joten sovellus tarvitsee myös sen kansion."
 
 #: src/windows/details_window.vala:1492 src/windows/details_window.vala:1555
 msgid "Folders"
-msgstr ""
+msgstr "Kansiot"
 
 #: src/windows/details_window.vala:1493
 msgid ""
@@ -1563,86 +1678,93 @@ msgid ""
 "Other folders stay hidden, including anything you pick in a file dialog "
 "inside the app."
 msgstr ""
+"Sovelluksen kanssa jaetut kansiot. Valitse käyttöoikeudeksi Vain luku tai "
+"Luku ja kirjoitus. Muut kansiot pysyvät piilossa, myös kaikki, mitä valitset "
+"sovelluksen tiedostovalintaikkunassa."
 
 #: src/windows/details_window.vala:1499
 msgid "Add Folder"
-msgstr ""
+msgstr "Lisää kansio"
 
 #: src/windows/details_window.vala:1504 src/windows/details_window.vala:2159
 msgid "Downloads"
-msgstr ""
+msgstr "Lataukset"
 
 #: src/windows/details_window.vala:1507 src/windows/details_window.vala:2159
 msgid "Documents"
-msgstr ""
+msgstr "Asiakirjat"
 
 #: src/windows/details_window.vala:1510 src/windows/details_window.vala:2159
 msgid "Desktop"
-msgstr ""
+msgstr "Työpöytä"
 
 #: src/windows/details_window.vala:1513 src/windows/details_window.vala:2159
 msgid "Pictures"
-msgstr ""
+msgstr "Kuvat"
 
 #: src/windows/details_window.vala:1516 src/windows/details_window.vala:2159
 msgid "Videos"
-msgstr ""
+msgstr "Videot"
 
 #: src/windows/details_window.vala:1519 src/windows/details_window.vala:2159
 msgid "Music"
-msgstr ""
+msgstr "Musiikki"
 
 #: src/windows/details_window.vala:1526
 msgid "Additional imported permissions"
-msgstr ""
+msgstr "Muut tuodut käyttöoikeudet"
 
 #: src/windows/details_window.vala:1527
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
 msgstr ""
+"AppHub-mallin määrittämät käyttöoikeudet. Vakio- tai Tiukka-profiilin "
+"valitseminen korvaa nämä käyttöoikeudet."
 
 #: src/windows/details_window.vala:1535
 msgid "Session bus"
-msgstr ""
+msgstr "Istuntoväylä"
 
 #: src/windows/details_window.vala:1542
 msgid "System bus"
-msgstr ""
+msgstr "Järjestelmäväylä"
 
 #: src/windows/details_window.vala:1548 src/windows/details_window.vala:2134
 msgid "Full system bus"
-msgstr ""
+msgstr "Täysi järjestelmäväylä"
 
 #: src/windows/details_window.vala:1568
 msgid "Host process access"
-msgstr ""
+msgstr "Pääsy isäntäjärjestelmän prosesseihin"
 
 #: src/windows/details_window.vala:1568 src/windows/details_window.vala:1569
 msgid "Host IPC access"
-msgstr ""
+msgstr "Pääsy isäntäjärjestelmän IPC:hen"
 
 #: src/windows/details_window.vala:1577
 msgid "Media controls"
-msgstr ""
+msgstr "Mediasäätimet"
 
 #: src/windows/details_window.vala:1590
 msgid "Global sandbox"
-msgstr ""
+msgstr "Yleinen hiekkalaatikko"
 
 #: src/windows/details_window.vala:1591
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
 msgstr ""
+"Kaikille hiekkalaatikossa ajettaville sovelluksille sallitut kansiot. Muuta "
+"niitä AppManagerin asetuksissa."
 
 #: src/windows/details_window.vala:1720 src/windows/preferences_window.vala:568
 msgid "Remove folder"
-msgstr ""
+msgstr "Poista kansio"
 
 #: src/windows/details_window.vala:1838
 msgid "Unable to restore the AppHub profile"
-msgstr ""
+msgstr "AppHub-profiilia ei voitu palauttaa"
 
 #: src/windows/details_window.vala:1839 src/windows/details_window.vala:1889
 #: src/windows/preferences_window.vala:889
@@ -1651,44 +1773,46 @@ msgstr "OK"
 
 #: src/windows/details_window.vala:1888
 msgid "Unable to check Flathub"
-msgstr ""
+msgstr "Flathubia ei voitu tarkistaa"
 
 #: src/windows/details_window.vala:1895
 msgid "This app was not found on Flathub"
-msgstr ""
+msgstr "Tätä sovellusta ei löytynyt Flathubista"
 
 #: src/windows/details_window.vala:1938
 msgid ".home"
-msgstr ""
+msgstr ".home"
 
 #: src/windows/details_window.vala:1955
 msgid ".config"
-msgstr ""
+msgstr ".config"
 
 #: src/windows/details_window.vala:1982 src/windows/preferences_window.vala:624
 msgid "Select Folder to Share"
-msgstr ""
+msgstr "Valitse jaettava kansio"
 
 #: src/windows/details_window.vala:2011 src/windows/details_window.vala:2054
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Lisäasetukset"
 
 #: src/windows/details_window.vala:2012
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
 msgstr ""
+"Muuta sovelluksen kuvaketta, käynnistyksen WM-luokkaa, avainsanoja, $PATH-"
+"muuttujaa tai ympäristömuuttujia"
 
 #: src/windows/details_window.vala:2029
 msgid "App Settings"
-msgstr ""
+msgstr "Sovelluksen asetukset"
 
 #: src/windows/details_window.vala:2042
 msgid "Extract AppImage…"
-msgstr ""
+msgstr "Pura AppImage…"
 
 #: src/windows/details_window.vala:2077
 msgid "This app already has sandbox data"
-msgstr ""
+msgstr "Tällä sovelluksella on jo hiekkalaatikkotietoja"
 
 #: src/windows/details_window.vala:2078
 msgid ""
@@ -1696,26 +1820,30 @@ msgid ""
 "is already in the sandbox and moves the rest in. Replace discards the "
 "sandboxed data and uses the portable folders instead."
 msgstr ""
+"Sekä sen siirrettävissä kansioissa että hiekkalaatikon kotikansiossa on "
+"tietoja. Yhdistä säilyttää hiekkalaatikossa jo olevat tiedot ja siirtää "
+"loput sinne. Korvaa hylkää hiekkalaatikon tiedot ja käyttää sen sijaan "
+"siirrettäviä kansioita."
 
 #: src/windows/details_window.vala:2081
 msgid "Merge"
-msgstr ""
+msgstr "Yhdistä"
 
 #: src/windows/details_window.vala:2184
 msgid "Changes"
-msgstr ""
+msgstr "Muutokset"
 
 #: src/windows/details_window.vala:2184
 msgid "The current settings already match."
-msgstr ""
+msgstr "Nykyiset asetukset vastaavat jo näitä."
 
 #: src/windows/details_window.vala:2190
 msgid "Not applied"
-msgstr ""
+msgstr "Ei otettu käyttöön"
 
 #: src/windows/details_window.vala:2212
 msgid "Flathub permissions"
-msgstr ""
+msgstr "Flathub-käyttöoikeudet"
 
 #: src/windows/details_window.vala:2213
 #, c-format
@@ -1725,15 +1853,20 @@ msgid ""
 "open files through a desktop portal the sandbox does not provide, so file "
 "access may need adjusting."
 msgstr ""
+"Flathub luettelee nämä käyttöoikeudet sovellukselle %s. AppManager ei voi "
+"vahvistaa, että tämä AppImage on sama sovellus, joten tarkista ne ennen "
+"käyttöönottoa. Flatpak-sovellukset avaavat tiedostoja myös työpöytäportaalin "
+"kautta, jota hiekkalaatikko ei tarjoa, joten tiedostojen käyttöoikeuksia voi "
+"olla tarpeen säätää."
 
 #: src/windows/details_window.vala:2217
 msgid "Apply"
-msgstr ""
+msgstr "Ota käyttöön"
 
 #: src/windows/details_window.vala:2235
 #, c-format
 msgid "Remove portable %s folder?"
-msgstr ""
+msgstr "Poistetaanko siirrettävä %s-kansio?"
 
 #: src/windows/details_window.vala:2236
 #, c-format
@@ -1741,11 +1874,12 @@ msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
 "any data it contains."
 msgstr ""
+"Tämän AppImagen vieressä oleva %s-kansio poistetaan pysyvästi, mukaan lukien "
+"kaikki sen sisältämät tiedot."
 
 #: src/windows/details_window.vala:2239
-#, fuzzy
 msgid "Remove Data"
-msgstr "Poista muuttuja"
+msgstr "Poista tiedot"
 
 #: src/windows/details_window.vala:2257
 msgid "Environment Variables"
@@ -1769,11 +1903,11 @@ msgstr "Poista muuttuja"
 
 #: src/windows/details_window.vala:2367
 msgid "Add Environment Variable"
-msgstr ""
+msgstr "Lisää ympäristömuuttuja"
 
 #: src/windows/details_window.vala:2466
 msgid "App Name"
-msgstr ""
+msgstr "Sovelluksen nimi"
 
 #: src/windows/details_window.vala:2481
 msgid "Keywords"
@@ -1781,7 +1915,7 @@ msgstr "Avainsanat"
 
 #: src/windows/details_window.vala:2498
 msgid "Categories"
-msgstr ""
+msgstr "Luokat"
 
 #: src/windows/details_window.vala:2509
 msgid "Icon name"
@@ -1811,15 +1945,15 @@ msgstr "Luo käynnistin %s-kansioon, jotta voit käynnistää sen päätteestä"
 #: src/windows/details_window.vala:2600
 #, c-format
 msgid "Not added to $PATH: '%s' already exists in %s"
-msgstr ""
+msgstr "Ei lisätty $PATH-muuttujaan: '%s' on jo kohteessa %s"
 
 #: src/windows/details_window.vala:2622
 msgid "Submit this app for inclusion in the AppHub catalog"
-msgstr ""
+msgstr "Ehdota tätä sovellusta AppHub-luetteloon"
 
 #: src/windows/details_window.vala:2623
 msgid "View the existing AppHub listing or submission"
-msgstr ""
+msgstr "Näytä olemassa oleva AppHub-listaus tai -ehdotus"
 
 #: src/windows/details_window.vala:2638
 msgid "Restore default"
@@ -1827,7 +1961,7 @@ msgstr "Palauta oletus"
 
 #: src/windows/details_window.vala:2682
 msgid "Installation cannot be cancelled"
-msgstr ""
+msgstr "Asennusta ei voi peruuttaa"
 
 #: src/windows/details_window.vala:2682 src/windows/main_window.vala:1532
 msgid "Cancel update"
@@ -1835,15 +1969,15 @@ msgstr "Peruuta päivitys"
 
 #: src/windows/details_window.vala:2704 src/windows/preferences_window.vala:306
 msgid "Test"
-msgstr "Testata"
+msgstr "Testaa"
 
 #: src/windows/details_window.vala:2705
 msgid "Update Available"
-msgstr ""
+msgstr "Päivitys saatavilla"
 
 #: src/windows/details_window.vala:2705
 msgid "Manual Update Link"
-msgstr ""
+msgstr "Manuaalinen päivityslinkki"
 
 #: src/windows/details_window.vala:2857 src/windows/details_window.vala:2898
 #, c-format
@@ -1856,36 +1990,36 @@ msgstr "Poistetaanko pysyvästi?"
 
 #: src/windows/details_window.vala:2899
 msgid "Delete All Data"
-msgstr ""
+msgstr "Poista kaikki tiedot"
 
 #: src/windows/details_window.vala:2900
 msgid "Permanently erase user data to save space"
-msgstr ""
+msgstr "Poista käyttäjätiedot pysyvästi tilan säästämiseksi"
 
 #: src/windows/details_window.vala:2902
 msgid "Move to Trash?"
-msgstr ""
+msgstr "Siirretäänkö roskakoriin?"
 
 #: src/windows/details_window.vala:2904
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash."
-msgstr ""
+msgstr "<b>%s</b> siirretään roskakoriin."
 
 #: src/windows/details_window.vala:2905
 msgid "Trash All Data"
-msgstr ""
+msgstr "Siirrä kaikki tiedot roskakoriin"
 
 #: src/windows/details_window.vala:2906
 msgid "Move user data to Trash along with the app"
-msgstr ""
+msgstr "Siirrä käyttäjätiedot roskakoriin sovelluksen mukana"
 
 #: src/windows/details_window.vala:2922
 msgid "Keep User Data"
-msgstr ""
+msgstr "Säilytä käyttäjätiedot"
 
 #: src/windows/details_window.vala:2923
 msgid "Allow restoring personal settings &amp; content"
-msgstr ""
+msgstr "Salli henkilökohtaisten asetusten &amp; sisällön palauttaminen"
 
 #: src/windows/details_window.vala:2957
 msgid ""
@@ -1905,67 +2039,72 @@ msgstr "Pura"
 
 #: src/windows/apphub_submission_page.vala:36
 msgid "Application listing"
-msgstr ""
+msgstr "Sovelluksen listaus"
 
 #: src/windows/apphub_submission_page.vala:37
 msgid ""
 "AppHub reviews one listing per AppStream ID. Submitting creates a public "
 "manifest and pull request in your GitHub account."
 msgstr ""
+"AppHub tarkistaa yhden listauksen AppStream-tunnistetta kohden. Lähettäminen "
+"luo julkisen manifestin ja pull requestin GitHub-tilillesi."
 
 #: src/windows/apphub_submission_page.vala:38
 msgid "AppStream ID"
-msgstr ""
+msgstr "AppStream-tunniste"
 
 #: src/windows/apphub_submission_page.vala:39
 msgid "Listing slug"
-msgstr ""
+msgstr "Listauksen lyhytnimi"
 
 #: src/windows/apphub_submission_page.vala:41
 msgid "Update source"
-msgstr ""
+msgstr "Päivityslähde"
 
 #: src/windows/apphub_submission_page.vala:47
 msgid "Metadata source"
-msgstr ""
+msgstr "Metatietojen lähde"
 
 #: src/windows/apphub_submission_page.vala:48
 msgid "Public MetaInfo XML"
-msgstr ""
+msgstr "Julkinen MetaInfo-XML"
 
 #: src/windows/apphub_submission_page.vala:48
 msgid "Manual metadata"
-msgstr ""
+msgstr "Manuaaliset metatiedot"
 
 #: src/windows/apphub_submission_page.vala:50
 msgid "Public HTTPS MetaInfo URL"
-msgstr ""
+msgstr "Julkinen HTTPS-osoite MetaInfolle"
 
 #: src/windows/apphub_submission_page.vala:54
 msgid "Published or endorsed by upstream"
-msgstr ""
+msgstr "Alkuperäisen kehittäjän julkaisema tai hyväksymä"
 
 #: src/windows/apphub_submission_page.vala:55
 msgid "Otherwise the listing is marked third-party"
-msgstr ""
+msgstr "Muuten listaus merkitään kolmannen osapuolen listaukseksi"
 
 #: src/windows/apphub_submission_page.vala:57
 msgid "Upstream evidence HTTPS URL"
-msgstr ""
+msgstr "Alkuperäisen kehittäjän vahvistuksen HTTPS-osoite"
 
 #: src/windows/apphub_submission_page.vala:63
 msgid "Manual AppStream source (JSON)"
-msgstr ""
+msgstr "Manuaalinen AppStream-lähde (JSON)"
 
 #: src/windows/apphub_submission_page.vala:64
 msgid ""
 "Use only when upstream has no AppStream metadata. Supply metadata, a public "
 "icon URL, and at least one screenshot. See the catalog guide for the format."
 msgstr ""
+"Käytä vain, jos alkuperäisellä kehittäjällä ei ole AppStream-metatietoja. "
+"Anna metatiedot, julkinen kuvakkeen osoite ja vähintään yksi kuvakaappaus. "
+"Katso muoto luettelon oppaasta."
 
 #: src/windows/apphub_submission_page.vala:71
 msgid "MetaInfo media overrides (optional JSON)"
-msgstr ""
+msgstr "MetaInfon mediaohitukset (valinnainen JSON)"
 
 #: src/windows/apphub_submission_page.vala:72
 msgid ""
@@ -1973,40 +2112,49 @@ msgid ""
 "Otherwise add an icon URL, screenshots, or both, in the media format of the "
 "catalog guide."
 msgstr ""
+"Jätä {}, jos MetaInfo sisältää etä-HTTPS-kuvakkeen ja kuvakaappaukset. "
+"Muuten lisää kuvakkeen osoite, kuvakaappaukset tai molemmat luettelon oppaan "
+"mediamuodossa."
 
 #: src/windows/apphub_submission_page.vala:79
 msgid "Required sandbox access (AppHub v1 JSON)"
-msgstr ""
+msgstr "Vaaditut hiekkalaatikon käyttöoikeudet (AppHub v1 JSON)"
 
 #: src/windows/apphub_submission_page.vala:80
 msgid ""
 "Prefilled from this app's AppManager sandbox permissions. AppHub enforces "
 "these for every installation, so review them before submitting."
 msgstr ""
+"Esitäytetty tämän sovelluksen AppManager-hiekkalaatikon käyttöoikeuksista. "
+"AppHub pakottaa nämä jokaiseen asennukseen, joten tarkista ne ennen "
+"lähettämistä."
 
 #: src/windows/apphub_submission_page.vala:87
 msgid "Review before submitting"
-msgstr ""
+msgstr "Tarkista ennen lähettämistä"
 
 #: src/windows/apphub_submission_page.vala:93
 msgid "Architecture filename patterns (optional JSON)"
-msgstr ""
+msgstr "Arkkitehtuurien tiedostonimikuviot (valinnainen JSON)"
 
 #: src/windows/apphub_submission_page.vala:94
 msgid ""
 "Leave {} for automatic detection. For ambiguous filenames, use architecture "
 "keys and filename patterns ending in .AppImage."
 msgstr ""
+"Jätä {} automaattista tunnistusta varten. Monitulkintaisille tiedostonimille "
+"käytä arkkitehtuuriavaimia ja tiedostonimikuvioita, jotka "
+"päättyvät .AppImage."
 
 #: src/windows/apphub_submission_page.vala:101
 msgid "AppHub catalog and sandbox guide"
-msgstr ""
+msgstr "AppHub-luettelon ja hiekkalaatikon opas"
 
 #: src/windows/apphub_submission_page.vala:122
 #: src/windows/apphub_submission_page.vala:252
 #: src/windows/apphub_submission_page.vala:308
 msgid "Check submission"
-msgstr ""
+msgstr "Tarkista ehdotus"
 
 #: src/windows/apphub_submission_page.vala:133
 #: src/windows/apphub_submission_page.vala:195
@@ -2014,29 +2162,33 @@ msgid ""
 "Review the listing information, then check for existing listings and "
 "submissions."
 msgstr ""
+"Käy listauksen tiedot läpi ja etsi sitten olemassa olevia listauksia ja "
+"ehdotuksia."
 
 #: src/windows/apphub_submission_page.vala:163
 #: src/windows/apphub_submission_page.vala:313
 msgid "View on GitHub"
-msgstr ""
+msgstr "Näytä GitHubissa"
 
 #: src/windows/apphub_submission_page.vala:189
 msgid ""
 "AppHub submissions are disabled. Verify the dedicated token in Preferences → "
 "AppHub submissions."
 msgstr ""
+"AppHub-ehdotukset ovat poissa käytöstä. Vahvista erillinen tunnus kohdassa "
+"Asetukset → AppHub-ehdotukset."
 
 #: src/windows/apphub_submission_page.vala:191
 msgid "Open the existing AppHub listing or submission in your browser."
-msgstr ""
+msgstr "Avaa olemassa oleva AppHub-listaus tai -ehdotus selaimessa."
 
 #: src/windows/apphub_submission_page.vala:193
 msgid "Submit this manifest for AppHub maintainer review."
-msgstr ""
+msgstr "Lähetä tämä manifesti AppHubin ylläpitäjien tarkistettavaksi."
 
 #: src/windows/apphub_submission_page.vala:321
 msgid "No existing listing or open submission found."
-msgstr ""
+msgstr "Olemassa olevaa listausta tai avointa ehdotusta ei löytynyt."
 
 #: src/windows/dialog_window.vala:114
 msgid "App removed"
@@ -2094,12 +2246,12 @@ msgstr "Korvattu onnistuneesti"
 
 #: src/windows/drop_window.vala:850
 msgid "New Terminal at Folder"
-msgstr ""
+msgstr "Uusi pääte kansiossa"
 
 #: src/windows/drop_window.vala:854 src/utils/ui_utils.vala:22
 #: src/utils/ui_utils.vala:23
 msgid "Sandboxed"
-msgstr ""
+msgstr "Hiekkalaatikossa"
 
 #: src/windows/drop_window.vala:1337
 msgid "Verify AppImage"
@@ -2126,6 +2278,8 @@ msgid ""
 "To install AppImages, drag and drop them onto this window or double click "
 "the file"
 msgstr ""
+"Asenna AppImage-tiedostoja vetämällä ja pudottamalla ne tähän ikkunaan tai "
+"kaksoisnapsauttamalla tiedostoa"
 
 #: src/windows/main_window.vala:353
 msgid "Get more ..."
@@ -2141,7 +2295,7 @@ msgstr "Selaa näitä lähteitä löytääksesi ja ladataksesi AppImageja"
 
 #: src/windows/main_window.vala:369
 msgid "AppHub (Recommended)"
-msgstr ""
+msgstr "AppHub (suositeltu)"
 
 #: src/windows/main_window.vala:402
 msgid "Import AppImages..."
@@ -2156,6 +2310,8 @@ msgid ""
 "To install AppImages, drag and drop them onto this window or double click "
 "the files"
 msgstr ""
+"Asenna AppImage-tiedostoja vetämällä ja pudottamalla ne tähän ikkunaan tai "
+"kaksoisnapsauttamalla tiedostoja"
 
 #: src/windows/main_window.vala:524
 msgid "No results found"
@@ -2164,11 +2320,11 @@ msgstr "Tuloksia ei löytynyt"
 #: src/windows/main_window.vala:553
 #, c-format
 msgid "Pending Updates"
-msgstr ""
+msgstr "Odottavat päivitykset"
 
 #: src/windows/main_window.vala:555
 msgid "Updated Recently"
-msgstr ""
+msgstr "Äskettäin päivitetyt"
 
 #: src/windows/main_window.vala:622 src/windows/main_window.vala:1228
 msgid "My Apps"
@@ -2183,9 +2339,8 @@ msgid "Update available"
 msgstr "Päivitys saatavilla"
 
 #: src/windows/main_window.vala:1000
-#, fuzzy
 msgid "Imported just now"
-msgstr "Päivitetty juuri"
+msgstr "Tuotu juuri"
 
 #: src/windows/main_window.vala:1000
 msgid "Updated just now"
@@ -2196,9 +2351,9 @@ msgid "Installed just now"
 msgstr "Asennettu juuri"
 
 #: src/windows/main_window.vala:1008
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d min ago"
-msgstr "Päivitetty %d min sitten"
+msgstr "Tuotu %d min sitten"
 
 #: src/windows/main_window.vala:1008
 #, c-format
@@ -2211,9 +2366,9 @@ msgid "Installed %d min ago"
 msgstr "Asennettu %d min sitten"
 
 #: src/windows/main_window.vala:1016
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d hours ago"
-msgstr "Päivitetty %d tuntia sitten"
+msgstr "Tuotu %d tuntia sitten"
 
 #: src/windows/main_window.vala:1016
 #, c-format
@@ -2226,9 +2381,9 @@ msgid "Installed %d hours ago"
 msgstr "Asennettu %d tuntia sitten"
 
 #: src/windows/main_window.vala:1023
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d days ago"
-msgstr "Päivitetty %d päivää sitten"
+msgstr "Tuotu %d päivää sitten"
 
 #: src/windows/main_window.vala:1023
 #, c-format
@@ -2282,15 +2437,15 @@ msgstr "Sponsoroi minua ♡"
 
 #: src/windows/main_window.vala:1116
 msgid "Star AppManager on GitHub"
-msgstr "Star AppManager GitHubissa"
+msgstr "Anna AppManagerille tähti GitHubissa"
 
 #: src/windows/main_window.vala:1121
 msgid "Star AppManager"
-msgstr "Tähti AppManager"
+msgstr "Anna AppManagerille tähti"
 
 #: src/windows/main_window.vala:1132
 msgid "View contributors on GitHub"
-msgstr "Katso kirjoittajat GitHubissa"
+msgstr "Katso osallistujat GitHubissa"
 
 #: src/windows/main_window.vala:1137 src/windows/main_window.vala:2419
 msgid "Contributors"
@@ -2310,7 +2465,7 @@ msgstr "Etsi sovelluksia..."
 
 #: src/windows/main_window.vala:1208
 msgid "FUSE is missing, some apps may fail to run."
-msgstr ""
+msgstr "FUSE puuttuu, joten jotkin sovellukset eivät ehkä käynnisty."
 
 #: src/windows/main_window.vala:1233
 msgid "Shift+click to launch app"
@@ -2318,7 +2473,7 @@ msgstr "Shift+klikkaa käynnistääksesi sovelluksen"
 
 #: src/windows/main_window.vala:1245
 msgid "Sort apps"
-msgstr ""
+msgstr "Lajittele sovellukset"
 
 #: src/windows/main_window.vala:1274
 msgid "Switch to grid view"
@@ -2330,23 +2485,23 @@ msgstr "Vaihda luettelonäkymään"
 
 #: src/windows/main_window.vala:1283
 msgid "Default"
-msgstr ""
+msgstr "Oletus"
 
 #: src/windows/main_window.vala:1286
 msgid "Name (A-Z)"
-msgstr ""
+msgstr "Nimi (A-Ö)"
 
 #: src/windows/main_window.vala:1287
 msgid "Name (Z-A)"
-msgstr ""
+msgstr "Nimi (Ö-A)"
 
 #: src/windows/main_window.vala:1291
 msgid "Size (smallest first)"
-msgstr ""
+msgstr "Koko (pienin ensin)"
 
 #: src/windows/main_window.vala:1292
 msgid "Size (largest first)"
-msgstr ""
+msgstr "Koko (suurin ensin)"
 
 #: src/windows/main_window.vala:1478 src/windows/main_window.vala:1569
 #: src/windows/main_window.vala:1614 src/windows/main_window.vala:2731
@@ -2356,11 +2511,11 @@ msgstr "Päivitykset jo käynnissä"
 
 #: src/windows/main_window.vala:1541
 msgid "Clear pending updates"
-msgstr ""
+msgstr "Tyhjennä odottavat päivitykset"
 
 #: src/windows/main_window.vala:1603 src/windows/main_window.vala:1630
 msgid "Pending updates cleared"
-msgstr ""
+msgstr "Odottavat päivitykset tyhjennetty"
 
 #: src/windows/main_window.vala:1704
 msgid "Update check cancelled"
@@ -2381,12 +2536,12 @@ msgstr "Ei mitään jonossa päivitettäväksi"
 
 #: src/windows/main_window.vala:1794 src/windows/main_window.vala:1870
 msgid "Canceled"
-msgstr ""
+msgstr "Peruttu"
 
 #: src/windows/main_window.vala:1910 src/windows/main_window.vala:1929
 #: src/windows/main_window.vala:2293 src/windows/main_window.vala:2350
 msgid "Update failed"
-msgstr "Päivitys saatavilla"
+msgstr "Päivitys epäonnistui"
 
 #: src/windows/main_window.vala:1978
 msgid "Checking updates"
@@ -2450,7 +2605,7 @@ msgstr "Tarkista päivitykset"
 
 #: src/windows/main_window.vala:2396
 msgid "Update apps"
-msgstr ""
+msgstr "Päivitä sovellukset"
 
 #: src/windows/main_window.vala:2397
 msgid "Show main menu"
@@ -2482,7 +2637,7 @@ msgstr "Valitse kansio, jossa on AppImage-tiedostoja"
 
 #: src/windows/main_window.vala:2518
 msgid "Cannot import from this location"
-msgstr ""
+msgstr "Tästä sijainnista ei voi tuoda"
 
 #: src/windows/main_window.vala:2519
 #, c-format
@@ -2490,6 +2645,8 @@ msgid ""
 "This folder is inside the install folder (%s). Select a different folder to "
 "import from."
 msgstr ""
+"Tämä kansio on asennuskansion sisällä (%s). Valitse toinen kansio, josta "
+"tuodaan."
 
 #: src/windows/main_window.vala:2530
 msgid "Import AppImages"
@@ -2541,9 +2698,9 @@ msgid "Imported %d app(s)"
 msgstr "%d sovellus(ta) tuotu"
 
 #: src/windows/main_window.vala:2694
-#, fuzzy, c-format
+#, c-format
 msgid "Skipped %d incompatible architecture app(s)"
-msgstr "Ohitettiin %d jo asennettu(a) sovellus(ta)"
+msgstr "Ohitettiin %d sovellus(ta), joiden arkkitehtuuri ei ole yhteensopiva"
 
 #: src/windows/main_window.vala:2697
 #, c-format
@@ -2561,7 +2718,7 @@ msgstr "Asennus"
 
 #: src/windows/preferences_window.vala:66
 msgid "Configure where AppImages are installed (default: ~/Applications)"
-msgstr "Määritä, missä AppImages asennetaan (oletus: ~/Applications)"
+msgstr "Määritä, mihin AppImage-tiedostot asennetaan (oletus: ~/Applications)"
 
 #: src/windows/preferences_window.vala:69
 msgid "Installation directory"
@@ -2585,17 +2742,19 @@ msgstr "Ohita vedä ja pudota -ikkuna"
 
 #: src/windows/preferences_window.vala:115
 msgid "Show install dialog directly when opening AppImages"
-msgstr "Näytä asennusikkuna suoraan avattaessa AppImages"
+msgstr "Näytä asennusikkuna suoraan avattaessa AppImage-tiedostoja"
 
 #: src/windows/preferences_window.vala:120
 msgid "Keep file extension name"
-msgstr ""
+msgstr "Säilytä tiedostopääte"
 
 #: src/windows/preferences_window.vala:121
 msgid ""
 "Replace spaces with underscores in installed filenames and keep "
 "the .AppImage extension"
 msgstr ""
+"Korvaa välilyönnit alaviivoilla asennettujen tiedostojen nimissä ja "
+"säilytä .AppImage-pääte"
 
 #: src/windows/preferences_window.vala:132
 msgid "Automatic updates"
@@ -2615,7 +2774,7 @@ msgstr "Taustapäivitystarkistus"
 
 #: src/windows/preferences_window.vala:154
 msgid "Will notify when new app updates are available"
-msgstr "Ilmoittaa kun uusia sovelluspäivityksiä on saatavilla"
+msgstr "Ilmoittaa, kun uusia sovelluspäivityksiä on saatavilla"
 
 #: src/windows/preferences_window.vala:166
 msgid "Auto update apps"
@@ -2643,11 +2802,11 @@ msgstr "Kuukausittain"
 
 #: src/windows/preferences_window.vala:203
 msgid "Enable updates by default"
-msgstr ""
+msgstr "Ota päivitykset käyttöön oletuksena"
 
 #: src/windows/preferences_window.vala:204
 msgid "Newly installed apps start with app updates on"
-msgstr ""
+msgstr "Uusien asennettujen sovellusten päivitykset ovat aluksi päällä"
 
 #: src/windows/preferences_window.vala:211
 msgid "Thumbnails"
@@ -2671,7 +2830,7 @@ msgstr "Poista alfa-ruudukko pienoiskuvien ja kuvakkeiden takaa"
 
 #: src/windows/preferences_window.vala:255
 msgid "AppHub submissions"
-msgstr ""
+msgstr "AppHub-ehdotukset"
 
 #: src/windows/preferences_window.vala:255
 msgid "GitHub"
@@ -2679,27 +2838,31 @@ msgstr "GitHub"
 
 #: src/windows/preferences_window.vala:257
 msgid "Enable AppImage submission to AppHub"
-msgstr ""
+msgstr "Ota käyttöön AppImagejen lähettäminen AppHubiin"
 
 #: src/windows/preferences_window.vala:257
 msgid "GitHub token settings"
-msgstr ""
+msgstr "GitHub-tunnuksen asetukset"
 
 #: src/windows/preferences_window.vala:259
 msgid ""
 "A dedicated GitHub token for creating public AppHub pull requests, stored "
 "separately from your update token"
 msgstr ""
+"Erillinen GitHub-tunnus julkisten AppHub-pull requestien luomiseen, "
+"tallennetaan erillään päivitystunnuksestasi"
 
 #: src/windows/preferences_window.vala:260
 msgid ""
 "Authenticate with GitHub to increase API limits and update apps from private "
 "repositories"
 msgstr ""
+"Tunnistaudu GitHubiin nostaaksesi API-rajoja ja päivittääksesi sovelluksia "
+"yksityisistä repositorioista"
 
 #: src/windows/preferences_window.vala:272
 msgid "AppHub personal access token"
-msgstr ""
+msgstr "AppHubin henkilökohtainen pääsytunnus"
 
 #: src/windows/preferences_window.vala:272
 msgid "Personal access token"
@@ -2707,15 +2870,15 @@ msgstr "Henkilökohtainen pääsytunnus"
 
 #: src/windows/preferences_window.vala:281
 msgid "Apply AppHub token"
-msgstr ""
+msgstr "Käytä AppHub-tunnusta"
 
 #: src/windows/preferences_window.vala:281
 msgid "Apply token"
-msgstr "Käytä tunnus"
+msgstr "Käytä tunnusta"
 
 #: src/windows/preferences_window.vala:289
 msgid "Clear AppHub token"
-msgstr ""
+msgstr "Tyhjennä AppHub-tunnus"
 
 #: src/windows/preferences_window.vala:289
 msgid "Clear token"
@@ -2723,7 +2886,7 @@ msgstr "Tyhjennä tunnus"
 
 #: src/windows/preferences_window.vala:294
 msgid "AppHub token cleared"
-msgstr ""
+msgstr "AppHub-tunnus tyhjennettiin"
 
 #: src/windows/preferences_window.vala:294
 msgid "GitHub token cleared"
@@ -2731,15 +2894,15 @@ msgstr "GitHub-tunnus tyhjennettiin"
 
 #: src/windows/preferences_window.vala:300
 msgid "Test AppHub token"
-msgstr ""
+msgstr "Testaa AppHub-tunnus"
 
 #: src/windows/preferences_window.vala:300
 msgid "Test token"
-msgstr "Testimerkki"
+msgstr "Testaa tunnus"
 
 #: src/windows/preferences_window.vala:301
 msgid "Verify your AppHub account and submission permissions"
-msgstr ""
+msgstr "Varmista AppHub-tilisi ja ehdotusten lähetysoikeudet"
 
 #: src/windows/preferences_window.vala:302
 msgid "Verify your token works and check rate limit status"
@@ -2747,7 +2910,7 @@ msgstr "Varmista, että tunnuksesi toimii ja tarkista nopeusrajoituksen tila"
 
 #: src/windows/preferences_window.vala:327
 msgid "Create an AppHub submission token"
-msgstr ""
+msgstr "Luo AppHub-ehdotustunnus"
 
 #: src/windows/preferences_window.vala:327
 msgid "Create a token on GitHub"
@@ -2758,21 +2921,27 @@ msgid ""
 "Classic token with public_repo scope; private-repository access is not "
 "required"
 msgstr ""
+"Perinteinen tunnus, jolla on public_repo-oikeus; pääsyä yksityisiin "
+"repositorioihin ei tarvita"
 
 #: src/windows/preferences_window.vala:329
 msgid ""
 "For private repositories, select the repository and grant Contents read "
 "access"
 msgstr ""
+"Valitse yksityisille repositorioille repositorio ja myönnä Contents-"
+"lukuoikeus"
 
 #: src/windows/preferences_window.vala:346
 #: src/windows/preferences_window.vala:470
 msgid "Security & Privacy"
-msgstr ""
+msgstr "Turvallisuus ja yksityisyys"
 
 #: src/windows/preferences_window.vala:347
 msgid "App sandboxing and the folders every sandboxed app may use"
 msgstr ""
+"Sovellusten hiekkalaatikko ja kansiot, joita jokainen hiekkalaatikossa "
+"ajettava sovellus voi käyttää"
 
 #: src/windows/preferences_window.vala:372
 msgid ""
@@ -2781,50 +2950,61 @@ msgid ""
 "sandboxed app never runs it, so turning either of these on turns sandboxing "
 "by default off."
 msgstr ""
+"Anna uusille sovelluksille .home- tai .config-kansio AppImagen viereen, "
+"jotta niiden tiedot kulkevat tiedoston mukana. Näitä lukee AppImage-"
+"ajoympäristö, jota hiekkalaatikossa ajettava sovellus ei koskaan käytä, "
+"joten kumman tahansa käyttöönotto poistaa oletusarvoisen hiekkalaatikon "
+"käytöstä."
 
 #: src/windows/preferences_window.vala:375
 msgid "Portable .home by default"
-msgstr ""
+msgstr "Siirrettävä .home oletuksena"
 
 #: src/windows/preferences_window.vala:376
 msgid "Create a .home folder next to every newly installed AppImage"
-msgstr ""
+msgstr "Luo .home-kansio jokaisen uuden asennetun AppImagen viereen"
 
 #: src/windows/preferences_window.vala:382
 msgid "Portable .config by default"
-msgstr ""
+msgstr "Siirrettävä .config oletuksena"
 
 #: src/windows/preferences_window.vala:383
 msgid "Create a .config folder next to every newly installed AppImage"
-msgstr ""
+msgstr "Luo .config-kansio jokaisen uuden asennetun AppImagen viereen"
 
 #: src/windows/preferences_window.vala:390
 msgid "App sandboxing"
-msgstr ""
+msgstr "Sovellusten hiekkalaatikko"
 
 #: src/windows/preferences_window.vala:394
 msgid "Sandboxing is <b>experimental</b>"
-msgstr ""
+msgstr "Hiekkalaatikko on <b>kokeellinen</b>"
 
 #: src/windows/preferences_window.vala:397
 msgid ""
 "Sandboxed apps may misbehave or stop working entirely. If an app breaks, "
 "turn its sandbox off in that app's security settings."
 msgstr ""
+"Hiekkalaatikossa ajettavat sovellukset voivat toimia väärin tai lakata "
+"toimimasta kokonaan. Jos sovellus rikkoutuu, poista sen hiekkalaatikko "
+"käytöstä sovelluksen turvallisuusasetuksista."
 
 #: src/windows/preferences_window.vala:409
 msgid "Sandbox new apps by default"
-msgstr ""
+msgstr "Aja uudet sovellukset oletuksena hiekkalaatikossa"
 
 #: src/windows/preferences_window.vala:410
 msgid ""
 "Apps outside AppHub start on the Standard profile. AppHub downloads use the "
 "store's sandbox template. Apps already installed are left alone."
 msgstr ""
+"AppHubin ulkopuoliset sovellukset käyttävät aluksi Vakio-profiilia. AppHub-"
+"lataukset käyttävät kaupan hiekkalaatikkomallia. Jo asennettuihin "
+"sovelluksiin ei kosketa."
 
 #: src/windows/preferences_window.vala:446
 msgid "Global folder access"
-msgstr ""
+msgstr "Yleinen kansioiden käyttö"
 
 #: src/windows/preferences_window.vala:447
 msgid ""
@@ -2832,10 +3012,14 @@ msgid ""
 "Choose read-only or read and write access. A symlink only works if you also "
 "add the folder it points at."
 msgstr ""
+"Kansiot, jotka jaetaan jokaisen hiekkalaatikossa ajettavan sovelluksen "
+"kanssa sen omien käyttöoikeuksien lisäksi. Valitse käyttöoikeudeksi Vain "
+"luku tai Luku ja kirjoitus. Symbolinen linkki toimii vain, jos lisäät myös "
+"kansion, johon se osoittaa."
 
 #: src/windows/preferences_window.vala:453
 msgid "Add folder"
-msgstr ""
+msgstr "Lisää kansio"
 
 #: src/windows/preferences_window.vala:488
 msgid ""
@@ -2845,15 +3029,24 @@ msgid ""
 "windows. Apps may need reconfiguration or fail; inaccessible files, browser "
 "links and remote folders may not work."
 msgstr ""
+"Hiekkalaatikko antaa jokaiselle sovellukselle oman kotikansion ja rajoittaa "
+"pääsyä tiedostoihin, laitteisiin ja työpöytäpalveluihin. Se ei takaa "
+"turvallisuutta: laajat käyttöoikeudet heikentävät eristystä, ääni sisältää "
+"mikrofonin käytön ja X11 voi paljastaa muiden sovellusten syötteen ja "
+"ikkunat. Sovellukset voivat vaatia uudelleenmäärityksen tai lakata "
+"toimimasta; saavuttamattomat tiedostot, selainlinkit ja etäkansiot eivät "
+"välttämättä toimi."
 
 #: src/windows/preferences_window.vala:490
 msgid "Learn more..."
-msgstr ""
+msgstr "Lue lisää..."
 
 #: src/windows/preferences_window.vala:495
 msgid ""
 "These 15 hidden paths in your home are always shared read-only when present:"
 msgstr ""
+"Nämä 15 piilotettua polkua kotikansiossasi jaetaan aina vain luku -tilassa, "
+"jos ne ovat olemassa:"
 
 #: src/windows/preferences_window.vala:509
 msgid ""
@@ -2888,11 +3081,11 @@ msgstr "Globaalin valikon rekisteröinti työpöydillä, jotka näyttävät sen"
 
 #: src/windows/preferences_window.vala:534
 msgid "About app sandboxing"
-msgstr ""
+msgstr "Tietoja sovellusten hiekkalaatikosta"
 
 #: src/windows/preferences_window.vala:693
 msgid "Select Installation Directory"
-msgstr "Valitse Asennushakemisto"
+msgstr "Valitse asennushakemisto"
 
 #: src/windows/preferences_window.vala:760
 msgid "Invalid Path"
@@ -2929,7 +3122,7 @@ msgstr "Odota, kun sovelluksiasi siirretään."
 
 #: src/windows/preferences_window.vala:829
 msgid "Stopping background service…"
-msgstr ""
+msgstr "Pysäytetään taustapalvelua…"
 
 #: src/windows/preferences_window.vala:857
 msgid "Apps moved successfully"
@@ -2946,15 +3139,15 @@ msgstr "Tapahtui tuntematon virhe"
 
 #: src/windows/preferences_window.vala:905
 msgid "Unable to save the AppHub token."
-msgstr ""
+msgstr "AppHub-tunnusta ei voitu tallentaa."
 
 #: src/windows/preferences_window.vala:905
 msgid "Unable to save the GitHub token."
-msgstr ""
+msgstr "GitHub-tunnusta ei voitu tallentaa."
 
 #: src/windows/preferences_window.vala:908
 msgid "AppHub token saved. Test it to enable submissions."
-msgstr ""
+msgstr "AppHub-tunnus tallennettu. Testaa se ottaaksesi ehdotukset käyttöön."
 
 #: src/windows/preferences_window.vala:908
 msgid "GitHub token saved"
@@ -2962,12 +3155,12 @@ msgstr "GitHub-tunnus tallennettu"
 
 #: src/utils/ui_utils.vala:34 src/utils/ui_utils.vala:35
 msgid "From AppHub"
-msgstr ""
+msgstr "AppHubista"
 
 #. (itstool) path: component/id
 #: data/com.github.AppManager.metainfo.xml:3
 msgid "com.github.AppManager"
-msgstr ""
+msgstr "com.github.AppManager"
 
 #. (itstool) path: developer/name
 #. (itstool) path: component/developer_name
@@ -2979,52 +3172,53 @@ msgstr "Arnis Kemlers"
 #. (itstool) path: component/summary
 #: data/com.github.AppManager.metainfo.xml:9
 msgid "Drag-and-drop AppImage installer and management application"
-msgstr "Vedä ja pudota AppImage-asennusohjelma GNOMElle"
+msgstr ""
+"Vedä ja pudota -periaatteella toimiva AppImage-asennus- ja hallintasovellus"
 
 #. (itstool) path: component/metadata_license
 #: data/com.github.AppManager.metainfo.xml:10
 msgid "CC0-1.0"
-msgstr ""
+msgstr "CC0-1.0"
 
 #. (itstool) path: component/project_license
 #: data/com.github.AppManager.metainfo.xml:11
 msgid "GPL-3.0-or-later"
-msgstr ""
+msgstr "GPL-3.0-or-later"
 
 #. (itstool) path: custom/value
 #: data/com.github.AppManager.metainfo.xml:15
 msgid "© 2026 Arnis Kemlers"
-msgstr ""
+msgstr "© 2026 Arnis Kemlers"
 
 #. (itstool) path: bundle/name
 #: data/com.github.AppManager.metainfo.xml:20
 msgid "squashfs-tools (unsquashfs)"
-msgstr ""
+msgstr "squashfs-tools (unsquashfs)"
 
 #. (itstool) path: bundle/copyright
 #: data/com.github.AppManager.metainfo.xml:21
 msgid "© Phillip Lougher"
-msgstr ""
+msgstr "© Phillip Lougher"
 
 #. (itstool) path: bundle/license
 #: data/com.github.AppManager.metainfo.xml:22
 msgid "GPL-2.0-or-later"
-msgstr ""
+msgstr "GPL-2.0-or-later"
 
 #. (itstool) path: bundle/name
 #: data/com.github.AppManager.metainfo.xml:25
 msgid "DwarFS"
-msgstr ""
+msgstr "DwarFS"
 
 #. (itstool) path: bundle/copyright
 #: data/com.github.AppManager.metainfo.xml:26
 msgid "© Marcus Holland-Moritz"
-msgstr ""
+msgstr "© Marcus Holland-Moritz"
 
 #. (itstool) path: bundle/license
 #: data/com.github.AppManager.metainfo.xml:27
 msgid "GPL-3.0"
-msgstr ""
+msgstr "GPL-3.0"
 
 #. (itstool) path: description/p
 #: data/com.github.AppManager.metainfo.xml:35
@@ -3033,35 +3227,35 @@ msgid ""
 "drop workflow inspired by macOS. It handles desktop integration, icon "
 "extraction, executable bits, and app updates."
 msgstr ""
-"AppManagerin avulla voit asentaa tai poistaa AppImages-sovelluksen tutulla "
+"AppManagerin avulla voit asentaa tai poistaa AppImage-sovelluksia tutulla "
 "macOS:n inspiroimalla vedä ja pudota -työnkululla. Se hoitaa työpöydän "
-"integroinnin, kuvakkeiden purkamisen, suoritettavat bitit ja Nautilus-"
-"kontekstivalikot."
+"integroinnin, kuvakkeiden purkamisen, suoritusoikeudet ja "
+"sovelluspäivitykset."
 
 #. (itstool) path: component/launchable
 #: data/com.github.AppManager.metainfo.xml:37
 msgid "com.github.AppManager.desktop"
-msgstr ""
+msgstr "com.github.AppManager.desktop"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:38
 msgid "https://github.com/kem-a/AppManager"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:39
 msgid "https://github.com/kem-a/AppManager/issues"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager/issues"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:40
 msgid "https://github.com/kem-a/AppManager/graphs/contributors"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager/graphs/contributors"
 
 #. (itstool) path: provides/binary
 #: data/com.github.AppManager.metainfo.xml:42
 msgid "app-manager"
-msgstr ""
+msgstr "app-manager"
 
 #~ msgid "Properties"
 #~ msgstr "Ominaisuudet"

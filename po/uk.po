@@ -34,7 +34,7 @@ msgstr "Завантаження"
 
 #: src/application.vala:469 src/application.vala:763
 msgid "Run"
-msgstr ""
+msgstr "Запустити"
 
 #: src/application.vala:471 src/application.vala:764
 #: src/windows/drop_window.vala:438
@@ -232,10 +232,10 @@ msgid ""
 "installed while this bug was active - move anything you need out of it (e.g. "
 "AppImages under its Applications subfolder), then delete it."
 msgstr ""
-"Поруч Упорядника AppImage (%s) знайдено залишкову локальну теку. Програма не "
-"розрахована на такий режим роботи. У ній можуть бути програми, встановлені "
-"під час цієї помилки — перемістіть звідти все необхідне (програми AppImage "
-"із підтеки Applications), а потім видаліть."
+"Поруч із AppManager знайдено залишкову автономну теку (%s). AppManager не "
+"підтримує автономний режим для себе. У цій теці можуть бути програми, "
+"встановлені, поки існувала ця помилка. Перемістіть із неї все потрібне "
+"(наприклад, файли AppImage з її підтеки Applications), а потім видаліть її."
 
 #: src/application.vala:1080
 msgid "Ignore"
@@ -302,7 +302,7 @@ msgstr "Не вдалося скасувати"
 
 #: src/application.vala:1512
 msgid "Extraction is only available for portable installations."
-msgstr "Видобуття доступне лише для самодостатніх копій програми."
+msgstr "Видобуття доступне лише для автономних встановлень."
 
 #: src/application.vala:1563
 msgid "Extracted for faster launch"
@@ -419,79 +419,85 @@ msgstr "Не вдалося отримати політику ізоляції A
 
 #: src/core/apphub_submission.vala:12
 msgid "A valid update URL is required."
-msgstr ""
+msgstr "Потрібна правильна URL-адреса оновлення."
 
 #: src/core/apphub_submission.vala:15
 msgid "The update URL must be a public HTTPS release source."
-msgstr ""
+msgstr "URL-адреса оновлення має бути публічним джерелом випусків через HTTPS."
 
 #: src/core/apphub_submission.vala:24 src/core/apphub_submission.vala:30
 msgid "The update URL must identify a release repository."
-msgstr ""
+msgstr "URL-адреса оновлення має вказувати на репозиторій випусків."
 
 #: src/core/apphub_submission.vala:33
 msgid "Invalid GitLab repository path."
-msgstr ""
+msgstr "Неправильний шлях до репозиторію GitLab."
 
 #: src/core/apphub_submission.vala:42
 msgid ""
 "AppHub needs GitHub, GitLab.com, Codeberg, or a public AppHub JSON release "
 "feed. A direct AppImage or zsync URL is not sufficient."
 msgstr ""
+"AppHub потребує GitHub, GitLab.com, Codeberg або публічної JSON-стрічки "
+"випусків AppHub. Прямої URL-адреси AppImage чи zsync недостатньо."
 
 #: src/core/apphub_submission.vala:83
 msgid "Source and media URLs must use public HTTPS."
-msgstr ""
+msgstr "URL-адреси джерела та медіа мають використовувати публічний HTTPS."
 
 #: src/core/apphub_submission.vala:100
 msgid "AppHub sources must be publicly accessible."
-msgstr ""
+msgstr "Джерела AppHub мають бути загальнодоступними."
 
 #: src/core/apphub_submission.vala:110
 msgid "Invalid source redirect."
-msgstr ""
+msgstr "Неправильне переспрямування джерела."
 
 #: src/core/apphub_submission.vala:115
 #, c-format
 msgid "Public source is unavailable (HTTP %u)."
-msgstr ""
+msgstr "Публічне джерело недоступне (HTTP %u)."
 
 #: src/core/apphub_submission.vala:120
 msgid "Public source response is too large."
-msgstr ""
+msgstr "Відповідь публічного джерела завелика."
 
 #: src/core/apphub_submission.vala:129
 msgid "Too many source redirects."
-msgstr ""
+msgstr "Забагато переспрямувань джерела."
 
 #: src/core/apphub_submission.vala:147
 msgid "Flathub did not return application metadata."
-msgstr ""
+msgstr "Flathub не повернув метадані програми."
 
 #: src/core/apphub_submission.vala:152
 msgid "The MetaInfo XML does not identify this application."
-msgstr ""
+msgstr "MetaInfo XML не ідентифікує цю програму."
 
 #: src/core/apphub_submission.vala:157
 msgid "The MetaInfo has no remote HTTPS icon. Add one under media overrides."
 msgstr ""
+"У MetaInfo немає віддаленої піктограми за HTTPS. Додайте її в "
+"перевизначеннях медіа."
 
 #: src/core/apphub_submission.vala:160
 msgid ""
 "The MetaInfo has no remote HTTPS screenshots. Add them under media overrides."
 msgstr ""
+"У MetaInfo немає віддалених знімків екрана за HTTPS. Додайте їх у "
+"перевизначеннях медіа."
 
 #: src/core/apphub_submission.vala:168
 msgid "AppHub cannot list a private release repository."
-msgstr ""
+msgstr "AppHub не може додати до каталогу приватний репозиторій випусків."
 
 #: src/core/apphub_submission.vala:179
 msgid "The source did not return a release list."
-msgstr ""
+msgstr "Джерело не повернуло список випусків."
 
 #: src/core/apphub_submission.vala:198
 msgid "The release source has no stable release."
-msgstr ""
+msgstr "Джерело випусків не має стабільного випуску."
 
 #: src/core/apphub_submission.vala:215 src/core/apphub_submission.vala:278
 #, c-format
@@ -499,6 +505,8 @@ msgid ""
 "The latest stable release %s does not publish an AppImage. AppHub uses only "
 "the newest stable release of a source."
 msgstr ""
+"Останній стабільний випуск %s не містить AppImage. AppHub використовує лише "
+"найновіший стабільний випуск джерела."
 
 #: src/core/apphub_submission.vala:272
 #, c-format
@@ -506,6 +514,8 @@ msgid ""
 "The %s pattern %s matches %d files in the latest stable release %s. It must "
 "match exactly one."
 msgstr ""
+"Для %s шаблон «%s» відповідає %d файлам в останньому стабільному випуску %s. "
+"Він має відповідати рівно одному."
 
 #: src/core/apphub_submission.vala:273
 #, c-format
@@ -513,229 +523,250 @@ msgid ""
 "The latest stable release %s has %d AppImages for %s: %s. Add an "
 "architecture filename pattern that selects one."
 msgstr ""
+"Останній стабільний випуск %s має %d AppImage для %s: %s. Додайте шаблон "
+"назви файлу для архітектури, який вибере один."
 
 #: src/core/apphub_submission.vala:275
 #, c-format
 msgid "Two architecture patterns select %s."
-msgstr ""
+msgstr "Два шаблони архітектур вибирають %s."
 
 #: src/core/apphub_submission.vala:283
 msgid "Provide one to five public screenshots."
-msgstr ""
+msgstr "Надайте від одного до п'яти публічних знімків екрана."
 
 #: src/core/apphub_submission.vala:286
 msgid "Screenshot captions are required."
-msgstr ""
+msgstr "Підписи до знімків екрана обов'язкові."
 
 #: src/core/apphub_submission.vala:297
 msgid "Manual metadata must use the same AppStream ID."
 msgstr ""
+"Ручні метадані мають використовувати той самий ідентифікатор AppStream."
 
 #: src/core/apphub_submission.vala:299
 #, c-format
 msgid "Unknown manual source field: %s"
-msgstr ""
+msgstr "Невідоме поле ручного джерела: %s"
 
 #: src/core/apphub_submission.vala:302
 #, c-format
 msgid "Manual metadata is missing: %s"
-msgstr ""
+msgstr "У ручних метаданих бракує: %s"
 
 #: src/core/apphub_submission.vala:305
 msgid "Manual metadata needs a developer, description, and categories."
-msgstr ""
+msgstr "Ручні метадані мають містити розробника, опис і категорії."
 
 #: src/core/apphub_submission.vala:314
 msgid "Media overrides must be a JSON object."
-msgstr ""
+msgstr "Перевизначення медіа мають бути об'єктом JSON."
 
 #: src/core/apphub_submission.vala:318
 msgid "Media overrides need a public MetaInfo URL."
-msgstr ""
+msgstr "Для перевизначень медіа потрібна публічна URL-адреса MetaInfo."
 
 #: src/core/apphub_submission.vala:320
 #, c-format
 msgid "Unknown media field: %s"
-msgstr ""
+msgstr "Невідоме поле медіа: %s"
 
 #: src/core/apphub_submission.vala:337
 msgid "Architecture patterns must be a JSON object."
-msgstr ""
+msgstr "Шаблони архітектур мають бути об'єктом JSON."
 
 #: src/core/apphub_submission.vala:342
 msgid "Invalid architecture filename pattern."
-msgstr ""
+msgstr "Неправильний шаблон назви файлу для архітектури."
 
 #: src/core/apphub_submission.vala:365
 msgid "Invalid GitHub blob identity."
-msgstr ""
+msgstr "Неправильний ідентифікатор blob GitHub."
 
 #: src/core/apphub_submission.vala:367
 msgid "Unexpected GitHub manifest encoding."
-msgstr ""
+msgstr "Неочікуване кодування маніфесту GitHub."
 
 #: src/core/apphub_submission.vala:369
 msgid "AppHub manifest is too large."
-msgstr ""
+msgstr "Маніфест AppHub завеликий."
 
 #: src/core/apphub_submission.vala:385
 msgid ""
 "This app is already listed or proposed from another release source. Changing "
 "the source requires AppHub maintainer review."
 msgstr ""
+"Цю програму вже додано до каталогу або запропоновано з іншого джерела "
+"випусків. Зміна джерела потребує перевірки супровідниками AppHub."
 
 #: src/core/apphub_submission.vala:386
 msgid "This app already has an AppHub listing or submission."
-msgstr ""
+msgstr "Ця програма вже має запис або подання в AppHub."
 
 #: src/core/apphub_submission.vala:396
 msgid "Incomplete GitHub tree response."
-msgstr ""
+msgstr "Неповна відповідь GitHub щодо дерева файлів."
 
 #: src/core/apphub_submission.vala:397 src/core/apphub_submission.vala:440
 #: src/core/apphub_submission.vala:445
 msgid "AppHub duplicate check is incomplete. Please retry later."
-msgstr ""
+msgstr "Перевірку дублікатів в AppHub не завершено. Спробуйте пізніше."
 
 #: src/core/apphub_submission.vala:412
 msgid ""
 "This release repository is already used by another AppStream ID. Submit only "
 "if it genuinely publishes a separate application."
 msgstr ""
+"Цей репозиторій випусків уже використовується іншим ідентифікатором "
+"AppStream. Подавайте, лише якщо він справді публікує окрему програму."
 
 #: src/core/apphub_submission.vala:419
 msgid "Invalid pull request number."
-msgstr ""
+msgstr "Неправильний номер запиту на злиття."
 
 #: src/core/apphub_submission.vala:422
 msgid "An AppHub submission could not be checked. Please retry later."
-msgstr ""
+msgstr "Не вдалося перевірити подання до AppHub. Спробуйте пізніше."
 
 #: src/core/apphub_submission.vala:424
 msgid "Invalid pull request repository."
-msgstr ""
+msgstr "Неправильний репозиторій запиту на злиття."
 
 #: src/core/apphub_submission.vala:436
 msgid ""
 "Another submission uses this repository for a different AppStream ID. "
 "Confirm that your listing is a separate application."
 msgstr ""
+"Інше подання використовує цей репозиторій для іншого ідентифікатора "
+"AppStream. Переконайтеся, що ваш запис стосується окремої програми."
 
 #: src/core/apphub_submission.vala:523
 #, c-format
 msgid "Custom folder: %s"
-msgstr ""
+msgstr "Власна тека: %s"
 
 #: src/core/apphub_submission.vala:558
 msgid ""
 "Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
 msgstr ""
+"Елементи системного лотка реєструють динамічні назви на шині, які неможливо "
+"описати в ізоляції AppHub v1."
 
 #: src/core/apphub_submission.vala:565
 msgid ""
 "Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
 "express."
 msgstr ""
+"Доступність (AT-SPI) використовує окрему шину, яку неможливо описати в "
+"ізоляції AppHub v1."
 
 #: src/core/apphub_submission.vala:586
 msgid ""
 "Sandboxing is currently off for this app; these values come from its saved "
 "permissions."
 msgstr ""
+"Ізоляцію для цієї програми зараз вимкнено; ці значення взято з її збережених "
+"дозволів."
 
 #: src/core/apphub_submission.vala:588
 msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
-msgstr ""
+msgstr "Для ключів безпеки (FIDO2) немає категорії в ізоляції AppHub v1."
 
 #: src/core/apphub_submission.vala:590
 msgid "Custom folder grants are not part of AppHub sandbox v1."
-msgstr ""
+msgstr "Доступ до власних тек не передбачено в ізоляції AppHub v1."
 
 #: src/core/apphub_submission.vala:598
 msgid "Enter a valid AppStream ID."
-msgstr ""
+msgstr "Уведіть правильний ідентифікатор AppStream."
 
 #: src/core/apphub_submission.vala:606
 msgid "The MetaInfo URL must use public HTTPS."
-msgstr ""
+msgstr "URL-адреса MetaInfo має використовувати публічний HTTPS."
 
 #: src/core/apphub_submission.vala:620
 msgid "Use an AppHub sandbox v1 policy."
-msgstr ""
+msgstr "Використовуйте політику ізоляції AppHub v1."
 
 #: src/core/apphub_submission.vala:633
 #: src/windows/apphub_submission_page.vala:260
 msgid "Use a lowercase listing slug with hyphens."
-msgstr ""
+msgstr "Використовуйте коротку назву запису малими літерами з дефісами."
 
 #: src/core/apphub_submission.vala:645
 msgid "The application manifest exceeds AppHub's 64 KiB limit."
-msgstr ""
+msgstr "Маніфест програми перевищує ліміт AppHub у 64 КіБ."
 
 #: src/core/apphub_submission.vala:648
 msgid "That listing slug is already in use. Choose another."
-msgstr ""
+msgstr "Ця коротка назва запису вже використовується. Виберіть іншу."
 
 #: src/core/apphub_submission.vala:650
 msgid "Use a contributor account with its own AppHub fork."
-msgstr ""
+msgstr "Використовуйте обліковий запис учасника з власним форком AppHub."
 
 #: src/core/apphub_submission.vala:664
 msgid "Your apphub repository is not a fork of xlc-dev/apphub."
-msgstr ""
+msgstr "Ваш репозиторій apphub не є форком xlc-dev/apphub."
 
 #: src/core/apphub_submission.vala:672
 msgid "GitHub is still preparing your fork. Please retry shortly."
-msgstr ""
+msgstr "GitHub ще готує ваш форк. Спробуйте трохи згодом."
 
 #: src/core/apphub_submission.vala:687
 msgid ""
 "The submission branch has additional commits. Review it on GitHub before "
 "retrying."
 msgstr ""
+"Гілка подання містить додаткові коміти. Перегляньте її на GitHub, перш ніж "
+"повторювати спробу."
 
 #: src/core/apphub_submission.vala:691
 msgid ""
 "The submission branch contains other changes. Review it on GitHub before "
 "retrying."
 msgstr ""
+"Гілка подання містить інші зміни. Перегляньте її на GitHub, перш ніж "
+"повторювати спробу."
 
 #: src/core/apphub_submission.vala:696
 msgid "A previous submission exists. Review its outcome on GitHub."
-msgstr ""
+msgstr "Попереднє подання вже існує. Перегляньте його результат на GitHub."
 
 #: src/core/apphub_submission.vala:706
 msgid "The submission branch belongs to another app."
-msgstr ""
+msgstr "Гілка подання належить іншій програмі."
 
 #: src/core/apphub_submission.vala:712
 msgid ""
 "A different manifest already exists on the submission branch. Review it on "
 "GitHub before retrying."
 msgstr ""
+"У гілці подання вже є інший маніфест. Перегляньте його на GitHub, перш ніж "
+"повторювати спробу."
 
 #: src/core/apphub_submission.vala:726
 msgid "AppHub submission created."
-msgstr ""
+msgstr "Подання до AppHub створено."
 
 #: src/core/github_client.vala:5
 msgid "Expected a JSON object in submission data."
-msgstr ""
+msgstr "У даних подання очікувався об'єкт JSON."
 
 #: src/core/github_client.vala:9
 #, c-format
 msgid "Missing submission field: %s"
-msgstr ""
+msgstr "Відсутнє поле подання: %s"
 
 #: src/core/github_client.vala:14
 msgid "Expected a JSON array in submission data."
-msgstr ""
+msgstr "У даних подання очікувався масив JSON."
 
 #: src/core/github_client.vala:20 src/core/github_client.vala:27
 #: src/core/github_client.vala:33
 #, c-format
 msgid "Invalid submission field: %s"
-msgstr ""
+msgstr "Неправильне поле подання: %s"
 
 #: src/core/github_client.vala:61
 #, c-format
@@ -744,54 +775,60 @@ msgstr "Токен дійсний — залишилося %s з %s запиті
 
 #: src/core/github_client.vala:201
 msgid "GitHub token use is disabled in Preferences."
-msgstr ""
+msgstr "Використання токена GitHub вимкнено в Налаштуваннях."
 
 #: src/core/github_client.vala:222
 msgid "GitHub response is too large."
-msgstr ""
+msgstr "Відповідь GitHub завелика."
 
 #: src/core/github_client.vala:248
 msgid ""
 "GitHub token is invalid or expired. Test the corresponding token again in "
 "Preferences."
 msgstr ""
+"Токен GitHub недійсний або прострочений. Перевірте відповідний токен ще раз "
+"у Налаштуваннях."
 
 #: src/core/github_client.vala:249
 msgid ""
 "GitHub denied access or its rate limit was reached. Check token permissions "
 "and try again later."
 msgstr ""
+"GitHub відмовив у доступі або досягнуто ліміту запитів. Перевірте дозволи "
+"токена та спробуйте пізніше."
 
 #: src/core/github_client.vala:250
 #, c-format
 msgid "GitHub request failed (HTTP %u). Please retry."
-msgstr ""
+msgstr "Помилка запиту до GitHub (HTTP %u). Спробуйте ще раз."
 
 #: src/core/github_client.vala:257
 msgid "GitHub did not return a valid account."
-msgstr ""
+msgstr "GitHub не повернув дійсний обліковий запис."
 
 #: src/core/github_client.vala:259
 msgid ""
 "AppHub submissions require a classic GitHub token with public_repo scope (or "
 "repo scope)."
 msgstr ""
+"Для подань до AppHub потрібен класичний токен GitHub з областю доступу "
+"public_repo (або repo)."
 
 #: src/core/github_client.vala:301
 msgid "Save and test the dedicated AppHub token to enable submissions."
-msgstr ""
+msgstr "Збережіть і перевірте окремий токен AppHub, щоб увімкнути подання."
 
 #: src/core/github_client.vala:302
 msgid "Save and test a GitHub token for updates."
-msgstr ""
+msgstr "Збережіть і перевірте токен GitHub для оновлень."
 
 #: src/core/github_client.vala:310 src/core/github_client.vala:326
 msgid "Token use is disabled."
-msgstr ""
+msgstr "Використання токена вимкнено."
 
 #: src/core/github_client.vala:326
 msgid "Testing GitHub authentication…"
-msgstr ""
+msgstr "Перевірка автентифікації GitHub…"
 
 #: src/core/github_client.vala:338
 msgid "Token is valid"
@@ -800,13 +837,15 @@ msgstr "Токен дійсний"
 #: src/core/github_client.vala:339
 #, c-format
 msgid "Authenticated as %s — AppHub submissions available."
-msgstr ""
+msgstr "Автентифіковано як %s — подання до AppHub доступні."
 
 #: src/core/github_client.vala:340
 #, c-format
 msgid ""
 "Authenticated as %s. AppHub requires a classic token with public_repo scope."
 msgstr ""
+"Автентифіковано як %s. AppHub потребує класичного токена з областю доступу "
+"public_repo."
 
 #: src/core/background_update_service.vala:355
 #: src/core/background_update_service.vala:513
@@ -830,12 +869,12 @@ msgstr "Невдалих оновлень: %d"
 
 #: src/core/background_update_service.vala:429
 msgid "Open AppManager"
-msgstr "Відкрити Упорядник"
+msgstr "Відкрити AppManager"
 
 #: src/core/flathub_permissions.vala:49
 #, c-format
 msgid "Unable to retrieve Flathub permissions (HTTP %u)"
-msgstr ""
+msgstr "Не вдалося отримати дозволи Flathub (HTTP %u)"
 
 #: src/core/installer.vala:444
 msgid "AppHub sandbox policies require a portable installation."
@@ -876,16 +915,16 @@ msgstr "Неправильний шлях"
 
 #: src/core/path_migration_service.vala:72
 msgid "Parent directory does not exist"
-msgstr "Головної теки не існує"
+msgstr "Батьківської теки не існує"
 
 #: src/core/path_migration_service.vala:77
 msgid "Cannot create directory: parent is not writable"
-msgstr "Неможливо створити теку: головна тека недоступна для запису"
+msgstr "Неможливо створити теку: батьківська тека недоступна для запису"
 
 #: src/core/path_migration_service.vala:80
 #, c-format
 msgid "Cannot access parent directory: %s"
-msgstr "Немає доступу до головної теки: %s"
+msgstr "Немає доступу до батьківської теки: %s"
 
 #: src/core/path_migration_service.vala:170
 #, c-format
@@ -962,7 +1001,7 @@ msgstr "Оновлено"
 #: src/core/updater.vala:1231
 #, c-format
 msgid "The asset pattern %s matches %d AppImages in release %s: %s"
-msgstr ""
+msgstr "Шаблон файлу «%s» відповідає %d AppImage у випуску %s: %s"
 
 #: src/core/updater.vala:1233
 #, c-format
@@ -970,11 +1009,13 @@ msgid ""
 "Release %s has %d AppImages for %s: %s. Enter an asset pattern in App "
 "Updates."
 msgstr ""
+"Випуск %s має %d AppImage для %s: %s. Вкажіть шаблон файлу в розділі "
+"«Оновлення»."
 
 #: src/core/updater.vala:1238
 #, c-format
 msgid "No AppImage in the recent releases matches the asset pattern %s"
-msgstr ""
+msgstr "Жоден AppImage в останніх випусках не відповідає шаблону файлу %s"
 
 #: src/core/updater.vala:1240
 #, c-format
@@ -1022,6 +1063,8 @@ msgid ""
 "GitHub repository or release asset not found (404). Check the address and "
 "your token's repository access."
 msgstr ""
+"Репозиторій GitHub або файл випуску не знайдено (404). Перевірте адресу та "
+"доступ вашого токена до репозиторію."
 
 #: src/core/updater.vala:1794
 msgid "Unknown zsync source type"
@@ -1062,7 +1105,7 @@ msgstr "Розташування"
 
 #: src/windows/app_image_info_window.vala:85
 msgid "Origin"
-msgstr ""
+msgstr "Походження"
 
 #: src/windows/app_image_info_window.vala:85
 #: src/windows/app_image_info_window.vala:88
@@ -1125,16 +1168,16 @@ msgstr "⚠️ '%s' не в $PATH. Програма не запускатиме�
 
 #: src/windows/details_window.vala:237
 msgid "FUSE is missing, this app cannot run."
-msgstr ""
+msgstr "FUSE відсутній, ця програма не може запуститися."
 
 #: src/windows/details_window.vala:238 src/windows/main_window.vala:1209
 msgid "Learn more"
-msgstr ""
+msgstr "Докладніше"
 
 #: src/windows/details_window.vala:299
 #, c-format
 msgid "By %s"
-msgstr ""
+msgstr "Розробник: %s"
 
 #: src/windows/details_window.vala:357 src/windows/drop_window.vala:843
 msgid "Get Info"
@@ -1150,7 +1193,7 @@ msgstr "Оновити"
 
 #: src/windows/details_window.vala:454 src/windows/details_window.vala:2704
 msgid "Clear"
-msgstr ""
+msgstr "Очистити"
 
 #: src/windows/details_window.vala:595 src/windows/details_window.vala:1143
 #: src/windows/details_window.vala:1262 src/windows/drop_window.vala:925
@@ -1163,7 +1206,7 @@ msgstr "Показати у Файлах"
 
 #: src/windows/details_window.vala:612 src/windows/details_window.vala:1138
 msgid "Portable"
-msgstr "Самодостатня"
+msgstr "Автономна"
 
 #: src/windows/details_window.vala:612
 msgid "Extracted"
@@ -1216,14 +1259,14 @@ msgstr "Вимкнено"
 #: src/windows/apphub_submission_page.vala:30
 #: src/windows/apphub_submission_page.vala:319
 msgid "Submit to AppHub"
-msgstr ""
+msgstr "Подати до AppHub"
 
 #: src/windows/details_window.vala:780
 msgid ""
 "Update info lets AppManager fetch new builds for you. Paste the download "
 "link and AppManager will do the rest."
 msgstr ""
-"Інформація про оновлення дає змогу Упоряднику отримувати нові збірки. "
+"Інформація про оновлення дає змогу AppManager отримувати нові збірки. "
 "Вставте посилання для завантаження, а програма зробить усе інше."
 
 #: src/windows/details_window.vala:781
@@ -1263,16 +1306,18 @@ msgstr "Вбудований механізм оновлення zsync сам к
 #: src/windows/details_window.vala:919
 #, c-format
 msgid "Optional glob, ex. %s"
-msgstr ""
+msgstr "Необов'язковий glob-шаблон, напр. %s"
 
 #: src/windows/details_window.vala:920
 msgid ""
 "Optional filename pattern that picks one AppImage when a release has several"
 msgstr ""
+"Необов'язковий шаблон назви файлу, що вибирає один AppImage, коли у випуску "
+"їх кілька"
 
 #: src/windows/details_window.vala:973
 msgid "Enter valid update link below"
-msgstr ""
+msgstr "Уведіть нижче правильне посилання на оновлення"
 
 #: src/windows/details_window.vala:997
 msgid "Update Link"
@@ -1297,7 +1342,7 @@ msgstr "Суворий"
 #: src/windows/details_window.vala:1144 src/windows/details_window.vala:1268
 #: src/windows/apphub_submission_page.vala:48
 msgid "Flathub"
-msgstr ""
+msgstr "Flathub"
 
 #: src/windows/details_window.vala:1145 src/windows/details_window.vala:1260
 msgid "Custom"
@@ -1305,7 +1350,7 @@ msgstr "Власний"
 
 #: src/windows/details_window.vala:1155
 msgid "Flathub permissions available"
-msgstr ""
+msgstr "Доступні дозволи Flathub"
 
 #: src/windows/details_window.vala:1164 src/windows/details_window.vala:2006
 msgid "Privacy & Security"
@@ -1316,20 +1361,20 @@ msgid "Run this app isolated from the rest of your files"
 msgstr "Запускати цю програму ізольовано від решти ваших файлів"
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland and X11"
-msgstr "Wayland та X11"
+msgid "Legacy"
+msgstr "Застарілий"
 
 #: src/windows/details_window.vala:1197
-msgid "Prefer Wayland, otherwise X11"
-msgstr "Переважно Wayland, інакше X11"
+msgid "Wayland or X11"
+msgstr "Wayland або X11"
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland only"
-msgstr "Лише Wayland"
+msgid "Wayland"
+msgstr "Wayland"
 
 #: src/windows/details_window.vala:1197
-msgid "X11 only"
-msgstr "Лише X11"
+msgid "X11"
+msgstr "X11"
 
 #: src/windows/details_window.vala:1197
 msgid "None"
@@ -1357,7 +1402,7 @@ msgstr "Ізолювати можна лише програми, встанов�
 
 #: src/windows/details_window.vala:1234
 msgid "AppManager cannot sandbox itself."
-msgstr "Упорядник не може ізолювати сам себе."
+msgstr "AppManager не може ізолювати сам себе."
 
 #: src/windows/details_window.vala:1236
 msgid "Sandboxing requires bubblewrap"
@@ -1389,6 +1434,9 @@ msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox's home folder."
 msgstr ""
+"Автономні теки .home і .config доступні лише тоді, коли ізоляцію вимкнено. "
+"Її ввімкнення переміщує їхній вміст до домашньої теки ізольованого "
+"середовища."
 
 #: src/windows/details_window.vala:1257
 msgid "Profile"
@@ -1415,7 +1463,7 @@ msgstr ""
 
 #: src/windows/details_window.vala:1354
 msgid "Portable .home folder"
-msgstr "Портативна тека .home"
+msgstr "Автономна тека .home"
 
 #: src/windows/details_window.vala:1355
 msgid "Store the app's home directory in a .home folder next to the AppImage"
@@ -1423,7 +1471,7 @@ msgstr "Зберігати домашню теку програми в теці 
 
 #: src/windows/details_window.vala:1360
 msgid "Portable .config folder"
-msgstr "Портативна тека .config"
+msgstr "Автономна тека .config"
 
 #: src/windows/details_window.vala:1361
 msgid "Store the app's config in a .config folder next to the AppImage"
@@ -1449,9 +1497,25 @@ msgstr "Включає мікрофон: відтворення та запис 
 msgid "Display"
 msgstr "Екран"
 
-#: src/windows/details_window.vala:1385
-msgid "Prefer Wayland when available; otherwise use X11."
-msgstr "Надавати перевагу Wayland за наявності; інакше X11."
+#: src/windows/details_window.vala:1236
+msgid "Wayland only. In an X11 session the app does not start."
+msgstr "Лише Wayland. У сеансі X11 програма не запуститься."
+
+#: src/windows/details_window.vala:1236
+msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
+msgstr "Wayland у сеансі Wayland, X11 у сеансі X11. Ніколи не обидва одночасно."
+
+#: src/windows/details_window.vala:1236
+msgid "Both Wayland and X11. The app chooses, and X11 lets it read and control other X11 windows."
+msgstr "І Wayland, і X11. Програма обирає сама, а X11 дозволяє їй бачити інші вікна X11 і керувати ними."
+
+#: src/windows/details_window.vala:1236
+msgid "X11 only. The app can read and control other X11 windows."
+msgstr "Лише X11. Програма може бачити інші вікна X11 і керувати ними."
+
+#: src/windows/details_window.vala:1236
+msgid "No display. For command-line and background apps."
+msgstr "Без екрана. Для програм командного рядка та фонових програм."
 
 #: src/windows/details_window.vala:1392 src/windows/details_window.vala:2134
 msgid "Full session bus"
@@ -1534,8 +1598,8 @@ msgid ""
 "Reaches the system location service. AppManager alone enforces this - it "
 "does not appear in your desktop's location settings."
 msgstr ""
-"Отримує доступ до системної служби визначення місцезнаходження. Це "
-"контролюється лише Упорядником — воно не з'явиться в налаштуваннях "
+"Отримує доступ до системної служби визначення місцезнаходження. Цей доступ "
+"контролює лише AppManager: він не з'являється в налаштуваннях "
 "місцезнаходження вашої стільниці."
 
 #: src/windows/details_window.vala:1460 src/windows/details_window.vala:2150
@@ -1548,7 +1612,7 @@ msgstr "Читання стану мережі та інформації про 
 
 #: src/windows/details_window.vala:1466 src/windows/details_window.vala:2151
 msgid "Online accounts"
-msgstr ""
+msgstr "Облікові записи в інтернеті"
 
 #: src/windows/details_window.vala:1466
 msgid ""
@@ -1556,20 +1620,27 @@ msgid ""
 "calendar and contact data. The app can reach every configured account, so "
 "grant it only to apps you trust."
 msgstr ""
+"Використання GNOME Online Accounts та Evolution Data Server для читання й "
+"зміни пошти, календаря та контактів. Програма має доступ до кожного "
+"налаштованого облікового запису, тому надавайте його лише програмам, яким "
+"довіряєте."
 
 #: src/windows/details_window.vala:1472 src/windows/details_window.vala:2151
 msgid "Keyring"
-msgstr ""
+msgstr "В'язка ключів"
 
 #: src/windows/details_window.vala:1472
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
 msgstr ""
+"Збереження даних для входу в GNOME Keyring або KWallet. Програма також може "
+"читати всі збережені там паролі, тому надавайте його лише програмам, яким "
+"довіряєте."
 
 #: src/windows/details_window.vala:1478 src/windows/details_window.vala:2151
 msgid "System authentication"
-msgstr ""
+msgstr "Системна автентифікація"
 
 #: src/windows/details_window.vala:1478
 msgid ""
@@ -1577,16 +1648,21 @@ msgid ""
 "other processes and read their command lines and environment, so grant it "
 "only to apps you trust."
 msgstr ""
+"Розблокування системним паролем або відбитком пальця. Програма також може "
+"бачити інші ваші процеси й читати їхні командні рядки та середовище, тому "
+"надавайте його лише програмам, яким довіряєте."
 
 #: src/windows/details_window.vala:1484 src/windows/details_window.vala:2151
 msgid "Screenshots"
-msgstr ""
+msgstr "Знімки екрана"
 
 #: src/windows/details_window.vala:1484
 msgid ""
 "Take screenshots with the desktop's screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
 msgstr ""
+"Створення знімків екрана інструментом стільниці. Вони зберігаються в теці "
+"«Картинки», тому програмі також потрібен доступ до неї."
 
 #: src/windows/details_window.vala:1492 src/windows/details_window.vala:1555
 msgid "Folders"
@@ -1604,7 +1680,7 @@ msgstr ""
 
 #: src/windows/details_window.vala:1499
 msgid "Add Folder"
-msgstr ""
+msgstr "Додати теку"
 
 #: src/windows/details_window.vala:1504 src/windows/details_window.vala:2159
 msgid "Downloads"
@@ -1676,7 +1752,7 @@ msgid ""
 "preferences."
 msgstr ""
 "Теки, доступні кожній ізольованій програмі. Змініть їх у налаштуваннях "
-"Упорядника."
+"AppManager."
 
 #: src/windows/details_window.vala:1720 src/windows/preferences_window.vala:568
 msgid "Remove folder"
@@ -1693,11 +1769,11 @@ msgstr "Гаразд"
 
 #: src/windows/details_window.vala:1888
 msgid "Unable to check Flathub"
-msgstr ""
+msgstr "Не вдалося перевірити Flathub"
 
 #: src/windows/details_window.vala:1895
 msgid "This app was not found on Flathub"
-msgstr ""
+msgstr "Цю програму не знайдено на Flathub"
 
 #: src/windows/details_window.vala:1938
 msgid ".home"
@@ -1728,7 +1804,7 @@ msgstr "Налаштування"
 
 #: src/windows/details_window.vala:2042
 msgid "Extract AppImage…"
-msgstr ""
+msgstr "Розпакувати AppImage…"
 
 #: src/windows/details_window.vala:2077
 msgid "This app already has sandbox data"
@@ -1751,19 +1827,19 @@ msgstr "Об'єднати"
 
 #: src/windows/details_window.vala:2184
 msgid "Changes"
-msgstr ""
+msgstr "Зміни"
 
 #: src/windows/details_window.vala:2184
 msgid "The current settings already match."
-msgstr ""
+msgstr "Поточні налаштування вже збігаються."
 
 #: src/windows/details_window.vala:2190
 msgid "Not applied"
-msgstr ""
+msgstr "Не застосовано"
 
 #: src/windows/details_window.vala:2212
 msgid "Flathub permissions"
-msgstr ""
+msgstr "Дозволи Flathub"
 
 #: src/windows/details_window.vala:2213
 #, c-format
@@ -1773,10 +1849,14 @@ msgid ""
 "open files through a desktop portal the sandbox does not provide, so file "
 "access may need adjusting."
 msgstr ""
+"Flathub вказує ці дозволи для %s. AppManager не може підтвердити, що цей "
+"AppImage є тією самою програмою, тому перегляньте їх перед застосуванням. "
+"Програми Flatpak також відкривають файли через портал стільниці, якого "
+"ізоляція не надає, тому доступ до файлів може потребувати коригування."
 
 #: src/windows/details_window.vala:2217
 msgid "Apply"
-msgstr ""
+msgstr "Застосувати"
 
 #: src/windows/details_window.vala:2235
 #, c-format
@@ -1817,7 +1897,7 @@ msgstr "Видалити змінну"
 
 #: src/windows/details_window.vala:2367
 msgid "Add Environment Variable"
-msgstr ""
+msgstr "Додати змінну середовища"
 
 #: src/windows/details_window.vala:2466
 msgid "App Name"
@@ -1829,7 +1909,7 @@ msgstr "Ключові слова"
 
 #: src/windows/details_window.vala:2498
 msgid "Categories"
-msgstr ""
+msgstr "Категорії"
 
 #: src/windows/details_window.vala:2509
 msgid "Icon name"
@@ -1859,15 +1939,15 @@ msgstr "Створити запускач у %s для запуску з тер�
 #: src/windows/details_window.vala:2600
 #, c-format
 msgid "Not added to $PATH: '%s' already exists in %s"
-msgstr ""
+msgstr "Не додано до $PATH: «%s» вже існує в %s"
 
 #: src/windows/details_window.vala:2622
 msgid "Submit this app for inclusion in the AppHub catalog"
-msgstr ""
+msgstr "Подати цю програму для включення до каталогу AppHub"
 
 #: src/windows/details_window.vala:2623
 msgid "View the existing AppHub listing or submission"
-msgstr ""
+msgstr "Переглянути наявний запис або подання в AppHub"
 
 #: src/windows/details_window.vala:2638
 msgid "Restore default"
@@ -1875,7 +1955,7 @@ msgstr "Скинути"
 
 #: src/windows/details_window.vala:2682
 msgid "Installation cannot be cancelled"
-msgstr ""
+msgstr "Встановлення неможливо скасувати"
 
 #: src/windows/details_window.vala:2682 src/windows/main_window.vala:1532
 msgid "Cancel update"
@@ -1887,11 +1967,11 @@ msgstr "Перевірити"
 
 #: src/windows/details_window.vala:2705
 msgid "Update Available"
-msgstr ""
+msgstr "Доступне оновлення"
 
 #: src/windows/details_window.vala:2705
 msgid "Manual Update Link"
-msgstr ""
+msgstr "Ручна перевірка посилання"
 
 #: src/windows/details_window.vala:2857 src/windows/details_window.vala:2898
 #, c-format
@@ -1953,67 +2033,73 @@ msgstr "Розпакувати"
 
 #: src/windows/apphub_submission_page.vala:36
 msgid "Application listing"
-msgstr ""
+msgstr "Запис у каталозі"
 
 #: src/windows/apphub_submission_page.vala:37
 msgid ""
 "AppHub reviews one listing per AppStream ID. Submitting creates a public "
 "manifest and pull request in your GitHub account."
 msgstr ""
+"AppHub розглядає один запис на кожен ідентифікатор AppStream. Подання "
+"створює публічний маніфест і запит на злиття у вашому обліковому записі "
+"GitHub."
 
 #: src/windows/apphub_submission_page.vala:38
 msgid "AppStream ID"
-msgstr ""
+msgstr "Ідентифікатор AppStream"
 
 #: src/windows/apphub_submission_page.vala:39
 msgid "Listing slug"
-msgstr ""
+msgstr "Коротка назва запису"
 
 #: src/windows/apphub_submission_page.vala:41
 msgid "Update source"
-msgstr ""
+msgstr "Джерело оновлення"
 
 #: src/windows/apphub_submission_page.vala:47
 msgid "Metadata source"
-msgstr ""
+msgstr "Джерело метаданих"
 
 #: src/windows/apphub_submission_page.vala:48
 msgid "Public MetaInfo XML"
-msgstr ""
+msgstr "Публічний MetaInfo XML"
 
 #: src/windows/apphub_submission_page.vala:48
 msgid "Manual metadata"
-msgstr ""
+msgstr "Ручні метадані"
 
 #: src/windows/apphub_submission_page.vala:50
 msgid "Public HTTPS MetaInfo URL"
-msgstr ""
+msgstr "Публічна URL-адреса MetaInfo (HTTPS)"
 
 #: src/windows/apphub_submission_page.vala:54
 msgid "Published or endorsed by upstream"
-msgstr ""
+msgstr "Опубліковано або схвалено розробниками"
 
 #: src/windows/apphub_submission_page.vala:55
 msgid "Otherwise the listing is marked third-party"
-msgstr ""
+msgstr "Інакше запис буде позначено як сторонній"
 
 #: src/windows/apphub_submission_page.vala:57
 msgid "Upstream evidence HTTPS URL"
-msgstr ""
+msgstr "URL-адреса підтвердження від розробників (HTTPS)"
 
 #: src/windows/apphub_submission_page.vala:63
 msgid "Manual AppStream source (JSON)"
-msgstr ""
+msgstr "Ручне джерело AppStream (JSON)"
 
 #: src/windows/apphub_submission_page.vala:64
 msgid ""
 "Use only when upstream has no AppStream metadata. Supply metadata, a public "
 "icon URL, and at least one screenshot. See the catalog guide for the format."
 msgstr ""
+"Використовуйте, лише якщо розробники не надають метаданих AppStream. Вкажіть "
+"метадані, публічну URL-адресу піктограми та принаймні один знімок екрана. "
+"Формат описано в посібнику каталогу."
 
 #: src/windows/apphub_submission_page.vala:71
 msgid "MetaInfo media overrides (optional JSON)"
-msgstr ""
+msgstr "Перевизначення медіа MetaInfo (необов'язковий JSON)"
 
 #: src/windows/apphub_submission_page.vala:72
 msgid ""
@@ -2021,40 +2107,47 @@ msgid ""
 "Otherwise add an icon URL, screenshots, or both, in the media format of the "
 "catalog guide."
 msgstr ""
+"Залиште {}, якщо MetaInfo містить віддалену піктограму та знімки екрана за "
+"HTTPS. Інакше додайте URL-адресу піктограми, знімки екрана або обидва у "
+"форматі медіа з посібника каталогу."
 
 #: src/windows/apphub_submission_page.vala:79
 msgid "Required sandbox access (AppHub v1 JSON)"
-msgstr ""
+msgstr "Потрібний доступ в ізоляції (AppHub v1 JSON)"
 
 #: src/windows/apphub_submission_page.vala:80
 msgid ""
 "Prefilled from this app's AppManager sandbox permissions. AppHub enforces "
 "these for every installation, so review them before submitting."
 msgstr ""
+"Заповнено з дозволів ізоляції AppManager для цієї програми. AppHub "
+"застосовує їх до кожного встановлення, тому перегляньте їх перед поданням."
 
 #: src/windows/apphub_submission_page.vala:87
 msgid "Review before submitting"
-msgstr ""
+msgstr "Перегляньте перед поданням"
 
 #: src/windows/apphub_submission_page.vala:93
 msgid "Architecture filename patterns (optional JSON)"
-msgstr ""
+msgstr "Шаблони назв файлів для архітектур (необов'язковий JSON)"
 
 #: src/windows/apphub_submission_page.vala:94
 msgid ""
 "Leave {} for automatic detection. For ambiguous filenames, use architecture "
 "keys and filename patterns ending in .AppImage."
 msgstr ""
+"Залиште {} для автоматичного визначення. Для неоднозначних назв файлів "
+"використовуйте ключі архітектур і шаблони назв, що закінчуються на .AppImage."
 
 #: src/windows/apphub_submission_page.vala:101
 msgid "AppHub catalog and sandbox guide"
-msgstr ""
+msgstr "Посібник із каталогу та ізоляції AppHub"
 
 #: src/windows/apphub_submission_page.vala:122
 #: src/windows/apphub_submission_page.vala:252
 #: src/windows/apphub_submission_page.vala:308
 msgid "Check submission"
-msgstr ""
+msgstr "Перевірити подання"
 
 #: src/windows/apphub_submission_page.vala:133
 #: src/windows/apphub_submission_page.vala:195
@@ -2062,29 +2155,32 @@ msgid ""
 "Review the listing information, then check for existing listings and "
 "submissions."
 msgstr ""
+"Перегляньте інформацію запису, а потім перевірте наявні записи й подання."
 
 #: src/windows/apphub_submission_page.vala:163
 #: src/windows/apphub_submission_page.vala:313
 msgid "View on GitHub"
-msgstr ""
+msgstr "Переглянути на GitHub"
 
 #: src/windows/apphub_submission_page.vala:189
 msgid ""
 "AppHub submissions are disabled. Verify the dedicated token in Preferences → "
 "AppHub submissions."
 msgstr ""
+"Подання до AppHub вимкнено. Перевірте окремий токен у Налаштуваннях → "
+"Подання до AppHub."
 
 #: src/windows/apphub_submission_page.vala:191
 msgid "Open the existing AppHub listing or submission in your browser."
-msgstr ""
+msgstr "Відкрийте наявний запис або подання AppHub у браузері."
 
 #: src/windows/apphub_submission_page.vala:193
 msgid "Submit this manifest for AppHub maintainer review."
-msgstr ""
+msgstr "Подайте цей маніфест на перевірку супровідникам AppHub."
 
 #: src/windows/apphub_submission_page.vala:321
 msgid "No existing listing or open submission found."
-msgstr ""
+msgstr "Наявних записів або відкритих подань не знайдено."
 
 #: src/windows/dialog_window.vala:114
 msgid "App removed"
@@ -2147,7 +2243,7 @@ msgstr "Відкрити термінал у цій теці"
 #: src/windows/drop_window.vala:854 src/utils/ui_utils.vala:22
 #: src/utils/ui_utils.vala:23
 msgid "Sandboxed"
-msgstr ""
+msgstr "В ізоляції"
 
 #: src/windows/drop_window.vala:1337
 msgid "Verify AppImage"
@@ -2163,7 +2259,7 @@ msgstr "Уведіть хеш SHA256 "
 
 #: src/windows/main_window.vala:86 src/windows/main_window.vala:272
 msgid "AppManager"
-msgstr "Упорядник AppImage"
+msgstr "AppManager"
 
 #: src/windows/main_window.vala:247
 msgid "No Apps Yet"
@@ -2190,7 +2286,7 @@ msgstr "Перегляньте ці джерела для пошуку та за
 
 #: src/windows/main_window.vala:369
 msgid "AppHub (Recommended)"
-msgstr ""
+msgstr "AppHub (рекомендовано)"
 
 #: src/windows/main_window.vala:402
 msgid "Import AppImages..."
@@ -2214,11 +2310,11 @@ msgstr "Нічого не знайдено"
 #: src/windows/main_window.vala:553
 #, c-format
 msgid "Pending Updates"
-msgstr ""
+msgstr "Очікувані оновлення"
 
 #: src/windows/main_window.vala:555
 msgid "Updated Recently"
-msgstr ""
+msgstr "Нещодавно оновлені"
 
 #: src/windows/main_window.vala:622 src/windows/main_window.vala:1228
 msgid "My Apps"
@@ -2343,7 +2439,7 @@ msgstr "Перегляньте співавторів на GitHub"
 
 #: src/windows/main_window.vala:1137 src/windows/main_window.vala:2419
 msgid "Contributors"
-msgstr "Співучасники"
+msgstr "Співавтори"
 
 #: src/windows/main_window.vala:1160 src/windows/main_window.vala:2398
 msgid "Search"
@@ -2359,7 +2455,7 @@ msgstr "Пошук програм..."
 
 #: src/windows/main_window.vala:1208
 msgid "FUSE is missing, some apps may fail to run."
-msgstr ""
+msgstr "FUSE відсутній, деякі програми можуть не запуститися."
 
 #: src/windows/main_window.vala:1233
 msgid "Shift+click to launch app"
@@ -2405,11 +2501,11 @@ msgstr "Оновлення вже виконується"
 
 #: src/windows/main_window.vala:1541
 msgid "Clear pending updates"
-msgstr ""
+msgstr "Очистити очікувані оновлення"
 
 #: src/windows/main_window.vala:1603 src/windows/main_window.vala:1630
 msgid "Pending updates cleared"
-msgstr ""
+msgstr "Очікувані оновлення очищено"
 
 #: src/windows/main_window.vala:1704
 msgid "Update check cancelled"
@@ -2430,7 +2526,7 @@ msgstr "Немає програм у черзі на оновлення"
 
 #: src/windows/main_window.vala:1794 src/windows/main_window.vala:1870
 msgid "Canceled"
-msgstr ""
+msgstr "Скасовано"
 
 #: src/windows/main_window.vala:1910 src/windows/main_window.vala:1929
 #: src/windows/main_window.vala:2293 src/windows/main_window.vala:2350
@@ -2469,7 +2565,8 @@ msgstr "Помилок оновлення: %d"
 
 #: src/windows/main_window.vala:2076
 msgid "Add update addresses in Details to enable updates"
-msgstr "Щоб увімкнути оновлення, додайте посилання у вікні Деталі"
+msgstr ""
+"Щоб увімкнути оновлення, додайте посилання на оновлення на сторінці програми"
 
 #: src/windows/main_window.vala:2078
 msgid "All supported apps are already up to date"
@@ -2499,7 +2596,7 @@ msgstr "Перевірити наявність оновлень"
 
 #: src/windows/main_window.vala:2396
 msgid "Update apps"
-msgstr ""
+msgstr "Оновити програми"
 
 #: src/windows/main_window.vala:2397
 msgid "Show main menu"
@@ -2696,11 +2793,11 @@ msgstr "Щомісяця"
 
 #: src/windows/preferences_window.vala:203
 msgid "Enable updates by default"
-msgstr ""
+msgstr "Стандартно вмикати оновлення"
 
 #: src/windows/preferences_window.vala:204
 msgid "Newly installed apps start with app updates on"
-msgstr ""
+msgstr "Нововстановлені програми матимуть увімкнені оновлення"
 
 #: src/windows/preferences_window.vala:211
 msgid "Thumbnails"
@@ -2724,7 +2821,7 @@ msgstr "Прибрати напівпрозору шахівницю за мін
 
 #: src/windows/preferences_window.vala:255
 msgid "AppHub submissions"
-msgstr ""
+msgstr "Подання до AppHub"
 
 #: src/windows/preferences_window.vala:255
 msgid "GitHub"
@@ -2732,27 +2829,31 @@ msgstr "GitHub"
 
 #: src/windows/preferences_window.vala:257
 msgid "Enable AppImage submission to AppHub"
-msgstr ""
+msgstr "Увімкнути подання AppImage до AppHub"
 
 #: src/windows/preferences_window.vala:257
 msgid "GitHub token settings"
-msgstr ""
+msgstr "Налаштування токена GitHub"
 
 #: src/windows/preferences_window.vala:259
 msgid ""
 "A dedicated GitHub token for creating public AppHub pull requests, stored "
 "separately from your update token"
 msgstr ""
+"Окремий токен GitHub для створення публічних запитів на злиття в AppHub, "
+"який зберігається незалежно від токена оновлень"
 
 #: src/windows/preferences_window.vala:260
 msgid ""
 "Authenticate with GitHub to increase API limits and update apps from private "
 "repositories"
 msgstr ""
+"Автентифікуйтеся в GitHub, щоб збільшити ліміти API та оновлювати програми з "
+"приватних репозиторіїв"
 
 #: src/windows/preferences_window.vala:272
 msgid "AppHub personal access token"
-msgstr ""
+msgstr "Особистий токен доступу AppHub"
 
 #: src/windows/preferences_window.vala:272
 msgid "Personal access token"
@@ -2760,7 +2861,7 @@ msgstr "Особистий токен доступу"
 
 #: src/windows/preferences_window.vala:281
 msgid "Apply AppHub token"
-msgstr ""
+msgstr "Застосувати токен AppHub"
 
 #: src/windows/preferences_window.vala:281
 msgid "Apply token"
@@ -2768,7 +2869,7 @@ msgstr "Застосувати токен"
 
 #: src/windows/preferences_window.vala:289
 msgid "Clear AppHub token"
-msgstr ""
+msgstr "Очистити токен AppHub"
 
 #: src/windows/preferences_window.vala:289
 msgid "Clear token"
@@ -2776,7 +2877,7 @@ msgstr "Очистити токен"
 
 #: src/windows/preferences_window.vala:294
 msgid "AppHub token cleared"
-msgstr ""
+msgstr "Токен AppHub очищено"
 
 #: src/windows/preferences_window.vala:294
 msgid "GitHub token cleared"
@@ -2784,7 +2885,7 @@ msgstr "Токен GitHub очищено"
 
 #: src/windows/preferences_window.vala:300
 msgid "Test AppHub token"
-msgstr ""
+msgstr "Перевірка токена AppHub"
 
 #: src/windows/preferences_window.vala:300
 msgid "Test token"
@@ -2792,7 +2893,7 @@ msgstr "Перевірка токена"
 
 #: src/windows/preferences_window.vala:301
 msgid "Verify your AppHub account and submission permissions"
-msgstr ""
+msgstr "Перевірити обліковий запис AppHub і дозволи на подання"
 
 #: src/windows/preferences_window.vala:302
 msgid "Verify your token works and check rate limit status"
@@ -2801,7 +2902,7 @@ msgstr ""
 
 #: src/windows/preferences_window.vala:327
 msgid "Create an AppHub submission token"
-msgstr ""
+msgstr "Створити токен для подань до AppHub"
 
 #: src/windows/preferences_window.vala:327
 msgid "Create a token on GitHub"
@@ -2812,12 +2913,16 @@ msgid ""
 "Classic token with public_repo scope; private-repository access is not "
 "required"
 msgstr ""
+"Класичний токен з областю доступу public_repo; доступ до приватних "
+"репозиторіїв не потрібен"
 
 #: src/windows/preferences_window.vala:329
 msgid ""
 "For private repositories, select the repository and grant Contents read "
 "access"
 msgstr ""
+"Для приватних репозиторіїв виберіть репозиторій і надайте доступ на читання "
+"Contents"
 
 #: src/windows/preferences_window.vala:346
 #: src/windows/preferences_window.vala:470
@@ -2897,6 +3002,9 @@ msgid ""
 "Choose read-only or read and write access. A symlink only works if you also "
 "add the folder it points at."
 msgstr ""
+"Теки, доступні кожній ізольованій програмі на додачу до її власних дозволів. "
+"Виберіть доступ лише для читання або для читання та запису. Символьне "
+"посилання працює, лише якщо ви також додасте теку, на яку воно вказує."
 
 #: src/windows/preferences_window.vala:453
 msgid "Add folder"
@@ -2910,15 +3018,23 @@ msgid ""
 "windows. Apps may need reconfiguration or fail; inaccessible files, browser "
 "links and remote folders may not work."
 msgstr ""
+"Ізоляція надає кожній програмі приватну домашню теку й обмежує доступ до "
+"файлів, пристроїв і служб стільниці. Це не гарантія безпеки: широкі дозволи "
+"ослаблюють ізоляцію, звук включає доступ до мікрофона, а X11 може розкрити "
+"введення та вікна інших програм. Програми можуть потребувати "
+"переналаштування або не працювати; недоступні файли, посилання в браузері та "
+"віддалені теки можуть не працювати."
 
 #: src/windows/preferences_window.vala:490
 msgid "Learn more..."
-msgstr ""
+msgstr "Докладніше..."
 
 #: src/windows/preferences_window.vala:495
 msgid ""
 "These 15 hidden paths in your home are always shared read-only when present:"
 msgstr ""
+"Ці 15 прихованих шляхів у вашій домашній теці, якщо вони є, завжди доступні "
+"лише для читання:"
 
 #: src/windows/preferences_window.vala:509
 msgid ""
@@ -2954,7 +3070,7 @@ msgstr "Реєстрація глобального меню на стільни
 
 #: src/windows/preferences_window.vala:534
 msgid "About app sandboxing"
-msgstr ""
+msgstr "Про ізоляцію програм"
 
 #: src/windows/preferences_window.vala:693
 msgid "Select Installation Directory"
@@ -2991,7 +3107,7 @@ msgstr "Переміщення програм…"
 
 #: src/windows/preferences_window.vala:813
 msgid "Please wait while your apps are being moved."
-msgstr "Дочекайтесь допереміщення."
+msgstr "Зачекайте, доки програми буде переміщено."
 
 #: src/windows/preferences_window.vala:829
 msgid "Stopping background service…"
@@ -3012,15 +3128,15 @@ msgstr "Сталася невідома помилка"
 
 #: src/windows/preferences_window.vala:905
 msgid "Unable to save the AppHub token."
-msgstr ""
+msgstr "Не вдалося зберегти токен AppHub."
 
 #: src/windows/preferences_window.vala:905
 msgid "Unable to save the GitHub token."
-msgstr ""
+msgstr "Не вдалося зберегти токен GitHub."
 
 #: src/windows/preferences_window.vala:908
 msgid "AppHub token saved. Test it to enable submissions."
-msgstr ""
+msgstr "Токен AppHub збережено. Перевірте його, щоб увімкнути подання."
 
 #: src/windows/preferences_window.vala:908
 msgid "GitHub token saved"
@@ -3028,7 +3144,7 @@ msgstr "Токен GitHub збережено"
 
 #: src/utils/ui_utils.vala:34 src/utils/ui_utils.vala:35
 msgid "From AppHub"
-msgstr ""
+msgstr "З AppHub"
 
 #. (itstool) path: component/id
 #: data/com.github.AppManager.metainfo.xml:3
@@ -3040,7 +3156,7 @@ msgstr "com.github.AppManager"
 #: data/com.github.AppManager.metainfo.xml:6
 #: data/com.github.AppManager.metainfo.xml:8
 msgid "Arnis Kemlers"
-msgstr "Арніс Кемлерс"
+msgstr "Arnis Kemlers"
 
 #. (itstool) path: component/summary
 #: data/com.github.AppManager.metainfo.xml:9
@@ -3099,9 +3215,9 @@ msgid ""
 "drop workflow inspired by macOS. It handles desktop integration, icon "
 "extraction, executable bits, and app updates."
 msgstr ""
-"Упорядник AppImage дозволяє встановлювати або видаляти AppImages "
-"перетягуванням, натхненним macOS. Він керує інтеграцією зі стільницею, "
-"витягуванням піктограм, правами на виконання й оновленнями програм."
+"AppManager дозволяє встановлювати або видаляти AppImages перетягуванням, "
+"натхненним macOS. Він керує інтеграцією зі стільницею, витягуванням "
+"піктограм, правами на виконання й оновленнями програм."
 
 #. (itstool) path: component/launchable
 #: data/com.github.AppManager.metainfo.xml:37

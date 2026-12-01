@@ -18,20 +18,20 @@ msgstr ""
 
 #: src/application.vala:399
 msgid "Invalid install link"
-msgstr ""
+msgstr "Link di installazione non valido"
 
 #: src/application.vala:407 src/application.vala:547 src/application.vala:550
 #: src/windows/drop_window.vala:192
 msgid "Download failed"
-msgstr ""
+msgstr "Download non riuscito"
 
 #: src/application.vala:462
 msgid "Downloading"
-msgstr ""
+msgstr "Download in corso"
 
 #: src/application.vala:469 src/application.vala:763
 msgid "Run"
-msgstr ""
+msgstr "Esegui"
 
 #: src/application.vala:471 src/application.vala:764
 #: src/windows/drop_window.vala:438
@@ -50,17 +50,17 @@ msgstr "Annulla"
 
 #: src/application.vala:505
 msgid "Checking AppHub sandbox policy…"
-msgstr ""
+msgstr "Controllo dei criteri sandbox di AppHub…"
 
 #: src/application.vala:509
 #, c-format
 msgid "Downloading %s of %s"
-msgstr ""
+msgstr "Scaricati %s di %s"
 
 #: src/application.vala:512
 #, c-format
 msgid "Downloading %s"
-msgstr ""
+msgstr "Scaricati %s"
 
 #: src/application.vala:514 src/windows/drop_window.vala:137
 #: src/windows/main_window.vala:2600
@@ -77,7 +77,7 @@ msgstr "Chiudi"
 
 #: src/application.vala:585
 msgid "Cannot install from this location"
-msgstr ""
+msgstr "Impossibile installare da questa posizione"
 
 #: src/application.vala:586
 #, c-format
@@ -85,10 +85,12 @@ msgid ""
 "This AppImage is already inside the install folder (%s). Move it elsewhere "
 "first to install it."
 msgstr ""
+"Questo AppImage si trova già nella cartella di installazione (%s). Spostalo "
+"altrove prima di installarlo."
 
 #: src/application.vala:623
 msgid "Cannot read AppImage"
-msgstr ""
+msgstr "Impossibile leggere l'AppImage"
 
 #: src/application.vala:629
 msgid "Incompatible AppImage"
@@ -144,6 +146,8 @@ msgid ""
 "An older item named \"%s\" already exists in this location. Do you want to "
 "replace it with newer one you're copying?"
 msgstr ""
+"Un elemento più vecchio chiamato \"%s\" esiste già in questa posizione. Vuoi "
+"sostituirlo con quello più recente che stai copiando?"
 
 #: src/application.vala:805 src/windows/drop_window.vala:579
 #, c-format
@@ -170,7 +174,7 @@ msgstr "Installato: %s | In arrivo: %s"
 
 #: src/application.vala:816 src/windows/drop_window.vala:590
 msgid "Keep Both"
-msgstr ""
+msgstr "Mantieni entrambi"
 
 #: src/application.vala:817 src/windows/drop_window.vala:591
 msgid "Stop"
@@ -219,7 +223,7 @@ msgstr "Ignora"
 
 #: src/application.vala:1077
 msgid "Leftover portable folder found"
-msgstr ""
+msgstr "Trovata una cartella portatile residua"
 
 #: src/application.vala:1078
 #, c-format
@@ -229,10 +233,15 @@ msgid ""
 "installed while this bug was active - move anything you need out of it (e.g. "
 "AppImages under its Applications subfolder), then delete it."
 msgstr ""
+"È stata trovata una cartella portatile residua accanto ad AppManager (%s). "
+"AppManager non supporta la modalità portatile per se stesso. La cartella "
+"potrebbe contenere app installate mentre questo bug era attivo: sposta "
+"altrove ciò che ti serve (ad es. gli AppImage nella sua sottocartella "
+"Applications), poi eliminala."
 
 #: src/application.vala:1080
 msgid "Ignore"
-msgstr ""
+msgstr "Ignora"
 
 #: src/application.vala:1081 src/core/installer.vala:1605
 #: src/core/installer.vala:1676 src/core/path_migration_service.vala:404
@@ -242,11 +251,11 @@ msgstr "Sposta nel cestino"
 
 #: src/application.vala:1353 src/application.vala:1492
 msgid "Restored"
-msgstr "Ripristina predefinito"
+msgstr "Ripristinato"
 
 #: src/application.vala:1417
 msgid "Cannot move to trash"
-msgstr "Sposta nel cestino"
+msgstr "Impossibile spostare nel cestino"
 
 #: src/application.vala:1418
 #, c-format
@@ -256,6 +265,10 @@ msgid ""
 "\n"
 "This action cannot be undone."
 msgstr ""
+"Impossibile spostare %s nel cestino. Vuoi invece eliminarlo "
+"definitivamente?\n"
+"\n"
+"Questa azione non può essere annullata."
 
 #: src/application.vala:1421 src/core/installer.vala:1605
 #: src/core/installer.vala:1676 src/core/path_migration_service.vala:404
@@ -278,9 +291,9 @@ msgid "Deleted permanently"
 msgstr "Eliminato definitivamente"
 
 #: src/application.vala:1444 src/application.vala:1450
-#, fuzzy, c-format
+#, c-format
 msgid "%s moved to Trash"
-msgstr "Spostato nel cestino"
+msgstr "%s spostato nel cestino"
 
 #: src/application.vala:1445
 msgid "Undo"
@@ -288,7 +301,7 @@ msgstr "Annulla"
 
 #: src/application.vala:1489
 msgid "Undo failed"
-msgstr "Disinstallazione fallita"
+msgstr "Annullamento fallito"
 
 #: src/application.vala:1512
 msgid "Extraction is only available for portable installations."
@@ -318,162 +331,175 @@ msgstr "%s non può essere estratto: %s"
 
 #: src/core/appimg_link.vala:58 src/core/appimg_link.vala:62
 msgid "This is not a valid install link."
-msgstr ""
+msgstr "Questo non è un link di installazione valido."
 
 #: src/core/appimg_link.vala:73
 #, c-format
 msgid "Unsupported install link action “%s”."
-msgstr ""
+msgstr "Azione “%s” del link di installazione non supportata."
 
 #: src/core/appimg_link.vala:80
 msgid "The install link is malformed."
-msgstr ""
+msgstr "Il link di installazione è malformato."
 
 #: src/core/appimg_link.vala:85
 msgid "The install link carries no download URL."
-msgstr ""
+msgstr "Il link di installazione non contiene alcun URL di download."
 
 #: src/core/appimg_link.vala:93
 msgid "The download URL in the install link is malformed."
-msgstr ""
+msgstr "L'URL di download nel link di installazione è malformato."
 
 #: src/core/appimg_link.vala:97
 #, c-format
 msgid "Only https downloads are allowed, but this link points to %s."
-msgstr ""
+msgstr "Sono consentiti solo download https, ma questo link punta a %s."
 
 #: src/core/appimg_link.vala:101
 msgid "The download URL in the install link has no host."
-msgstr ""
+msgstr "L'URL di download nel link di installazione non ha un host."
 
 #: src/core/appimg_link.vala:112
 msgid "The install link carries an invalid AppHub application ID."
 msgstr ""
+"Il link di installazione contiene un ID applicazione AppHub non valido."
 
 #: src/core/appimg_link.vala:120
 msgid "The install link carries a malformed SHA-256 checksum."
-msgstr ""
+msgstr "Il link di installazione contiene un checksum SHA-256 malformato."
 
 #: src/core/appimg_link.vala:129
 msgid "The install link carries a malformed size."
-msgstr ""
+msgstr "Il link di installazione contiene una dimensione malformata."
 
 #: src/core/appimg_link.vala:161
 #, c-format
 msgid "Download failed (HTTP %u)"
-msgstr ""
+msgstr "Download non riuscito (HTTP %u)"
 
 #: src/core/appimg_link.vala:178
 msgid "The download is larger than the install link declared."
 msgstr ""
+"Il download è più grande di quanto dichiarato dal link di installazione."
 
 #: src/core/appimg_link.vala:188
 msgid "The download is smaller than the install link declared."
 msgstr ""
+"Il download è più piccolo di quanto dichiarato dal link di installazione."
 
 #: src/core/appimg_link.vala:192
 msgid "The downloaded file does not match the checksum in the install link."
 msgstr ""
+"Il file scaricato non corrisponde al checksum del link di installazione."
 
 #: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:477
 #: src/core/installer.vala:391 src/core/installer.vala:453
 msgid "The AppHub sandbox policy could not be matched to this download."
-msgstr ""
+msgstr "Impossibile associare i criteri sandbox di AppHub a questo download."
 
 #: src/core/apphub_policy.vala:37
 #, c-format
 msgid "Invalid AppHub sandbox policy: %s"
-msgstr ""
+msgstr "Criteri sandbox di AppHub non validi: %s"
 
 #: src/core/apphub_policy.vala:153
 msgid ""
 "AppHub policy requires FUSE access inside the sandbox, which is not "
 "supported."
 msgstr ""
+"I criteri di AppHub richiedono l'accesso a FUSE all'interno della sandbox, "
+"che non è supportato."
 
 #: src/core/apphub_policy.vala:289 src/core/apphub_policy.vala:299
 msgid "This AppHub artifact is not available for installation."
-msgstr ""
+msgstr "Questo artefatto AppHub non è disponibile per l'installazione."
 
 #: src/core/apphub_policy.vala:344
 msgid "Unable to retrieve the AppHub sandbox policy."
-msgstr ""
+msgstr "Impossibile recuperare i criteri sandbox di AppHub."
 
 #: src/core/apphub_submission.vala:12
 msgid "A valid update URL is required."
-msgstr ""
+msgstr "È richiesto un URL di aggiornamento valido."
 
 #: src/core/apphub_submission.vala:15
 msgid "The update URL must be a public HTTPS release source."
 msgstr ""
+"L'URL di aggiornamento deve essere una fonte di release HTTPS pubblica."
 
 #: src/core/apphub_submission.vala:24 src/core/apphub_submission.vala:30
 msgid "The update URL must identify a release repository."
-msgstr ""
+msgstr "L'URL di aggiornamento deve identificare un repository di release."
 
 #: src/core/apphub_submission.vala:33
 msgid "Invalid GitLab repository path."
-msgstr ""
+msgstr "Percorso del repository GitLab non valido."
 
 #: src/core/apphub_submission.vala:42
 msgid ""
 "AppHub needs GitHub, GitLab.com, Codeberg, or a public AppHub JSON release "
 "feed. A direct AppImage or zsync URL is not sufficient."
 msgstr ""
+"AppHub richiede GitHub, GitLab.com, Codeberg o un feed di release JSON "
+"AppHub pubblico. Un URL diretto ad AppImage o zsync non è sufficiente."
 
 #: src/core/apphub_submission.vala:83
 msgid "Source and media URLs must use public HTTPS."
-msgstr ""
+msgstr "Gli URL della fonte e dei media devono usare HTTPS pubblico."
 
 #: src/core/apphub_submission.vala:100
 msgid "AppHub sources must be publicly accessible."
-msgstr ""
+msgstr "Le fonti AppHub devono essere accessibili pubblicamente."
 
 #: src/core/apphub_submission.vala:110
 msgid "Invalid source redirect."
-msgstr ""
+msgstr "Reindirizzamento della fonte non valido."
 
 #: src/core/apphub_submission.vala:115
 #, c-format
 msgid "Public source is unavailable (HTTP %u)."
-msgstr ""
+msgstr "La fonte pubblica non è disponibile (HTTP %u)."
 
 #: src/core/apphub_submission.vala:120
 msgid "Public source response is too large."
-msgstr ""
+msgstr "La risposta della fonte pubblica è troppo grande."
 
 #: src/core/apphub_submission.vala:129
 msgid "Too many source redirects."
-msgstr ""
+msgstr "Troppi reindirizzamenti della fonte."
 
 #: src/core/apphub_submission.vala:147
 msgid "Flathub did not return application metadata."
-msgstr ""
+msgstr "Flathub non ha restituito i metadati dell'applicazione."
 
 #: src/core/apphub_submission.vala:152
 msgid "The MetaInfo XML does not identify this application."
-msgstr ""
+msgstr "L'XML MetaInfo non identifica questa applicazione."
 
 #: src/core/apphub_submission.vala:157
 msgid "The MetaInfo has no remote HTTPS icon. Add one under media overrides."
 msgstr ""
+"Il MetaInfo non ha un'icona HTTPS remota. Aggiungine una nelle sostituzioni "
+"dei media."
 
 #: src/core/apphub_submission.vala:160
 msgid ""
 "The MetaInfo has no remote HTTPS screenshots. Add them under media overrides."
 msgstr ""
+"Il MetaInfo non ha schermate HTTPS remote. Aggiungile nelle sostituzioni dei "
+"media."
 
 #: src/core/apphub_submission.vala:168
 msgid "AppHub cannot list a private release repository."
-msgstr ""
+msgstr "AppHub non può elencare un repository di release privato."
 
 #: src/core/apphub_submission.vala:179
 msgid "The source did not return a release list."
-msgstr ""
+msgstr "La fonte non ha restituito un elenco di release."
 
 #: src/core/apphub_submission.vala:198
 msgid "The release source has no stable release."
-msgstr ""
+msgstr "La fonte delle release non ha alcuna release stabile."
 
 #: src/core/apphub_submission.vala:215 src/core/apphub_submission.vala:278
 #, c-format
@@ -481,6 +507,8 @@ msgid ""
 "The latest stable release %s does not publish an AppImage. AppHub uses only "
 "the newest stable release of a source."
 msgstr ""
+"L'ultima release stabile %s non pubblica alcun AppImage. AppHub usa solo la "
+"release stabile più recente di una fonte."
 
 #: src/core/apphub_submission.vala:272
 #, c-format
@@ -488,6 +516,8 @@ msgid ""
 "The %s pattern %s matches %d files in the latest stable release %s. It must "
 "match exactly one."
 msgstr ""
+"Il pattern per %s %s corrisponde a %d file nell'ultima release stabile %s. "
+"Deve corrispondere esattamente a uno."
 
 #: src/core/apphub_submission.vala:273
 #, c-format
@@ -495,229 +525,253 @@ msgid ""
 "The latest stable release %s has %d AppImages for %s: %s. Add an "
 "architecture filename pattern that selects one."
 msgstr ""
+"L'ultima release stabile %s ha %d AppImage per %s: %s. Aggiungi un pattern "
+"di nome file per architettura che ne selezioni uno."
 
 #: src/core/apphub_submission.vala:275
 #, c-format
 msgid "Two architecture patterns select %s."
-msgstr ""
+msgstr "Due pattern di architettura selezionano %s."
 
 #: src/core/apphub_submission.vala:283
 msgid "Provide one to five public screenshots."
-msgstr ""
+msgstr "Fornisci da una a cinque schermate pubbliche."
 
 #: src/core/apphub_submission.vala:286
 msgid "Screenshot captions are required."
-msgstr ""
+msgstr "Le didascalie delle schermate sono obbligatorie."
 
 #: src/core/apphub_submission.vala:297
 msgid "Manual metadata must use the same AppStream ID."
-msgstr ""
+msgstr "I metadati manuali devono usare lo stesso ID AppStream."
 
 #: src/core/apphub_submission.vala:299
 #, c-format
 msgid "Unknown manual source field: %s"
-msgstr ""
+msgstr "Campo della fonte manuale sconosciuto: %s"
 
 #: src/core/apphub_submission.vala:302
 #, c-format
 msgid "Manual metadata is missing: %s"
-msgstr ""
+msgstr "Metadati manuali mancanti: %s"
 
 #: src/core/apphub_submission.vala:305
 msgid "Manual metadata needs a developer, description, and categories."
-msgstr ""
+msgstr "I metadati manuali richiedono sviluppatore, descrizione e categorie."
 
 #: src/core/apphub_submission.vala:314
 msgid "Media overrides must be a JSON object."
-msgstr ""
+msgstr "Le sostituzioni dei media devono essere un oggetto JSON."
 
 #: src/core/apphub_submission.vala:318
 msgid "Media overrides need a public MetaInfo URL."
-msgstr ""
+msgstr "Le sostituzioni dei media richiedono un URL MetaInfo pubblico."
 
 #: src/core/apphub_submission.vala:320
 #, c-format
 msgid "Unknown media field: %s"
-msgstr ""
+msgstr "Campo media sconosciuto: %s"
 
 #: src/core/apphub_submission.vala:337
 msgid "Architecture patterns must be a JSON object."
-msgstr ""
+msgstr "I pattern di architettura devono essere un oggetto JSON."
 
 #: src/core/apphub_submission.vala:342
 msgid "Invalid architecture filename pattern."
-msgstr ""
+msgstr "Pattern di nome file per architettura non valido."
 
 #: src/core/apphub_submission.vala:365
 msgid "Invalid GitHub blob identity."
-msgstr ""
+msgstr "Identità del blob GitHub non valida."
 
 #: src/core/apphub_submission.vala:367
 msgid "Unexpected GitHub manifest encoding."
-msgstr ""
+msgstr "Codifica del manifest GitHub inattesa."
 
 #: src/core/apphub_submission.vala:369
 msgid "AppHub manifest is too large."
-msgstr ""
+msgstr "Il manifest AppHub è troppo grande."
 
 #: src/core/apphub_submission.vala:385
 msgid ""
 "This app is already listed or proposed from another release source. Changing "
 "the source requires AppHub maintainer review."
 msgstr ""
+"Questa app è già elencata o proposta da un'altra fonte di release. Cambiare "
+"la fonte richiede la revisione dei manutentori di AppHub."
 
 #: src/core/apphub_submission.vala:386
 msgid "This app already has an AppHub listing or submission."
-msgstr ""
+msgstr "Questa app ha già una scheda o una proposta su AppHub."
 
 #: src/core/apphub_submission.vala:396
 msgid "Incomplete GitHub tree response."
-msgstr ""
+msgstr "Risposta dell'albero GitHub incompleta."
 
 #: src/core/apphub_submission.vala:397 src/core/apphub_submission.vala:440
 #: src/core/apphub_submission.vala:445
 msgid "AppHub duplicate check is incomplete. Please retry later."
-msgstr ""
+msgstr "Il controllo dei duplicati di AppHub è incompleto. Riprova più tardi."
 
 #: src/core/apphub_submission.vala:412
 msgid ""
 "This release repository is already used by another AppStream ID. Submit only "
 "if it genuinely publishes a separate application."
 msgstr ""
+"Questo repository di release è già usato da un altro ID AppStream. Invia "
+"solo se pubblica davvero un'applicazione distinta."
 
 #: src/core/apphub_submission.vala:419
 msgid "Invalid pull request number."
-msgstr ""
+msgstr "Numero di pull request non valido."
 
 #: src/core/apphub_submission.vala:422
 msgid "An AppHub submission could not be checked. Please retry later."
-msgstr ""
+msgstr "Impossibile verificare una proposta AppHub. Riprova più tardi."
 
 #: src/core/apphub_submission.vala:424
 msgid "Invalid pull request repository."
-msgstr ""
+msgstr "Repository della pull request non valido."
 
 #: src/core/apphub_submission.vala:436
 msgid ""
 "Another submission uses this repository for a different AppStream ID. "
 "Confirm that your listing is a separate application."
 msgstr ""
+"Un'altra proposta usa questo repository per un ID AppStream diverso. "
+"Conferma che la tua scheda riguarda un'applicazione distinta."
 
 #: src/core/apphub_submission.vala:523
 #, c-format
 msgid "Custom folder: %s"
-msgstr ""
+msgstr "Cartella personalizzata: %s"
 
 #: src/core/apphub_submission.vala:558
 msgid ""
 "Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
 msgstr ""
+"Gli elementi dell'area di notifica registrano nomi di bus dinamici che la "
+"sandbox AppHub v1 non può esprimere."
 
 #: src/core/apphub_submission.vala:565
 msgid ""
 "Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
 "express."
 msgstr ""
+"L'accessibilità (AT-SPI) usa un bus separato che la sandbox AppHub v1 non "
+"può esprimere."
 
 #: src/core/apphub_submission.vala:586
 msgid ""
 "Sandboxing is currently off for this app; these values come from its saved "
 "permissions."
 msgstr ""
+"La sandbox è attualmente disattivata per questa app; questi valori "
+"provengono dai suoi permessi salvati."
 
 #: src/core/apphub_submission.vala:588
 msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
 msgstr ""
+"Le chiavi di sicurezza (FIDO2) non hanno una categoria nella sandbox AppHub "
+"v1."
 
 #: src/core/apphub_submission.vala:590
 msgid "Custom folder grants are not part of AppHub sandbox v1."
 msgstr ""
+"Gli accessi a cartelle personalizzate non fanno parte della sandbox AppHub "
+"v1."
 
 #: src/core/apphub_submission.vala:598
 msgid "Enter a valid AppStream ID."
-msgstr ""
+msgstr "Inserisci un ID AppStream valido."
 
 #: src/core/apphub_submission.vala:606
 msgid "The MetaInfo URL must use public HTTPS."
-msgstr ""
+msgstr "L'URL MetaInfo deve usare HTTPS pubblico."
 
 #: src/core/apphub_submission.vala:620
 msgid "Use an AppHub sandbox v1 policy."
-msgstr ""
+msgstr "Usa criteri sandbox AppHub v1."
 
 #: src/core/apphub_submission.vala:633
 #: src/windows/apphub_submission_page.vala:260
 msgid "Use a lowercase listing slug with hyphens."
-msgstr ""
+msgstr "Usa uno slug della scheda in minuscolo con trattini."
 
 #: src/core/apphub_submission.vala:645
 msgid "The application manifest exceeds AppHub's 64 KiB limit."
-msgstr ""
+msgstr "Il manifest dell'applicazione supera il limite di 64 KiB di AppHub."
 
 #: src/core/apphub_submission.vala:648
 msgid "That listing slug is already in use. Choose another."
-msgstr ""
+msgstr "Questo slug della scheda è già in uso. Scegline un altro."
 
 #: src/core/apphub_submission.vala:650
 msgid "Use a contributor account with its own AppHub fork."
-msgstr ""
+msgstr "Usa un account collaboratore con un proprio fork di AppHub."
 
 #: src/core/apphub_submission.vala:664
 msgid "Your apphub repository is not a fork of xlc-dev/apphub."
-msgstr ""
+msgstr "Il tuo repository apphub non è un fork di xlc-dev/apphub."
 
 #: src/core/apphub_submission.vala:672
 msgid "GitHub is still preparing your fork. Please retry shortly."
-msgstr ""
+msgstr "GitHub sta ancora preparando il tuo fork. Riprova tra poco."
 
 #: src/core/apphub_submission.vala:687
 msgid ""
 "The submission branch has additional commits. Review it on GitHub before "
 "retrying."
 msgstr ""
+"Il branch della proposta ha commit aggiuntivi. Controllalo su GitHub prima "
+"di riprovare."
 
 #: src/core/apphub_submission.vala:691
 msgid ""
 "The submission branch contains other changes. Review it on GitHub before "
 "retrying."
 msgstr ""
+"Il branch della proposta contiene altre modifiche. Controllalo su GitHub "
+"prima di riprovare."
 
 #: src/core/apphub_submission.vala:696
 msgid "A previous submission exists. Review its outcome on GitHub."
-msgstr ""
+msgstr "Esiste una proposta precedente. Controllane l'esito su GitHub."
 
 #: src/core/apphub_submission.vala:706
 msgid "The submission branch belongs to another app."
-msgstr ""
+msgstr "Il branch della proposta appartiene a un'altra app."
 
 #: src/core/apphub_submission.vala:712
 msgid ""
 "A different manifest already exists on the submission branch. Review it on "
 "GitHub before retrying."
 msgstr ""
+"Sul branch della proposta esiste già un manifest diverso. Controllalo su "
+"GitHub prima di riprovare."
 
 #: src/core/apphub_submission.vala:726
 msgid "AppHub submission created."
-msgstr ""
+msgstr "Proposta AppHub creata."
 
 #: src/core/github_client.vala:5
 msgid "Expected a JSON object in submission data."
-msgstr ""
+msgstr "Previsto un oggetto JSON nei dati della proposta."
 
 #: src/core/github_client.vala:9
 #, c-format
 msgid "Missing submission field: %s"
-msgstr ""
+msgstr "Campo della proposta mancante: %s"
 
 #: src/core/github_client.vala:14
 msgid "Expected a JSON array in submission data."
-msgstr ""
+msgstr "Previsto un array JSON nei dati della proposta."
 
 #: src/core/github_client.vala:20 src/core/github_client.vala:27
 #: src/core/github_client.vala:33
 #, c-format
 msgid "Invalid submission field: %s"
-msgstr ""
+msgstr "Campo della proposta non valido: %s"
 
 #: src/core/github_client.vala:61
 #, c-format
@@ -726,69 +780,77 @@ msgstr "Il token è valido: %s / %s richieste rimanenti"
 
 #: src/core/github_client.vala:201
 msgid "GitHub token use is disabled in Preferences."
-msgstr ""
+msgstr "L'uso del token GitHub è disattivato nelle Preferenze."
 
 #: src/core/github_client.vala:222
 msgid "GitHub response is too large."
-msgstr ""
+msgstr "La risposta di GitHub è troppo grande."
 
 #: src/core/github_client.vala:248
 msgid ""
 "GitHub token is invalid or expired. Test the corresponding token again in "
 "Preferences."
 msgstr ""
+"Il token GitHub non è valido o è scaduto. Prova di nuovo il token "
+"corrispondente nelle Preferenze."
 
 #: src/core/github_client.vala:249
 msgid ""
 "GitHub denied access or its rate limit was reached. Check token permissions "
 "and try again later."
 msgstr ""
+"GitHub ha negato l'accesso o è stato raggiunto il limite di richieste. "
+"Controlla le autorizzazioni del token e riprova più tardi."
 
 #: src/core/github_client.vala:250
 #, c-format
 msgid "GitHub request failed (HTTP %u). Please retry."
-msgstr ""
+msgstr "Richiesta GitHub non riuscita (HTTP %u). Riprova."
 
 #: src/core/github_client.vala:257
 msgid "GitHub did not return a valid account."
-msgstr ""
+msgstr "GitHub non ha restituito un account valido."
 
 #: src/core/github_client.vala:259
 msgid ""
 "AppHub submissions require a classic GitHub token with public_repo scope (or "
 "repo scope)."
 msgstr ""
+"Le proposte AppHub richiedono un token GitHub classico con ambito "
+"public_repo (o ambito repo)."
 
 #: src/core/github_client.vala:301
 msgid "Save and test the dedicated AppHub token to enable submissions."
-msgstr ""
+msgstr "Salva e prova il token AppHub dedicato per abilitare le proposte."
 
 #: src/core/github_client.vala:302
 msgid "Save and test a GitHub token for updates."
-msgstr ""
+msgstr "Salva e prova un token GitHub per gli aggiornamenti."
 
 #: src/core/github_client.vala:310 src/core/github_client.vala:326
 msgid "Token use is disabled."
-msgstr ""
+msgstr "L'uso del token è disattivato."
 
 #: src/core/github_client.vala:326
 msgid "Testing GitHub authentication…"
-msgstr ""
+msgstr "Verifica dell'autenticazione GitHub…"
 
 #: src/core/github_client.vala:338
 msgid "Token is valid"
-msgstr "Il gettone è valido"
+msgstr "Il token è valido"
 
 #: src/core/github_client.vala:339
 #, c-format
 msgid "Authenticated as %s — AppHub submissions available."
-msgstr ""
+msgstr "Autenticato come %s — proposte AppHub disponibili."
 
 #: src/core/github_client.vala:340
 #, c-format
 msgid ""
 "Authenticated as %s. AppHub requires a classic token with public_repo scope."
 msgstr ""
+"Autenticato come %s. AppHub richiede un token classico con ambito "
+"public_repo."
 
 #: src/core/background_update_service.vala:355
 #: src/core/background_update_service.vala:513
@@ -803,7 +865,7 @@ msgstr "%d aggiornamento/i app disponibile/i"
 
 #: src/core/background_update_service.vala:407
 msgid "App updates failed"
-msgstr "Aggiornamenti app disponibili"
+msgstr "Aggiornamenti app falliti"
 
 #: src/core/background_update_service.vala:408
 #, c-format
@@ -817,19 +879,19 @@ msgstr "Apri AppManager"
 #: src/core/flathub_permissions.vala:49
 #, c-format
 msgid "Unable to retrieve Flathub permissions (HTTP %u)"
-msgstr ""
+msgstr "Impossibile recuperare i permessi Flathub (HTTP %u)"
 
 #: src/core/installer.vala:444
 msgid "AppHub sandbox policies require a portable installation."
-msgstr ""
+msgstr "I criteri sandbox di AppHub richiedono un'installazione portatile."
 
 #: src/core/installer.vala:445
 msgid "Install bubblewrap to apply the AppHub sandbox policy."
-msgstr ""
+msgstr "Installa bubblewrap per applicare i criteri sandbox di AppHub."
 
 #: src/core/installer.vala:1196
 msgid "Unable to write the sandbox manifest."
-msgstr ""
+msgstr "Impossibile scrivere il manifest della sandbox."
 
 #: src/core/path_migration_service.vala:42
 msgid "Path must be absolute"
@@ -858,7 +920,7 @@ msgstr "Percorso non valido"
 
 #: src/core/path_migration_service.vala:72
 msgid "Parent directory does not exist"
-msgstr "La directory principale non esiste"
+msgstr "La directory genitore non esiste"
 
 #: src/core/path_migration_service.vala:77
 msgid "Cannot create directory: parent is not writable"
@@ -867,7 +929,7 @@ msgstr "Impossibile creare la directory: il genitore non è scrivibile"
 #: src/core/path_migration_service.vala:80
 #, c-format
 msgid "Cannot access parent directory: %s"
-msgstr "Impossibile accedere alla directory principale: %s"
+msgstr "Impossibile accedere alla directory genitore: %s"
 
 #: src/core/path_migration_service.vala:170
 #, c-format
@@ -922,7 +984,7 @@ msgstr "Aggiornato a %s"
 
 #: src/core/updater.vala:890 src/core/updater.vala:892
 msgid "App identity mismatch"
-msgstr "Mancata corrispondenza dell'architettura"
+msgstr "Mancata corrispondenza dell'identità dell'app"
 
 #: src/core/updater.vala:907
 msgid "Update cancelled"
@@ -945,6 +1007,7 @@ msgstr "Aggiornato"
 #, c-format
 msgid "The asset pattern %s matches %d AppImages in release %s: %s"
 msgstr ""
+"Il pattern dell'asset %s corrisponde a %d AppImage nella release %s: %s"
 
 #: src/core/updater.vala:1233
 #, c-format
@@ -952,11 +1015,14 @@ msgid ""
 "Release %s has %d AppImages for %s: %s. Enter an asset pattern in App "
 "Updates."
 msgstr ""
+"La release %s ha %d AppImage per %s: %s. Inserisci un pattern dell'asset in "
+"Aggiornamenti app."
 
 #: src/core/updater.vala:1238
 #, c-format
 msgid "No AppImage in the recent releases matches the asset pattern %s"
 msgstr ""
+"Nessun AppImage nelle release recenti corrisponde al pattern dell'asset %s"
 
 #: src/core/updater.vala:1240
 #, c-format
@@ -989,8 +1055,8 @@ msgid ""
 "GitHub API rate limit exceeded. Add a token in Preferences → GitHub to "
 "increase your limit."
 msgstr ""
-"Limite di velocità dell'API GitHub superato. Aggiungi un token in Preferenze "
-"→ GitHub per aumentare il tuo limite."
+"Limite di richieste dell'API GitHub superato. Aggiungi un token in "
+"Preferenze → GitHub per aumentare il tuo limite."
 
 #: src/core/updater.vala:1407
 msgid ""
@@ -1004,6 +1070,8 @@ msgid ""
 "GitHub repository or release asset not found (404). Check the address and "
 "your token's repository access."
 msgstr ""
+"Repository GitHub o asset della release non trovato (404). Controlla "
+"l'indirizzo e l'accesso ai repository del tuo token."
 
 #: src/core/updater.vala:1794
 msgid "Unknown zsync source type"
@@ -1027,7 +1095,7 @@ msgstr "Impossibile determinare l'URL di download dall'URL zsync"
 
 #: src/windows/app_image_info_window.vala:21
 msgid "AppImage Info"
-msgstr ""
+msgstr "Informazioni AppImage"
 
 #: src/windows/app_image_info_window.vala:81 src/windows/main_window.vala:2385
 msgid "General"
@@ -1035,16 +1103,16 @@ msgstr "Generale"
 
 #: src/windows/app_image_info_window.vala:83
 msgid "File"
-msgstr ""
+msgstr "File"
 
 #: src/windows/app_image_info_window.vala:84
 #: src/windows/details_window.vala:1454 src/windows/details_window.vala:2150
 msgid "Location"
-msgstr ""
+msgstr "Posizione"
 
 #: src/windows/app_image_info_window.vala:85
 msgid "Origin"
-msgstr ""
+msgstr "Origine"
 
 #: src/windows/app_image_info_window.vala:85
 #: src/windows/app_image_info_window.vala:88
@@ -1054,51 +1122,51 @@ msgstr "Sconosciuto"
 
 #: src/windows/app_image_info_window.vala:86
 msgid "Size"
-msgstr ""
+msgstr "Dimensione"
 
 #: src/windows/app_image_info_window.vala:87
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #: src/windows/app_image_info_window.vala:88
 msgid "Architecture"
-msgstr ""
+msgstr "Architettura"
 
 #: src/windows/app_image_info_window.vala:99
 msgid "Integrity"
-msgstr ""
+msgstr "Integrità"
 
 #: src/windows/app_image_info_window.vala:101
 msgid "SHA-256"
-msgstr ""
+msgstr "SHA-256"
 
 #: src/windows/app_image_info_window.vala:108 src/windows/drop_window.vala:844
 msgid "Copy"
-msgstr ""
+msgstr "Copia"
 
 #: src/windows/app_image_info_window.vala:118
 msgid "Updates"
-msgstr ""
+msgstr "Aggiornamenti"
 
 #: src/windows/app_image_info_window.vala:121
 msgid "Update Type"
-msgstr ""
+msgstr "Tipo di aggiornamento"
 
 #: src/windows/app_image_info_window.vala:124
 msgid "Update URL"
-msgstr ""
+msgstr "URL di aggiornamento"
 
 #: src/windows/app_image_info_window.vala:127
 msgid "Update Info"
-msgstr ""
+msgstr "Info di aggiornamento"
 
 #: src/windows/app_image_info_window.vala:127
 msgid "Not available"
-msgstr ""
+msgstr "Non disponibile"
 
 #: src/windows/app_image_info_window.vala:170
 msgid "Filesystem"
-msgstr ""
+msgstr "File system"
 
 #: src/windows/details_window.vala:232
 #, c-format
@@ -1107,20 +1175,20 @@ msgstr "⚠️ '%s' non è in $PATH. L'app non si avvierà dal terminale"
 
 #: src/windows/details_window.vala:237
 msgid "FUSE is missing, this app cannot run."
-msgstr ""
+msgstr "FUSE non è presente, questa app non può essere eseguita."
 
 #: src/windows/details_window.vala:238 src/windows/main_window.vala:1209
 msgid "Learn more"
-msgstr ""
+msgstr "Maggiori informazioni"
 
 #: src/windows/details_window.vala:299
 #, c-format
 msgid "By %s"
-msgstr ""
+msgstr "Di %s"
 
 #: src/windows/details_window.vala:357 src/windows/drop_window.vala:843
 msgid "Get Info"
-msgstr ""
+msgstr "Informazioni"
 
 #: src/windows/details_window.vala:370 src/windows/main_window.vala:1176
 msgid "More actions"
@@ -1132,12 +1200,12 @@ msgstr "Aggiorna"
 
 #: src/windows/details_window.vala:454 src/windows/details_window.vala:2704
 msgid "Clear"
-msgstr ""
+msgstr "Scarta"
 
 #: src/windows/details_window.vala:595 src/windows/details_window.vala:1143
 #: src/windows/details_window.vala:1262 src/windows/drop_window.vala:925
 msgid "AppHub"
-msgstr ""
+msgstr "AppHub"
 
 #: src/windows/details_window.vala:610 src/windows/drop_window.vala:847
 msgid "Show in Files"
@@ -1169,7 +1237,7 @@ msgstr "Nascosto"
 
 #: src/windows/details_window.vala:664
 msgid "Web"
-msgstr ""
+msgstr "Web"
 
 #: src/windows/details_window.vala:693
 msgid "Command line arguments"
@@ -1177,28 +1245,28 @@ msgstr "Argomenti riga di comando"
 
 #: src/windows/details_window.vala:733 src/windows/details_window.vala:813
 msgid "App Updates"
-msgstr ""
+msgstr "Aggiornamenti app"
 
 #: src/windows/details_window.vala:734
 msgid "Edit app update details"
-msgstr ""
+msgstr "Modifica i dettagli di aggiornamento dell'app"
 
 #: src/windows/details_window.vala:737 src/windows/details_window.vala:802
 #: src/windows/details_window.vala:2132
 msgid "On"
-msgstr ""
+msgstr "Attivo"
 
 #: src/windows/details_window.vala:737 src/windows/details_window.vala:802
 #: src/windows/details_window.vala:1138 src/windows/details_window.vala:1204
 #: src/windows/details_window.vala:1260 src/windows/details_window.vala:2133
 msgid "Off"
-msgstr ""
+msgstr "Disattivo"
 
 #: src/windows/details_window.vala:754
 #: src/windows/apphub_submission_page.vala:30
 #: src/windows/apphub_submission_page.vala:319
 msgid "Submit to AppHub"
-msgstr ""
+msgstr "Invia ad AppHub"
 
 #: src/windows/details_window.vala:780
 msgid ""
@@ -1224,11 +1292,11 @@ msgstr "Link di aggiornamento"
 
 #: src/windows/details_window.vala:790
 msgid "Enable app updates"
-msgstr ""
+msgstr "Abilita gli aggiornamenti dell'app"
 
 #: src/windows/details_window.vala:819
 msgid "Update details"
-msgstr ""
+msgstr "Dettagli di aggiornamento"
 
 #: src/windows/details_window.vala:829
 msgid "Pre-release Updates"
@@ -1240,22 +1308,23 @@ msgstr "Includi le versioni pre-release durante la ricerca di aggiornamenti"
 
 #: src/windows/details_window.vala:851
 msgid "Update link is managed by the embedded zsync update mechanism"
-msgstr ""
-"Il collegamento di aggiornamento è gestito dal meccanismo zsync integrato"
+msgstr "Il link di aggiornamento è gestito dal meccanismo zsync integrato"
 
 #: src/windows/details_window.vala:919
 #, c-format
 msgid "Optional glob, ex. %s"
-msgstr ""
+msgstr "Glob facoltativo, es. %s"
 
 #: src/windows/details_window.vala:920
 msgid ""
 "Optional filename pattern that picks one AppImage when a release has several"
 msgstr ""
+"Pattern di nome file facoltativo che sceglie un AppImage quando una release "
+"ne ha diversi"
 
 #: src/windows/details_window.vala:973
 msgid "Enter valid update link below"
-msgstr ""
+msgstr "Inserisci un link di aggiornamento valido qui sotto"
 
 #: src/windows/details_window.vala:997
 msgid "Update Link"
@@ -1271,88 +1340,91 @@ msgstr "Apri pagina web"
 
 #: src/windows/details_window.vala:1141 src/windows/details_window.vala:1260
 msgid "Standard"
-msgstr ""
+msgstr "Standard"
 
 #: src/windows/details_window.vala:1142 src/windows/details_window.vala:1260
 msgid "Strict"
-msgstr ""
+msgstr "Rigoroso"
 
 #: src/windows/details_window.vala:1144 src/windows/details_window.vala:1268
 #: src/windows/apphub_submission_page.vala:48
 msgid "Flathub"
-msgstr ""
+msgstr "Flathub"
 
 #: src/windows/details_window.vala:1145 src/windows/details_window.vala:1260
 msgid "Custom"
-msgstr ""
+msgstr "Personalizzato"
 
 #: src/windows/details_window.vala:1155
 msgid "Flathub permissions available"
-msgstr ""
+msgstr "Permessi Flathub disponibili"
 
 #: src/windows/details_window.vala:1164 src/windows/details_window.vala:2006
 msgid "Privacy & Security"
-msgstr ""
+msgstr "Privacy e sicurezza"
 
 #: src/windows/details_window.vala:1165
 msgid "Run this app isolated from the rest of your files"
-msgstr ""
+msgstr "Esegui quest'app isolata dal resto dei tuoi file"
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland and X11"
-msgstr ""
+msgid "Legacy"
+msgstr "Tradizionale"
 
 #: src/windows/details_window.vala:1197
-msgid "Prefer Wayland, otherwise X11"
-msgstr ""
+msgid "Wayland or X11"
+msgstr "Wayland o X11"
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland only"
-msgstr ""
+msgid "Wayland"
+msgstr "Wayland"
 
 #: src/windows/details_window.vala:1197
-msgid "X11 only"
-msgstr ""
+msgid "X11"
+msgstr "X11"
 
 #: src/windows/details_window.vala:1197
 msgid "None"
-msgstr ""
+msgstr "Nessuno"
 
 #: src/windows/details_window.vala:1204 src/windows/details_window.vala:1598
 #: src/windows/details_window.vala:1701 src/windows/details_window.vala:2160
 #: src/windows/preferences_window.vala:562
 msgid "Read-only"
-msgstr ""
+msgstr "Sola lettura"
 
 #: src/windows/details_window.vala:1204 src/windows/details_window.vala:1598
 #: src/windows/details_window.vala:1701 src/windows/details_window.vala:2160
 #: src/windows/preferences_window.vala:562
 msgid "Read and write"
-msgstr ""
+msgstr "Lettura e scrittura"
 
 #: src/windows/details_window.vala:1231
 msgid "Sandboxing is not available for this app"
-msgstr ""
+msgstr "La sandbox non è disponibile per questa app"
 
 #: src/windows/details_window.vala:1233
 msgid "Only apps installed in portable mode can be sandboxed."
 msgstr ""
+"Solo le app installate in modalità portatile possono essere eseguite in "
+"sandbox."
 
 #: src/windows/details_window.vala:1234
 msgid "AppManager cannot sandbox itself."
-msgstr ""
+msgstr "AppManager non può eseguire se stesso in sandbox."
 
 #: src/windows/details_window.vala:1236
 msgid "Sandboxing requires bubblewrap"
-msgstr ""
+msgstr "La sandbox richiede bubblewrap"
 
 #: src/windows/details_window.vala:1237 src/windows/preferences_window.vala:415
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this."
 msgstr ""
+"Installa i pacchetti bubblewrap e xdg-dbus-proxy per usare questa funzione."
 
 #: src/windows/details_window.vala:1245
 msgid "Sandbox"
-msgstr ""
+msgstr "Sandbox"
 
 #: src/windows/details_window.vala:1246
 msgid ""
@@ -1361,24 +1433,31 @@ msgid ""
 "that need something you have not granted may fail to start or silently "
 "misbehave."
 msgstr ""
+"Un'app in sandbox ha una propria cartella home e non può leggere il resto "
+"della tua. Standard mantiene funzionanti rete e audio; Rigoroso li disattiva "
+"entrambi. Le app che hanno bisogno di qualcosa che non hai concesso "
+"potrebbero non avviarsi o funzionare male senza avvisare."
 
 #: src/windows/details_window.vala:1249
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox's home folder."
 msgstr ""
+"Le cartelle portatili .home e .config sono disponibili solo quando la "
+"sandbox è disattivata. Attivandola, il loro contenuto viene spostato nella "
+"cartella home della sandbox."
 
 #: src/windows/details_window.vala:1257
 msgid "Profile"
-msgstr ""
+msgstr "Profilo"
 
 #: src/windows/details_window.vala:1339
 msgid "AppHub sandbox template"
-msgstr ""
+msgstr "Modello sandbox AppHub"
 
 #: src/windows/details_window.vala:1350 src/windows/preferences_window.vala:371
 msgid "Portable folders"
-msgstr ""
+msgstr "Cartelle portatili"
 
 #: src/windows/details_window.vala:1351
 msgid ""
@@ -1386,90 +1465,121 @@ msgid ""
 "to the AppImage, so its data travels with the file. A sandboxed app never "
 "runs that runtime, so this and the sandbox are alternatives."
 msgstr ""
+"Il runtime dell'AppImage reindirizza la home e la configurazione dell'app in "
+"cartelle accanto all'AppImage, così i suoi dati viaggiano con il file. "
+"Un'app in sandbox non esegue mai quel runtime, quindi questa opzione e la "
+"sandbox si escludono a vicenda."
 
 #: src/windows/details_window.vala:1354
-#, fuzzy
 msgid "Portable .home folder"
-msgstr "Portatile"
+msgstr "Cartella .home portatile"
 
 #: src/windows/details_window.vala:1355
 msgid "Store the app's home directory in a .home folder next to the AppImage"
 msgstr ""
+"Salva la directory home dell'app in una cartella .home accanto all'AppImage"
 
 #: src/windows/details_window.vala:1360
-#, fuzzy
 msgid "Portable .config folder"
-msgstr "Portatile"
+msgstr "Cartella .config portatile"
 
 #: src/windows/details_window.vala:1361
 msgid "Store the app's config in a .config folder next to the AppImage"
 msgstr ""
+"Salva la configurazione dell'app in una cartella .config accanto all'AppImage"
 
 #: src/windows/details_window.vala:1367
 msgid "Access"
-msgstr ""
+msgstr "Accesso"
 
 #: src/windows/details_window.vala:1371 src/windows/details_window.vala:2134
 msgid "Network"
-msgstr ""
+msgstr "Rete"
 
 #: src/windows/details_window.vala:1375 src/windows/details_window.vala:2134
 msgid "Sound"
-msgstr ""
+msgstr "Audio"
 
 #: src/windows/details_window.vala:1376
 msgid "Includes microphone: playback and recording share one connection."
 msgstr ""
+"Include il microfono: riproduzione e registrazione condividono una sola "
+"connessione."
 
 #: src/windows/details_window.vala:1382 src/windows/details_window.vala:2146
 msgid "Display"
-msgstr ""
+msgstr "Schermo"
 
-#: src/windows/details_window.vala:1385
-msgid "Prefer Wayland when available; otherwise use X11."
+#: src/windows/details_window.vala:1236
+msgid "Wayland only. In an X11 session the app does not start."
+msgstr "Solo Wayland. In una sessione X11 l'app non si avvia."
+
+#: src/windows/details_window.vala:1236
+msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
 msgstr ""
+"Wayland in una sessione Wayland, X11 in una sessione X11. Mai entrambi."
+
+#: src/windows/details_window.vala:1236
+msgid "Both Wayland and X11. The app chooses, and X11 lets it read and control other X11 windows."
+msgstr ""
+"Sia Wayland sia X11. Sceglie l'app, e X11 le permette di leggere e "
+"controllare altre finestre X11."
+
+#: src/windows/details_window.vala:1236
+msgid "X11 only. The app can read and control other X11 windows."
+msgstr "Solo X11. L'app può leggere e controllare altre finestre X11."
+
+#: src/windows/details_window.vala:1236
+msgid "No display. For command-line and background apps."
+msgstr "Nessuno schermo. Per app a riga di comando e in background."
 
 #: src/windows/details_window.vala:1392 src/windows/details_window.vala:2134
 msgid "Full session bus"
-msgstr ""
+msgstr "Bus di sessione completo"
 
 #: src/windows/details_window.vala:1393
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
 msgstr ""
+"Accesso non filtrato ai servizi del desktop. Indebolisce la sandbox, quindi "
+"concedilo solo ad app di cui ti fidi."
 
 #: src/windows/details_window.vala:1401 src/windows/details_window.vala:1562
 msgid "Devices"
-msgstr ""
+msgstr "Dispositivi"
 
 #: src/windows/details_window.vala:1404 src/windows/details_window.vala:2135
 msgid "Hardware acceleration"
-msgstr ""
+msgstr "Accelerazione hardware"
 
 #: src/windows/details_window.vala:1405
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
 msgstr ""
+"Accesso alla scheda grafica. Senza di esso la maggior parte delle app "
+"ripiega sul rendering software."
 
 #: src/windows/details_window.vala:1411 src/windows/details_window.vala:2135
 msgid "Camera"
-msgstr ""
+msgstr "Fotocamera"
 
 #: src/windows/details_window.vala:1412
 msgid "Direct device access."
-msgstr ""
+msgstr "Accesso diretto al dispositivo."
 
 #: src/windows/details_window.vala:1418 src/windows/details_window.vala:2135
 msgid "Game controllers"
-msgstr ""
+msgstr "Controller di gioco"
 
 #: src/windows/details_window.vala:1419
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a "
 "gamepad."
 msgstr ""
+"Espone anche tastiere e mouse, quindi concedilo solo alle app che richiedono "
+"un gamepad."
 
 #: src/windows/details_window.vala:1425 src/windows/details_window.vala:2135
 msgid "Security keys"
@@ -1481,41 +1591,46 @@ msgstr "Chiavi FIDO2 e U2F. Collega la chiave prima di avviare l'applicazione."
 
 #: src/windows/details_window.vala:1432 src/windows/details_window.vala:2151
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 #: src/windows/details_window.vala:1439
 msgid "Services"
-msgstr ""
+msgstr "Servizi"
 
 #: src/windows/details_window.vala:1442 src/windows/details_window.vala:2150
 msgid "Notifications"
-msgstr ""
+msgstr "Notifiche"
 
 #: src/windows/details_window.vala:1448 src/windows/details_window.vala:2150
 msgid "Accessibility"
-msgstr ""
+msgstr "Accessibilità"
 
 #: src/windows/details_window.vala:1448
 msgid "Connect to the desktop accessibility service through a filtered bus."
 msgstr ""
+"Si connette al servizio di accessibilità del desktop tramite un bus filtrato."
 
 #: src/windows/details_window.vala:1454
 msgid ""
 "Reaches the system location service. AppManager alone enforces this - it "
 "does not appear in your desktop's location settings."
 msgstr ""
+"Accede al servizio di localizzazione del sistema. Solo AppManager applica "
+"questa impostazione: non compare nelle impostazioni di posizione del desktop."
 
 #: src/windows/details_window.vala:1460 src/windows/details_window.vala:2150
 msgid "Network information"
-msgstr ""
+msgstr "Informazioni di rete"
 
 #: src/windows/details_window.vala:1460
 msgid "Read network status and interface information from NetworkManager."
 msgstr ""
+"Legge lo stato della rete e le informazioni sulle interfacce da "
+"NetworkManager."
 
 #: src/windows/details_window.vala:1466 src/windows/details_window.vala:2151
 msgid "Online accounts"
-msgstr ""
+msgstr "Account online"
 
 #: src/windows/details_window.vala:1466
 msgid ""
@@ -1523,20 +1638,25 @@ msgid ""
 "calendar and contact data. The app can reach every configured account, so "
 "grant it only to apps you trust."
 msgstr ""
+"Usa GNOME Online Accounts ed Evolution Data Server per leggere e modificare "
+"posta, calendario e contatti. L'app può raggiungere ogni account "
+"configurato, quindi concedilo solo ad app di cui ti fidi."
 
 #: src/windows/details_window.vala:1472 src/windows/details_window.vala:2151
 msgid "Keyring"
-msgstr ""
+msgstr "Portachiavi"
 
 #: src/windows/details_window.vala:1472
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
 msgstr ""
+"Salva le credenziali in GNOME Keyring o KWallet. L'app può anche leggere "
+"ogni password salvata lì, quindi concedilo solo ad app di cui ti fidi."
 
 #: src/windows/details_window.vala:1478 src/windows/details_window.vala:2151
 msgid "System authentication"
-msgstr ""
+msgstr "Autenticazione di sistema"
 
 #: src/windows/details_window.vala:1478
 msgid ""
@@ -1544,20 +1664,25 @@ msgid ""
 "other processes and read their command lines and environment, so grant it "
 "only to apps you trust."
 msgstr ""
+"Sblocca con la password di sistema o l'impronta digitale. L'app può anche "
+"vedere gli altri tuoi processi e leggerne righe di comando e ambiente, "
+"quindi concedilo solo ad app di cui ti fidi."
 
 #: src/windows/details_window.vala:1484 src/windows/details_window.vala:2151
 msgid "Screenshots"
-msgstr ""
+msgstr "Schermate"
 
 #: src/windows/details_window.vala:1484
 msgid ""
 "Take screenshots with the desktop's screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
 msgstr ""
+"Acquisisce schermate con lo strumento del desktop. Vengono salvate in "
+"Immagini, quindi l'app ha bisogno anche di quella cartella."
 
 #: src/windows/details_window.vala:1492 src/windows/details_window.vala:1555
 msgid "Folders"
-msgstr ""
+msgstr "Cartelle"
 
 #: src/windows/details_window.vala:1493
 msgid ""
@@ -1565,86 +1690,93 @@ msgid ""
 "Other folders stay hidden, including anything you pick in a file dialog "
 "inside the app."
 msgstr ""
+"Cartelle condivise con l'app. Scegli l'accesso in sola lettura o in lettura "
+"e scrittura. Le altre cartelle restano nascoste, compreso qualsiasi elemento "
+"scelto in una finestra di selezione file all'interno dell'app."
 
 #: src/windows/details_window.vala:1499
 msgid "Add Folder"
-msgstr ""
+msgstr "Aggiungi cartella"
 
 #: src/windows/details_window.vala:1504 src/windows/details_window.vala:2159
 msgid "Downloads"
-msgstr ""
+msgstr "Scaricati"
 
 #: src/windows/details_window.vala:1507 src/windows/details_window.vala:2159
 msgid "Documents"
-msgstr ""
+msgstr "Documenti"
 
 #: src/windows/details_window.vala:1510 src/windows/details_window.vala:2159
 msgid "Desktop"
-msgstr ""
+msgstr "Scrivania"
 
 #: src/windows/details_window.vala:1513 src/windows/details_window.vala:2159
 msgid "Pictures"
-msgstr ""
+msgstr "Immagini"
 
 #: src/windows/details_window.vala:1516 src/windows/details_window.vala:2159
 msgid "Videos"
-msgstr ""
+msgstr "Video"
 
 #: src/windows/details_window.vala:1519 src/windows/details_window.vala:2159
 msgid "Music"
-msgstr ""
+msgstr "Musica"
 
 #: src/windows/details_window.vala:1526
 msgid "Additional imported permissions"
-msgstr ""
+msgstr "Permessi importati aggiuntivi"
 
 #: src/windows/details_window.vala:1527
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
 msgstr ""
+"Accesso definito dal modello AppHub. Scegliendo Standard o Rigoroso questi "
+"permessi vengono sostituiti."
 
 #: src/windows/details_window.vala:1535
 msgid "Session bus"
-msgstr ""
+msgstr "Bus di sessione"
 
 #: src/windows/details_window.vala:1542
 msgid "System bus"
-msgstr ""
+msgstr "Bus di sistema"
 
 #: src/windows/details_window.vala:1548 src/windows/details_window.vala:2134
 msgid "Full system bus"
-msgstr ""
+msgstr "Bus di sistema completo"
 
 #: src/windows/details_window.vala:1568
 msgid "Host process access"
-msgstr ""
+msgstr "Accesso ai processi dell'host"
 
 #: src/windows/details_window.vala:1568 src/windows/details_window.vala:1569
 msgid "Host IPC access"
-msgstr ""
+msgstr "Accesso all'IPC dell'host"
 
 #: src/windows/details_window.vala:1577
 msgid "Media controls"
-msgstr ""
+msgstr "Controlli multimediali"
 
 #: src/windows/details_window.vala:1590
 msgid "Global sandbox"
-msgstr ""
+msgstr "Sandbox globale"
 
 #: src/windows/details_window.vala:1591
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
 msgstr ""
+"Cartelle concesse a ogni app in sandbox. Modificale nelle preferenze di "
+"AppManager."
 
 #: src/windows/details_window.vala:1720 src/windows/preferences_window.vala:568
 msgid "Remove folder"
-msgstr ""
+msgstr "Rimuovi cartella"
 
 #: src/windows/details_window.vala:1838
 msgid "Unable to restore the AppHub profile"
-msgstr ""
+msgstr "Impossibile ripristinare il profilo AppHub"
 
 #: src/windows/details_window.vala:1839 src/windows/details_window.vala:1889
 #: src/windows/preferences_window.vala:889
@@ -1653,44 +1785,46 @@ msgstr "OK"
 
 #: src/windows/details_window.vala:1888
 msgid "Unable to check Flathub"
-msgstr ""
+msgstr "Impossibile controllare Flathub"
 
 #: src/windows/details_window.vala:1895
 msgid "This app was not found on Flathub"
-msgstr ""
+msgstr "Questa app non è stata trovata su Flathub"
 
 #: src/windows/details_window.vala:1938
 msgid ".home"
-msgstr ""
+msgstr ".home"
 
 #: src/windows/details_window.vala:1955
 msgid ".config"
-msgstr ""
+msgstr ".config"
 
 #: src/windows/details_window.vala:1982 src/windows/preferences_window.vala:624
 msgid "Select Folder to Share"
-msgstr ""
+msgstr "Seleziona cartella da condividere"
 
 #: src/windows/details_window.vala:2011 src/windows/details_window.vala:2054
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Impostazioni avanzate"
 
 #: src/windows/details_window.vala:2012
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
 msgstr ""
+"Modifica icona dell'app, Classe WM di avvio, Parole chiave, $PATH o "
+"variabili d'ambiente"
 
 #: src/windows/details_window.vala:2029
 msgid "App Settings"
-msgstr ""
+msgstr "Impostazioni app"
 
 #: src/windows/details_window.vala:2042
 msgid "Extract AppImage…"
-msgstr ""
+msgstr "Estrai AppImage…"
 
 #: src/windows/details_window.vala:2077
 msgid "This app already has sandbox data"
-msgstr ""
+msgstr "Questa app ha già dati nella sandbox"
 
 #: src/windows/details_window.vala:2078
 msgid ""
@@ -1698,26 +1832,29 @@ msgid ""
 "is already in the sandbox and moves the rest in. Replace discards the "
 "sandboxed data and uses the portable folders instead."
 msgstr ""
+"Sia le cartelle portatili sia la home della sandbox contengono dati. Unisci "
+"mantiene ciò che è già nella sandbox e vi sposta il resto. Sostituisci "
+"scarta i dati della sandbox e usa invece le cartelle portatili."
 
 #: src/windows/details_window.vala:2081
 msgid "Merge"
-msgstr ""
+msgstr "Unisci"
 
 #: src/windows/details_window.vala:2184
 msgid "Changes"
-msgstr ""
+msgstr "Modifiche"
 
 #: src/windows/details_window.vala:2184
 msgid "The current settings already match."
-msgstr ""
+msgstr "Le impostazioni attuali corrispondono già."
 
 #: src/windows/details_window.vala:2190
 msgid "Not applied"
-msgstr ""
+msgstr "Non applicati"
 
 #: src/windows/details_window.vala:2212
 msgid "Flathub permissions"
-msgstr ""
+msgstr "Permessi Flathub"
 
 #: src/windows/details_window.vala:2213
 #, c-format
@@ -1727,15 +1864,20 @@ msgid ""
 "open files through a desktop portal the sandbox does not provide, so file "
 "access may need adjusting."
 msgstr ""
+"Flathub elenca questi permessi per %s. AppManager non può confermare che "
+"questo AppImage sia la stessa app, quindi controllali prima di applicarli. "
+"Le app Flatpak aprono inoltre i file tramite un portale del desktop che la "
+"sandbox non fornisce, quindi potrebbe essere necessario modificare l'accesso "
+"ai file."
 
 #: src/windows/details_window.vala:2217
 msgid "Apply"
-msgstr ""
+msgstr "Applica"
 
 #: src/windows/details_window.vala:2235
 #, c-format
 msgid "Remove portable %s folder?"
-msgstr ""
+msgstr "Rimuovere la cartella portatile %s?"
 
 #: src/windows/details_window.vala:2236
 #, c-format
@@ -1743,11 +1885,12 @@ msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
 "any data it contains."
 msgstr ""
+"La cartella %s accanto a questo AppImage verrà rimossa definitivamente, "
+"insieme a tutti i dati che contiene."
 
 #: src/windows/details_window.vala:2239
-#, fuzzy
 msgid "Remove Data"
-msgstr "Rimuovi variabile"
+msgstr "Rimuovi dati"
 
 #: src/windows/details_window.vala:2257
 msgid "Environment Variables"
@@ -1771,11 +1914,11 @@ msgstr "Rimuovi variabile"
 
 #: src/windows/details_window.vala:2367
 msgid "Add Environment Variable"
-msgstr ""
+msgstr "Aggiungi variabile d'ambiente"
 
 #: src/windows/details_window.vala:2466
 msgid "App Name"
-msgstr ""
+msgstr "Nome app"
 
 #: src/windows/details_window.vala:2481
 msgid "Keywords"
@@ -1783,7 +1926,7 @@ msgstr "Parole chiave"
 
 #: src/windows/details_window.vala:2498
 msgid "Categories"
-msgstr ""
+msgstr "Categorie"
 
 #: src/windows/details_window.vala:2509
 msgid "Icon name"
@@ -1813,15 +1956,15 @@ msgstr "Crea un lanciatore in %s per eseguirlo dal terminale"
 #: src/windows/details_window.vala:2600
 #, c-format
 msgid "Not added to $PATH: '%s' already exists in %s"
-msgstr ""
+msgstr "Non aggiunto a $PATH: '%s' esiste già in %s"
 
 #: src/windows/details_window.vala:2622
 msgid "Submit this app for inclusion in the AppHub catalog"
-msgstr ""
+msgstr "Proponi quest'app per l'inclusione nel catalogo AppHub"
 
 #: src/windows/details_window.vala:2623
 msgid "View the existing AppHub listing or submission"
-msgstr ""
+msgstr "Visualizza la scheda o la proposta AppHub esistente"
 
 #: src/windows/details_window.vala:2638
 msgid "Restore default"
@@ -1829,7 +1972,7 @@ msgstr "Ripristina predefinito"
 
 #: src/windows/details_window.vala:2682
 msgid "Installation cannot be cancelled"
-msgstr ""
+msgstr "L'installazione non può essere annullata"
 
 #: src/windows/details_window.vala:2682 src/windows/main_window.vala:1532
 msgid "Cancel update"
@@ -1841,11 +1984,11 @@ msgstr "Test"
 
 #: src/windows/details_window.vala:2705
 msgid "Update Available"
-msgstr ""
+msgstr "Aggiornamento disponibile"
 
 #: src/windows/details_window.vala:2705
 msgid "Manual Update Link"
-msgstr ""
+msgstr "Link di aggiornamento manuale"
 
 #: src/windows/details_window.vala:2857 src/windows/details_window.vala:2898
 #, c-format
@@ -1860,36 +2003,36 @@ msgstr "Eliminare definitivamente?"
 
 #: src/windows/details_window.vala:2899
 msgid "Delete All Data"
-msgstr ""
+msgstr "Elimina tutti i dati"
 
 #: src/windows/details_window.vala:2900
 msgid "Permanently erase user data to save space"
-msgstr ""
+msgstr "Cancella definitivamente i dati utente per liberare spazio"
 
 #: src/windows/details_window.vala:2902
 msgid "Move to Trash?"
-msgstr ""
+msgstr "Spostare nel cestino?"
 
 #: src/windows/details_window.vala:2904
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash."
-msgstr ""
+msgstr "<b>%s</b> sarà spostato nel cestino."
 
 #: src/windows/details_window.vala:2905
 msgid "Trash All Data"
-msgstr ""
+msgstr "Cestina tutti i dati"
 
 #: src/windows/details_window.vala:2906
 msgid "Move user data to Trash along with the app"
-msgstr ""
+msgstr "Sposta i dati utente nel cestino insieme all'app"
 
 #: src/windows/details_window.vala:2922
 msgid "Keep User Data"
-msgstr ""
+msgstr "Mantieni i dati utente"
 
 #: src/windows/details_window.vala:2923
 msgid "Allow restoring personal settings &amp; content"
-msgstr ""
+msgstr "Consente di ripristinare impostazioni &amp; contenuti personali"
 
 #: src/windows/details_window.vala:2957
 msgid ""
@@ -1910,67 +2053,72 @@ msgstr "Estrai"
 
 #: src/windows/apphub_submission_page.vala:36
 msgid "Application listing"
-msgstr ""
+msgstr "Scheda dell'applicazione"
 
 #: src/windows/apphub_submission_page.vala:37
 msgid ""
 "AppHub reviews one listing per AppStream ID. Submitting creates a public "
 "manifest and pull request in your GitHub account."
 msgstr ""
+"AppHub esamina una scheda per ID AppStream. L'invio crea un manifest "
+"pubblico e una pull request nel tuo account GitHub."
 
 #: src/windows/apphub_submission_page.vala:38
 msgid "AppStream ID"
-msgstr ""
+msgstr "ID AppStream"
 
 #: src/windows/apphub_submission_page.vala:39
 msgid "Listing slug"
-msgstr ""
+msgstr "Slug della scheda"
 
 #: src/windows/apphub_submission_page.vala:41
 msgid "Update source"
-msgstr ""
+msgstr "Fonte degli aggiornamenti"
 
 #: src/windows/apphub_submission_page.vala:47
 msgid "Metadata source"
-msgstr ""
+msgstr "Fonte dei metadati"
 
 #: src/windows/apphub_submission_page.vala:48
 msgid "Public MetaInfo XML"
-msgstr ""
+msgstr "XML MetaInfo pubblico"
 
 #: src/windows/apphub_submission_page.vala:48
 msgid "Manual metadata"
-msgstr ""
+msgstr "Metadati manuali"
 
 #: src/windows/apphub_submission_page.vala:50
 msgid "Public HTTPS MetaInfo URL"
-msgstr ""
+msgstr "URL MetaInfo HTTPS pubblico"
 
 #: src/windows/apphub_submission_page.vala:54
 msgid "Published or endorsed by upstream"
-msgstr ""
+msgstr "Pubblicato o approvato dal progetto upstream"
 
 #: src/windows/apphub_submission_page.vala:55
 msgid "Otherwise the listing is marked third-party"
-msgstr ""
+msgstr "Altrimenti la scheda viene contrassegnata come di terze parti"
 
 #: src/windows/apphub_submission_page.vala:57
 msgid "Upstream evidence HTTPS URL"
-msgstr ""
+msgstr "URL HTTPS di prova dal progetto upstream"
 
 #: src/windows/apphub_submission_page.vala:63
 msgid "Manual AppStream source (JSON)"
-msgstr ""
+msgstr "Fonte AppStream manuale (JSON)"
 
 #: src/windows/apphub_submission_page.vala:64
 msgid ""
 "Use only when upstream has no AppStream metadata. Supply metadata, a public "
 "icon URL, and at least one screenshot. See the catalog guide for the format."
 msgstr ""
+"Usa solo quando il progetto upstream non ha metadati AppStream. Fornisci i "
+"metadati, un URL pubblico dell'icona e almeno una schermata. Consulta la "
+"guida del catalogo per il formato."
 
 #: src/windows/apphub_submission_page.vala:71
 msgid "MetaInfo media overrides (optional JSON)"
-msgstr ""
+msgstr "Sostituzioni dei media MetaInfo (JSON facoltativo)"
 
 #: src/windows/apphub_submission_page.vala:72
 msgid ""
@@ -1978,40 +2126,47 @@ msgid ""
 "Otherwise add an icon URL, screenshots, or both, in the media format of the "
 "catalog guide."
 msgstr ""
+"Lascia {} se il MetaInfo elenca un'icona e schermate HTTPS remote. "
+"Altrimenti aggiungi un URL dell'icona, schermate o entrambi, nel formato "
+"media della guida del catalogo."
 
 #: src/windows/apphub_submission_page.vala:79
 msgid "Required sandbox access (AppHub v1 JSON)"
-msgstr ""
+msgstr "Accesso sandbox richiesto (JSON AppHub v1)"
 
 #: src/windows/apphub_submission_page.vala:80
 msgid ""
 "Prefilled from this app's AppManager sandbox permissions. AppHub enforces "
 "these for every installation, so review them before submitting."
 msgstr ""
+"Precompilato dai permessi sandbox di AppManager di questa app. AppHub li "
+"applica a ogni installazione, quindi controllali prima dell'invio."
 
 #: src/windows/apphub_submission_page.vala:87
 msgid "Review before submitting"
-msgstr ""
+msgstr "Controlla prima dell'invio"
 
 #: src/windows/apphub_submission_page.vala:93
 msgid "Architecture filename patterns (optional JSON)"
-msgstr ""
+msgstr "Pattern dei nomi file per architettura (JSON facoltativo)"
 
 #: src/windows/apphub_submission_page.vala:94
 msgid ""
 "Leave {} for automatic detection. For ambiguous filenames, use architecture "
 "keys and filename patterns ending in .AppImage."
 msgstr ""
+"Lascia {} per il rilevamento automatico. Per nomi file ambigui, usa chiavi "
+"di architettura e pattern di nomi file che terminano con .AppImage."
 
 #: src/windows/apphub_submission_page.vala:101
 msgid "AppHub catalog and sandbox guide"
-msgstr ""
+msgstr "Guida al catalogo e alla sandbox di AppHub"
 
 #: src/windows/apphub_submission_page.vala:122
 #: src/windows/apphub_submission_page.vala:252
 #: src/windows/apphub_submission_page.vala:308
 msgid "Check submission"
-msgstr ""
+msgstr "Verifica proposta"
 
 #: src/windows/apphub_submission_page.vala:133
 #: src/windows/apphub_submission_page.vala:195
@@ -2019,29 +2174,33 @@ msgid ""
 "Review the listing information, then check for existing listings and "
 "submissions."
 msgstr ""
+"Controlla le informazioni della scheda, poi verifica la presenza di schede e "
+"proposte esistenti."
 
 #: src/windows/apphub_submission_page.vala:163
 #: src/windows/apphub_submission_page.vala:313
 msgid "View on GitHub"
-msgstr ""
+msgstr "Visualizza su GitHub"
 
 #: src/windows/apphub_submission_page.vala:189
 msgid ""
 "AppHub submissions are disabled. Verify the dedicated token in Preferences → "
 "AppHub submissions."
 msgstr ""
+"Le proposte AppHub sono disattivate. Verifica il token dedicato in "
+"Preferenze → Proposte AppHub."
 
 #: src/windows/apphub_submission_page.vala:191
 msgid "Open the existing AppHub listing or submission in your browser."
-msgstr ""
+msgstr "Apri nel browser la scheda o la proposta AppHub esistente."
 
 #: src/windows/apphub_submission_page.vala:193
 msgid "Submit this manifest for AppHub maintainer review."
-msgstr ""
+msgstr "Invia questo manifest per la revisione dei manutentori di AppHub."
 
 #: src/windows/apphub_submission_page.vala:321
 msgid "No existing listing or open submission found."
-msgstr ""
+msgstr "Nessuna scheda esistente o proposta aperta trovata."
 
 #: src/windows/dialog_window.vala:114
 msgid "App removed"
@@ -2100,12 +2259,12 @@ msgstr "Sostituito con successo"
 
 #: src/windows/drop_window.vala:850
 msgid "New Terminal at Folder"
-msgstr ""
+msgstr "Nuovo terminale nella cartella"
 
 #: src/windows/drop_window.vala:854 src/utils/ui_utils.vala:22
 #: src/utils/ui_utils.vala:23
 msgid "Sandboxed"
-msgstr ""
+msgstr "In sandbox"
 
 #: src/windows/drop_window.vala:1337
 msgid "Verify AppImage"
@@ -2132,6 +2291,8 @@ msgid ""
 "To install AppImages, drag and drop them onto this window or double click "
 "the file"
 msgstr ""
+"Per installare gli AppImage, trascinali e rilasciali su questa finestra o "
+"fai doppio clic sul file"
 
 #: src/windows/main_window.vala:353
 msgid "Get more ..."
@@ -2147,7 +2308,7 @@ msgstr "Sfoglia queste fonti per scoprire e scaricare AppImage"
 
 #: src/windows/main_window.vala:369
 msgid "AppHub (Recommended)"
-msgstr ""
+msgstr "AppHub (consigliato)"
 
 #: src/windows/main_window.vala:402
 msgid "Import AppImages..."
@@ -2162,6 +2323,8 @@ msgid ""
 "To install AppImages, drag and drop them onto this window or double click "
 "the files"
 msgstr ""
+"Per installare gli AppImage, trascinali e rilasciali su questa finestra o "
+"fai doppio clic sui file"
 
 #: src/windows/main_window.vala:524
 msgid "No results found"
@@ -2170,11 +2333,11 @@ msgstr "Nessun risultato trovato"
 #: src/windows/main_window.vala:553
 #, c-format
 msgid "Pending Updates"
-msgstr ""
+msgstr "Aggiornamenti in sospeso"
 
 #: src/windows/main_window.vala:555
 msgid "Updated Recently"
-msgstr ""
+msgstr "Aggiornate di recente"
 
 #: src/windows/main_window.vala:622 src/windows/main_window.vala:1228
 msgid "My Apps"
@@ -2189,9 +2352,8 @@ msgid "Update available"
 msgstr "Aggiornamento disponibile"
 
 #: src/windows/main_window.vala:1000
-#, fuzzy
 msgid "Imported just now"
-msgstr "Aggiornato proprio ora"
+msgstr "Importato proprio ora"
 
 #: src/windows/main_window.vala:1000
 msgid "Updated just now"
@@ -2202,9 +2364,9 @@ msgid "Installed just now"
 msgstr "Installato proprio ora"
 
 #: src/windows/main_window.vala:1008
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d min ago"
-msgstr "Aggiornato %d min fa"
+msgstr "Importato %d min fa"
 
 #: src/windows/main_window.vala:1008
 #, c-format
@@ -2217,9 +2379,9 @@ msgid "Installed %d min ago"
 msgstr "Installato %d min fa"
 
 #: src/windows/main_window.vala:1016
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d hours ago"
-msgstr "Aggiornato %d ore fa"
+msgstr "Importato %d ore fa"
 
 #: src/windows/main_window.vala:1016
 #, c-format
@@ -2232,9 +2394,9 @@ msgid "Installed %d hours ago"
 msgstr "Installato %d ore fa"
 
 #: src/windows/main_window.vala:1023
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d days ago"
-msgstr "Aggiornato %d giorni fa"
+msgstr "Importato %d giorni fa"
 
 #: src/windows/main_window.vala:1023
 #, c-format
@@ -2288,15 +2450,15 @@ msgstr "Sponsorizzami ♡"
 
 #: src/windows/main_window.vala:1116
 msgid "Star AppManager on GitHub"
-msgstr "Stella AppManager su GitHub"
+msgstr "Aggiungi una stella ad AppManager su GitHub"
 
 #: src/windows/main_window.vala:1121
 msgid "Star AppManager"
-msgstr "Star AppManager"
+msgstr "Aggiungi una stella"
 
 #: src/windows/main_window.vala:1132
 msgid "View contributors on GitHub"
-msgstr "Visualizza i contributori su GitHub"
+msgstr "Visualizza i collaboratori su GitHub"
 
 #: src/windows/main_window.vala:1137 src/windows/main_window.vala:2419
 msgid "Contributors"
@@ -2316,7 +2478,7 @@ msgstr "Cerca app..."
 
 #: src/windows/main_window.vala:1208
 msgid "FUSE is missing, some apps may fail to run."
-msgstr ""
+msgstr "FUSE non è presente, alcune app potrebbero non funzionare."
 
 #: src/windows/main_window.vala:1233
 msgid "Shift+click to launch app"
@@ -2324,7 +2486,7 @@ msgstr "Maiusc+clic per avviare l'app"
 
 #: src/windows/main_window.vala:1245
 msgid "Sort apps"
-msgstr ""
+msgstr "Ordina app"
 
 #: src/windows/main_window.vala:1274
 msgid "Switch to grid view"
@@ -2336,23 +2498,23 @@ msgstr "Passa alla visualizzazione elenco"
 
 #: src/windows/main_window.vala:1283
 msgid "Default"
-msgstr ""
+msgstr "Predefinito"
 
 #: src/windows/main_window.vala:1286
 msgid "Name (A-Z)"
-msgstr ""
+msgstr "Nome (A-Z)"
 
 #: src/windows/main_window.vala:1287
 msgid "Name (Z-A)"
-msgstr ""
+msgstr "Nome (Z-A)"
 
 #: src/windows/main_window.vala:1291
 msgid "Size (smallest first)"
-msgstr ""
+msgstr "Dimensione (prima le più piccole)"
 
 #: src/windows/main_window.vala:1292
 msgid "Size (largest first)"
-msgstr ""
+msgstr "Dimensione (prima le più grandi)"
 
 #: src/windows/main_window.vala:1478 src/windows/main_window.vala:1569
 #: src/windows/main_window.vala:1614 src/windows/main_window.vala:2731
@@ -2362,11 +2524,11 @@ msgstr "Gli aggiornamenti sono già in esecuzione"
 
 #: src/windows/main_window.vala:1541
 msgid "Clear pending updates"
-msgstr ""
+msgstr "Cancella aggiornamenti in sospeso"
 
 #: src/windows/main_window.vala:1603 src/windows/main_window.vala:1630
 msgid "Pending updates cleared"
-msgstr ""
+msgstr "Aggiornamenti in sospeso cancellati"
 
 #: src/windows/main_window.vala:1704
 msgid "Update check cancelled"
@@ -2387,12 +2549,12 @@ msgstr "Nulla in coda per l'aggiornamento"
 
 #: src/windows/main_window.vala:1794 src/windows/main_window.vala:1870
 msgid "Canceled"
-msgstr ""
+msgstr "Annullato"
 
 #: src/windows/main_window.vala:1910 src/windows/main_window.vala:1929
 #: src/windows/main_window.vala:2293 src/windows/main_window.vala:2350
 msgid "Update failed"
-msgstr "Aggiornamento disponibile"
+msgstr "Aggiornamento fallito"
 
 #: src/windows/main_window.vala:1978
 msgid "Checking updates"
@@ -2458,7 +2620,7 @@ msgstr "Controlla aggiornamenti"
 
 #: src/windows/main_window.vala:2396
 msgid "Update apps"
-msgstr ""
+msgstr "Aggiorna app"
 
 #: src/windows/main_window.vala:2397
 msgid "Show main menu"
@@ -2490,7 +2652,7 @@ msgstr "Seleziona cartella con AppImage"
 
 #: src/windows/main_window.vala:2518
 msgid "Cannot import from this location"
-msgstr ""
+msgstr "Impossibile importare da questa posizione"
 
 #: src/windows/main_window.vala:2519
 #, c-format
@@ -2498,6 +2660,8 @@ msgid ""
 "This folder is inside the install folder (%s). Select a different folder to "
 "import from."
 msgstr ""
+"Questa cartella si trova nella cartella di installazione (%s). Seleziona una "
+"cartella diversa da cui importare."
 
 #: src/windows/main_window.vala:2530
 msgid "Import AppImages"
@@ -2549,9 +2713,9 @@ msgid "Imported %d app(s)"
 msgstr "%d app importate"
 
 #: src/windows/main_window.vala:2694
-#, fuzzy, c-format
+#, c-format
 msgid "Skipped %d incompatible architecture app(s)"
-msgstr "Saltate %d app già installate"
+msgstr "Saltate %d app con architettura incompatibile"
 
 #: src/windows/main_window.vala:2697
 #, c-format
@@ -2571,7 +2735,7 @@ msgstr "Installazione"
 msgid "Configure where AppImages are installed (default: ~/Applications)"
 msgstr ""
 "Configura dove sono installate le AppImage (impostazione predefinita: ~/"
-"Applicazioni)"
+"Applications)"
 
 #: src/windows/preferences_window.vala:69
 msgid "Installation directory"
@@ -2597,17 +2761,19 @@ msgstr "Salta la finestra di trascinamento della selezione"
 msgid "Show install dialog directly when opening AppImages"
 msgstr ""
 "Mostra la finestra di dialogo di installazione direttamente all'apertura di "
-"AppImages"
+"AppImage"
 
 #: src/windows/preferences_window.vala:120
 msgid "Keep file extension name"
-msgstr ""
+msgstr "Mantieni l'estensione del file"
 
 #: src/windows/preferences_window.vala:121
 msgid ""
 "Replace spaces with underscores in installed filenames and keep "
 "the .AppImage extension"
 msgstr ""
+"Sostituisce gli spazi con trattini bassi nei nomi dei file installati e "
+"mantiene l'estensione .AppImage"
 
 #: src/windows/preferences_window.vala:132
 msgid "Automatic updates"
@@ -2655,11 +2821,11 @@ msgstr "Mensile"
 
 #: src/windows/preferences_window.vala:203
 msgid "Enable updates by default"
-msgstr ""
+msgstr "Abilita gli aggiornamenti per impostazione predefinita"
 
 #: src/windows/preferences_window.vala:204
 msgid "Newly installed apps start with app updates on"
-msgstr ""
+msgstr "Le app appena installate hanno gli aggiornamenti attivi"
 
 #: src/windows/preferences_window.vala:211
 msgid "Thumbnails"
@@ -2683,7 +2849,7 @@ msgstr "Rimuovi la scacchiera alfa dietro miniature e icone"
 
 #: src/windows/preferences_window.vala:255
 msgid "AppHub submissions"
-msgstr ""
+msgstr "Proposte AppHub"
 
 #: src/windows/preferences_window.vala:255
 msgid "GitHub"
@@ -2691,27 +2857,31 @@ msgstr "GitHub"
 
 #: src/windows/preferences_window.vala:257
 msgid "Enable AppImage submission to AppHub"
-msgstr ""
+msgstr "Abilita l'invio di AppImage ad AppHub"
 
 #: src/windows/preferences_window.vala:257
 msgid "GitHub token settings"
-msgstr ""
+msgstr "Impostazioni del token GitHub"
 
 #: src/windows/preferences_window.vala:259
 msgid ""
 "A dedicated GitHub token for creating public AppHub pull requests, stored "
 "separately from your update token"
 msgstr ""
+"Un token GitHub dedicato alla creazione di pull request AppHub pubbliche, "
+"salvato separatamente dal token per gli aggiornamenti"
 
 #: src/windows/preferences_window.vala:260
 msgid ""
 "Authenticate with GitHub to increase API limits and update apps from private "
 "repositories"
 msgstr ""
+"Autenticati con GitHub per aumentare i limiti dell'API e aggiornare app da "
+"repository privati"
 
 #: src/windows/preferences_window.vala:272
 msgid "AppHub personal access token"
-msgstr ""
+msgstr "Token di accesso personale AppHub"
 
 #: src/windows/preferences_window.vala:272
 msgid "Personal access token"
@@ -2719,23 +2889,23 @@ msgstr "Token di accesso personale"
 
 #: src/windows/preferences_window.vala:281
 msgid "Apply AppHub token"
-msgstr ""
+msgstr "Applica token AppHub"
 
 #: src/windows/preferences_window.vala:281
 msgid "Apply token"
-msgstr "Applica gettone"
+msgstr "Applica token"
 
 #: src/windows/preferences_window.vala:289
 msgid "Clear AppHub token"
-msgstr ""
+msgstr "Cancella token AppHub"
 
 #: src/windows/preferences_window.vala:289
 msgid "Clear token"
-msgstr "Gettone chiaro"
+msgstr "Cancella token"
 
 #: src/windows/preferences_window.vala:294
 msgid "AppHub token cleared"
-msgstr ""
+msgstr "Token AppHub cancellato"
 
 #: src/windows/preferences_window.vala:294
 msgid "GitHub token cleared"
@@ -2743,25 +2913,25 @@ msgstr "Token GitHub cancellato"
 
 #: src/windows/preferences_window.vala:300
 msgid "Test AppHub token"
-msgstr ""
+msgstr "Prova token AppHub"
 
 #: src/windows/preferences_window.vala:300
 msgid "Test token"
-msgstr "Gettone di prova"
+msgstr "Prova token"
 
 #: src/windows/preferences_window.vala:301
 msgid "Verify your AppHub account and submission permissions"
-msgstr ""
+msgstr "Verifica il tuo account AppHub e le autorizzazioni per le proposte"
 
 #: src/windows/preferences_window.vala:302
 msgid "Verify your token works and check rate limit status"
 msgstr ""
 "Verifica che il tuo token funzioni e controlla lo stato del limite di "
-"velocità"
+"richieste"
 
 #: src/windows/preferences_window.vala:327
 msgid "Create an AppHub submission token"
-msgstr ""
+msgstr "Crea un token per le proposte AppHub"
 
 #: src/windows/preferences_window.vala:327
 msgid "Create a token on GitHub"
@@ -2772,21 +2942,25 @@ msgid ""
 "Classic token with public_repo scope; private-repository access is not "
 "required"
 msgstr ""
+"Token classico con ambito public_repo; l'accesso ai repository privati non è "
+"richiesto"
 
 #: src/windows/preferences_window.vala:329
 msgid ""
 "For private repositories, select the repository and grant Contents read "
 "access"
 msgstr ""
+"Per i repository privati, seleziona il repository e concedi l'accesso in "
+"lettura a Contents"
 
 #: src/windows/preferences_window.vala:346
 #: src/windows/preferences_window.vala:470
 msgid "Security & Privacy"
-msgstr ""
+msgstr "Sicurezza e privacy"
 
 #: src/windows/preferences_window.vala:347
 msgid "App sandboxing and the folders every sandboxed app may use"
-msgstr ""
+msgstr "Sandbox delle app e cartelle che ogni app in sandbox può usare"
 
 #: src/windows/preferences_window.vala:372
 msgid ""
@@ -2795,50 +2969,60 @@ msgid ""
 "sandboxed app never runs it, so turning either of these on turns sandboxing "
 "by default off."
 msgstr ""
+"Assegna alle nuove app una cartella .home o .config accanto all'AppImage, "
+"così i loro dati viaggiano con il file. È il runtime dell'AppImage a "
+"leggerle e un'app in sandbox non lo esegue mai, quindi attivandone una si "
+"disattiva la sandbox predefinita."
 
 #: src/windows/preferences_window.vala:375
 msgid "Portable .home by default"
-msgstr ""
+msgstr ".home portatile per impostazione predefinita"
 
 #: src/windows/preferences_window.vala:376
 msgid "Create a .home folder next to every newly installed AppImage"
-msgstr ""
+msgstr "Crea una cartella .home accanto a ogni AppImage appena installato"
 
 #: src/windows/preferences_window.vala:382
 msgid "Portable .config by default"
-msgstr ""
+msgstr ".config portatile per impostazione predefinita"
 
 #: src/windows/preferences_window.vala:383
 msgid "Create a .config folder next to every newly installed AppImage"
-msgstr ""
+msgstr "Crea una cartella .config accanto a ogni AppImage appena installato"
 
 #: src/windows/preferences_window.vala:390
 msgid "App sandboxing"
-msgstr ""
+msgstr "Sandbox delle app"
 
 #: src/windows/preferences_window.vala:394
 msgid "Sandboxing is <b>experimental</b>"
-msgstr ""
+msgstr "La sandbox è <b>sperimentale</b>"
 
 #: src/windows/preferences_window.vala:397
 msgid ""
 "Sandboxed apps may misbehave or stop working entirely. If an app breaks, "
 "turn its sandbox off in that app's security settings."
 msgstr ""
+"Le app in sandbox potrebbero comportarsi in modo anomalo o smettere del "
+"tutto di funzionare. Se un'app non funziona, disattivane la sandbox nelle "
+"sue impostazioni di sicurezza."
 
 #: src/windows/preferences_window.vala:409
 msgid "Sandbox new apps by default"
-msgstr ""
+msgstr "Esegui le nuove app in sandbox per impostazione predefinita"
 
 #: src/windows/preferences_window.vala:410
 msgid ""
 "Apps outside AppHub start on the Standard profile. AppHub downloads use the "
 "store's sandbox template. Apps already installed are left alone."
 msgstr ""
+"Le app esterne ad AppHub partono con il profilo Standard. I download da "
+"AppHub usano il modello sandbox dello store. Le app già installate non "
+"vengono modificate."
 
 #: src/windows/preferences_window.vala:446
 msgid "Global folder access"
-msgstr ""
+msgstr "Accesso globale alle cartelle"
 
 #: src/windows/preferences_window.vala:447
 msgid ""
@@ -2846,10 +3030,13 @@ msgid ""
 "Choose read-only or read and write access. A symlink only works if you also "
 "add the folder it points at."
 msgstr ""
+"Cartelle condivise con ogni app in sandbox, oltre ai suoi permessi. Scegli "
+"l'accesso in sola lettura o in lettura e scrittura. Un collegamento "
+"simbolico funziona solo se aggiungi anche la cartella a cui punta."
 
 #: src/windows/preferences_window.vala:453
 msgid "Add folder"
-msgstr ""
+msgstr "Aggiungi cartella"
 
 #: src/windows/preferences_window.vala:488
 msgid ""
@@ -2859,15 +3046,23 @@ msgid ""
 "windows. Apps may need reconfiguration or fail; inaccessible files, browser "
 "links and remote folders may not work."
 msgstr ""
+"La sandbox dà a ogni app una home privata e limita l'accesso a file, "
+"dispositivi e servizi del desktop. Non è una garanzia di sicurezza: permessi "
+"ampi indeboliscono l'isolamento, l'audio include l'accesso al microfono e "
+"X11 può esporre l'input e le finestre di altre app. Le app potrebbero dover "
+"essere riconfigurate o non funzionare; file inaccessibili, link del browser "
+"e cartelle remote potrebbero non funzionare."
 
 #: src/windows/preferences_window.vala:490
 msgid "Learn more..."
-msgstr ""
+msgstr "Maggiori informazioni..."
 
 #: src/windows/preferences_window.vala:495
 msgid ""
 "These 15 hidden paths in your home are always shared read-only when present:"
 msgstr ""
+"Questi 15 percorsi nascosti nella tua home, se presenti, sono sempre "
+"condivisi in sola lettura:"
 
 #: src/windows/preferences_window.vala:509
 msgid ""
@@ -2904,11 +3099,11 @@ msgstr "Registrazione del menu globale, sui desktop che ne mostrano uno"
 
 #: src/windows/preferences_window.vala:534
 msgid "About app sandboxing"
-msgstr ""
+msgstr "Informazioni sulla sandbox delle app"
 
 #: src/windows/preferences_window.vala:693
 msgid "Select Installation Directory"
-msgstr "Seleziona Directory di installazione"
+msgstr "Seleziona directory di installazione"
 
 #: src/windows/preferences_window.vala:760
 msgid "Invalid Path"
@@ -2937,7 +3132,7 @@ msgstr "Sposta app"
 
 #: src/windows/preferences_window.vala:813
 msgid "Moving Apps…"
-msgstr "Spostamento delle app..."
+msgstr "Spostamento delle app…"
 
 #: src/windows/preferences_window.vala:813
 msgid "Please wait while your apps are being moved."
@@ -2945,7 +3140,7 @@ msgstr "Attendi mentre le tue app vengono spostate."
 
 #: src/windows/preferences_window.vala:829
 msgid "Stopping background service…"
-msgstr ""
+msgstr "Arresto del servizio in background…"
 
 #: src/windows/preferences_window.vala:857
 msgid "Apps moved successfully"
@@ -2962,15 +3157,15 @@ msgstr "Si è verificato un errore sconosciuto"
 
 #: src/windows/preferences_window.vala:905
 msgid "Unable to save the AppHub token."
-msgstr ""
+msgstr "Impossibile salvare il token AppHub."
 
 #: src/windows/preferences_window.vala:905
 msgid "Unable to save the GitHub token."
-msgstr ""
+msgstr "Impossibile salvare il token GitHub."
 
 #: src/windows/preferences_window.vala:908
 msgid "AppHub token saved. Test it to enable submissions."
-msgstr ""
+msgstr "Token AppHub salvato. Provalo per abilitare le proposte."
 
 #: src/windows/preferences_window.vala:908
 msgid "GitHub token saved"
@@ -2978,12 +3173,12 @@ msgstr "Token GitHub salvato"
 
 #: src/utils/ui_utils.vala:34 src/utils/ui_utils.vala:35
 msgid "From AppHub"
-msgstr ""
+msgstr "Da AppHub"
 
 #. (itstool) path: component/id
 #: data/com.github.AppManager.metainfo.xml:3
 msgid "com.github.AppManager"
-msgstr ""
+msgstr "com.github.AppManager"
 
 #. (itstool) path: developer/name
 #. (itstool) path: component/developer_name
@@ -2996,52 +3191,52 @@ msgstr "Arnis Kemlers"
 #: data/com.github.AppManager.metainfo.xml:9
 msgid "Drag-and-drop AppImage installer and management application"
 msgstr ""
-"Trascina e rilascia il programma di installazione di AppImage per GNOME"
+"Applicazione per installare e gestire gli AppImage tramite trascinamento"
 
 #. (itstool) path: component/metadata_license
 #: data/com.github.AppManager.metainfo.xml:10
 msgid "CC0-1.0"
-msgstr ""
+msgstr "CC0-1.0"
 
 #. (itstool) path: component/project_license
 #: data/com.github.AppManager.metainfo.xml:11
 msgid "GPL-3.0-or-later"
-msgstr ""
+msgstr "GPL-3.0-or-later"
 
 #. (itstool) path: custom/value
 #: data/com.github.AppManager.metainfo.xml:15
 msgid "© 2026 Arnis Kemlers"
-msgstr ""
+msgstr "© 2026 Arnis Kemlers"
 
 #. (itstool) path: bundle/name
 #: data/com.github.AppManager.metainfo.xml:20
 msgid "squashfs-tools (unsquashfs)"
-msgstr ""
+msgstr "squashfs-tools (unsquashfs)"
 
 #. (itstool) path: bundle/copyright
 #: data/com.github.AppManager.metainfo.xml:21
 msgid "© Phillip Lougher"
-msgstr ""
+msgstr "© Phillip Lougher"
 
 #. (itstool) path: bundle/license
 #: data/com.github.AppManager.metainfo.xml:22
 msgid "GPL-2.0-or-later"
-msgstr ""
+msgstr "GPL-2.0-or-later"
 
 #. (itstool) path: bundle/name
 #: data/com.github.AppManager.metainfo.xml:25
 msgid "DwarFS"
-msgstr ""
+msgstr "DwarFS"
 
 #. (itstool) path: bundle/copyright
 #: data/com.github.AppManager.metainfo.xml:26
 msgid "© Marcus Holland-Moritz"
-msgstr ""
+msgstr "© Marcus Holland-Moritz"
 
 #. (itstool) path: bundle/license
 #: data/com.github.AppManager.metainfo.xml:27
 msgid "GPL-3.0"
-msgstr ""
+msgstr "GPL-3.0"
 
 #. (itstool) path: description/p
 #: data/com.github.AppManager.metainfo.xml:35
@@ -3050,35 +3245,35 @@ msgid ""
 "drop workflow inspired by macOS. It handles desktop integration, icon "
 "extraction, executable bits, and app updates."
 msgstr ""
-"AppManager ti consente di installare o disinstallare AppImages con un "
+"AppManager ti consente di installare o disinstallare AppImage con un "
 "familiare flusso di lavoro drag-and-drop ispirato a macOS. Gestisce "
-"l'integrazione desktop, l'estrazione delle icone, i bit eseguibili e i menu "
-"contestuali di Nautilus."
+"l'integrazione desktop, l'estrazione delle icone, i bit eseguibili e gli "
+"aggiornamenti delle app."
 
 #. (itstool) path: component/launchable
 #: data/com.github.AppManager.metainfo.xml:37
 msgid "com.github.AppManager.desktop"
-msgstr ""
+msgstr "com.github.AppManager.desktop"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:38
 msgid "https://github.com/kem-a/AppManager"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:39
 msgid "https://github.com/kem-a/AppManager/issues"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager/issues"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:40
 msgid "https://github.com/kem-a/AppManager/graphs/contributors"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager/graphs/contributors"
 
 #. (itstool) path: provides/binary
 #: data/com.github.AppManager.metainfo.xml:42
 msgid "app-manager"
-msgstr ""
+msgstr "app-manager"
 
 #~ msgid "Properties"
 #~ msgstr "Proprietà"

@@ -18,20 +18,20 @@ msgstr ""
 
 #: src/application.vala:399
 msgid "Invalid install link"
-msgstr ""
+msgstr "无效的安装链接"
 
 #: src/application.vala:407 src/application.vala:547 src/application.vala:550
 #: src/windows/drop_window.vala:192
 msgid "Download failed"
-msgstr ""
+msgstr "下载失败"
 
 #: src/application.vala:462
 msgid "Downloading"
-msgstr ""
+msgstr "正在下载"
 
 #: src/application.vala:469 src/application.vala:763
 msgid "Run"
-msgstr ""
+msgstr "运行"
 
 #: src/application.vala:471 src/application.vala:764
 #: src/windows/drop_window.vala:438
@@ -50,17 +50,17 @@ msgstr "取消"
 
 #: src/application.vala:505
 msgid "Checking AppHub sandbox policy…"
-msgstr ""
+msgstr "正在检查 AppHub 沙盒策略…"
 
 #: src/application.vala:509
 #, c-format
 msgid "Downloading %s of %s"
-msgstr ""
+msgstr "正在下载 %s / %s"
 
 #: src/application.vala:512
 #, c-format
 msgid "Downloading %s"
-msgstr ""
+msgstr "正在下载 %s"
 
 #: src/application.vala:514 src/windows/drop_window.vala:137
 #: src/windows/main_window.vala:2600
@@ -77,22 +77,22 @@ msgstr "关闭"
 
 #: src/application.vala:585
 msgid "Cannot install from this location"
-msgstr ""
+msgstr "无法从此位置安装"
 
 #: src/application.vala:586
 #, c-format
 msgid ""
 "This AppImage is already inside the install folder (%s). Move it elsewhere "
 "first to install it."
-msgstr ""
+msgstr "此 AppImage 已位于安装文件夹（%s）中。请先将其移到其他位置再安装。"
 
 #: src/application.vala:623
 msgid "Cannot read AppImage"
-msgstr ""
+msgstr "无法读取 AppImage"
 
 #: src/application.vala:629
 msgid "Incompatible AppImage"
-msgstr "不兼容的应用程序图像"
+msgstr "不兼容的 AppImage"
 
 #: src/application.vala:630
 msgid ""
@@ -140,7 +140,7 @@ msgstr "替换 %s？"
 msgid ""
 "An older item named \"%s\" already exists in this location. Do you want to "
 "replace it with newer one you're copying?"
-msgstr ""
+msgstr "此位置已存在名为“%s”的较旧项目。要用正在复制的较新版本替换它吗？"
 
 #: src/application.vala:805 src/windows/drop_window.vala:579
 #, c-format
@@ -163,7 +163,7 @@ msgstr "已安装：%s | 传入：%s"
 
 #: src/application.vala:816 src/windows/drop_window.vala:590
 msgid "Keep Both"
-msgstr ""
+msgstr "保留两者"
 
 #: src/application.vala:817 src/windows/drop_window.vala:591
 msgid "Stop"
@@ -212,7 +212,7 @@ msgstr "关闭"
 
 #: src/application.vala:1077
 msgid "Leftover portable folder found"
-msgstr ""
+msgstr "发现遗留的便携文件夹"
 
 #: src/application.vala:1078
 #, c-format
@@ -222,10 +222,13 @@ msgid ""
 "installed while this bug was active - move anything you need out of it (e.g. "
 "AppImages under its Applications subfolder), then delete it."
 msgstr ""
+"在 AppManager 旁边发现了遗留的便携文件夹（%s）。AppManager 本身不支持便携模"
+"式。该文件夹中可能包含此错误存在期间安装的应用。请将您需要的内容移出（例如其 "
+"Applications 子文件夹中的 AppImage），然后删除该文件夹。"
 
 #: src/application.vala:1080
 msgid "Ignore"
-msgstr ""
+msgstr "忽略"
 
 #: src/application.vala:1081 src/core/installer.vala:1605
 #: src/core/installer.vala:1676 src/core/path_migration_service.vala:404
@@ -235,11 +238,11 @@ msgstr "移到回收站"
 
 #: src/application.vala:1353 src/application.vala:1492
 msgid "Restored"
-msgstr "恢复默认"
+msgstr "已恢复"
 
 #: src/application.vala:1417
 msgid "Cannot move to trash"
-msgstr "移到回收站"
+msgstr "无法移到回收站"
 
 #: src/application.vala:1418
 #, c-format
@@ -249,6 +252,9 @@ msgid ""
 "\n"
 "This action cannot be undone."
 msgstr ""
+"无法将 %s 移到回收站。要改为永久删除吗？\n"
+"\n"
+"此操作无法撤销。"
 
 #: src/application.vala:1421 src/core/installer.vala:1605
 #: src/core/installer.vala:1676 src/core/path_migration_service.vala:404
@@ -271,9 +277,9 @@ msgid "Deleted permanently"
 msgstr "已永久删除"
 
 #: src/application.vala:1444 src/application.vala:1450
-#, fuzzy, c-format
+#, c-format
 msgid "%s moved to Trash"
-msgstr "已移至回收站"
+msgstr "%s 已移到回收站"
 
 #: src/application.vala:1445
 msgid "Undo"
@@ -281,7 +287,7 @@ msgstr "撤销"
 
 #: src/application.vala:1489
 msgid "Undo failed"
-msgstr "卸载失败"
+msgstr "撤销失败"
 
 #: src/application.vala:1512
 msgid "Extraction is only available for portable installations."
@@ -311,176 +317,178 @@ msgstr "无法解压 %s：%s"
 
 #: src/core/appimg_link.vala:58 src/core/appimg_link.vala:62
 msgid "This is not a valid install link."
-msgstr ""
+msgstr "这不是有效的安装链接。"
 
 #: src/core/appimg_link.vala:73
 #, c-format
 msgid "Unsupported install link action “%s”."
-msgstr ""
+msgstr "不支持的安装链接操作“%s”。"
 
 #: src/core/appimg_link.vala:80
 msgid "The install link is malformed."
-msgstr ""
+msgstr "安装链接格式错误。"
 
 #: src/core/appimg_link.vala:85
 msgid "The install link carries no download URL."
-msgstr ""
+msgstr "安装链接中没有下载 URL。"
 
 #: src/core/appimg_link.vala:93
 msgid "The download URL in the install link is malformed."
-msgstr ""
+msgstr "安装链接中的下载 URL 格式错误。"
 
 #: src/core/appimg_link.vala:97
 #, c-format
 msgid "Only https downloads are allowed, but this link points to %s."
-msgstr ""
+msgstr "仅允许 https 下载，但此链接指向 %s。"
 
 #: src/core/appimg_link.vala:101
 msgid "The download URL in the install link has no host."
-msgstr ""
+msgstr "安装链接中的下载 URL 没有主机名。"
 
 #: src/core/appimg_link.vala:112
 msgid "The install link carries an invalid AppHub application ID."
-msgstr ""
+msgstr "安装链接中的 AppHub 应用 ID 无效。"
 
 #: src/core/appimg_link.vala:120
 msgid "The install link carries a malformed SHA-256 checksum."
-msgstr ""
+msgstr "安装链接中的 SHA-256 校验和格式错误。"
 
 #: src/core/appimg_link.vala:129
 msgid "The install link carries a malformed size."
-msgstr ""
+msgstr "安装链接中的大小格式错误。"
 
 #: src/core/appimg_link.vala:161
 #, c-format
 msgid "Download failed (HTTP %u)"
-msgstr ""
+msgstr "下载失败（HTTP %u）"
 
 #: src/core/appimg_link.vala:178
 msgid "The download is larger than the install link declared."
-msgstr ""
+msgstr "下载的文件大于安装链接声明的大小。"
 
 #: src/core/appimg_link.vala:188
 msgid "The download is smaller than the install link declared."
-msgstr ""
+msgstr "下载的文件小于安装链接声明的大小。"
 
 #: src/core/appimg_link.vala:192
 msgid "The downloaded file does not match the checksum in the install link."
-msgstr ""
+msgstr "下载的文件与安装链接中的校验和不匹配。"
 
 #: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:477
 #: src/core/installer.vala:391 src/core/installer.vala:453
 msgid "The AppHub sandbox policy could not be matched to this download."
-msgstr ""
+msgstr "无法为此下载匹配 AppHub 沙盒策略。"
 
 #: src/core/apphub_policy.vala:37
 #, c-format
 msgid "Invalid AppHub sandbox policy: %s"
-msgstr ""
+msgstr "无效的 AppHub 沙盒策略：%s"
 
 #: src/core/apphub_policy.vala:153
 msgid ""
 "AppHub policy requires FUSE access inside the sandbox, which is not "
 "supported."
-msgstr ""
+msgstr "AppHub 策略要求在沙盒内访问 FUSE，但目前不支持。"
 
 #: src/core/apphub_policy.vala:289 src/core/apphub_policy.vala:299
 msgid "This AppHub artifact is not available for installation."
-msgstr ""
+msgstr "此 AppHub 文件不可供安装。"
 
 #: src/core/apphub_policy.vala:344
 msgid "Unable to retrieve the AppHub sandbox policy."
-msgstr ""
+msgstr "无法获取 AppHub 沙盒策略。"
 
 #: src/core/apphub_submission.vala:12
 msgid "A valid update URL is required."
-msgstr ""
+msgstr "需要有效的更新 URL。"
 
 #: src/core/apphub_submission.vala:15
 msgid "The update URL must be a public HTTPS release source."
-msgstr ""
+msgstr "更新 URL 必须是公开的 HTTPS 发布源。"
 
 #: src/core/apphub_submission.vala:24 src/core/apphub_submission.vala:30
 msgid "The update URL must identify a release repository."
-msgstr ""
+msgstr "更新 URL 必须指向一个发布仓库。"
 
 #: src/core/apphub_submission.vala:33
 msgid "Invalid GitLab repository path."
-msgstr ""
+msgstr "无效的 GitLab 仓库路径。"
 
 #: src/core/apphub_submission.vala:42
 msgid ""
 "AppHub needs GitHub, GitLab.com, Codeberg, or a public AppHub JSON release "
 "feed. A direct AppImage or zsync URL is not sufficient."
 msgstr ""
+"AppHub 需要 GitHub、GitLab.com、Codeberg 或公开的 AppHub JSON 发布源。仅提供 "
+"AppImage 或 zsync 直链是不够的。"
 
 #: src/core/apphub_submission.vala:83
 msgid "Source and media URLs must use public HTTPS."
-msgstr ""
+msgstr "源和媒体 URL 必须使用公开的 HTTPS。"
 
 #: src/core/apphub_submission.vala:100
 msgid "AppHub sources must be publicly accessible."
-msgstr ""
+msgstr "AppHub 源必须可公开访问。"
 
 #: src/core/apphub_submission.vala:110
 msgid "Invalid source redirect."
-msgstr ""
+msgstr "无效的源重定向。"
 
 #: src/core/apphub_submission.vala:115
 #, c-format
 msgid "Public source is unavailable (HTTP %u)."
-msgstr ""
+msgstr "公开源不可用（HTTP %u）。"
 
 #: src/core/apphub_submission.vala:120
 msgid "Public source response is too large."
-msgstr ""
+msgstr "公开源的响应过大。"
 
 #: src/core/apphub_submission.vala:129
 msgid "Too many source redirects."
-msgstr ""
+msgstr "源重定向次数过多。"
 
 #: src/core/apphub_submission.vala:147
 msgid "Flathub did not return application metadata."
-msgstr ""
+msgstr "Flathub 未返回应用元数据。"
 
 #: src/core/apphub_submission.vala:152
 msgid "The MetaInfo XML does not identify this application."
-msgstr ""
+msgstr "MetaInfo XML 未标识此应用。"
 
 #: src/core/apphub_submission.vala:157
 msgid "The MetaInfo has no remote HTTPS icon. Add one under media overrides."
-msgstr ""
+msgstr "MetaInfo 中没有远程 HTTPS 图标。请在媒体覆盖中添加。"
 
 #: src/core/apphub_submission.vala:160
 msgid ""
 "The MetaInfo has no remote HTTPS screenshots. Add them under media overrides."
-msgstr ""
+msgstr "MetaInfo 中没有远程 HTTPS 截图。请在媒体覆盖中添加。"
 
 #: src/core/apphub_submission.vala:168
 msgid "AppHub cannot list a private release repository."
-msgstr ""
+msgstr "AppHub 无法收录私有发布仓库。"
 
 #: src/core/apphub_submission.vala:179
 msgid "The source did not return a release list."
-msgstr ""
+msgstr "该源未返回发布列表。"
 
 #: src/core/apphub_submission.vala:198
 msgid "The release source has no stable release."
-msgstr ""
+msgstr "该发布源没有稳定版本。"
 
 #: src/core/apphub_submission.vala:215 src/core/apphub_submission.vala:278
 #, c-format
 msgid ""
 "The latest stable release %s does not publish an AppImage. AppHub uses only "
 "the newest stable release of a source."
-msgstr ""
+msgstr "最新稳定版本 %s 未发布 AppImage。AppHub 只使用源的最新稳定版本。"
 
 #: src/core/apphub_submission.vala:272
 #, c-format
 msgid ""
 "The %s pattern %s matches %d files in the latest stable release %s. It must "
 "match exactly one."
-msgstr ""
+msgstr "%s 匹配模式 %s 匹配到 %d 个文件（最新稳定版本 %s）。必须恰好匹配一个。"
 
 #: src/core/apphub_submission.vala:273
 #, c-format
@@ -488,229 +496,234 @@ msgid ""
 "The latest stable release %s has %d AppImages for %s: %s. Add an "
 "architecture filename pattern that selects one."
 msgstr ""
+"最新稳定版本 %s 包含 %d 个适用于 %s 的 AppImage：%s。请添加一个架构文件名匹配"
+"模式来选择其中一个。"
 
 #: src/core/apphub_submission.vala:275
 #, c-format
 msgid "Two architecture patterns select %s."
-msgstr ""
+msgstr "有两个架构匹配模式选中了 %s。"
 
 #: src/core/apphub_submission.vala:283
 msgid "Provide one to five public screenshots."
-msgstr ""
+msgstr "请提供一到五张公开截图。"
 
 #: src/core/apphub_submission.vala:286
 msgid "Screenshot captions are required."
-msgstr ""
+msgstr "截图说明为必填项。"
 
 #: src/core/apphub_submission.vala:297
 msgid "Manual metadata must use the same AppStream ID."
-msgstr ""
+msgstr "手动元数据必须使用相同的 AppStream ID。"
 
 #: src/core/apphub_submission.vala:299
 #, c-format
 msgid "Unknown manual source field: %s"
-msgstr ""
+msgstr "未知的手动源字段：%s"
 
 #: src/core/apphub_submission.vala:302
 #, c-format
 msgid "Manual metadata is missing: %s"
-msgstr ""
+msgstr "手动元数据缺少：%s"
 
 #: src/core/apphub_submission.vala:305
 msgid "Manual metadata needs a developer, description, and categories."
-msgstr ""
+msgstr "手动元数据需要包含开发者、描述和分类。"
 
 #: src/core/apphub_submission.vala:314
 msgid "Media overrides must be a JSON object."
-msgstr ""
+msgstr "媒体覆盖必须是 JSON 对象。"
 
 #: src/core/apphub_submission.vala:318
 msgid "Media overrides need a public MetaInfo URL."
-msgstr ""
+msgstr "媒体覆盖需要公开的 MetaInfo URL。"
 
 #: src/core/apphub_submission.vala:320
 #, c-format
 msgid "Unknown media field: %s"
-msgstr ""
+msgstr "未知的媒体字段：%s"
 
 #: src/core/apphub_submission.vala:337
 msgid "Architecture patterns must be a JSON object."
-msgstr ""
+msgstr "架构匹配模式必须是 JSON 对象。"
 
 #: src/core/apphub_submission.vala:342
 msgid "Invalid architecture filename pattern."
-msgstr ""
+msgstr "无效的架构文件名匹配模式。"
 
 #: src/core/apphub_submission.vala:365
 msgid "Invalid GitHub blob identity."
-msgstr ""
+msgstr "无效的 GitHub blob 标识。"
 
 #: src/core/apphub_submission.vala:367
 msgid "Unexpected GitHub manifest encoding."
-msgstr ""
+msgstr "意外的 GitHub 清单编码。"
 
 #: src/core/apphub_submission.vala:369
 msgid "AppHub manifest is too large."
-msgstr ""
+msgstr "AppHub 清单过大。"
 
 #: src/core/apphub_submission.vala:385
 msgid ""
 "This app is already listed or proposed from another release source. Changing "
 "the source requires AppHub maintainer review."
-msgstr ""
+msgstr "此应用已通过其他发布源收录或提交。更改源需要 AppHub 维护者审核。"
 
 #: src/core/apphub_submission.vala:386
 msgid "This app already has an AppHub listing or submission."
-msgstr ""
+msgstr "此应用已有 AppHub 条目或提交。"
 
 #: src/core/apphub_submission.vala:396
 msgid "Incomplete GitHub tree response."
-msgstr ""
+msgstr "GitHub 树响应不完整。"
 
 #: src/core/apphub_submission.vala:397 src/core/apphub_submission.vala:440
 #: src/core/apphub_submission.vala:445
 msgid "AppHub duplicate check is incomplete. Please retry later."
-msgstr ""
+msgstr "AppHub 重复检查未完成。请稍后重试。"
 
 #: src/core/apphub_submission.vala:412
 msgid ""
 "This release repository is already used by another AppStream ID. Submit only "
 "if it genuinely publishes a separate application."
 msgstr ""
+"此发布仓库已被另一个 AppStream ID 使用。仅当它确实发布了另一个独立应用时才提"
+"交。"
 
 #: src/core/apphub_submission.vala:419
 msgid "Invalid pull request number."
-msgstr ""
+msgstr "无效的拉取请求编号。"
 
 #: src/core/apphub_submission.vala:422
 msgid "An AppHub submission could not be checked. Please retry later."
-msgstr ""
+msgstr "无法检查某个 AppHub 提交。请稍后重试。"
 
 #: src/core/apphub_submission.vala:424
 msgid "Invalid pull request repository."
-msgstr ""
+msgstr "无效的拉取请求仓库。"
 
 #: src/core/apphub_submission.vala:436
 msgid ""
 "Another submission uses this repository for a different AppStream ID. "
 "Confirm that your listing is a separate application."
 msgstr ""
+"另一个提交将此仓库用于不同的 AppStream ID。请确认您的条目是一个独立的应用。"
 
 #: src/core/apphub_submission.vala:523
 #, c-format
 msgid "Custom folder: %s"
-msgstr ""
+msgstr "自定义文件夹：%s"
 
 #: src/core/apphub_submission.vala:558
 msgid ""
 "Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
-msgstr ""
+msgstr "托盘图标会注册动态总线名称，AppHub 沙盒 v1 无法表达这一点。"
 
 #: src/core/apphub_submission.vala:565
 msgid ""
 "Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
 "express."
-msgstr ""
+msgstr "无障碍（AT-SPI）使用独立的总线，AppHub 沙盒 v1 无法表达这一点。"
 
 #: src/core/apphub_submission.vala:586
 msgid ""
 "Sandboxing is currently off for this app; these values come from its saved "
 "permissions."
-msgstr ""
+msgstr "此应用当前已关闭沙盒；这些值来自其已保存的权限。"
 
 #: src/core/apphub_submission.vala:588
 msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
-msgstr ""
+msgstr "安全密钥（FIDO2）在 AppHub 沙盒 v1 中没有对应类别。"
 
 #: src/core/apphub_submission.vala:590
 msgid "Custom folder grants are not part of AppHub sandbox v1."
-msgstr ""
+msgstr "自定义文件夹授权不属于 AppHub 沙盒 v1。"
 
 #: src/core/apphub_submission.vala:598
 msgid "Enter a valid AppStream ID."
-msgstr ""
+msgstr "请输入有效的 AppStream ID。"
 
 #: src/core/apphub_submission.vala:606
 msgid "The MetaInfo URL must use public HTTPS."
-msgstr ""
+msgstr "MetaInfo URL 必须使用公开的 HTTPS。"
 
 #: src/core/apphub_submission.vala:620
 msgid "Use an AppHub sandbox v1 policy."
-msgstr ""
+msgstr "请使用 AppHub 沙盒 v1 策略。"
 
 #: src/core/apphub_submission.vala:633
 #: src/windows/apphub_submission_page.vala:260
 msgid "Use a lowercase listing slug with hyphens."
-msgstr ""
+msgstr "条目短名请使用小写字母和连字符。"
 
 #: src/core/apphub_submission.vala:645
 msgid "The application manifest exceeds AppHub's 64 KiB limit."
-msgstr ""
+msgstr "应用清单超出 AppHub 的 64 KiB 限制。"
 
 #: src/core/apphub_submission.vala:648
 msgid "That listing slug is already in use. Choose another."
-msgstr ""
+msgstr "该条目短名已被使用。请换一个。"
 
 #: src/core/apphub_submission.vala:650
 msgid "Use a contributor account with its own AppHub fork."
-msgstr ""
+msgstr "请使用拥有自己 AppHub 复刻的贡献者账户。"
 
 #: src/core/apphub_submission.vala:664
 msgid "Your apphub repository is not a fork of xlc-dev/apphub."
-msgstr ""
+msgstr "您的 apphub 仓库不是 xlc-dev/apphub 的复刻。"
 
 #: src/core/apphub_submission.vala:672
 msgid "GitHub is still preparing your fork. Please retry shortly."
-msgstr ""
+msgstr "GitHub 仍在准备您的复刻。请稍后重试。"
 
 #: src/core/apphub_submission.vala:687
 msgid ""
 "The submission branch has additional commits. Review it on GitHub before "
 "retrying."
-msgstr ""
+msgstr "提交分支包含额外的提交记录。请先在 GitHub 上检查后再重试。"
 
 #: src/core/apphub_submission.vala:691
 msgid ""
 "The submission branch contains other changes. Review it on GitHub before "
 "retrying."
-msgstr ""
+msgstr "提交分支包含其他更改。请先在 GitHub 上检查后再重试。"
 
 #: src/core/apphub_submission.vala:696
 msgid "A previous submission exists. Review its outcome on GitHub."
-msgstr ""
+msgstr "已存在之前的提交。请在 GitHub 上查看其结果。"
 
 #: src/core/apphub_submission.vala:706
 msgid "The submission branch belongs to another app."
-msgstr ""
+msgstr "提交分支属于另一个应用。"
 
 #: src/core/apphub_submission.vala:712
 msgid ""
 "A different manifest already exists on the submission branch. Review it on "
 "GitHub before retrying."
-msgstr ""
+msgstr "提交分支上已存在不同的清单。请先在 GitHub 上检查后再重试。"
 
 #: src/core/apphub_submission.vala:726
 msgid "AppHub submission created."
-msgstr ""
+msgstr "已创建 AppHub 提交。"
 
 #: src/core/github_client.vala:5
 msgid "Expected a JSON object in submission data."
-msgstr ""
+msgstr "提交数据中应为 JSON 对象。"
 
 #: src/core/github_client.vala:9
 #, c-format
 msgid "Missing submission field: %s"
-msgstr ""
+msgstr "缺少提交字段：%s"
 
 #: src/core/github_client.vala:14
 msgid "Expected a JSON array in submission data."
-msgstr ""
+msgstr "提交数据中应为 JSON 数组。"
 
 #: src/core/github_client.vala:20 src/core/github_client.vala:27
 #: src/core/github_client.vala:33
 #, c-format
 msgid "Invalid submission field: %s"
-msgstr ""
+msgstr "无效的提交字段：%s"
 
 #: src/core/github_client.vala:61
 #, c-format
@@ -719,54 +732,56 @@ msgstr "令牌有效 — 剩余 %s / %s 请求"
 
 #: src/core/github_client.vala:201
 msgid "GitHub token use is disabled in Preferences."
-msgstr ""
+msgstr "已在首选项中禁用 GitHub 令牌的使用。"
 
 #: src/core/github_client.vala:222
 msgid "GitHub response is too large."
-msgstr ""
+msgstr "GitHub 响应过大。"
 
 #: src/core/github_client.vala:248
 msgid ""
 "GitHub token is invalid or expired. Test the corresponding token again in "
 "Preferences."
-msgstr ""
+msgstr "GitHub 令牌无效或已过期。请在首选项中重新测试相应的令牌。"
 
 #: src/core/github_client.vala:249
 msgid ""
 "GitHub denied access or its rate limit was reached. Check token permissions "
 "and try again later."
-msgstr ""
+msgstr "GitHub 拒绝访问或已达到速率限制。请检查令牌权限并稍后重试。"
 
 #: src/core/github_client.vala:250
 #, c-format
 msgid "GitHub request failed (HTTP %u). Please retry."
-msgstr ""
+msgstr "GitHub 请求失败（HTTP %u）。请重试。"
 
 #: src/core/github_client.vala:257
 msgid "GitHub did not return a valid account."
-msgstr ""
+msgstr "GitHub 未返回有效账户。"
 
 #: src/core/github_client.vala:259
 msgid ""
 "AppHub submissions require a classic GitHub token with public_repo scope (or "
 "repo scope)."
 msgstr ""
+"提交到 AppHub 需要具有 public_repo 作用域（或 repo 作用域）的经典 GitHub 令"
+"牌。"
 
 #: src/core/github_client.vala:301
 msgid "Save and test the dedicated AppHub token to enable submissions."
-msgstr ""
+msgstr "保存并测试专用的 AppHub 令牌以启用提交。"
 
 #: src/core/github_client.vala:302
 msgid "Save and test a GitHub token for updates."
-msgstr ""
+msgstr "保存并测试用于更新的 GitHub 令牌。"
 
 #: src/core/github_client.vala:310 src/core/github_client.vala:326
 msgid "Token use is disabled."
-msgstr ""
+msgstr "令牌使用已禁用。"
 
 #: src/core/github_client.vala:326
 msgid "Testing GitHub authentication…"
-msgstr ""
+msgstr "正在测试 GitHub 身份验证…"
 
 #: src/core/github_client.vala:338
 msgid "Token is valid"
@@ -775,13 +790,13 @@ msgstr "令牌有效"
 #: src/core/github_client.vala:339
 #, c-format
 msgid "Authenticated as %s — AppHub submissions available."
-msgstr ""
+msgstr "已以 %s 身份通过验证，可以提交到 AppHub。"
 
 #: src/core/github_client.vala:340
 #, c-format
 msgid ""
 "Authenticated as %s. AppHub requires a classic token with public_repo scope."
-msgstr ""
+msgstr "已以 %s 身份通过验证。AppHub 需要具有 public_repo 作用域的经典令牌。"
 
 #: src/core/background_update_service.vala:355
 #: src/core/background_update_service.vala:513
@@ -796,7 +811,7 @@ msgstr "%d 个应用更新可用"
 
 #: src/core/background_update_service.vala:407
 msgid "App updates failed"
-msgstr "有应用更新"
+msgstr "应用更新失败"
 
 #: src/core/background_update_service.vala:408
 #, c-format
@@ -810,19 +825,19 @@ msgstr "打开 AppManager"
 #: src/core/flathub_permissions.vala:49
 #, c-format
 msgid "Unable to retrieve Flathub permissions (HTTP %u)"
-msgstr ""
+msgstr "无法获取 Flathub 权限（HTTP %u）"
 
 #: src/core/installer.vala:444
 msgid "AppHub sandbox policies require a portable installation."
-msgstr ""
+msgstr "AppHub 沙盒策略需要便携安装。"
 
 #: src/core/installer.vala:445
 msgid "Install bubblewrap to apply the AppHub sandbox policy."
-msgstr ""
+msgstr "请安装 bubblewrap 以应用 AppHub 沙盒策略。"
 
 #: src/core/installer.vala:1196
 msgid "Unable to write the sandbox manifest."
-msgstr ""
+msgstr "无法写入沙盒清单。"
 
 #: src/core/path_migration_service.vala:42
 msgid "Path must be absolute"
@@ -875,7 +890,7 @@ msgstr "无法创建解压目录：%s"
 #: src/core/path_migration_service.vala:189
 #, c-format
 msgid "Migrating %s (%d/%d)…"
-msgstr "正在迁移 %s (%d/%d)..."
+msgstr "正在迁移 %s (%d/%d)…"
 
 #: src/core/path_migration_service.vala:215
 #, c-format
@@ -915,7 +930,7 @@ msgstr "更新至 %s"
 
 #: src/core/updater.vala:890 src/core/updater.vala:892
 msgid "App identity mismatch"
-msgstr "架构不匹配"
+msgstr "应用标识不匹配"
 
 #: src/core/updater.vala:907
 msgid "Update cancelled"
@@ -937,7 +952,7 @@ msgstr "已更新"
 #: src/core/updater.vala:1231
 #, c-format
 msgid "The asset pattern %s matches %d AppImages in release %s: %s"
-msgstr ""
+msgstr "资源匹配模式 %s 匹配到 %d 个 AppImage（版本 %s）：%s"
 
 #: src/core/updater.vala:1233
 #, c-format
@@ -945,11 +960,13 @@ msgid ""
 "Release %s has %d AppImages for %s: %s. Enter an asset pattern in App "
 "Updates."
 msgstr ""
+"版本 %s 包含 %d 个适用于 %s 的 AppImage：%s。请在“应用更新”中输入资源匹配模"
+"式。"
 
 #: src/core/updater.vala:1238
 #, c-format
 msgid "No AppImage in the recent releases matches the asset pattern %s"
-msgstr ""
+msgstr "最近的版本中没有与资源匹配模式 %s 相符的 AppImage"
 
 #: src/core/updater.vala:1240
 #, c-format
@@ -991,6 +1008,7 @@ msgid ""
 "GitHub repository or release asset not found (404). Check the address and "
 "your token's repository access."
 msgstr ""
+"未找到 GitHub 仓库或发布资源（404）。请检查地址以及您的令牌的仓库访问权限。"
 
 #: src/core/updater.vala:1794
 msgid "Unknown zsync source type"
@@ -1014,7 +1032,7 @@ msgstr "无法从 zsync URL 确定下载 URL"
 
 #: src/windows/app_image_info_window.vala:21
 msgid "AppImage Info"
-msgstr ""
+msgstr "AppImage 信息"
 
 #: src/windows/app_image_info_window.vala:81 src/windows/main_window.vala:2385
 msgid "General"
@@ -1022,16 +1040,16 @@ msgstr "常规"
 
 #: src/windows/app_image_info_window.vala:83
 msgid "File"
-msgstr ""
+msgstr "文件"
 
 #: src/windows/app_image_info_window.vala:84
 #: src/windows/details_window.vala:1454 src/windows/details_window.vala:2150
 msgid "Location"
-msgstr ""
+msgstr "位置"
 
 #: src/windows/app_image_info_window.vala:85
 msgid "Origin"
-msgstr ""
+msgstr "来源"
 
 #: src/windows/app_image_info_window.vala:85
 #: src/windows/app_image_info_window.vala:88
@@ -1041,51 +1059,51 @@ msgstr "未知"
 
 #: src/windows/app_image_info_window.vala:86
 msgid "Size"
-msgstr ""
+msgstr "大小"
 
 #: src/windows/app_image_info_window.vala:87
 msgid "Type"
-msgstr ""
+msgstr "类型"
 
 #: src/windows/app_image_info_window.vala:88
 msgid "Architecture"
-msgstr ""
+msgstr "架构"
 
 #: src/windows/app_image_info_window.vala:99
 msgid "Integrity"
-msgstr ""
+msgstr "完整性"
 
 #: src/windows/app_image_info_window.vala:101
 msgid "SHA-256"
-msgstr ""
+msgstr "SHA-256"
 
 #: src/windows/app_image_info_window.vala:108 src/windows/drop_window.vala:844
 msgid "Copy"
-msgstr ""
+msgstr "复制"
 
 #: src/windows/app_image_info_window.vala:118
 msgid "Updates"
-msgstr ""
+msgstr "更新"
 
 #: src/windows/app_image_info_window.vala:121
 msgid "Update Type"
-msgstr ""
+msgstr "更新类型"
 
 #: src/windows/app_image_info_window.vala:124
 msgid "Update URL"
-msgstr ""
+msgstr "更新 URL"
 
 #: src/windows/app_image_info_window.vala:127
 msgid "Update Info"
-msgstr ""
+msgstr "更新信息"
 
 #: src/windows/app_image_info_window.vala:127
 msgid "Not available"
-msgstr ""
+msgstr "不可用"
 
 #: src/windows/app_image_info_window.vala:170
 msgid "Filesystem"
-msgstr ""
+msgstr "文件系统"
 
 #: src/windows/details_window.vala:232
 #, c-format
@@ -1094,20 +1112,20 @@ msgstr "⚠️ '%s' 不在 $PATH 中。应用无法从终端启动"
 
 #: src/windows/details_window.vala:237
 msgid "FUSE is missing, this app cannot run."
-msgstr ""
+msgstr "缺少 FUSE，此应用无法运行。"
 
 #: src/windows/details_window.vala:238 src/windows/main_window.vala:1209
 msgid "Learn more"
-msgstr ""
+msgstr "了解更多"
 
 #: src/windows/details_window.vala:299
 #, c-format
 msgid "By %s"
-msgstr ""
+msgstr "开发者：%s"
 
 #: src/windows/details_window.vala:357 src/windows/drop_window.vala:843
 msgid "Get Info"
-msgstr ""
+msgstr "查看信息"
 
 #: src/windows/details_window.vala:370 src/windows/main_window.vala:1176
 msgid "More actions"
@@ -1119,12 +1137,12 @@ msgstr "更新"
 
 #: src/windows/details_window.vala:454 src/windows/details_window.vala:2704
 msgid "Clear"
-msgstr ""
+msgstr "清除"
 
 #: src/windows/details_window.vala:595 src/windows/details_window.vala:1143
 #: src/windows/details_window.vala:1262 src/windows/drop_window.vala:925
 msgid "AppHub"
-msgstr ""
+msgstr "AppHub"
 
 #: src/windows/details_window.vala:610 src/windows/drop_window.vala:847
 msgid "Show in Files"
@@ -1156,7 +1174,7 @@ msgstr "已隐藏"
 
 #: src/windows/details_window.vala:664
 msgid "Web"
-msgstr ""
+msgstr "网页"
 
 #: src/windows/details_window.vala:693
 msgid "Command line arguments"
@@ -1164,28 +1182,28 @@ msgstr "命令行参数"
 
 #: src/windows/details_window.vala:733 src/windows/details_window.vala:813
 msgid "App Updates"
-msgstr ""
+msgstr "应用更新"
 
 #: src/windows/details_window.vala:734
 msgid "Edit app update details"
-msgstr ""
+msgstr "编辑应用更新详情"
 
 #: src/windows/details_window.vala:737 src/windows/details_window.vala:802
 #: src/windows/details_window.vala:2132
 msgid "On"
-msgstr ""
+msgstr "开启"
 
 #: src/windows/details_window.vala:737 src/windows/details_window.vala:802
 #: src/windows/details_window.vala:1138 src/windows/details_window.vala:1204
 #: src/windows/details_window.vala:1260 src/windows/details_window.vala:2133
 msgid "Off"
-msgstr ""
+msgstr "关闭"
 
 #: src/windows/details_window.vala:754
 #: src/windows/apphub_submission_page.vala:30
 #: src/windows/apphub_submission_page.vala:319
 msgid "Submit to AppHub"
-msgstr ""
+msgstr "提交到 AppHub"
 
 #: src/windows/details_window.vala:780
 msgid ""
@@ -1210,11 +1228,11 @@ msgstr "更新链接"
 
 #: src/windows/details_window.vala:790
 msgid "Enable app updates"
-msgstr ""
+msgstr "启用应用更新"
 
 #: src/windows/details_window.vala:819
 msgid "Update details"
-msgstr ""
+msgstr "更新详情"
 
 #: src/windows/details_window.vala:829
 msgid "Pre-release Updates"
@@ -1231,16 +1249,16 @@ msgstr "更新链接由嵌入的 zsync 更新机制管理"
 #: src/windows/details_window.vala:919
 #, c-format
 msgid "Optional glob, ex. %s"
-msgstr ""
+msgstr "可选的通配符模式，例如 %s"
 
 #: src/windows/details_window.vala:920
 msgid ""
 "Optional filename pattern that picks one AppImage when a release has several"
-msgstr ""
+msgstr "可选的文件名匹配模式，用于在一个版本包含多个 AppImage 时选择其中一个"
 
 #: src/windows/details_window.vala:973
 msgid "Enter valid update link below"
-msgstr ""
+msgstr "请在下方输入有效的更新链接"
 
 #: src/windows/details_window.vala:997
 msgid "Update Link"
@@ -1256,88 +1274,88 @@ msgstr "打开网页"
 
 #: src/windows/details_window.vala:1141 src/windows/details_window.vala:1260
 msgid "Standard"
-msgstr ""
+msgstr "标准"
 
 #: src/windows/details_window.vala:1142 src/windows/details_window.vala:1260
 msgid "Strict"
-msgstr ""
+msgstr "严格"
 
 #: src/windows/details_window.vala:1144 src/windows/details_window.vala:1268
 #: src/windows/apphub_submission_page.vala:48
 msgid "Flathub"
-msgstr ""
+msgstr "Flathub"
 
 #: src/windows/details_window.vala:1145 src/windows/details_window.vala:1260
 msgid "Custom"
-msgstr ""
+msgstr "自定义"
 
 #: src/windows/details_window.vala:1155
 msgid "Flathub permissions available"
-msgstr ""
+msgstr "有可用的 Flathub 权限"
 
 #: src/windows/details_window.vala:1164 src/windows/details_window.vala:2006
 msgid "Privacy & Security"
-msgstr ""
+msgstr "隐私与安全"
 
 #: src/windows/details_window.vala:1165
 msgid "Run this app isolated from the rest of your files"
-msgstr ""
+msgstr "运行此应用时将其与您的其他文件隔离"
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland and X11"
-msgstr ""
+msgid "Legacy"
+msgstr "传统"
 
 #: src/windows/details_window.vala:1197
-msgid "Prefer Wayland, otherwise X11"
-msgstr ""
+msgid "Wayland or X11"
+msgstr "Wayland 或 X11"
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland only"
-msgstr ""
+msgid "Wayland"
+msgstr "Wayland"
 
 #: src/windows/details_window.vala:1197
-msgid "X11 only"
-msgstr ""
+msgid "X11"
+msgstr "X11"
 
 #: src/windows/details_window.vala:1197
 msgid "None"
-msgstr ""
+msgstr "无"
 
 #: src/windows/details_window.vala:1204 src/windows/details_window.vala:1598
 #: src/windows/details_window.vala:1701 src/windows/details_window.vala:2160
 #: src/windows/preferences_window.vala:562
 msgid "Read-only"
-msgstr ""
+msgstr "只读"
 
 #: src/windows/details_window.vala:1204 src/windows/details_window.vala:1598
 #: src/windows/details_window.vala:1701 src/windows/details_window.vala:2160
 #: src/windows/preferences_window.vala:562
 msgid "Read and write"
-msgstr ""
+msgstr "读写"
 
 #: src/windows/details_window.vala:1231
 msgid "Sandboxing is not available for this app"
-msgstr ""
+msgstr "此应用无法使用沙盒"
 
 #: src/windows/details_window.vala:1233
 msgid "Only apps installed in portable mode can be sandboxed."
-msgstr ""
+msgstr "只有以便携模式安装的应用才能使用沙盒。"
 
 #: src/windows/details_window.vala:1234
 msgid "AppManager cannot sandbox itself."
-msgstr ""
+msgstr "AppManager 无法将自身放入沙盒。"
 
 #: src/windows/details_window.vala:1236
 msgid "Sandboxing requires bubblewrap"
-msgstr ""
+msgstr "沙盒需要 bubblewrap"
 
 #: src/windows/details_window.vala:1237 src/windows/preferences_window.vala:415
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this."
-msgstr ""
+msgstr "请安装 bubblewrap 和 xdg-dbus-proxy 软件包以使用此功能。"
 
 #: src/windows/details_window.vala:1245
 msgid "Sandbox"
-msgstr ""
+msgstr "沙盒"
 
 #: src/windows/details_window.vala:1246
 msgid ""
@@ -1346,24 +1364,29 @@ msgid ""
 "that need something you have not granted may fail to start or silently "
 "misbehave."
 msgstr ""
+"沙盒中的应用拥有自己的主文件夹，无法读取您的其他文件。“标准”保留网络和声音；"
+"“严格”则将两者都移除。需要未授予权限的应用可能无法启动，或在无提示的情况下运"
+"行异常。"
 
 #: src/windows/details_window.vala:1249
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox's home folder."
 msgstr ""
+"便携 .home 和 .config 文件夹仅在沙盒关闭时可用。开启沙盒会将其内容移入沙盒的"
+"主文件夹。"
 
 #: src/windows/details_window.vala:1257
 msgid "Profile"
-msgstr ""
+msgstr "配置方案"
 
 #: src/windows/details_window.vala:1339
 msgid "AppHub sandbox template"
-msgstr ""
+msgstr "AppHub 沙盒模板"
 
 #: src/windows/details_window.vala:1350 src/windows/preferences_window.vala:371
 msgid "Portable folders"
-msgstr ""
+msgstr "便携文件夹"
 
 #: src/windows/details_window.vala:1351
 msgid ""
@@ -1371,90 +1394,109 @@ msgid ""
 "to the AppImage, so its data travels with the file. A sandboxed app never "
 "runs that runtime, so this and the sandbox are alternatives."
 msgstr ""
+"AppImage 运行时会将应用的主目录和配置重定向到 AppImage 旁边的文件夹中，使其数"
+"据随文件一起移动。沙盒中的应用不会运行该运行时，因此此功能与沙盒只能二选一。"
 
 #: src/windows/details_window.vala:1354
-#, fuzzy
 msgid "Portable .home folder"
-msgstr "便携"
+msgstr "便携 .home 文件夹"
 
 #: src/windows/details_window.vala:1355
 msgid "Store the app's home directory in a .home folder next to the AppImage"
-msgstr ""
+msgstr "将应用的主目录存储在 AppImage 旁边的 .home 文件夹中"
 
 #: src/windows/details_window.vala:1360
-#, fuzzy
 msgid "Portable .config folder"
-msgstr "便携"
+msgstr "便携 .config 文件夹"
 
 #: src/windows/details_window.vala:1361
 msgid "Store the app's config in a .config folder next to the AppImage"
-msgstr ""
+msgstr "将应用的配置存储在 AppImage 旁边的 .config 文件夹中"
 
 #: src/windows/details_window.vala:1367
 msgid "Access"
-msgstr ""
+msgstr "访问权限"
 
 #: src/windows/details_window.vala:1371 src/windows/details_window.vala:2134
 msgid "Network"
-msgstr ""
+msgstr "网络"
 
 #: src/windows/details_window.vala:1375 src/windows/details_window.vala:2134
 msgid "Sound"
-msgstr ""
+msgstr "声音"
 
 #: src/windows/details_window.vala:1376
 msgid "Includes microphone: playback and recording share one connection."
-msgstr ""
+msgstr "包括麦克风：播放和录音共用一个连接。"
 
 #: src/windows/details_window.vala:1382 src/windows/details_window.vala:2146
 msgid "Display"
-msgstr ""
+msgstr "显示"
 
-#: src/windows/details_window.vala:1385
-msgid "Prefer Wayland when available; otherwise use X11."
+#: src/windows/details_window.vala:1236
+msgid "Wayland only. In an X11 session the app does not start."
+msgstr "仅 Wayland。在 X11 会话中应用无法启动。"
+
+#: src/windows/details_window.vala:1236
+msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
 msgstr ""
+"在 Wayland 会话中使用 Wayland，在 X11 会话中使用 X11。绝不同时使用两者。"
+
+#: src/windows/details_window.vala:1236
+msgid "Both Wayland and X11. The app chooses, and X11 lets it read and control other X11 windows."
+msgstr ""
+"同时提供 Wayland 和 X11。由应用自行选择，而 X11 允许其读取和控制其他 X11 窗"
+"口。"
+
+#: src/windows/details_window.vala:1236
+msgid "X11 only. The app can read and control other X11 windows."
+msgstr "仅 X11。应用可以读取和控制其他 X11 窗口。"
+
+#: src/windows/details_window.vala:1236
+msgid "No display. For command-line and background apps."
+msgstr "无显示。适用于命令行和后台应用。"
 
 #: src/windows/details_window.vala:1392 src/windows/details_window.vala:2134
 msgid "Full session bus"
-msgstr ""
+msgstr "完整会话总线"
 
 #: src/windows/details_window.vala:1393
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
-msgstr ""
+msgstr "不经过滤地访问桌面服务。这会削弱沙盒，因此请仅授予您信任的应用。"
 
 #: src/windows/details_window.vala:1401 src/windows/details_window.vala:1562
 msgid "Devices"
-msgstr ""
+msgstr "设备"
 
 #: src/windows/details_window.vala:1404 src/windows/details_window.vala:2135
 msgid "Hardware acceleration"
-msgstr ""
+msgstr "硬件加速"
 
 #: src/windows/details_window.vala:1405
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
-msgstr ""
+msgstr "访问显卡。没有它，大多数应用会退回到软件渲染。"
 
 #: src/windows/details_window.vala:1411 src/windows/details_window.vala:2135
 msgid "Camera"
-msgstr ""
+msgstr "摄像头"
 
 #: src/windows/details_window.vala:1412
 msgid "Direct device access."
-msgstr ""
+msgstr "直接访问设备。"
 
 #: src/windows/details_window.vala:1418 src/windows/details_window.vala:2135
 msgid "Game controllers"
-msgstr ""
+msgstr "游戏控制器"
 
 #: src/windows/details_window.vala:1419
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a "
 "gamepad."
-msgstr ""
+msgstr "也会暴露键盘和鼠标，因此请仅授予需要游戏手柄的应用。"
 
 #: src/windows/details_window.vala:1425 src/windows/details_window.vala:2135
 msgid "Security keys"
@@ -1466,41 +1508,42 @@ msgstr "FIDO2 和 U2F 密钥。请在启动应用程序前插入密钥。"
 
 #: src/windows/details_window.vala:1432 src/windows/details_window.vala:2151
 msgid "Bluetooth"
-msgstr ""
+msgstr "蓝牙"
 
 #: src/windows/details_window.vala:1439
 msgid "Services"
-msgstr ""
+msgstr "服务"
 
 #: src/windows/details_window.vala:1442 src/windows/details_window.vala:2150
 msgid "Notifications"
-msgstr ""
+msgstr "通知"
 
 #: src/windows/details_window.vala:1448 src/windows/details_window.vala:2150
 msgid "Accessibility"
-msgstr ""
+msgstr "无障碍"
 
 #: src/windows/details_window.vala:1448
 msgid "Connect to the desktop accessibility service through a filtered bus."
-msgstr ""
+msgstr "通过过滤后的总线连接桌面无障碍服务。"
 
 #: src/windows/details_window.vala:1454
 msgid ""
 "Reaches the system location service. AppManager alone enforces this - it "
 "does not appear in your desktop's location settings."
 msgstr ""
+"访问系统位置服务。此设置仅由 AppManager 执行，不会出现在桌面的位置设置中。"
 
 #: src/windows/details_window.vala:1460 src/windows/details_window.vala:2150
 msgid "Network information"
-msgstr ""
+msgstr "网络信息"
 
 #: src/windows/details_window.vala:1460
 msgid "Read network status and interface information from NetworkManager."
-msgstr ""
+msgstr "从 NetworkManager 读取网络状态和接口信息。"
 
 #: src/windows/details_window.vala:1466 src/windows/details_window.vala:2151
 msgid "Online accounts"
-msgstr ""
+msgstr "在线账户"
 
 #: src/windows/details_window.vala:1466
 msgid ""
@@ -1508,20 +1551,24 @@ msgid ""
 "calendar and contact data. The app can reach every configured account, so "
 "grant it only to apps you trust."
 msgstr ""
+"使用 GNOME 在线账户和 Evolution Data Server 读取和更改邮件、日历和联系人数"
+"据。应用可以访问所有已配置的账户，因此请仅授予您信任的应用。"
 
 #: src/windows/details_window.vala:1472 src/windows/details_window.vala:2151
 msgid "Keyring"
-msgstr ""
+msgstr "密钥环"
 
 #: src/windows/details_window.vala:1472
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
 msgstr ""
+"在 GNOME 密钥环或 KWallet 中保存登录信息。应用也能读取其中存储的所有密码，因"
+"此请仅授予您信任的应用。"
 
 #: src/windows/details_window.vala:1478 src/windows/details_window.vala:2151
 msgid "System authentication"
-msgstr ""
+msgstr "系统身份验证"
 
 #: src/windows/details_window.vala:1478
 msgid ""
@@ -1529,20 +1576,23 @@ msgid ""
 "other processes and read their command lines and environment, so grant it "
 "only to apps you trust."
 msgstr ""
+"使用系统密码或指纹解锁。应用还能看到您的其他进程并读取其命令行和环境变量，因"
+"此请仅授予您信任的应用。"
 
 #: src/windows/details_window.vala:1484 src/windows/details_window.vala:2151
 msgid "Screenshots"
-msgstr ""
+msgstr "截图"
 
 #: src/windows/details_window.vala:1484
 msgid ""
 "Take screenshots with the desktop's screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
 msgstr ""
+"使用桌面的截图工具截图。截图保存在“图片”中，因此应用也需要访问该文件夹。"
 
 #: src/windows/details_window.vala:1492 src/windows/details_window.vala:1555
 msgid "Folders"
-msgstr ""
+msgstr "文件夹"
 
 #: src/windows/details_window.vala:1493
 msgid ""
@@ -1550,86 +1600,88 @@ msgid ""
 "Other folders stay hidden, including anything you pick in a file dialog "
 "inside the app."
 msgstr ""
+"与应用共享的文件夹。可选择只读或读写访问。其他文件夹保持隐藏，包括您在应用内"
+"文件对话框中选择的任何内容。"
 
 #: src/windows/details_window.vala:1499
 msgid "Add Folder"
-msgstr ""
+msgstr "添加文件夹"
 
 #: src/windows/details_window.vala:1504 src/windows/details_window.vala:2159
 msgid "Downloads"
-msgstr ""
+msgstr "下载"
 
 #: src/windows/details_window.vala:1507 src/windows/details_window.vala:2159
 msgid "Documents"
-msgstr ""
+msgstr "文档"
 
 #: src/windows/details_window.vala:1510 src/windows/details_window.vala:2159
 msgid "Desktop"
-msgstr ""
+msgstr "桌面"
 
 #: src/windows/details_window.vala:1513 src/windows/details_window.vala:2159
 msgid "Pictures"
-msgstr ""
+msgstr "图片"
 
 #: src/windows/details_window.vala:1516 src/windows/details_window.vala:2159
 msgid "Videos"
-msgstr ""
+msgstr "视频"
 
 #: src/windows/details_window.vala:1519 src/windows/details_window.vala:2159
 msgid "Music"
-msgstr ""
+msgstr "音乐"
 
 #: src/windows/details_window.vala:1526
 msgid "Additional imported permissions"
-msgstr ""
+msgstr "其他导入的权限"
 
 #: src/windows/details_window.vala:1527
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
-msgstr ""
+msgstr "由 AppHub 模板定义的访问权限。选择“标准”或“严格”将替换这些权限。"
 
 #: src/windows/details_window.vala:1535
 msgid "Session bus"
-msgstr ""
+msgstr "会话总线"
 
 #: src/windows/details_window.vala:1542
 msgid "System bus"
-msgstr ""
+msgstr "系统总线"
 
 #: src/windows/details_window.vala:1548 src/windows/details_window.vala:2134
 msgid "Full system bus"
-msgstr ""
+msgstr "完整系统总线"
 
 #: src/windows/details_window.vala:1568
 msgid "Host process access"
-msgstr ""
+msgstr "主机进程访问"
 
 #: src/windows/details_window.vala:1568 src/windows/details_window.vala:1569
 msgid "Host IPC access"
-msgstr ""
+msgstr "主机 IPC 访问"
 
 #: src/windows/details_window.vala:1577
 msgid "Media controls"
-msgstr ""
+msgstr "媒体控制"
 
 #: src/windows/details_window.vala:1590
 msgid "Global sandbox"
-msgstr ""
+msgstr "全局沙盒"
 
 #: src/windows/details_window.vala:1591
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
-msgstr ""
+msgstr "授予所有沙盒应用的文件夹。请在 AppManager 首选项中更改。"
 
 #: src/windows/details_window.vala:1720 src/windows/preferences_window.vala:568
 msgid "Remove folder"
-msgstr ""
+msgstr "移除文件夹"
 
 #: src/windows/details_window.vala:1838
 msgid "Unable to restore the AppHub profile"
-msgstr ""
+msgstr "无法恢复 AppHub 配置方案"
 
 #: src/windows/details_window.vala:1839 src/windows/details_window.vala:1889
 #: src/windows/preferences_window.vala:889
@@ -1638,44 +1690,44 @@ msgstr "好的"
 
 #: src/windows/details_window.vala:1888
 msgid "Unable to check Flathub"
-msgstr ""
+msgstr "无法检查 Flathub"
 
 #: src/windows/details_window.vala:1895
 msgid "This app was not found on Flathub"
-msgstr ""
+msgstr "在 Flathub 上未找到此应用"
 
 #: src/windows/details_window.vala:1938
 msgid ".home"
-msgstr ""
+msgstr ".home"
 
 #: src/windows/details_window.vala:1955
 msgid ".config"
-msgstr ""
+msgstr ".config"
 
 #: src/windows/details_window.vala:1982 src/windows/preferences_window.vala:624
 msgid "Select Folder to Share"
-msgstr ""
+msgstr "选择要共享的文件夹"
 
 #: src/windows/details_window.vala:2011 src/windows/details_window.vala:2054
 msgid "Advanced Settings"
-msgstr ""
+msgstr "高级设置"
 
 #: src/windows/details_window.vala:2012
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
-msgstr ""
+msgstr "更改应用图标、启动窗口类、关键词、$PATH 或环境变量"
 
 #: src/windows/details_window.vala:2029
 msgid "App Settings"
-msgstr ""
+msgstr "应用设置"
 
 #: src/windows/details_window.vala:2042
 msgid "Extract AppImage…"
-msgstr ""
+msgstr "解压 AppImage…"
 
 #: src/windows/details_window.vala:2077
 msgid "This app already has sandbox data"
-msgstr ""
+msgstr "此应用已有沙盒数据"
 
 #: src/windows/details_window.vala:2078
 msgid ""
@@ -1683,26 +1735,28 @@ msgid ""
 "is already in the sandbox and moves the rest in. Replace discards the "
 "sandboxed data and uses the portable folders instead."
 msgstr ""
+"其便携文件夹和沙盒主文件夹中都有数据。“合并”会保留沙盒中已有的内容，并将其余"
+"内容移入。“替换”会丢弃沙盒数据，改用便携文件夹。"
 
 #: src/windows/details_window.vala:2081
 msgid "Merge"
-msgstr ""
+msgstr "合并"
 
 #: src/windows/details_window.vala:2184
 msgid "Changes"
-msgstr ""
+msgstr "更改"
 
 #: src/windows/details_window.vala:2184
 msgid "The current settings already match."
-msgstr ""
+msgstr "当前设置已经相符。"
 
 #: src/windows/details_window.vala:2190
 msgid "Not applied"
-msgstr ""
+msgstr "未应用"
 
 #: src/windows/details_window.vala:2212
 msgid "Flathub permissions"
-msgstr ""
+msgstr "Flathub 权限"
 
 #: src/windows/details_window.vala:2213
 #, c-format
@@ -1712,27 +1766,29 @@ msgid ""
 "open files through a desktop portal the sandbox does not provide, so file "
 "access may need adjusting."
 msgstr ""
+"Flathub 为 %s 列出了这些权限。AppManager 无法确认此 AppImage 与其为同一应用，"
+"因此请先检查这些权限再应用。Flatpak 应用还会通过桌面门户打开文件，而沙盒不提"
+"供该门户，因此文件访问权限可能需要调整。"
 
 #: src/windows/details_window.vala:2217
 msgid "Apply"
-msgstr ""
+msgstr "应用"
 
 #: src/windows/details_window.vala:2235
 #, c-format
 msgid "Remove portable %s folder?"
-msgstr ""
+msgstr "移除便携 %s 文件夹？"
 
 #: src/windows/details_window.vala:2236
 #, c-format
 msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
 "any data it contains."
-msgstr ""
+msgstr "此 AppImage 旁边的 %s 文件夹将被永久移除，包括其中的所有数据。"
 
 #: src/windows/details_window.vala:2239
-#, fuzzy
 msgid "Remove Data"
-msgstr "删除变量"
+msgstr "移除数据"
 
 #: src/windows/details_window.vala:2257
 msgid "Environment Variables"
@@ -1756,11 +1812,11 @@ msgstr "删除变量"
 
 #: src/windows/details_window.vala:2367
 msgid "Add Environment Variable"
-msgstr ""
+msgstr "添加环境变量"
 
 #: src/windows/details_window.vala:2466
 msgid "App Name"
-msgstr ""
+msgstr "应用名称"
 
 #: src/windows/details_window.vala:2481
 msgid "Keywords"
@@ -1768,7 +1824,7 @@ msgstr "关键词"
 
 #: src/windows/details_window.vala:2498
 msgid "Categories"
-msgstr ""
+msgstr "分类"
 
 #: src/windows/details_window.vala:2509
 msgid "Icon name"
@@ -1798,15 +1854,15 @@ msgstr "在 %s 创建启动器以便从终端运行"
 #: src/windows/details_window.vala:2600
 #, c-format
 msgid "Not added to $PATH: '%s' already exists in %s"
-msgstr ""
+msgstr "未添加到 $PATH：'%s' 已存在于 %s 中"
 
 #: src/windows/details_window.vala:2622
 msgid "Submit this app for inclusion in the AppHub catalog"
-msgstr ""
+msgstr "提交此应用以收录到 AppHub 目录"
 
 #: src/windows/details_window.vala:2623
 msgid "View the existing AppHub listing or submission"
-msgstr ""
+msgstr "查看现有的 AppHub 条目或提交"
 
 #: src/windows/details_window.vala:2638
 msgid "Restore default"
@@ -1814,7 +1870,7 @@ msgstr "恢复默认"
 
 #: src/windows/details_window.vala:2682
 msgid "Installation cannot be cancelled"
-msgstr ""
+msgstr "无法取消安装"
 
 #: src/windows/details_window.vala:2682 src/windows/main_window.vala:1532
 msgid "Cancel update"
@@ -1826,11 +1882,11 @@ msgstr "测试"
 
 #: src/windows/details_window.vala:2705
 msgid "Update Available"
-msgstr ""
+msgstr "有可用更新"
 
 #: src/windows/details_window.vala:2705
 msgid "Manual Update Link"
-msgstr ""
+msgstr "手动更新链接"
 
 #: src/windows/details_window.vala:2857 src/windows/details_window.vala:2898
 #, c-format
@@ -1843,36 +1899,36 @@ msgstr "永久删除？"
 
 #: src/windows/details_window.vala:2899
 msgid "Delete All Data"
-msgstr ""
+msgstr "删除所有数据"
 
 #: src/windows/details_window.vala:2900
 msgid "Permanently erase user data to save space"
-msgstr ""
+msgstr "永久清除用户数据以节省空间"
 
 #: src/windows/details_window.vala:2902
 msgid "Move to Trash?"
-msgstr ""
+msgstr "移到回收站？"
 
 #: src/windows/details_window.vala:2904
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash."
-msgstr ""
+msgstr "<b>%s</b> 将被移到回收站。"
 
 #: src/windows/details_window.vala:2905
 msgid "Trash All Data"
-msgstr ""
+msgstr "将所有数据移到回收站"
 
 #: src/windows/details_window.vala:2906
 msgid "Move user data to Trash along with the app"
-msgstr ""
+msgstr "将用户数据与应用一起移到回收站"
 
 #: src/windows/details_window.vala:2922
 msgid "Keep User Data"
-msgstr ""
+msgstr "保留用户数据"
 
 #: src/windows/details_window.vala:2923
 msgid "Allow restoring personal settings &amp; content"
-msgstr ""
+msgstr "允许恢复个人设置 &amp; 内容"
 
 #: src/windows/details_window.vala:2957
 msgid ""
@@ -1891,67 +1947,71 @@ msgstr "解压"
 
 #: src/windows/apphub_submission_page.vala:36
 msgid "Application listing"
-msgstr ""
+msgstr "应用条目"
 
 #: src/windows/apphub_submission_page.vala:37
 msgid ""
 "AppHub reviews one listing per AppStream ID. Submitting creates a public "
 "manifest and pull request in your GitHub account."
 msgstr ""
+"AppHub 对每个 AppStream ID 只审核一个条目。提交时会在您的 GitHub 账户中创建公"
+"开的清单和拉取请求。"
 
 #: src/windows/apphub_submission_page.vala:38
 msgid "AppStream ID"
-msgstr ""
+msgstr "AppStream ID"
 
 #: src/windows/apphub_submission_page.vala:39
 msgid "Listing slug"
-msgstr ""
+msgstr "条目短名"
 
 #: src/windows/apphub_submission_page.vala:41
 msgid "Update source"
-msgstr ""
+msgstr "更新源"
 
 #: src/windows/apphub_submission_page.vala:47
 msgid "Metadata source"
-msgstr ""
+msgstr "元数据来源"
 
 #: src/windows/apphub_submission_page.vala:48
 msgid "Public MetaInfo XML"
-msgstr ""
+msgstr "公开的 MetaInfo XML"
 
 #: src/windows/apphub_submission_page.vala:48
 msgid "Manual metadata"
-msgstr ""
+msgstr "手动元数据"
 
 #: src/windows/apphub_submission_page.vala:50
 msgid "Public HTTPS MetaInfo URL"
-msgstr ""
+msgstr "公开的 HTTPS MetaInfo URL"
 
 #: src/windows/apphub_submission_page.vala:54
 msgid "Published or endorsed by upstream"
-msgstr ""
+msgstr "由上游发布或认可"
 
 #: src/windows/apphub_submission_page.vala:55
 msgid "Otherwise the listing is marked third-party"
-msgstr ""
+msgstr "否则该条目将被标记为第三方"
 
 #: src/windows/apphub_submission_page.vala:57
 msgid "Upstream evidence HTTPS URL"
-msgstr ""
+msgstr "上游证明 HTTPS URL"
 
 #: src/windows/apphub_submission_page.vala:63
 msgid "Manual AppStream source (JSON)"
-msgstr ""
+msgstr "手动 AppStream 源（JSON）"
 
 #: src/windows/apphub_submission_page.vala:64
 msgid ""
 "Use only when upstream has no AppStream metadata. Supply metadata, a public "
 "icon URL, and at least one screenshot. See the catalog guide for the format."
 msgstr ""
+"仅在上游没有 AppStream 元数据时使用。请提供元数据、公开的图标 URL 以及至少一"
+"张截图。格式请参阅目录指南。"
 
 #: src/windows/apphub_submission_page.vala:71
 msgid "MetaInfo media overrides (optional JSON)"
-msgstr ""
+msgstr "MetaInfo 媒体覆盖（可选 JSON）"
 
 #: src/windows/apphub_submission_page.vala:72
 msgid ""
@@ -1959,70 +2019,76 @@ msgid ""
 "Otherwise add an icon URL, screenshots, or both, in the media format of the "
 "catalog guide."
 msgstr ""
+"如果 MetaInfo 已列出远程 HTTPS 图标和截图，请保留 {}。否则请按目录指南中的媒"
+"体格式添加图标 URL、截图或两者。"
 
 #: src/windows/apphub_submission_page.vala:79
 msgid "Required sandbox access (AppHub v1 JSON)"
-msgstr ""
+msgstr "所需的沙盒访问权限（AppHub v1 JSON）"
 
 #: src/windows/apphub_submission_page.vala:80
 msgid ""
 "Prefilled from this app's AppManager sandbox permissions. AppHub enforces "
 "these for every installation, so review them before submitting."
 msgstr ""
+"已根据此应用在 AppManager 中的沙盒权限预先填写。AppHub 会对每次安装强制执行这"
+"些权限，因此请在提交前检查。"
 
 #: src/windows/apphub_submission_page.vala:87
 msgid "Review before submitting"
-msgstr ""
+msgstr "提交前请检查"
 
 #: src/windows/apphub_submission_page.vala:93
 msgid "Architecture filename patterns (optional JSON)"
-msgstr ""
+msgstr "架构文件名匹配模式（可选 JSON）"
 
 #: src/windows/apphub_submission_page.vala:94
 msgid ""
 "Leave {} for automatic detection. For ambiguous filenames, use architecture "
 "keys and filename patterns ending in .AppImage."
 msgstr ""
+"保留 {} 以自动检测。对于有歧义的文件名，请使用架构键和以 .AppImage 结尾的文件"
+"名匹配模式。"
 
 #: src/windows/apphub_submission_page.vala:101
 msgid "AppHub catalog and sandbox guide"
-msgstr ""
+msgstr "AppHub 目录和沙盒指南"
 
 #: src/windows/apphub_submission_page.vala:122
 #: src/windows/apphub_submission_page.vala:252
 #: src/windows/apphub_submission_page.vala:308
 msgid "Check submission"
-msgstr ""
+msgstr "检查提交"
 
 #: src/windows/apphub_submission_page.vala:133
 #: src/windows/apphub_submission_page.vala:195
 msgid ""
 "Review the listing information, then check for existing listings and "
 "submissions."
-msgstr ""
+msgstr "请核对条目信息，然后检查是否已存在条目和提交。"
 
 #: src/windows/apphub_submission_page.vala:163
 #: src/windows/apphub_submission_page.vala:313
 msgid "View on GitHub"
-msgstr ""
+msgstr "在 GitHub 上查看"
 
 #: src/windows/apphub_submission_page.vala:189
 msgid ""
 "AppHub submissions are disabled. Verify the dedicated token in Preferences → "
 "AppHub submissions."
-msgstr ""
+msgstr "AppHub 提交已禁用。请在首选项 → AppHub 提交中验证专用令牌。"
 
 #: src/windows/apphub_submission_page.vala:191
 msgid "Open the existing AppHub listing or submission in your browser."
-msgstr ""
+msgstr "在浏览器中打开现有的 AppHub 条目或提交。"
 
 #: src/windows/apphub_submission_page.vala:193
 msgid "Submit this manifest for AppHub maintainer review."
-msgstr ""
+msgstr "提交此清单供 AppHub 维护者审核。"
 
 #: src/windows/apphub_submission_page.vala:321
 msgid "No existing listing or open submission found."
-msgstr ""
+msgstr "未找到已有条目或进行中的提交。"
 
 #: src/windows/dialog_window.vala:114
 msgid "App removed"
@@ -2080,12 +2146,12 @@ msgstr "替换成功"
 
 #: src/windows/drop_window.vala:850
 msgid "New Terminal at Folder"
-msgstr ""
+msgstr "在文件夹中新建终端"
 
 #: src/windows/drop_window.vala:854 src/utils/ui_utils.vala:22
 #: src/utils/ui_utils.vala:23
 msgid "Sandboxed"
-msgstr ""
+msgstr "沙盒隔离"
 
 #: src/windows/drop_window.vala:1337
 msgid "Verify AppImage"
@@ -2111,7 +2177,7 @@ msgstr "还没有应用"
 msgid ""
 "To install AppImages, drag and drop them onto this window or double click "
 "the file"
-msgstr ""
+msgstr "要安装 AppImage，请将其拖放到此窗口或双击该文件"
 
 #: src/windows/main_window.vala:353
 msgid "Get more ..."
@@ -2127,7 +2193,7 @@ msgstr "浏览这些来源以发现和下载 AppImage"
 
 #: src/windows/main_window.vala:369
 msgid "AppHub (Recommended)"
-msgstr ""
+msgstr "AppHub（推荐）"
 
 #: src/windows/main_window.vala:402
 msgid "Import AppImages..."
@@ -2141,7 +2207,7 @@ msgstr "没有已安装的 AppImage 应用"
 msgid ""
 "To install AppImages, drag and drop them onto this window or double click "
 "the files"
-msgstr ""
+msgstr "要安装 AppImage，请将其拖放到此窗口或双击这些文件"
 
 #: src/windows/main_window.vala:524
 msgid "No results found"
@@ -2150,11 +2216,11 @@ msgstr "未找到结果"
 #: src/windows/main_window.vala:553
 #, c-format
 msgid "Pending Updates"
-msgstr ""
+msgstr "待更新"
 
 #: src/windows/main_window.vala:555
 msgid "Updated Recently"
-msgstr ""
+msgstr "最近更新"
 
 #: src/windows/main_window.vala:622 src/windows/main_window.vala:1228
 msgid "My Apps"
@@ -2169,9 +2235,8 @@ msgid "Update available"
 msgstr "有可用更新"
 
 #: src/windows/main_window.vala:1000
-#, fuzzy
 msgid "Imported just now"
-msgstr "刚刚更新"
+msgstr "刚刚导入"
 
 #: src/windows/main_window.vala:1000
 msgid "Updated just now"
@@ -2182,9 +2247,9 @@ msgid "Installed just now"
 msgstr "刚刚安装"
 
 #: src/windows/main_window.vala:1008
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d min ago"
-msgstr "%d 分钟前更新"
+msgstr "%d 分钟前导入"
 
 #: src/windows/main_window.vala:1008
 #, c-format
@@ -2197,9 +2262,9 @@ msgid "Installed %d min ago"
 msgstr "%d 分钟前安装"
 
 #: src/windows/main_window.vala:1016
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d hours ago"
-msgstr "%d 小时前更新"
+msgstr "%d 小时前导入"
 
 #: src/windows/main_window.vala:1016
 #, c-format
@@ -2212,9 +2277,9 @@ msgid "Installed %d hours ago"
 msgstr "%d 小时前安装"
 
 #: src/windows/main_window.vala:1023
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d days ago"
-msgstr "%d 天前更新"
+msgstr "%d 天前导入"
 
 #: src/windows/main_window.vala:1023
 #, c-format
@@ -2252,11 +2317,11 @@ msgstr "退出"
 
 #: src/windows/main_window.vala:1066
 msgid "Support AppManager"
-msgstr "支持应用管理器"
+msgstr "支持 AppManager"
 
 #: src/windows/main_window.vala:1081
 msgid "Buy Me a Coffee"
-msgstr "请我喝杯咖啡"
+msgstr "Buy Me a Coffee"
 
 #: src/windows/main_window.vala:1100
 msgid "Become a sponsor on GitHub"
@@ -2268,11 +2333,11 @@ msgstr "赞助我♡"
 
 #: src/windows/main_window.vala:1116
 msgid "Star AppManager on GitHub"
-msgstr "在 GitHub 上加星 AppManager"
+msgstr "在 GitHub 上为 AppManager 加星"
 
 #: src/windows/main_window.vala:1121
 msgid "Star AppManager"
-msgstr "明星应用管理器"
+msgstr "为 AppManager 加星"
 
 #: src/windows/main_window.vala:1132
 msgid "View contributors on GitHub"
@@ -2296,7 +2361,7 @@ msgstr "搜索应用..."
 
 #: src/windows/main_window.vala:1208
 msgid "FUSE is missing, some apps may fail to run."
-msgstr ""
+msgstr "缺少 FUSE，部分应用可能无法运行。"
 
 #: src/windows/main_window.vala:1233
 msgid "Shift+click to launch app"
@@ -2304,7 +2369,7 @@ msgstr "Shift+单击以启动应用"
 
 #: src/windows/main_window.vala:1245
 msgid "Sort apps"
-msgstr ""
+msgstr "排序应用"
 
 #: src/windows/main_window.vala:1274
 msgid "Switch to grid view"
@@ -2316,23 +2381,23 @@ msgstr "切换到列表视图"
 
 #: src/windows/main_window.vala:1283
 msgid "Default"
-msgstr ""
+msgstr "默认"
 
 #: src/windows/main_window.vala:1286
 msgid "Name (A-Z)"
-msgstr ""
+msgstr "名称（A-Z）"
 
 #: src/windows/main_window.vala:1287
 msgid "Name (Z-A)"
-msgstr ""
+msgstr "名称（Z-A）"
 
 #: src/windows/main_window.vala:1291
 msgid "Size (smallest first)"
-msgstr ""
+msgstr "大小（从小到大）"
 
 #: src/windows/main_window.vala:1292
 msgid "Size (largest first)"
-msgstr ""
+msgstr "大小（从大到小）"
 
 #: src/windows/main_window.vala:1478 src/windows/main_window.vala:1569
 #: src/windows/main_window.vala:1614 src/windows/main_window.vala:2731
@@ -2342,11 +2407,11 @@ msgstr "更新已在运行中"
 
 #: src/windows/main_window.vala:1541
 msgid "Clear pending updates"
-msgstr ""
+msgstr "清除待更新项"
 
 #: src/windows/main_window.vala:1603 src/windows/main_window.vala:1630
 msgid "Pending updates cleared"
-msgstr ""
+msgstr "已清除待更新项"
 
 #: src/windows/main_window.vala:1704
 msgid "Update check cancelled"
@@ -2367,12 +2432,12 @@ msgstr "没有等待更新的项目"
 
 #: src/windows/main_window.vala:1794 src/windows/main_window.vala:1870
 msgid "Canceled"
-msgstr ""
+msgstr "已取消"
 
 #: src/windows/main_window.vala:1910 src/windows/main_window.vala:1929
 #: src/windows/main_window.vala:2293 src/windows/main_window.vala:2350
 msgid "Update failed"
-msgstr "有可用更新"
+msgstr "更新失败"
 
 #: src/windows/main_window.vala:1978
 msgid "Checking updates"
@@ -2436,7 +2501,7 @@ msgstr "检查更新"
 
 #: src/windows/main_window.vala:2396
 msgid "Update apps"
-msgstr ""
+msgstr "更新应用"
 
 #: src/windows/main_window.vala:2397
 msgid "Show main menu"
@@ -2468,14 +2533,14 @@ msgstr "选择包含 AppImages 的文件夹"
 
 #: src/windows/main_window.vala:2518
 msgid "Cannot import from this location"
-msgstr ""
+msgstr "无法从此位置导入"
 
 #: src/windows/main_window.vala:2519
 #, c-format
 msgid ""
 "This folder is inside the install folder (%s). Select a different folder to "
 "import from."
-msgstr ""
+msgstr "此文件夹位于安装文件夹（%s）内。请选择其他文件夹进行导入。"
 
 #: src/windows/main_window.vala:2530
 msgid "Import AppImages"
@@ -2527,9 +2592,9 @@ msgid "Imported %d app(s)"
 msgstr "已导入 %d 个应用"
 
 #: src/windows/main_window.vala:2694
-#, fuzzy, c-format
+#, c-format
 msgid "Skipped %d incompatible architecture app(s)"
-msgstr "已跳过 %d 个已安装的应用"
+msgstr "已跳过 %d 个架构不兼容的应用"
 
 #: src/windows/main_window.vala:2697
 #, c-format
@@ -2575,13 +2640,13 @@ msgstr "打开 AppImages 时直接显示安装对话框"
 
 #: src/windows/preferences_window.vala:120
 msgid "Keep file extension name"
-msgstr ""
+msgstr "保留文件扩展名"
 
 #: src/windows/preferences_window.vala:121
 msgid ""
 "Replace spaces with underscores in installed filenames and keep "
 "the .AppImage extension"
-msgstr ""
+msgstr "将已安装文件名中的空格替换为下划线，并保留 .AppImage 扩展名"
 
 #: src/windows/preferences_window.vala:132
 msgid "Automatic updates"
@@ -2629,11 +2694,11 @@ msgstr "每月"
 
 #: src/windows/preferences_window.vala:203
 msgid "Enable updates by default"
-msgstr ""
+msgstr "默认启用更新"
 
 #: src/windows/preferences_window.vala:204
 msgid "Newly installed apps start with app updates on"
-msgstr ""
+msgstr "新安装的应用默认开启应用更新"
 
 #: src/windows/preferences_window.vala:211
 msgid "Thumbnails"
@@ -2657,7 +2722,7 @@ msgstr "移除缩略图和图标后面的透明棋盘格"
 
 #: src/windows/preferences_window.vala:255
 msgid "AppHub submissions"
-msgstr ""
+msgstr "AppHub 提交"
 
 #: src/windows/preferences_window.vala:255
 msgid "GitHub"
@@ -2665,27 +2730,27 @@ msgstr "GitHub"
 
 #: src/windows/preferences_window.vala:257
 msgid "Enable AppImage submission to AppHub"
-msgstr ""
+msgstr "启用向 AppHub 提交 AppImage"
 
 #: src/windows/preferences_window.vala:257
 msgid "GitHub token settings"
-msgstr ""
+msgstr "GitHub 令牌设置"
 
 #: src/windows/preferences_window.vala:259
 msgid ""
 "A dedicated GitHub token for creating public AppHub pull requests, stored "
 "separately from your update token"
-msgstr ""
+msgstr "用于创建公开 AppHub 拉取请求的专用 GitHub 令牌，与您的更新令牌分开存储"
 
 #: src/windows/preferences_window.vala:260
 msgid ""
 "Authenticate with GitHub to increase API limits and update apps from private "
 "repositories"
-msgstr ""
+msgstr "通过 GitHub 身份验证以提高 API 限制，并从私有仓库更新应用"
 
 #: src/windows/preferences_window.vala:272
 msgid "AppHub personal access token"
-msgstr ""
+msgstr "AppHub 个人访问令牌"
 
 #: src/windows/preferences_window.vala:272
 msgid "Personal access token"
@@ -2693,15 +2758,15 @@ msgstr "个人访问令牌"
 
 #: src/windows/preferences_window.vala:281
 msgid "Apply AppHub token"
-msgstr ""
+msgstr "应用 AppHub 令牌"
 
 #: src/windows/preferences_window.vala:281
 msgid "Apply token"
-msgstr "申请令牌"
+msgstr "应用令牌"
 
 #: src/windows/preferences_window.vala:289
 msgid "Clear AppHub token"
-msgstr ""
+msgstr "清除 AppHub 令牌"
 
 #: src/windows/preferences_window.vala:289
 msgid "Clear token"
@@ -2709,7 +2774,7 @@ msgstr "清除令牌"
 
 #: src/windows/preferences_window.vala:294
 msgid "AppHub token cleared"
-msgstr ""
+msgstr "AppHub 令牌已清除"
 
 #: src/windows/preferences_window.vala:294
 msgid "GitHub token cleared"
@@ -2717,15 +2782,15 @@ msgstr "GitHub 令牌已清除"
 
 #: src/windows/preferences_window.vala:300
 msgid "Test AppHub token"
-msgstr ""
+msgstr "测试 AppHub 令牌"
 
 #: src/windows/preferences_window.vala:300
 msgid "Test token"
-msgstr "测试代币"
+msgstr "测试令牌"
 
 #: src/windows/preferences_window.vala:301
 msgid "Verify your AppHub account and submission permissions"
-msgstr ""
+msgstr "验证您的 AppHub 账户和提交权限"
 
 #: src/windows/preferences_window.vala:302
 msgid "Verify your token works and check rate limit status"
@@ -2733,7 +2798,7 @@ msgstr "验证您的令牌是否有效并检查速率限制状态"
 
 #: src/windows/preferences_window.vala:327
 msgid "Create an AppHub submission token"
-msgstr ""
+msgstr "创建 AppHub 提交令牌"
 
 #: src/windows/preferences_window.vala:327
 msgid "Create a token on GitHub"
@@ -2743,22 +2808,22 @@ msgstr "在 GitHub 上创建令牌"
 msgid ""
 "Classic token with public_repo scope; private-repository access is not "
 "required"
-msgstr ""
+msgstr "具有 public_repo 作用域的经典令牌；不需要私有仓库访问权限"
 
 #: src/windows/preferences_window.vala:329
 msgid ""
 "For private repositories, select the repository and grant Contents read "
 "access"
-msgstr ""
+msgstr "对于私有仓库，请选择该仓库并授予 Contents 读取权限"
 
 #: src/windows/preferences_window.vala:346
 #: src/windows/preferences_window.vala:470
 msgid "Security & Privacy"
-msgstr ""
+msgstr "安全与隐私"
 
 #: src/windows/preferences_window.vala:347
 msgid "App sandboxing and the folders every sandboxed app may use"
-msgstr ""
+msgstr "应用沙盒以及所有沙盒应用可使用的文件夹"
 
 #: src/windows/preferences_window.vala:372
 msgid ""
@@ -2767,50 +2832,57 @@ msgid ""
 "sandboxed app never runs it, so turning either of these on turns sandboxing "
 "by default off."
 msgstr ""
+"为新应用在 AppImage 旁边创建 .home 或 .config 文件夹，使其数据随文件一起移"
+"动。这些文件夹由 AppImage 运行时读取，而沙盒中的应用不会运行它，因此开启其中"
+"任一项都会关闭默认沙盒。"
 
 #: src/windows/preferences_window.vala:375
 msgid "Portable .home by default"
-msgstr ""
+msgstr "默认使用便携 .home"
 
 #: src/windows/preferences_window.vala:376
 msgid "Create a .home folder next to every newly installed AppImage"
-msgstr ""
+msgstr "在每个新安装的 AppImage 旁边创建 .home 文件夹"
 
 #: src/windows/preferences_window.vala:382
 msgid "Portable .config by default"
-msgstr ""
+msgstr "默认使用便携 .config"
 
 #: src/windows/preferences_window.vala:383
 msgid "Create a .config folder next to every newly installed AppImage"
-msgstr ""
+msgstr "在每个新安装的 AppImage 旁边创建 .config 文件夹"
 
 #: src/windows/preferences_window.vala:390
 msgid "App sandboxing"
-msgstr ""
+msgstr "应用沙盒"
 
 #: src/windows/preferences_window.vala:394
 msgid "Sandboxing is <b>experimental</b>"
-msgstr ""
+msgstr "沙盒功能处于<b>实验阶段</b>"
 
 #: src/windows/preferences_window.vala:397
 msgid ""
 "Sandboxed apps may misbehave or stop working entirely. If an app breaks, "
 "turn its sandbox off in that app's security settings."
 msgstr ""
+"沙盒中的应用可能运行异常或完全无法工作。如果某个应用出现问题，请在该应用的安"
+"全设置中关闭其沙盒。"
 
 #: src/windows/preferences_window.vala:409
 msgid "Sandbox new apps by default"
-msgstr ""
+msgstr "默认将新应用放入沙盒"
 
 #: src/windows/preferences_window.vala:410
 msgid ""
 "Apps outside AppHub start on the Standard profile. AppHub downloads use the "
 "store's sandbox template. Apps already installed are left alone."
 msgstr ""
+"AppHub 以外的应用使用“标准”配置方案。从 AppHub 下载的应用使用商店的沙盒模板。"
+"已安装的应用不受影响。"
 
 #: src/windows/preferences_window.vala:446
 msgid "Global folder access"
-msgstr ""
+msgstr "全局文件夹访问"
 
 #: src/windows/preferences_window.vala:447
 msgid ""
@@ -2818,10 +2890,12 @@ msgid ""
 "Choose read-only or read and write access. A symlink only works if you also "
 "add the folder it points at."
 msgstr ""
+"与所有沙盒应用共享的文件夹，作为其自身权限的补充。可选择只读或读写访问。符号"
+"链接仅在您同时添加其指向的文件夹时才有效。"
 
 #: src/windows/preferences_window.vala:453
 msgid "Add folder"
-msgstr ""
+msgstr "添加文件夹"
 
 #: src/windows/preferences_window.vala:488
 msgid ""
@@ -2831,15 +2905,19 @@ msgid ""
 "windows. Apps may need reconfiguration or fail; inaccessible files, browser "
 "links and remote folders may not work."
 msgstr ""
+"沙盒为每个应用提供私有主文件夹，并限制其对文件、设备和桌面服务的访问。它并不"
+"能保证安全：宽泛的授权会削弱隔离，声音权限包括麦克风访问，X11 可能暴露其他应"
+"用的输入和窗口。应用可能需要重新配置或无法运行；无法访问的文件、浏览器链接和"
+"远程文件夹可能无法使用。"
 
 #: src/windows/preferences_window.vala:490
 msgid "Learn more..."
-msgstr ""
+msgstr "了解更多..."
 
 #: src/windows/preferences_window.vala:495
 msgid ""
 "These 15 hidden paths in your home are always shared read-only when present:"
-msgstr ""
+msgstr "您主目录中的以下 15 个隐藏路径（如存在）始终以只读方式共享："
 
 #: src/windows/preferences_window.vala:509
 msgid ""
@@ -2870,7 +2948,7 @@ msgstr "全局菜单注册，适用于显示全局菜单的桌面"
 
 #: src/windows/preferences_window.vala:534
 msgid "About app sandboxing"
-msgstr ""
+msgstr "关于应用沙盒"
 
 #: src/windows/preferences_window.vala:693
 msgid "Select Installation Directory"
@@ -2894,8 +2972,8 @@ msgid ""
 "This will move %d installed app(s) to the new location. This may take a "
 "while depending on the size of your apps."
 msgstr ""
-"这会将 %d 安装的应用程序移动到新位置。这可能需要一段时间，具体取决于您的应用"
-"程序的大小。"
+"这会将 %d 个已安装的应用程序移动到新位置。这可能需要一段时间，具体取决于您的"
+"应用程序的大小。"
 
 #: src/windows/preferences_window.vala:784
 msgid "Move Apps"
@@ -2903,7 +2981,7 @@ msgstr "移动应用程序"
 
 #: src/windows/preferences_window.vala:813
 msgid "Moving Apps…"
-msgstr "移动应用程序..."
+msgstr "正在移动应用程序…"
 
 #: src/windows/preferences_window.vala:813
 msgid "Please wait while your apps are being moved."
@@ -2911,7 +2989,7 @@ msgstr "正在移动您的应用程序，请稍候。"
 
 #: src/windows/preferences_window.vala:829
 msgid "Stopping background service…"
-msgstr ""
+msgstr "正在停止后台服务…"
 
 #: src/windows/preferences_window.vala:857
 msgid "Apps moved successfully"
@@ -2928,15 +3006,15 @@ msgstr "发生未知错误"
 
 #: src/windows/preferences_window.vala:905
 msgid "Unable to save the AppHub token."
-msgstr ""
+msgstr "无法保存 AppHub 令牌。"
 
 #: src/windows/preferences_window.vala:905
 msgid "Unable to save the GitHub token."
-msgstr ""
+msgstr "无法保存 GitHub 令牌。"
 
 #: src/windows/preferences_window.vala:908
 msgid "AppHub token saved. Test it to enable submissions."
-msgstr ""
+msgstr "AppHub 令牌已保存。请测试以启用提交。"
 
 #: src/windows/preferences_window.vala:908
 msgid "GitHub token saved"
@@ -2944,69 +3022,69 @@ msgstr "GitHub 令牌已保存"
 
 #: src/utils/ui_utils.vala:34 src/utils/ui_utils.vala:35
 msgid "From AppHub"
-msgstr ""
+msgstr "来自 AppHub"
 
 #. (itstool) path: component/id
 #: data/com.github.AppManager.metainfo.xml:3
 msgid "com.github.AppManager"
-msgstr ""
+msgstr "com.github.AppManager"
 
 #. (itstool) path: developer/name
 #. (itstool) path: component/developer_name
 #: data/com.github.AppManager.metainfo.xml:6
 #: data/com.github.AppManager.metainfo.xml:8
 msgid "Arnis Kemlers"
-msgstr "阿尼斯·凯姆勒斯"
+msgstr "Arnis Kemlers"
 
 #. (itstool) path: component/summary
 #: data/com.github.AppManager.metainfo.xml:9
 msgid "Drag-and-drop AppImage installer and management application"
-msgstr "适用于 GNOME 的拖放式 AppImage 安装程序"
+msgstr "拖放式 AppImage 安装和管理应用"
 
 #. (itstool) path: component/metadata_license
 #: data/com.github.AppManager.metainfo.xml:10
 msgid "CC0-1.0"
-msgstr ""
+msgstr "CC0-1.0"
 
 #. (itstool) path: component/project_license
 #: data/com.github.AppManager.metainfo.xml:11
 msgid "GPL-3.0-or-later"
-msgstr ""
+msgstr "GPL-3.0-or-later"
 
 #. (itstool) path: custom/value
 #: data/com.github.AppManager.metainfo.xml:15
 msgid "© 2026 Arnis Kemlers"
-msgstr ""
+msgstr "© 2026 Arnis Kemlers"
 
 #. (itstool) path: bundle/name
 #: data/com.github.AppManager.metainfo.xml:20
 msgid "squashfs-tools (unsquashfs)"
-msgstr ""
+msgstr "squashfs-tools (unsquashfs)"
 
 #. (itstool) path: bundle/copyright
 #: data/com.github.AppManager.metainfo.xml:21
 msgid "© Phillip Lougher"
-msgstr ""
+msgstr "© Phillip Lougher"
 
 #. (itstool) path: bundle/license
 #: data/com.github.AppManager.metainfo.xml:22
 msgid "GPL-2.0-or-later"
-msgstr ""
+msgstr "GPL-2.0-or-later"
 
 #. (itstool) path: bundle/name
 #: data/com.github.AppManager.metainfo.xml:25
 msgid "DwarFS"
-msgstr ""
+msgstr "DwarFS"
 
 #. (itstool) path: bundle/copyright
 #: data/com.github.AppManager.metainfo.xml:26
 msgid "© Marcus Holland-Moritz"
-msgstr ""
+msgstr "© Marcus Holland-Moritz"
 
 #. (itstool) path: bundle/license
 #: data/com.github.AppManager.metainfo.xml:27
 msgid "GPL-3.0"
-msgstr ""
+msgstr "GPL-3.0"
 
 #. (itstool) path: description/p
 #: data/com.github.AppManager.metainfo.xml:35
@@ -3016,32 +3094,32 @@ msgid ""
 "extraction, executable bits, and app updates."
 msgstr ""
 "AppManager 允许您使用受 macOS 启发的熟悉的拖放工作流程来安装或卸载 "
-"AppImages。它处理桌面集成、图标提取、可执行位和 Nautilus 上下文菜单。"
+"AppImages。它处理桌面集成、图标提取、可执行位和应用更新。"
 
 #. (itstool) path: component/launchable
 #: data/com.github.AppManager.metainfo.xml:37
 msgid "com.github.AppManager.desktop"
-msgstr ""
+msgstr "com.github.AppManager.desktop"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:38
 msgid "https://github.com/kem-a/AppManager"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:39
 msgid "https://github.com/kem-a/AppManager/issues"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager/issues"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:40
 msgid "https://github.com/kem-a/AppManager/graphs/contributors"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager/graphs/contributors"
 
 #. (itstool) path: provides/binary
 #: data/com.github.AppManager.metainfo.xml:42
 msgid "app-manager"
-msgstr ""
+msgstr "app-manager"
 
 #~ msgid "Properties"
 #~ msgstr "属性"

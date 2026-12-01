@@ -71,32 +71,32 @@ To start a translation for a language that doesn't exist yet:
 
 ## Translation Status
 
-Counted with `./scripts/translations.sh --check-only` on 2026-10-27, out of 521 strings.
+Counted with `./scripts/translations.sh --check-only` on 2026-12-01, out of 671 strings.
 
 | Language | Code | Translated | Fuzzy |
 | -------- | ---- | ---------- | ----- |
-| Arabic | ar | 56.0% (292) | 9 |
-| German | de | 56.0% (292) | 9 |
-| Greek | el | 56.0% (292) | 9 |
-| Spanish | es | 70.1% (365) | 0 |
-| Estonian | et | 56.0% (292) | 9 |
-| Finnish | fi | 56.0% (292) | 9 |
-| French | fr | 94.8% (494) | 0 |
-| Irish | ga | 56.4% (294) | 8 |
-| Italian | it | 56.0% (292) | 9 |
-| Japanese | ja | 56.0% (292) | 9 |
-| Kazakh | kk | 56.0% (292) | 9 |
-| Korean | ko | 56.0% (292) | 9 |
-| Lithuanian | lt | 56.0% (292) | 9 |
-| Latvian | lv | 64.3% (335) | 9 |
-| Norwegian Bokmål | nb | 56.0% (292) | 9 |
-| Dutch | nl | 56.0% (292) | 9 |
-| Polish | pl | 60.3% (314) | 0 |
-| Portuguese (Brazil) | pt_BR | 56.0% (292) | 9 |
-| Swedish | sv | 56.0% (292) | 9 |
-| Ukrainian | uk | 94.8% (494) | 0 |
-| Vietnamese | vi | 56.0% (292) | 9 |
-| Chinese (Simplified) | zh_CN | 56.0% (292) | 9 |
+| Arabic | ar | 100.0% (671) | 0 |
+| German | de | 100.0% (671) | 0 |
+| Greek | el | 100.0% (671) | 0 |
+| Spanish | es | 100.0% (671) | 0 |
+| Estonian | et | 100.0% (671) | 0 |
+| Finnish | fi | 100.0% (671) | 0 |
+| French | fr | 100.0% (671) | 0 |
+| Irish | ga | 100.0% (671) | 0 |
+| Italian | it | 100.0% (671) | 0 |
+| Japanese | ja | 100.0% (671) | 0 |
+| Kazakh | kk | 100.0% (671) | 0 |
+| Korean | ko | 100.0% (671) | 0 |
+| Lithuanian | lt | 100.0% (671) | 0 |
+| Latvian | lv | 100.0% (671) | 0 |
+| Norwegian Bokmål | nb | 100.0% (671) | 0 |
+| Dutch | nl | 100.0% (671) | 0 |
+| Polish | pl | 100.0% (671) | 0 |
+| Portuguese (Brazil) | pt_BR | 100.0% (671) | 0 |
+| Swedish | sv | 100.0% (671) | 0 |
+| Ukrainian | uk | 100.0% (671) | 0 |
+| Vietnamese | vi | 100.0% (671) | 0 |
+| Chinese (Simplified) | zh_CN | 100.0% (671) | 0 |
 
 ## Note
 

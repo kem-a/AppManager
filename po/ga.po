@@ -19,20 +19,20 @@ msgstr ""
 
 #: src/application.vala:399
 msgid "Invalid install link"
-msgstr ""
+msgstr "Nasc suiteála neamhbhailí"
 
 #: src/application.vala:407 src/application.vala:547 src/application.vala:550
 #: src/windows/drop_window.vala:192
 msgid "Download failed"
-msgstr ""
+msgstr "Theip ar an íoslódáil"
 
 #: src/application.vala:462
 msgid "Downloading"
-msgstr ""
+msgstr "Ag íoslódáil"
 
 #: src/application.vala:469 src/application.vala:763
 msgid "Run"
-msgstr ""
+msgstr "Rith"
 
 #: src/application.vala:471 src/application.vala:764
 #: src/windows/drop_window.vala:438
@@ -51,17 +51,17 @@ msgstr "Cealaigh"
 
 #: src/application.vala:505
 msgid "Checking AppHub sandbox policy…"
-msgstr ""
+msgstr "Polasaí bosca gainimh AppHub á sheiceáil…"
 
 #: src/application.vala:509
 #, c-format
 msgid "Downloading %s of %s"
-msgstr ""
+msgstr "Ag íoslódáil %s as %s"
 
 #: src/application.vala:512
 #, c-format
 msgid "Downloading %s"
-msgstr ""
+msgstr "Ag íoslódáil %s"
 
 #: src/application.vala:514 src/windows/drop_window.vala:137
 #: src/windows/main_window.vala:2600
@@ -78,7 +78,7 @@ msgstr "Dún"
 
 #: src/application.vala:585
 msgid "Cannot install from this location"
-msgstr ""
+msgstr "Ní féidir suiteáil ón suíomh seo"
 
 #: src/application.vala:586
 #, c-format
@@ -86,14 +86,16 @@ msgid ""
 "This AppImage is already inside the install folder (%s). Move it elsewhere "
 "first to install it."
 msgstr ""
+"Tá an AppImage seo san fhillteán suiteála cheana féin (%s). Bog go háit eile "
+"é ar dtús chun é a shuiteáil."
 
 #: src/application.vala:623
 msgid "Cannot read AppImage"
-msgstr ""
+msgstr "Ní féidir an AppImage a léamh"
 
 #: src/application.vala:629
 msgid "Incompatible AppImage"
-msgstr "Íomhá Aipe Neamh-chomhoiriúnach"
+msgstr "AppImage neamh-chomhoiriúnach"
 
 #: src/application.vala:630
 msgid ""
@@ -145,6 +147,8 @@ msgid ""
 "An older item named \"%s\" already exists in this location. Do you want to "
 "replace it with newer one you're copying?"
 msgstr ""
+"Tá mír níos sine darb ainm \"%s\" ann cheana féin sa suíomh seo. Ar mhaith "
+"leat í a athsholáthar leis an gceann níos nuaí atá á chóipeáil agat?"
 
 #: src/application.vala:805 src/windows/drop_window.vala:579
 #, c-format
@@ -161,8 +165,8 @@ msgid ""
 "An item named %s already exists in this location. Do you want to replace it "
 "with one you're copying?"
 msgstr ""
-"Tá mír darb ainm %s ann cheana féin sa suíomh seo. Ar mhaith leat ceann atá "
-"á chóipeáil agat a athsholáthar?"
+"Tá mír darb ainm %s ann cheana féin sa suíomh seo. Ar mhaith leat í a "
+"athsholáthar leis an gceann atá á chóipeáil agat?"
 
 #: src/application.vala:810 src/windows/drop_window.vala:585
 #, c-format
@@ -171,7 +175,7 @@ msgstr "Suiteáilte: %s | Isteach: %s"
 
 #: src/application.vala:816 src/windows/drop_window.vala:590
 msgid "Keep Both"
-msgstr ""
+msgstr "Coinnigh Iad Araon"
 
 #: src/application.vala:817 src/windows/drop_window.vala:591
 msgid "Stop"
@@ -216,11 +220,11 @@ msgstr "Theip ar an suiteáil"
 #: src/application.vala:962 src/windows/drop_window.vala:745
 #: src/windows/main_window.vala:1212
 msgid "Dismiss"
-msgstr "Díbhe"
+msgstr "Ruaig"
 
 #: src/application.vala:1077
 msgid "Leftover portable folder found"
-msgstr ""
+msgstr "Aimsíodh fillteán iniompartha fágtha"
 
 #: src/application.vala:1078
 #, c-format
@@ -230,10 +234,15 @@ msgid ""
 "installed while this bug was active - move anything you need out of it (e.g. "
 "AppImages under its Applications subfolder), then delete it."
 msgstr ""
+"Aimsíodh fillteán iniompartha fágtha in aice le AppManager (%s). Ní "
+"thacaíonn AppManager le mód iniompartha dó féin. D’fhéadfadh aipeanna a "
+"suiteáladh fad a bhí an fabht seo gníomhach a bheith san fhillteán - bog aon "
+"rud atá uait as (m.sh. AppImages faoina fhofhillteán Applications), ansin "
+"scrios é."
 
 #: src/application.vala:1080
 msgid "Ignore"
-msgstr ""
+msgstr "Déan neamhaird de"
 
 #: src/application.vala:1081 src/core/installer.vala:1605
 #: src/core/installer.vala:1676 src/core/path_migration_service.vala:404
@@ -301,7 +310,7 @@ msgstr "Níl eastóscadh ar fáil ach le haghaidh suiteálacha iniompartha."
 
 #: src/application.vala:1563
 msgid "Extracted for faster launch"
-msgstr "Extracted for faster launch"
+msgstr "Bainte amach ionas go n-osclófar níos tapúla é"
 
 #: src/application.vala:1566
 msgid "Extraction complete"
@@ -323,162 +332,173 @@ msgstr "Níorbh fhéidir %s a bhaint amach: %s"
 
 #: src/core/appimg_link.vala:58 src/core/appimg_link.vala:62
 msgid "This is not a valid install link."
-msgstr ""
+msgstr "Ní nasc suiteála bailí é seo."
 
 #: src/core/appimg_link.vala:73
 #, c-format
 msgid "Unsupported install link action “%s”."
-msgstr ""
+msgstr "Ní thacaítear le gníomh an naisc suiteála “%s”."
 
 #: src/core/appimg_link.vala:80
 msgid "The install link is malformed."
-msgstr ""
+msgstr "Tá an nasc suiteála míchumtha."
 
 #: src/core/appimg_link.vala:85
 msgid "The install link carries no download URL."
-msgstr ""
+msgstr "Níl URL íoslódála sa nasc suiteála."
 
 #: src/core/appimg_link.vala:93
 msgid "The download URL in the install link is malformed."
-msgstr ""
+msgstr "Tá an URL íoslódála sa nasc suiteála míchumtha."
 
 #: src/core/appimg_link.vala:97
 #, c-format
 msgid "Only https downloads are allowed, but this link points to %s."
-msgstr ""
+msgstr "Ní cheadaítear ach íoslódálacha https, ach díríonn an nasc seo ar %s."
 
 #: src/core/appimg_link.vala:101
 msgid "The download URL in the install link has no host."
-msgstr ""
+msgstr "Níl aon óstach ag an URL íoslódála sa nasc suiteála."
 
 #: src/core/appimg_link.vala:112
 msgid "The install link carries an invalid AppHub application ID."
-msgstr ""
+msgstr "Tá aitheantas feidhmchláir AppHub neamhbhailí sa nasc suiteála."
 
 #: src/core/appimg_link.vala:120
 msgid "The install link carries a malformed SHA-256 checksum."
-msgstr ""
+msgstr "Tá suim sheiceála SHA-256 mhíchumtha sa nasc suiteála."
 
 #: src/core/appimg_link.vala:129
 msgid "The install link carries a malformed size."
-msgstr ""
+msgstr "Tá méid míchumtha sa nasc suiteála."
 
 #: src/core/appimg_link.vala:161
 #, c-format
 msgid "Download failed (HTTP %u)"
-msgstr ""
+msgstr "Theip ar an íoslódáil (HTTP %u)"
 
 #: src/core/appimg_link.vala:178
 msgid "The download is larger than the install link declared."
-msgstr ""
+msgstr "Tá an íoslódáil níos mó ná mar a fógraíodh sa nasc suiteála."
 
 #: src/core/appimg_link.vala:188
 msgid "The download is smaller than the install link declared."
-msgstr ""
+msgstr "Tá an íoslódáil níos lú ná mar a fógraíodh sa nasc suiteála."
 
 #: src/core/appimg_link.vala:192
 msgid "The downloaded file does not match the checksum in the install link."
 msgstr ""
+"Ní mheaitseálann an comhad a íoslódáladh an tsuim sheiceála sa nasc suiteála."
 
 #: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:477
 #: src/core/installer.vala:391 src/core/installer.vala:453
 msgid "The AppHub sandbox policy could not be matched to this download."
 msgstr ""
+"Níorbh fhéidir polasaí bosca gainimh AppHub a mheaitseáil leis an íoslódáil "
+"seo."
 
 #: src/core/apphub_policy.vala:37
 #, c-format
 msgid "Invalid AppHub sandbox policy: %s"
-msgstr ""
+msgstr "Polasaí bosca gainimh AppHub neamhbhailí: %s"
 
 #: src/core/apphub_policy.vala:153
 msgid ""
 "AppHub policy requires FUSE access inside the sandbox, which is not "
 "supported."
 msgstr ""
+"Éilíonn polasaí AppHub rochtain FUSE taobh istigh den bhosca gainimh, rud "
+"nach dtacaítear leis."
 
 #: src/core/apphub_policy.vala:289 src/core/apphub_policy.vala:299
 msgid "This AppHub artifact is not available for installation."
-msgstr ""
+msgstr "Níl an déantúsán AppHub seo ar fáil le suiteáil."
 
 #: src/core/apphub_policy.vala:344
 msgid "Unable to retrieve the AppHub sandbox policy."
-msgstr ""
+msgstr "Ní féidir polasaí bosca gainimh AppHub a fháil."
 
 #: src/core/apphub_submission.vala:12
 msgid "A valid update URL is required."
-msgstr ""
+msgstr "Tá URL nuashonraithe bailí riachtanach."
 
 #: src/core/apphub_submission.vala:15
 msgid "The update URL must be a public HTTPS release source."
 msgstr ""
+"Ní mór don URL nuashonraithe a bheith ina fhoinse eisiúna phoiblí HTTPS."
 
 #: src/core/apphub_submission.vala:24 src/core/apphub_submission.vala:30
 msgid "The update URL must identify a release repository."
-msgstr ""
+msgstr "Ní mór don URL nuashonraithe stór eisiúintí a shainaithint."
 
 #: src/core/apphub_submission.vala:33
 msgid "Invalid GitLab repository path."
-msgstr ""
+msgstr "Cosán stóir GitLab neamhbhailí."
 
 #: src/core/apphub_submission.vala:42
 msgid ""
 "AppHub needs GitHub, GitLab.com, Codeberg, or a public AppHub JSON release "
 "feed. A direct AppImage or zsync URL is not sufficient."
 msgstr ""
+"Teastaíonn GitHub, GitLab.com, Codeberg, nó fotha eisiúintí JSON poiblí "
+"AppHub ó AppHub. Ní leor URL díreach AppImage nó zsync."
 
 #: src/core/apphub_submission.vala:83
 msgid "Source and media URLs must use public HTTPS."
-msgstr ""
+msgstr "Ní mór do URLanna foinse agus meán HTTPS poiblí a úsáid."
 
 #: src/core/apphub_submission.vala:100
 msgid "AppHub sources must be publicly accessible."
-msgstr ""
+msgstr "Ní mór d’fhoinsí AppHub a bheith inrochtana go poiblí."
 
 #: src/core/apphub_submission.vala:110
 msgid "Invalid source redirect."
-msgstr ""
+msgstr "Atreorú foinse neamhbhailí."
 
 #: src/core/apphub_submission.vala:115
 #, c-format
 msgid "Public source is unavailable (HTTP %u)."
-msgstr ""
+msgstr "Níl an fhoinse phoiblí ar fáil (HTTP %u)."
 
 #: src/core/apphub_submission.vala:120
 msgid "Public source response is too large."
-msgstr ""
+msgstr "Tá freagra na foinse poiblí rómhór."
 
 #: src/core/apphub_submission.vala:129
 msgid "Too many source redirects."
-msgstr ""
+msgstr "An iomarca atreoruithe foinse."
 
 #: src/core/apphub_submission.vala:147
 msgid "Flathub did not return application metadata."
-msgstr ""
+msgstr "Níor sheol Flathub meiteashonraí feidhmchláir ar ais."
 
 #: src/core/apphub_submission.vala:152
 msgid "The MetaInfo XML does not identify this application."
-msgstr ""
+msgstr "Ní shainaithníonn an XML MetaInfo an feidhmchlár seo."
 
 #: src/core/apphub_submission.vala:157
 msgid "The MetaInfo has no remote HTTPS icon. Add one under media overrides."
 msgstr ""
+"Níl deilbhín HTTPS cianda sa MetaInfo. Cuir ceann leis faoi sháruithe meán."
 
 #: src/core/apphub_submission.vala:160
 msgid ""
 "The MetaInfo has no remote HTTPS screenshots. Add them under media overrides."
 msgstr ""
+"Níl seatanna scáileáin HTTPS cianda sa MetaInfo. Cuir leis iad faoi "
+"sháruithe meán."
 
 #: src/core/apphub_submission.vala:168
 msgid "AppHub cannot list a private release repository."
-msgstr ""
+msgstr "Ní féidir le AppHub stór eisiúintí príobháideach a liostú."
 
 #: src/core/apphub_submission.vala:179
 msgid "The source did not return a release list."
-msgstr ""
+msgstr "Níor sheol an fhoinse liosta eisiúintí ar ais."
 
 #: src/core/apphub_submission.vala:198
 msgid "The release source has no stable release."
-msgstr ""
+msgstr "Níl aon eisiúint chobhsaí ag foinse na n-eisiúintí."
 
 #: src/core/apphub_submission.vala:215 src/core/apphub_submission.vala:278
 #, c-format
@@ -486,6 +506,8 @@ msgid ""
 "The latest stable release %s does not publish an AppImage. AppHub uses only "
 "the newest stable release of a source."
 msgstr ""
+"Ní fhoilsíonn an eisiúint chobhsaí is déanaí %s AppImage. Ní úsáideann "
+"AppHub ach an eisiúint chobhsaí is nuaí ó fhoinse."
 
 #: src/core/apphub_submission.vala:272
 #, c-format
@@ -493,6 +515,8 @@ msgid ""
 "The %s pattern %s matches %d files in the latest stable release %s. It must "
 "match exactly one."
 msgstr ""
+"Meaitseálann patrún %s %s le %d comhad san eisiúint chobhsaí is déanaí %s. "
+"Ní mór dó ceann amháin go díreach a mheaitseáil."
 
 #: src/core/apphub_submission.vala:273
 #, c-format
@@ -500,229 +524,254 @@ msgid ""
 "The latest stable release %s has %d AppImages for %s: %s. Add an "
 "architecture filename pattern that selects one."
 msgstr ""
+"San eisiúint chobhsaí is déanaí %s, tá %d AppImage do %s: %s. Cuir patrún "
+"ainm comhaid ailtireachta leis a roghnaíonn ceann amháin."
 
 #: src/core/apphub_submission.vala:275
 #, c-format
 msgid "Two architecture patterns select %s."
-msgstr ""
+msgstr "Roghnaíonn dhá phatrún ailtireachta %s."
 
 #: src/core/apphub_submission.vala:283
 msgid "Provide one to five public screenshots."
-msgstr ""
+msgstr "Soláthair idir seat scáileáin poiblí amháin agus cúig cinn."
 
 #: src/core/apphub_submission.vala:286
 msgid "Screenshot captions are required."
-msgstr ""
+msgstr "Tá fotheidil na seatanna scáileáin riachtanach."
 
 #: src/core/apphub_submission.vala:297
 msgid "Manual metadata must use the same AppStream ID."
 msgstr ""
+"Ní mór do mheiteashonraí láimhe an t-aitheantas AppStream céanna a úsáid."
 
 #: src/core/apphub_submission.vala:299
 #, c-format
 msgid "Unknown manual source field: %s"
-msgstr ""
+msgstr "Réimse foinse láimhe anaithnid: %s"
 
 #: src/core/apphub_submission.vala:302
 #, c-format
 msgid "Manual metadata is missing: %s"
-msgstr ""
+msgstr "Meiteashonraí láimhe ar iarraidh: %s"
 
 #: src/core/apphub_submission.vala:305
 msgid "Manual metadata needs a developer, description, and categories."
-msgstr ""
+msgstr "Teastaíonn forbróir, cur síos agus catagóirí ó mheiteashonraí láimhe."
 
 #: src/core/apphub_submission.vala:314
 msgid "Media overrides must be a JSON object."
-msgstr ""
+msgstr "Ní mór do sháruithe meán a bheith ina réad JSON."
 
 #: src/core/apphub_submission.vala:318
 msgid "Media overrides need a public MetaInfo URL."
-msgstr ""
+msgstr "Teastaíonn URL MetaInfo poiblí ó sháruithe meán."
 
 #: src/core/apphub_submission.vala:320
 #, c-format
 msgid "Unknown media field: %s"
-msgstr ""
+msgstr "Réimse meán anaithnid: %s"
 
 #: src/core/apphub_submission.vala:337
 msgid "Architecture patterns must be a JSON object."
-msgstr ""
+msgstr "Ní mór do phatrúin ailtireachta a bheith ina réad JSON."
 
 #: src/core/apphub_submission.vala:342
 msgid "Invalid architecture filename pattern."
-msgstr ""
+msgstr "Patrún ainm comhaid ailtireachta neamhbhailí."
 
 #: src/core/apphub_submission.vala:365
 msgid "Invalid GitHub blob identity."
-msgstr ""
+msgstr "Aitheantas blob GitHub neamhbhailí."
 
 #: src/core/apphub_submission.vala:367
 msgid "Unexpected GitHub manifest encoding."
-msgstr ""
+msgstr "Ionchódú léirithe GitHub gan choinne."
 
 #: src/core/apphub_submission.vala:369
 msgid "AppHub manifest is too large."
-msgstr ""
+msgstr "Tá léiriú AppHub rómhór."
 
 #: src/core/apphub_submission.vala:385
 msgid ""
 "This app is already listed or proposed from another release source. Changing "
 "the source requires AppHub maintainer review."
 msgstr ""
+"Tá an aip seo liostaithe nó molta cheana féin ó fhoinse eisiúna eile. Chun "
+"an fhoinse a athrú, ní mór do chothaitheoirí AppHub é a athbhreithniú."
 
 #: src/core/apphub_submission.vala:386
 msgid "This app already has an AppHub listing or submission."
-msgstr ""
+msgstr "Tá liostú nó aighneacht AppHub ag an aip seo cheana féin."
 
 #: src/core/apphub_submission.vala:396
 msgid "Incomplete GitHub tree response."
-msgstr ""
+msgstr "Freagra crainn GitHub neamhiomlán."
 
 #: src/core/apphub_submission.vala:397 src/core/apphub_submission.vala:440
 #: src/core/apphub_submission.vala:445
 msgid "AppHub duplicate check is incomplete. Please retry later."
-msgstr ""
+msgstr "Tá seiceáil dúblach AppHub neamhiomlán. Bain triail eile as ar ball."
 
 #: src/core/apphub_submission.vala:412
 msgid ""
 "This release repository is already used by another AppStream ID. Submit only "
 "if it genuinely publishes a separate application."
 msgstr ""
+"Tá an stór eisiúintí seo in úsáid ag aitheantas AppStream eile cheana féin. "
+"Ná cuir isteach é ach amháin má fhoilsíonn sé feidhmchlár ar leith i "
+"ndáiríre."
 
 #: src/core/apphub_submission.vala:419
 msgid "Invalid pull request number."
-msgstr ""
+msgstr "Uimhir iarratais tarraingthe neamhbhailí."
 
 #: src/core/apphub_submission.vala:422
 msgid "An AppHub submission could not be checked. Please retry later."
 msgstr ""
+"Níorbh fhéidir aighneacht AppHub a sheiceáil. Bain triail eile as ar ball."
 
 #: src/core/apphub_submission.vala:424
 msgid "Invalid pull request repository."
-msgstr ""
+msgstr "Stór iarratais tarraingthe neamhbhailí."
 
 #: src/core/apphub_submission.vala:436
 msgid ""
 "Another submission uses this repository for a different AppStream ID. "
 "Confirm that your listing is a separate application."
 msgstr ""
+"Úsáideann aighneacht eile an stór seo d’aitheantas AppStream difriúil. "
+"Deimhnigh gur feidhmchlár ar leith é do liostú."
 
 #: src/core/apphub_submission.vala:523
 #, c-format
 msgid "Custom folder: %s"
-msgstr ""
+msgstr "Fillteán saincheaptha: %s"
 
 #: src/core/apphub_submission.vala:558
 msgid ""
 "Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
 msgstr ""
+"Cláraíonn míreanna tráidire ainmneacha bus dinimiciúla nach féidir le bosca "
+"gainimh v1 AppHub a chur in iúl."
 
 #: src/core/apphub_submission.vala:565
 msgid ""
 "Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
 "express."
 msgstr ""
+"Úsáideann inrochtaineacht (AT-SPI) bus ar leith nach féidir le bosca gainimh "
+"v1 AppHub a chur in iúl."
 
 #: src/core/apphub_submission.vala:586
 msgid ""
 "Sandboxing is currently off for this app; these values come from its saved "
 "permissions."
 msgstr ""
+"Tá an bosca gainimh múchta don aip seo faoi láthair; tagann na luachanna seo "
+"óna ceadanna a sábháladh."
 
 #: src/core/apphub_submission.vala:588
 msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
 msgstr ""
+"Níl aon chatagóir i mbosca gainimh v1 AppHub d’eochracha slándála (FIDO2)."
 
 #: src/core/apphub_submission.vala:590
 msgid "Custom folder grants are not part of AppHub sandbox v1."
 msgstr ""
+"Níl ceadanna fillteán saincheaptha mar chuid de bhosca gainimh v1 AppHub."
 
 #: src/core/apphub_submission.vala:598
 msgid "Enter a valid AppStream ID."
-msgstr ""
+msgstr "Cuir isteach aitheantas AppStream bailí."
 
 #: src/core/apphub_submission.vala:606
 msgid "The MetaInfo URL must use public HTTPS."
-msgstr ""
+msgstr "Ní mór don URL MetaInfo HTTPS poiblí a úsáid."
 
 #: src/core/apphub_submission.vala:620
 msgid "Use an AppHub sandbox v1 policy."
-msgstr ""
+msgstr "Úsáid polasaí bosca gainimh v1 AppHub."
 
 #: src/core/apphub_submission.vala:633
 #: src/windows/apphub_submission_page.vala:260
 msgid "Use a lowercase listing slug with hyphens."
-msgstr ""
+msgstr "Úsáid slug liostaithe i gcás íochtair le fleiscíní."
 
 #: src/core/apphub_submission.vala:645
 msgid "The application manifest exceeds AppHub's 64 KiB limit."
-msgstr ""
+msgstr "Sáraíonn léiriú an fheidhmchláir teorainn 64 KiB AppHub."
 
 #: src/core/apphub_submission.vala:648
 msgid "That listing slug is already in use. Choose another."
-msgstr ""
+msgstr "Tá an slug liostaithe sin in úsáid cheana féin. Roghnaigh ceann eile."
 
 #: src/core/apphub_submission.vala:650
 msgid "Use a contributor account with its own AppHub fork."
-msgstr ""
+msgstr "Úsáid cuntas rannpháirtí a bhfuil a fhorc AppHub féin aige."
 
 #: src/core/apphub_submission.vala:664
 msgid "Your apphub repository is not a fork of xlc-dev/apphub."
-msgstr ""
+msgstr "Ní forc de xlc-dev/apphub é do stór apphub."
 
 #: src/core/apphub_submission.vala:672
 msgid "GitHub is still preparing your fork. Please retry shortly."
-msgstr ""
+msgstr "Níl d’fhorc réidh fós ar GitHub. Bain triail eile as gan mhoill."
 
 #: src/core/apphub_submission.vala:687
 msgid ""
 "The submission branch has additional commits. Review it on GitHub before "
 "retrying."
 msgstr ""
+"Tá tiomantais bhreise ar bhrainse na haighneachta. Athbhreithnigh ar GitHub "
+"é sula mbainfidh tú triail eile as."
 
 #: src/core/apphub_submission.vala:691
 msgid ""
 "The submission branch contains other changes. Review it on GitHub before "
 "retrying."
 msgstr ""
+"Tá athruithe eile ar bhrainse na haighneachta. Athbhreithnigh ar GitHub é "
+"sula mbainfidh tú triail eile as."
 
 #: src/core/apphub_submission.vala:696
 msgid "A previous submission exists. Review its outcome on GitHub."
-msgstr ""
+msgstr "Tá aighneacht roimhe seo ann. Athbhreithnigh a toradh ar GitHub."
 
 #: src/core/apphub_submission.vala:706
 msgid "The submission branch belongs to another app."
-msgstr ""
+msgstr "Baineann brainse na haighneachta le haip eile."
 
 #: src/core/apphub_submission.vala:712
 msgid ""
 "A different manifest already exists on the submission branch. Review it on "
 "GitHub before retrying."
 msgstr ""
+"Tá léiriú difriúil ar bhrainse na haighneachta cheana féin. Athbhreithnigh "
+"ar GitHub é sula mbainfidh tú triail eile as."
 
 #: src/core/apphub_submission.vala:726
 msgid "AppHub submission created."
-msgstr ""
+msgstr "Cruthaíodh aighneacht AppHub."
 
 #: src/core/github_client.vala:5
 msgid "Expected a JSON object in submission data."
-msgstr ""
+msgstr "Bhíothas ag súil le réad JSON i sonraí na haighneachta."
 
 #: src/core/github_client.vala:9
 #, c-format
 msgid "Missing submission field: %s"
-msgstr ""
+msgstr "Réimse aighneachta ar iarraidh: %s"
 
 #: src/core/github_client.vala:14
 msgid "Expected a JSON array in submission data."
-msgstr ""
+msgstr "Bhíothas ag súil le heagar JSON i sonraí na haighneachta."
 
 #: src/core/github_client.vala:20 src/core/github_client.vala:27
 #: src/core/github_client.vala:33
 #, c-format
 msgid "Invalid submission field: %s"
-msgstr ""
+msgstr "Réimse aighneachta neamhbhailí: %s"
 
 #: src/core/github_client.vala:61
 #, c-format
@@ -731,54 +780,62 @@ msgstr "Tá an comhartha bailí — %s / %s iarratas fágtha"
 
 #: src/core/github_client.vala:201
 msgid "GitHub token use is disabled in Preferences."
-msgstr ""
+msgstr "Tá úsáid chomhartha GitHub díchumasaithe i Roghanna."
 
 #: src/core/github_client.vala:222
 msgid "GitHub response is too large."
-msgstr ""
+msgstr "Tá freagra GitHub rómhór."
 
 #: src/core/github_client.vala:248
 msgid ""
 "GitHub token is invalid or expired. Test the corresponding token again in "
 "Preferences."
 msgstr ""
+"Tá an comhartha GitHub neamhbhailí nó imithe in éag. Tástáil an comhartha "
+"comhfhreagrach arís i Roghanna."
 
 #: src/core/github_client.vala:249
 msgid ""
 "GitHub denied access or its rate limit was reached. Check token permissions "
 "and try again later."
 msgstr ""
+"Dhiúltaigh GitHub rochtain nó sroicheadh a theorainn ráta. Seiceáil ceadanna "
+"an chomhartha agus bain triail eile as ar ball."
 
 #: src/core/github_client.vala:250
 #, c-format
 msgid "GitHub request failed (HTTP %u). Please retry."
-msgstr ""
+msgstr "Theip ar iarratas GitHub (HTTP %u). Bain triail eile as."
 
 #: src/core/github_client.vala:257
 msgid "GitHub did not return a valid account."
-msgstr ""
+msgstr "Níor sheol GitHub cuntas bailí ar ais."
 
 #: src/core/github_client.vala:259
 msgid ""
 "AppHub submissions require a classic GitHub token with public_repo scope (or "
 "repo scope)."
 msgstr ""
+"Teastaíonn comhartha clasaiceach GitHub le raon public_repo (nó raon repo) "
+"le haghaidh aighneachtaí AppHub."
 
 #: src/core/github_client.vala:301
 msgid "Save and test the dedicated AppHub token to enable submissions."
 msgstr ""
+"Sábháil agus tástáil an comhartha tiomnaithe AppHub chun aighneachtaí a "
+"chumasú."
 
 #: src/core/github_client.vala:302
 msgid "Save and test a GitHub token for updates."
-msgstr ""
+msgstr "Sábháil agus tástáil comhartha GitHub le haghaidh nuashonruithe."
 
 #: src/core/github_client.vala:310 src/core/github_client.vala:326
 msgid "Token use is disabled."
-msgstr ""
+msgstr "Tá úsáid an chomhartha díchumasaithe."
 
 #: src/core/github_client.vala:326
 msgid "Testing GitHub authentication…"
-msgstr ""
+msgstr "Fíordheimhniú GitHub á thástáil…"
 
 #: src/core/github_client.vala:338
 msgid "Token is valid"
@@ -787,24 +844,26 @@ msgstr "Tá an comhartha bailí"
 #: src/core/github_client.vala:339
 #, c-format
 msgid "Authenticated as %s — AppHub submissions available."
-msgstr ""
+msgstr "Fíordheimhnithe mar %s — aighneachtaí AppHub ar fáil."
 
 #: src/core/github_client.vala:340
 #, c-format
 msgid ""
 "Authenticated as %s. AppHub requires a classic token with public_repo scope."
 msgstr ""
+"Fíordheimhnithe mar %s. Teastaíonn comhartha clasaiceach le raon public_repo "
+"ó AppHub."
 
 #: src/core/background_update_service.vala:355
 #: src/core/background_update_service.vala:513
 msgid "App updates available"
-msgstr "Nuashonruithe aip ar fáil"
+msgstr "Nuashonruithe aipeanna ar fáil"
 
 #: src/core/background_update_service.vala:356
 #: src/core/background_update_service.vala:514
 #, c-format
 msgid "%d app update(s) available"
-msgstr "%d nuashonrú(í) aip ar fáil"
+msgstr "%d nuashonrú(í) aipeanna ar fáil"
 
 #: src/core/background_update_service.vala:407
 msgid "App updates failed"
@@ -822,23 +881,24 @@ msgstr "Oscail AppManager"
 #: src/core/flathub_permissions.vala:49
 #, c-format
 msgid "Unable to retrieve Flathub permissions (HTTP %u)"
-msgstr ""
+msgstr "Ní féidir ceadanna Flathub a fháil (HTTP %u)"
 
 #: src/core/installer.vala:444
 msgid "AppHub sandbox policies require a portable installation."
-msgstr ""
+msgstr "Teastaíonn suiteáil iniompartha ó pholasaithe bosca gainimh AppHub."
 
 #: src/core/installer.vala:445
 msgid "Install bubblewrap to apply the AppHub sandbox policy."
 msgstr ""
+"Suiteáil bubblewrap chun polasaí bosca gainimh AppHub a chur i bhfeidhm."
 
 #: src/core/installer.vala:1196
 msgid "Unable to write the sandbox manifest."
-msgstr ""
+msgstr "Ní féidir léiriú an bhosca gainimh a scríobh."
 
 #: src/core/path_migration_service.vala:42
 msgid "Path must be absolute"
-msgstr "Ní mór don chonair a bheith absalóideach"
+msgstr "Ní mór don chosán a bheith absalóideach"
 
 #: src/core/path_migration_service.vala:47
 msgid "This is already the current directory"
@@ -927,7 +987,7 @@ msgstr "Nuashonraithe go %s"
 
 #: src/core/updater.vala:890 src/core/updater.vala:892
 msgid "App identity mismatch"
-msgstr "Neamhoiriúnacht aitheantais aip"
+msgstr "Neamhoiriúnacht aitheantais aipe"
 
 #: src/core/updater.vala:907
 msgid "Update cancelled"
@@ -950,6 +1010,7 @@ msgstr "Nuashonraithe"
 #, c-format
 msgid "The asset pattern %s matches %d AppImages in release %s: %s"
 msgstr ""
+"Meaitseálann an patrún sócmhainne %s le %d AppImage san eisiúint %s: %s"
 
 #: src/core/updater.vala:1233
 #, c-format
@@ -957,11 +1018,15 @@ msgid ""
 "Release %s has %d AppImages for %s: %s. Enter an asset pattern in App "
 "Updates."
 msgstr ""
+"San eisiúint %s, tá %d AppImage do %s: %s. Cuir patrún sócmhainne isteach "
+"faoi Nuashonruithe Aipe."
 
 #: src/core/updater.vala:1238
 #, c-format
 msgid "No AppImage in the recent releases matches the asset pattern %s"
 msgstr ""
+"Ní mheaitseálann aon AppImage sna heisiúintí is déanaí an patrún sócmhainne "
+"%s"
 
 #: src/core/updater.vala:1240
 #, c-format
@@ -981,7 +1046,7 @@ msgstr "Tá ailtireacht AppImage '%s' neamh-chomhoiriúnach leis an gcóras seo"
 #, c-format
 msgid "App identity mismatch: expected '%s' but got '%s'"
 msgstr ""
-"Neamhoiriúnacht aitheantais aip: bhíothas ag súil le '%s' ach fuarthas '%s'"
+"Neamhoiriúnacht aitheantais aipe: bhíothas ag súil le '%s' ach fuarthas '%s'"
 
 #: src/core/updater.vala:1400
 msgid ""
@@ -1010,6 +1075,8 @@ msgid ""
 "GitHub repository or release asset not found (404). Check the address and "
 "your token's repository access."
 msgstr ""
+"Níor aimsíodh stór GitHub nó sócmhainn eisiúna (404). Seiceáil an seoladh "
+"agus rochtain do chomhartha ar stóir."
 
 #: src/core/updater.vala:1794
 msgid "Unknown zsync source type"
@@ -1033,7 +1100,7 @@ msgstr "Ní féidir URL íoslódála a chinneadh ó URL zsync"
 
 #: src/windows/app_image_info_window.vala:21
 msgid "AppImage Info"
-msgstr ""
+msgstr "Faisnéis AppImage"
 
 #: src/windows/app_image_info_window.vala:81 src/windows/main_window.vala:2385
 msgid "General"
@@ -1041,16 +1108,16 @@ msgstr "Ginearálta"
 
 #: src/windows/app_image_info_window.vala:83
 msgid "File"
-msgstr ""
+msgstr "Comhad"
 
 #: src/windows/app_image_info_window.vala:84
 #: src/windows/details_window.vala:1454 src/windows/details_window.vala:2150
 msgid "Location"
-msgstr ""
+msgstr "Suíomh"
 
 #: src/windows/app_image_info_window.vala:85
 msgid "Origin"
-msgstr ""
+msgstr "Bunús"
 
 #: src/windows/app_image_info_window.vala:85
 #: src/windows/app_image_info_window.vala:88
@@ -1060,51 +1127,51 @@ msgstr "Anaithnid"
 
 #: src/windows/app_image_info_window.vala:86
 msgid "Size"
-msgstr ""
+msgstr "Méid"
 
 #: src/windows/app_image_info_window.vala:87
 msgid "Type"
-msgstr ""
+msgstr "Cineál"
 
 #: src/windows/app_image_info_window.vala:88
 msgid "Architecture"
-msgstr ""
+msgstr "Ailtireacht"
 
 #: src/windows/app_image_info_window.vala:99
 msgid "Integrity"
-msgstr ""
+msgstr "Sláine"
 
 #: src/windows/app_image_info_window.vala:101
 msgid "SHA-256"
-msgstr ""
+msgstr "SHA-256"
 
 #: src/windows/app_image_info_window.vala:108 src/windows/drop_window.vala:844
 msgid "Copy"
-msgstr ""
+msgstr "Cóipeáil"
 
 #: src/windows/app_image_info_window.vala:118
 msgid "Updates"
-msgstr ""
+msgstr "Nuashonruithe"
 
 #: src/windows/app_image_info_window.vala:121
 msgid "Update Type"
-msgstr ""
+msgstr "Cineál Nuashonraithe"
 
 #: src/windows/app_image_info_window.vala:124
 msgid "Update URL"
-msgstr ""
+msgstr "URL Nuashonraithe"
 
 #: src/windows/app_image_info_window.vala:127
 msgid "Update Info"
-msgstr ""
+msgstr "Eolas Nuashonraithe"
 
 #: src/windows/app_image_info_window.vala:127
 msgid "Not available"
-msgstr ""
+msgstr "Níl ar fáil"
 
 #: src/windows/app_image_info_window.vala:170
 msgid "Filesystem"
-msgstr ""
+msgstr "Córas comhad"
 
 #: src/windows/details_window.vala:232
 #, c-format
@@ -1113,20 +1180,20 @@ msgstr "⚠️ Níl '%s' i $PATH. Ní thosóidh an aip ón teirminéal."
 
 #: src/windows/details_window.vala:237
 msgid "FUSE is missing, this app cannot run."
-msgstr ""
+msgstr "Tá FUSE ar iarraidh, ní féidir an aip seo a rith."
 
 #: src/windows/details_window.vala:238 src/windows/main_window.vala:1209
 msgid "Learn more"
-msgstr ""
+msgstr "Tuilleadh eolais"
 
 #: src/windows/details_window.vala:299
 #, c-format
 msgid "By %s"
-msgstr ""
+msgstr "Le %s"
 
 #: src/windows/details_window.vala:357 src/windows/drop_window.vala:843
 msgid "Get Info"
-msgstr ""
+msgstr "Faigh Faisnéis"
 
 #: src/windows/details_window.vala:370 src/windows/main_window.vala:1176
 msgid "More actions"
@@ -1134,16 +1201,16 @@ msgstr "Tuilleadh gníomhartha"
 
 #: src/windows/details_window.vala:453
 msgid "Update"
-msgstr "Nuashonrú"
+msgstr "Nuashonraigh"
 
 #: src/windows/details_window.vala:454 src/windows/details_window.vala:2704
 msgid "Clear"
-msgstr ""
+msgstr "Glan"
 
 #: src/windows/details_window.vala:595 src/windows/details_window.vala:1143
 #: src/windows/details_window.vala:1262 src/windows/drop_window.vala:925
 msgid "AppHub"
-msgstr ""
+msgstr "AppHub"
 
 #: src/windows/details_window.vala:610 src/windows/drop_window.vala:847
 msgid "Show in Files"
@@ -1151,7 +1218,7 @@ msgstr "Taispeáin i gComhaid"
 
 #: src/windows/details_window.vala:612 src/windows/details_window.vala:1138
 msgid "Portable"
-msgstr "Inaistrithe"
+msgstr "Iniompartha"
 
 #: src/windows/details_window.vala:612
 msgid "Extracted"
@@ -1159,7 +1226,7 @@ msgstr "Bainte amach"
 
 #: src/windows/details_window.vala:629
 msgid "App version"
-msgstr "Leagan an aip"
+msgstr "Leagan na haipe"
 
 #: src/windows/details_window.vala:642
 msgid "Terminal"
@@ -1175,7 +1242,7 @@ msgstr "I bhfolach"
 
 #: src/windows/details_window.vala:664
 msgid "Web"
-msgstr ""
+msgstr "Gréasán"
 
 #: src/windows/details_window.vala:693
 msgid "Command line arguments"
@@ -1183,28 +1250,28 @@ msgstr "Argóintí líne ordaithe"
 
 #: src/windows/details_window.vala:733 src/windows/details_window.vala:813
 msgid "App Updates"
-msgstr ""
+msgstr "Nuashonruithe Aipe"
 
 #: src/windows/details_window.vala:734
 msgid "Edit app update details"
-msgstr ""
+msgstr "Cuir sonraí nuashonraithe na haipe in eagar"
 
 #: src/windows/details_window.vala:737 src/windows/details_window.vala:802
 #: src/windows/details_window.vala:2132
 msgid "On"
-msgstr ""
+msgstr "Ar siúl"
 
 #: src/windows/details_window.vala:737 src/windows/details_window.vala:802
 #: src/windows/details_window.vala:1138 src/windows/details_window.vala:1204
 #: src/windows/details_window.vala:1260 src/windows/details_window.vala:2133
 msgid "Off"
-msgstr ""
+msgstr "Múchta"
 
 #: src/windows/details_window.vala:754
 #: src/windows/apphub_submission_page.vala:30
 #: src/windows/apphub_submission_page.vala:319
 msgid "Submit to AppHub"
-msgstr ""
+msgstr "Cuir isteach chuig AppHub"
 
 #: src/windows/details_window.vala:780
 msgid ""
@@ -1220,21 +1287,21 @@ msgid ""
 "links also work if the server provides Last-Modified or Content-Length "
 "headers."
 msgstr ""
-"Faoi láthair, tá tacaíocht iomlán á fáil do fhormáidí URL GitHub agus "
-"GitLab. Oibríonn naisc íoslódála díreacha freisin má sholáthraíonn an "
-"freastalaí ceanntásca Last-Modified nó Content-Length."
+"Faoi láthair, tá tacaíocht iomlán á fáil d’fhormáidí URL GitHub agus GitLab. "
+"Oibríonn naisc íoslódála díreacha freisin má sholáthraíonn an freastalaí "
+"ceanntásca Last-Modified nó Content-Length."
 
 #: src/windows/details_window.vala:783
 msgid "Update links"
-msgstr "Nuashonraigh naisc"
+msgstr "Naisc nuashonraithe"
 
 #: src/windows/details_window.vala:790
 msgid "Enable app updates"
-msgstr ""
+msgstr "Cumasaigh nuashonruithe na haipe"
 
 #: src/windows/details_window.vala:819
 msgid "Update details"
-msgstr ""
+msgstr "Sonraí nuashonraithe"
 
 #: src/windows/details_window.vala:829
 msgid "Pre-release Updates"
@@ -1255,20 +1322,22 @@ msgstr ""
 #: src/windows/details_window.vala:919
 #, c-format
 msgid "Optional glob, ex. %s"
-msgstr ""
+msgstr "Glob roghnach, m.sh. %s"
 
 #: src/windows/details_window.vala:920
 msgid ""
 "Optional filename pattern that picks one AppImage when a release has several"
 msgstr ""
+"Patrún ainm comhaid roghnach a roghnaíonn AppImage amháin nuair atá roinnt "
+"acu in eisiúint"
 
 #: src/windows/details_window.vala:973
 msgid "Enter valid update link below"
-msgstr ""
+msgstr "Cuir nasc nuashonraithe bailí isteach thíos"
 
 #: src/windows/details_window.vala:997
 msgid "Update Link"
-msgstr "Nuashonraigh an Nasc"
+msgstr "Nasc Nuashonraithe"
 
 #: src/windows/details_window.vala:1072
 msgid "Web Page"
@@ -1280,88 +1349,91 @@ msgstr "Oscail leathanach gréasáin"
 
 #: src/windows/details_window.vala:1141 src/windows/details_window.vala:1260
 msgid "Standard"
-msgstr ""
+msgstr "Caighdeánach"
 
 #: src/windows/details_window.vala:1142 src/windows/details_window.vala:1260
 msgid "Strict"
-msgstr ""
+msgstr "Dian"
 
 #: src/windows/details_window.vala:1144 src/windows/details_window.vala:1268
 #: src/windows/apphub_submission_page.vala:48
 msgid "Flathub"
-msgstr ""
+msgstr "Flathub"
 
 #: src/windows/details_window.vala:1145 src/windows/details_window.vala:1260
 msgid "Custom"
-msgstr ""
+msgstr "Saincheaptha"
 
 #: src/windows/details_window.vala:1155
 msgid "Flathub permissions available"
-msgstr ""
+msgstr "Ceadanna Flathub ar fáil"
 
 #: src/windows/details_window.vala:1164 src/windows/details_window.vala:2006
 msgid "Privacy & Security"
-msgstr ""
+msgstr "Príobháideachas & Slándáil"
 
 #: src/windows/details_window.vala:1165
 msgid "Run this app isolated from the rest of your files"
-msgstr ""
+msgstr "Rith an aip seo scoite ón gcuid eile de do chomhaid"
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland and X11"
-msgstr ""
+msgid "Legacy"
+msgstr "Mód oidhreachta"
 
 #: src/windows/details_window.vala:1197
-msgid "Prefer Wayland, otherwise X11"
-msgstr ""
+msgid "Wayland or X11"
+msgstr "Wayland nó X11"
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland only"
-msgstr ""
+msgid "Wayland"
+msgstr "Wayland"
 
 #: src/windows/details_window.vala:1197
-msgid "X11 only"
-msgstr ""
+msgid "X11"
+msgstr "X11"
 
 #: src/windows/details_window.vala:1197
 msgid "None"
-msgstr ""
+msgstr "Dada"
 
 #: src/windows/details_window.vala:1204 src/windows/details_window.vala:1598
 #: src/windows/details_window.vala:1701 src/windows/details_window.vala:2160
 #: src/windows/preferences_window.vala:562
 msgid "Read-only"
-msgstr ""
+msgstr "Inléite amháin"
 
 #: src/windows/details_window.vala:1204 src/windows/details_window.vala:1598
 #: src/windows/details_window.vala:1701 src/windows/details_window.vala:2160
 #: src/windows/preferences_window.vala:562
 msgid "Read and write"
-msgstr ""
+msgstr "Léamh agus scríobh"
 
 #: src/windows/details_window.vala:1231
 msgid "Sandboxing is not available for this app"
-msgstr ""
+msgstr "Níl bosca gainimh ar fáil don aip seo"
 
 #: src/windows/details_window.vala:1233
 msgid "Only apps installed in portable mode can be sandboxed."
 msgstr ""
+"Ní féidir ach aipeanna a suiteáladh i mód iniompartha a chur i mbosca "
+"gainimh."
 
 #: src/windows/details_window.vala:1234
 msgid "AppManager cannot sandbox itself."
-msgstr ""
+msgstr "Ní féidir le AppManager é féin a chur i mbosca gainimh."
 
 #: src/windows/details_window.vala:1236
 msgid "Sandboxing requires bubblewrap"
-msgstr ""
+msgstr "Teastaíonn bubblewrap don bhosca gainimh"
 
 #: src/windows/details_window.vala:1237 src/windows/preferences_window.vala:415
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this."
 msgstr ""
+"Suiteáil na pacáistí bubblewrap agus xdg-dbus-proxy chun é seo a úsáid."
 
 #: src/windows/details_window.vala:1245
 msgid "Sandbox"
-msgstr ""
+msgstr "Bosca gainimh"
 
 #: src/windows/details_window.vala:1246
 msgid ""
@@ -1370,24 +1442,32 @@ msgid ""
 "that need something you have not granted may fail to start or silently "
 "misbehave."
 msgstr ""
+"Faigheann aip i mbosca gainimh a fillteán baile féin agus ní féidir léi an "
+"chuid eile de do chuidse a léamh. Coinníonn Caighdeánach an líonra agus an "
+"fhuaim ag obair; baineann Dian an dá cheann. Má theastaíonn rud nár "
+"dheonaigh tú ó aip, b’fhéidir nach dtosóidh sí nó go n-oibreoidh sí go "
+"mícheart gan fhógra."
 
 #: src/windows/details_window.vala:1249
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox's home folder."
 msgstr ""
+"Níl fillteáin iniompartha .home agus .config ar fáil ach fad atá an bosca "
+"gainimh múchta. Má chuirtear ar siúl é, bogtar a n-ábhar isteach i "
+"bhfillteán baile an bhosca gainimh."
 
 #: src/windows/details_window.vala:1257
 msgid "Profile"
-msgstr ""
+msgstr "Próifíl"
 
 #: src/windows/details_window.vala:1339
 msgid "AppHub sandbox template"
-msgstr ""
+msgstr "Teimpléad bosca gainimh AppHub"
 
 #: src/windows/details_window.vala:1350 src/windows/preferences_window.vala:371
 msgid "Portable folders"
-msgstr ""
+msgstr "Fillteáin iniompartha"
 
 #: src/windows/details_window.vala:1351
 msgid ""
@@ -1395,90 +1475,122 @@ msgid ""
 "to the AppImage, so its data travels with the file. A sandboxed app never "
 "runs that runtime, so this and the sandbox are alternatives."
 msgstr ""
+"Atreoraíonn timpeallacht rite AppImage baile agus cumraíocht na haipe chuig "
+"fillteáin in aice leis an AppImage, ionas go dtaistealaíonn a sonraí leis an "
+"gcomhad. Ní ritheann aip i mbosca gainimh an timpeallacht rite sin riamh, "
+"mar sin is roghanna malartacha iad seo agus an bosca gainimh."
 
 #: src/windows/details_window.vala:1354
-#, fuzzy
 msgid "Portable .home folder"
-msgstr "Inaistrithe"
+msgstr "Fillteán iniompartha .home"
 
 #: src/windows/details_window.vala:1355
 msgid "Store the app's home directory in a .home folder next to the AppImage"
 msgstr ""
+"Stóráil eolaire baile na haipe i bhfillteán .home in aice leis an AppImage"
 
 #: src/windows/details_window.vala:1360
-#, fuzzy
 msgid "Portable .config folder"
-msgstr "Inaistrithe"
+msgstr "Fillteán iniompartha .config"
 
 #: src/windows/details_window.vala:1361
 msgid "Store the app's config in a .config folder next to the AppImage"
 msgstr ""
+"Stóráil cumraíocht na haipe i bhfillteán .config in aice leis an AppImage"
 
 #: src/windows/details_window.vala:1367
 msgid "Access"
-msgstr ""
+msgstr "Rochtain"
 
 #: src/windows/details_window.vala:1371 src/windows/details_window.vala:2134
 msgid "Network"
-msgstr ""
+msgstr "Líonra"
 
 #: src/windows/details_window.vala:1375 src/windows/details_window.vala:2134
 msgid "Sound"
-msgstr ""
+msgstr "Fuaim"
 
 #: src/windows/details_window.vala:1376
 msgid "Includes microphone: playback and recording share one connection."
 msgstr ""
+"Micreafón san áireamh: roinneann athsheinm agus taifeadadh ceangal amháin."
 
 #: src/windows/details_window.vala:1382 src/windows/details_window.vala:2146
 msgid "Display"
-msgstr ""
+msgstr "Taispeáint"
 
-#: src/windows/details_window.vala:1385
-msgid "Prefer Wayland when available; otherwise use X11."
+#: src/windows/details_window.vala:1236
+msgid "Wayland only. In an X11 session the app does not start."
+msgstr "Wayland amháin. I seisiún X11 ní thosaíonn an aip."
+
+#: src/windows/details_window.vala:1236
+msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
 msgstr ""
+"Wayland i seisiún Wayland, X11 i seisiún X11. Ní bhíonn an dá cheann riamh "
+"ann."
+
+#: src/windows/details_window.vala:1236
+msgid "Both Wayland and X11. The app chooses, and X11 lets it read and control other X11 windows."
+msgstr ""
+"Wayland agus X11 araon. Roghnaíonn an aip, agus ligeann X11 di fuinneoga X11 "
+"eile a léamh agus a rialú."
+
+#: src/windows/details_window.vala:1236
+msgid "X11 only. The app can read and control other X11 windows."
+msgstr ""
+"X11 amháin. Is féidir leis an aip fuinneoga X11 eile a léamh agus a rialú."
+
+#: src/windows/details_window.vala:1236
+msgid "No display. For command-line and background apps."
+msgstr "Gan taispeáint. Le haghaidh aipeanna líne ordaithe agus cúlra."
 
 #: src/windows/details_window.vala:1392 src/windows/details_window.vala:2134
 msgid "Full session bus"
-msgstr ""
+msgstr "Bus iomlán an tseisiúin"
 
 #: src/windows/details_window.vala:1393
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
 msgstr ""
+"Rochtain gan scagadh ar sheirbhísí deisce. Lagaíonn sé an bosca gainimh, mar "
+"sin ná deonaigh é ach d’aipeanna a bhfuil muinín agat astu."
 
 #: src/windows/details_window.vala:1401 src/windows/details_window.vala:1562
 msgid "Devices"
-msgstr ""
+msgstr "Gléasanna"
 
 #: src/windows/details_window.vala:1404 src/windows/details_window.vala:2135
 msgid "Hardware acceleration"
-msgstr ""
+msgstr "Luasghéarú crua-earraí"
 
 #: src/windows/details_window.vala:1405
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
 msgstr ""
+"Rochtain ar an gcárta grafaice. Gan é, úsáideann formhór na n-aipeanna "
+"rindreáil bogearraí ina ionad."
 
 #: src/windows/details_window.vala:1411 src/windows/details_window.vala:2135
 msgid "Camera"
-msgstr ""
+msgstr "Ceamara"
 
 #: src/windows/details_window.vala:1412
 msgid "Direct device access."
-msgstr ""
+msgstr "Rochtain dhíreach ar ghléas."
 
 #: src/windows/details_window.vala:1418 src/windows/details_window.vala:2135
 msgid "Game controllers"
-msgstr ""
+msgstr "Rialaitheoirí cluichí"
 
 #: src/windows/details_window.vala:1419
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a "
 "gamepad."
 msgstr ""
+"Nochtann sé méarchláir agus lucha freisin, mar sin ná deonaigh é ach "
+"d’aipeanna a bhfuil ceap cluichí de dhíth orthu."
 
 #: src/windows/details_window.vala:1425 src/windows/details_window.vala:2135
 msgid "Security keys"
@@ -1492,41 +1604,43 @@ msgstr ""
 
 #: src/windows/details_window.vala:1432 src/windows/details_window.vala:2151
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 #: src/windows/details_window.vala:1439
 msgid "Services"
-msgstr ""
+msgstr "Seirbhísí"
 
 #: src/windows/details_window.vala:1442 src/windows/details_window.vala:2150
 msgid "Notifications"
-msgstr ""
+msgstr "Fógraí"
 
 #: src/windows/details_window.vala:1448 src/windows/details_window.vala:2150
 msgid "Accessibility"
-msgstr ""
+msgstr "Inrochtaineacht"
 
 #: src/windows/details_window.vala:1448
 msgid "Connect to the desktop accessibility service through a filtered bus."
-msgstr ""
+msgstr "Ceangal le seirbhís inrochtaineachta na deisce trí bhus scagtha."
 
 #: src/windows/details_window.vala:1454
 msgid ""
 "Reaches the system location service. AppManager alone enforces this - it "
 "does not appear in your desktop's location settings."
 msgstr ""
+"Sroicheann sé seirbhís suímh an chórais. Is é AppManager amháin a chuireann "
+"é seo i bhfeidhm - ní thaispeántar é i socruithe suímh do dheisce."
 
 #: src/windows/details_window.vala:1460 src/windows/details_window.vala:2150
 msgid "Network information"
-msgstr ""
+msgstr "Faisnéis líonra"
 
 #: src/windows/details_window.vala:1460
 msgid "Read network status and interface information from NetworkManager."
-msgstr ""
+msgstr "Léamh stádas líonra agus faisnéis comhéadain ó NetworkManager."
 
 #: src/windows/details_window.vala:1466 src/windows/details_window.vala:2151
 msgid "Online accounts"
-msgstr ""
+msgstr "Cuntais ar líne"
 
 #: src/windows/details_window.vala:1466
 msgid ""
@@ -1534,20 +1648,27 @@ msgid ""
 "calendar and contact data. The app can reach every configured account, so "
 "grant it only to apps you trust."
 msgstr ""
+"Úsáid GNOME Online Accounts agus Evolution Data Server chun sonraí "
+"ríomhphoist, féilire agus teagmhálaithe a léamh agus a athrú. Is féidir leis "
+"an aip gach cuntas cumraithe a shroicheadh, mar sin ná deonaigh é ach "
+"d’aipeanna a bhfuil muinín agat astu."
 
 #: src/windows/details_window.vala:1472 src/windows/details_window.vala:2151
 msgid "Keyring"
-msgstr ""
+msgstr "Fáinne eochracha"
 
 #: src/windows/details_window.vala:1472
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
 msgstr ""
+"Sábháil sonraí logála isteach in GNOME Keyring nó KWallet. Is féidir leis an "
+"aip gach focal faire atá stóráilte ann a léamh freisin, mar sin ná deonaigh "
+"é ach d’aipeanna a bhfuil muinín agat astu."
 
 #: src/windows/details_window.vala:1478 src/windows/details_window.vala:2151
 msgid "System authentication"
-msgstr ""
+msgstr "Fíordheimhniú córais"
 
 #: src/windows/details_window.vala:1478
 msgid ""
@@ -1555,20 +1676,27 @@ msgid ""
 "other processes and read their command lines and environment, so grant it "
 "only to apps you trust."
 msgstr ""
+"Díghlasáil le focal faire an chórais nó le do mhéarlorg. Is féidir leis an "
+"aip do phróisis eile a fheiceáil freisin agus a línte ordaithe agus a "
+"dtimpeallacht a léamh, mar sin ná deonaigh é ach d’aipeanna a bhfuil muinín "
+"agat astu."
 
 #: src/windows/details_window.vala:1484 src/windows/details_window.vala:2151
 msgid "Screenshots"
-msgstr ""
+msgstr "Seatanna scáileáin"
 
 #: src/windows/details_window.vala:1484
 msgid ""
 "Take screenshots with the desktop's screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
 msgstr ""
+"Glacadh seatanna scáileáin le huirlis seatanna scáileáin na deisce. "
+"Sábháiltear iad san fhillteán Pictiúir, mar sin teastaíonn an fillteán sin "
+"ón aip freisin."
 
 #: src/windows/details_window.vala:1492 src/windows/details_window.vala:1555
 msgid "Folders"
-msgstr ""
+msgstr "Fillteáin"
 
 #: src/windows/details_window.vala:1493
 msgid ""
@@ -1576,86 +1704,93 @@ msgid ""
 "Other folders stay hidden, including anything you pick in a file dialog "
 "inside the app."
 msgstr ""
+"Fillteáin a roinntear leis an aip. Roghnaigh rochtain inléite amháin nó "
+"léamh agus scríobh. Fanann fillteáin eile i bhfolach, lena n-áirítear aon "
+"rud a roghnaíonn tú i ndialóg chomhad laistigh den aip."
 
 #: src/windows/details_window.vala:1499
 msgid "Add Folder"
-msgstr ""
+msgstr "Cuir Fillteán Leis"
 
 #: src/windows/details_window.vala:1504 src/windows/details_window.vala:2159
 msgid "Downloads"
-msgstr ""
+msgstr "Íoslódálacha"
 
 #: src/windows/details_window.vala:1507 src/windows/details_window.vala:2159
 msgid "Documents"
-msgstr ""
+msgstr "Cáipéisí"
 
 #: src/windows/details_window.vala:1510 src/windows/details_window.vala:2159
 msgid "Desktop"
-msgstr ""
+msgstr "Deasc"
 
 #: src/windows/details_window.vala:1513 src/windows/details_window.vala:2159
 msgid "Pictures"
-msgstr ""
+msgstr "Pictiúir"
 
 #: src/windows/details_window.vala:1516 src/windows/details_window.vala:2159
 msgid "Videos"
-msgstr ""
+msgstr "Físeáin"
 
 #: src/windows/details_window.vala:1519 src/windows/details_window.vala:2159
 msgid "Music"
-msgstr ""
+msgstr "Ceol"
 
 #: src/windows/details_window.vala:1526
 msgid "Additional imported permissions"
-msgstr ""
+msgstr "Ceadanna breise iompórtáilte"
 
 #: src/windows/details_window.vala:1527
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
 msgstr ""
+"Rochtain a shainíonn teimpléad AppHub. Má roghnaíonn tú Caighdeánach nó "
+"Dian, cuirfear ceadanna eile in ionad na gceadanna seo."
 
 #: src/windows/details_window.vala:1535
 msgid "Session bus"
-msgstr ""
+msgstr "Bus an tseisiúin"
 
 #: src/windows/details_window.vala:1542
 msgid "System bus"
-msgstr ""
+msgstr "Bus an chórais"
 
 #: src/windows/details_window.vala:1548 src/windows/details_window.vala:2134
 msgid "Full system bus"
-msgstr ""
+msgstr "Bus iomlán an chórais"
 
 #: src/windows/details_window.vala:1568
 msgid "Host process access"
-msgstr ""
+msgstr "Rochtain ar phróisis an óstaigh"
 
 #: src/windows/details_window.vala:1568 src/windows/details_window.vala:1569
 msgid "Host IPC access"
-msgstr ""
+msgstr "Rochtain ar IPC an óstaigh"
 
 #: src/windows/details_window.vala:1577
 msgid "Media controls"
-msgstr ""
+msgstr "Rialuithe meán"
 
 #: src/windows/details_window.vala:1590
 msgid "Global sandbox"
-msgstr ""
+msgstr "Bosca gainimh domhanda"
 
 #: src/windows/details_window.vala:1591
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
 msgstr ""
+"Fillteáin a dheonaítear do gach aip i mbosca gainimh. Athraigh iad i "
+"roghanna AppManager."
 
 #: src/windows/details_window.vala:1720 src/windows/preferences_window.vala:568
 msgid "Remove folder"
-msgstr ""
+msgstr "Bain an fillteán"
 
 #: src/windows/details_window.vala:1838
 msgid "Unable to restore the AppHub profile"
-msgstr ""
+msgstr "Ní féidir próifíl AppHub a athchóiriú"
 
 #: src/windows/details_window.vala:1839 src/windows/details_window.vala:1889
 #: src/windows/preferences_window.vala:889
@@ -1664,44 +1799,46 @@ msgstr "Ceart go leor"
 
 #: src/windows/details_window.vala:1888
 msgid "Unable to check Flathub"
-msgstr ""
+msgstr "Ní féidir Flathub a sheiceáil"
 
 #: src/windows/details_window.vala:1895
 msgid "This app was not found on Flathub"
-msgstr ""
+msgstr "Níor aimsíodh an aip seo ar Flathub"
 
 #: src/windows/details_window.vala:1938
 msgid ".home"
-msgstr ""
+msgstr ".home"
 
 #: src/windows/details_window.vala:1955
 msgid ".config"
-msgstr ""
+msgstr ".config"
 
 #: src/windows/details_window.vala:1982 src/windows/preferences_window.vala:624
 msgid "Select Folder to Share"
-msgstr ""
+msgstr "Roghnaigh Fillteán le Roinnt"
 
 #: src/windows/details_window.vala:2011 src/windows/details_window.vala:2054
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Ardsocruithe"
 
 #: src/windows/details_window.vala:2012
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
 msgstr ""
+"Athraigh deilbhín na haipe, Rang WM Tosaithe, Eochairfhocail, $PATH nó "
+"athróga timpeallachta"
 
 #: src/windows/details_window.vala:2029
 msgid "App Settings"
-msgstr ""
+msgstr "Socruithe Aipe"
 
 #: src/windows/details_window.vala:2042
 msgid "Extract AppImage…"
-msgstr ""
+msgstr "Bain AppImage Amach…"
 
 #: src/windows/details_window.vala:2077
 msgid "This app already has sandbox data"
-msgstr ""
+msgstr "Tá sonraí bosca gainimh ag an aip seo cheana féin"
 
 #: src/windows/details_window.vala:2078
 msgid ""
@@ -1709,26 +1846,30 @@ msgid ""
 "is already in the sandbox and moves the rest in. Replace discards the "
 "sandboxed data and uses the portable folders instead."
 msgstr ""
+"Tá sonraí ina fillteáin iniompartha agus ina baile sa bhosca gainimh araon. "
+"Coinníonn Cumaisc a bhfuil sa bhosca gainimh cheana agus bogann sé an chuid "
+"eile isteach. Caitheann Athsholáthair na sonraí sa bhosca gainimh i leataobh "
+"agus úsáideann sé na fillteáin iniompartha ina n-ionad."
 
 #: src/windows/details_window.vala:2081
 msgid "Merge"
-msgstr ""
+msgstr "Cumaisc"
 
 #: src/windows/details_window.vala:2184
 msgid "Changes"
-msgstr ""
+msgstr "Athruithe"
 
 #: src/windows/details_window.vala:2184
 msgid "The current settings already match."
-msgstr ""
+msgstr "Tá na socruithe reatha mar an gcéanna cheana féin."
 
 #: src/windows/details_window.vala:2190
 msgid "Not applied"
-msgstr ""
+msgstr "Gan cur i bhfeidhm"
 
 #: src/windows/details_window.vala:2212
 msgid "Flathub permissions"
-msgstr ""
+msgstr "Ceadanna Flathub"
 
 #: src/windows/details_window.vala:2213
 #, c-format
@@ -1738,15 +1879,20 @@ msgid ""
 "open files through a desktop portal the sandbox does not provide, so file "
 "access may need adjusting."
 msgstr ""
+"Liostaíonn Flathub na ceadanna seo do %s. Ní féidir le AppManager a "
+"dheimhniú gurb í an aip chéanna an AppImage seo, mar sin athbhreithnigh iad "
+"sula gcuireann tú i bhfeidhm iad. Osclaíonn aipeanna Flatpak comhaid trí "
+"thairseach deisce freisin nach soláthraíonn an bosca gainimh, mar sin "
+"b’fhéidir go mbeidh ort an rochtain ar chomhaid a choigeartú."
 
 #: src/windows/details_window.vala:2217
 msgid "Apply"
-msgstr ""
+msgstr "Cuir i bhfeidhm"
 
 #: src/windows/details_window.vala:2235
 #, c-format
 msgid "Remove portable %s folder?"
-msgstr ""
+msgstr "An fillteán iniompartha %s a bhaint?"
 
 #: src/windows/details_window.vala:2236
 #, c-format
@@ -1754,11 +1900,12 @@ msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
 "any data it contains."
 msgstr ""
+"Bainfear an fillteán %s in aice leis an AppImage seo go buan, lena n-"
+"áirítear aon sonraí atá ann."
 
 #: src/windows/details_window.vala:2239
-#, fuzzy
 msgid "Remove Data"
-msgstr "Bain an athróg"
+msgstr "Bain na Sonraí"
 
 #: src/windows/details_window.vala:2257
 msgid "Environment Variables"
@@ -1782,11 +1929,11 @@ msgstr "Bain an athróg"
 
 #: src/windows/details_window.vala:2367
 msgid "Add Environment Variable"
-msgstr ""
+msgstr "Cuir Athróg Timpeallachta Leis"
 
 #: src/windows/details_window.vala:2466
 msgid "App Name"
-msgstr ""
+msgstr "Ainm na hAipe"
 
 #: src/windows/details_window.vala:2481
 msgid "Keywords"
@@ -1794,7 +1941,7 @@ msgstr "Eochairfhocail"
 
 #: src/windows/details_window.vala:2498
 msgid "Categories"
-msgstr ""
+msgstr "Catagóirí"
 
 #: src/windows/details_window.vala:2509
 msgid "Icon name"
@@ -1824,15 +1971,15 @@ msgstr "Cruthaigh lainseálaí i %s ionas gur féidir leat é a rith ón teirmin
 #: src/windows/details_window.vala:2600
 #, c-format
 msgid "Not added to $PATH: '%s' already exists in %s"
-msgstr ""
+msgstr "Níor cuireadh le $PATH é: tá '%s' ann cheana féin i %s"
 
 #: src/windows/details_window.vala:2622
 msgid "Submit this app for inclusion in the AppHub catalog"
-msgstr ""
+msgstr "Cuir an aip seo isteach le háireamh i gcatalóg AppHub"
 
 #: src/windows/details_window.vala:2623
 msgid "View the existing AppHub listing or submission"
-msgstr ""
+msgstr "Féach ar an liostú nó ar an aighneacht AppHub atá ann"
 
 #: src/windows/details_window.vala:2638
 msgid "Restore default"
@@ -1840,7 +1987,7 @@ msgstr "Athchóirigh réamhshocraithe"
 
 #: src/windows/details_window.vala:2682
 msgid "Installation cannot be cancelled"
-msgstr ""
+msgstr "Ní féidir an tsuiteáil a chealú"
 
 #: src/windows/details_window.vala:2682 src/windows/main_window.vala:1532
 msgid "Cancel update"
@@ -1852,11 +1999,11 @@ msgstr "Tástáil"
 
 #: src/windows/details_window.vala:2705
 msgid "Update Available"
-msgstr ""
+msgstr "Nuashonrú ar Fáil"
 
 #: src/windows/details_window.vala:2705
 msgid "Manual Update Link"
-msgstr ""
+msgstr "Nasc Nuashonraithe Láimhe"
 
 #: src/windows/details_window.vala:2857 src/windows/details_window.vala:2898
 #, c-format
@@ -1869,36 +2016,36 @@ msgstr "Scriosadh go buan?"
 
 #: src/windows/details_window.vala:2899
 msgid "Delete All Data"
-msgstr ""
+msgstr "Scrios na Sonraí Uile"
 
 #: src/windows/details_window.vala:2900
 msgid "Permanently erase user data to save space"
-msgstr ""
+msgstr "Scrios sonraí úsáideora go buan chun spás a shábháil"
 
 #: src/windows/details_window.vala:2902
 msgid "Move to Trash?"
-msgstr ""
+msgstr "Bog go dtí an Bruscar?"
 
 #: src/windows/details_window.vala:2904
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash."
-msgstr ""
+msgstr "Bogfar <b>%s</b> go dtí an Bruscar."
 
 #: src/windows/details_window.vala:2905
 msgid "Trash All Data"
-msgstr ""
+msgstr "Cuir na Sonraí Uile sa Bhruscar"
 
 #: src/windows/details_window.vala:2906
 msgid "Move user data to Trash along with the app"
-msgstr ""
+msgstr "Bog sonraí úsáideora go dtí an Bruscar in éineacht leis an aip"
 
 #: src/windows/details_window.vala:2922
 msgid "Keep User Data"
-msgstr ""
+msgstr "Coinnigh Sonraí Úsáideora"
 
 #: src/windows/details_window.vala:2923
 msgid "Allow restoring personal settings &amp; content"
-msgstr ""
+msgstr "Ceadaigh socruithe pearsanta &amp; ábhar a athchóiriú"
 
 #: src/windows/details_window.vala:2957
 msgid ""
@@ -1915,71 +2062,77 @@ msgstr "Feidhmchlár a bhaint amach?"
 
 #: src/windows/details_window.vala:2960
 msgid "Extract"
-msgstr "Sliocht"
+msgstr "Bain amach"
 
 #: src/windows/apphub_submission_page.vala:36
 msgid "Application listing"
-msgstr ""
+msgstr "Liostú feidhmchláir"
 
 #: src/windows/apphub_submission_page.vala:37
 msgid ""
 "AppHub reviews one listing per AppStream ID. Submitting creates a public "
 "manifest and pull request in your GitHub account."
 msgstr ""
+"Athbhreithníonn AppHub liostú amháin in aghaidh an aitheantais AppStream. "
+"Nuair a chuireann tú isteach é, cruthaítear léiriú poiblí agus iarratas "
+"tarraingthe i do chuntas GitHub."
 
 #: src/windows/apphub_submission_page.vala:38
 msgid "AppStream ID"
-msgstr ""
+msgstr "Aitheantas AppStream"
 
 #: src/windows/apphub_submission_page.vala:39
 msgid "Listing slug"
-msgstr ""
+msgstr "Slug liostaithe"
 
 #: src/windows/apphub_submission_page.vala:41
 msgid "Update source"
-msgstr ""
+msgstr "Foinse nuashonraithe"
 
 #: src/windows/apphub_submission_page.vala:47
 msgid "Metadata source"
-msgstr ""
+msgstr "Foinse meiteashonraí"
 
 #: src/windows/apphub_submission_page.vala:48
 msgid "Public MetaInfo XML"
-msgstr ""
+msgstr "XML MetaInfo poiblí"
 
 #: src/windows/apphub_submission_page.vala:48
 msgid "Manual metadata"
-msgstr ""
+msgstr "Meiteashonraí láimhe"
 
 #: src/windows/apphub_submission_page.vala:50
 msgid "Public HTTPS MetaInfo URL"
-msgstr ""
+msgstr "URL MetaInfo HTTPS poiblí"
 
 #: src/windows/apphub_submission_page.vala:54
 msgid "Published or endorsed by upstream"
-msgstr ""
+msgstr "Foilsithe nó formhuinithe ag an mbunfhorbróir"
 
 #: src/windows/apphub_submission_page.vala:55
 msgid "Otherwise the listing is marked third-party"
-msgstr ""
+msgstr "Seachas sin marcáiltear an liostú mar thríú páirtí"
 
 #: src/windows/apphub_submission_page.vala:57
 msgid "Upstream evidence HTTPS URL"
-msgstr ""
+msgstr "URL HTTPS fianaise ón mbunfhorbróir"
 
 #: src/windows/apphub_submission_page.vala:63
 msgid "Manual AppStream source (JSON)"
-msgstr ""
+msgstr "Foinse AppStream láimhe (JSON)"
 
 #: src/windows/apphub_submission_page.vala:64
 msgid ""
 "Use only when upstream has no AppStream metadata. Supply metadata, a public "
 "icon URL, and at least one screenshot. See the catalog guide for the format."
 msgstr ""
+"Ná húsáid ach nuair nach bhfuil meiteashonraí AppStream ag an mbunfhorbróir. "
+"Soláthair meiteashonraí, URL deilbhín poiblí, agus seat scáileáin amháin ar "
+"a laghad. Féach treoir na catalóige don fhormáid."
 
 #: src/windows/apphub_submission_page.vala:71
 msgid "MetaInfo media overrides (optional JSON)"
-msgstr ""
+msgstr "Sáruithe meán MetaInfo (JSON roghnach)"
 
 #: src/windows/apphub_submission_page.vala:72
 msgid ""
@@ -1987,40 +2140,49 @@ msgid ""
 "Otherwise add an icon URL, screenshots, or both, in the media format of the "
 "catalog guide."
 msgstr ""
+"Fág {} nuair a liostaíonn an MetaInfo deilbhín agus seatanna scáileáin HTTPS "
+"cianda. Seachas sin cuir URL deilbhín, seatanna scáileáin, nó iad araon "
+"leis, i bhformáid meán threoir na catalóige."
 
 #: src/windows/apphub_submission_page.vala:79
 msgid "Required sandbox access (AppHub v1 JSON)"
-msgstr ""
+msgstr "Rochtain riachtanach bosca gainimh (JSON AppHub v1)"
 
 #: src/windows/apphub_submission_page.vala:80
 msgid ""
 "Prefilled from this app's AppManager sandbox permissions. AppHub enforces "
 "these for every installation, so review them before submitting."
 msgstr ""
+"Réamhlíonta ó cheadanna bosca gainimh AppManager na haipe seo. Cuireann "
+"AppHub iad seo i bhfeidhm do gach suiteáil, mar sin athbhreithnigh iad sula "
+"gcuireann tú isteach é."
 
 #: src/windows/apphub_submission_page.vala:87
 msgid "Review before submitting"
-msgstr ""
+msgstr "Athbhreithnigh roimh chur isteach"
 
 #: src/windows/apphub_submission_page.vala:93
 msgid "Architecture filename patterns (optional JSON)"
-msgstr ""
+msgstr "Patrúin ainm comhaid ailtireachta (JSON roghnach)"
 
 #: src/windows/apphub_submission_page.vala:94
 msgid ""
 "Leave {} for automatic detection. For ambiguous filenames, use architecture "
 "keys and filename patterns ending in .AppImage."
 msgstr ""
+"Fág {} le haghaidh braite uathoibríoch. Le haghaidh ainmneacha comhaid "
+"débhríocha, úsáid eochracha ailtireachta agus patrúin ainm comhaid a "
+"chríochnaíonn le .AppImage."
 
 #: src/windows/apphub_submission_page.vala:101
 msgid "AppHub catalog and sandbox guide"
-msgstr ""
+msgstr "Treoir catalóige agus bosca gainimh AppHub"
 
 #: src/windows/apphub_submission_page.vala:122
 #: src/windows/apphub_submission_page.vala:252
 #: src/windows/apphub_submission_page.vala:308
 msgid "Check submission"
-msgstr ""
+msgstr "Seiceáil an aighneacht"
 
 #: src/windows/apphub_submission_page.vala:133
 #: src/windows/apphub_submission_page.vala:195
@@ -2028,29 +2190,34 @@ msgid ""
 "Review the listing information, then check for existing listings and "
 "submissions."
 msgstr ""
+"Athbhreithnigh faisnéis an liostaithe, ansin seiceáil le haghaidh liostuithe "
+"agus aighneachtaí atá ann cheana."
 
 #: src/windows/apphub_submission_page.vala:163
 #: src/windows/apphub_submission_page.vala:313
 msgid "View on GitHub"
-msgstr ""
+msgstr "Féach ar GitHub"
 
 #: src/windows/apphub_submission_page.vala:189
 msgid ""
 "AppHub submissions are disabled. Verify the dedicated token in Preferences → "
 "AppHub submissions."
 msgstr ""
+"Tá aighneachtaí AppHub díchumasaithe. Fíoraigh an comhartha tiomnaithe i "
+"Roghanna → Aighneachtaí AppHub."
 
 #: src/windows/apphub_submission_page.vala:191
 msgid "Open the existing AppHub listing or submission in your browser."
-msgstr ""
+msgstr "Oscail an liostú nó an aighneacht AppHub atá ann i do bhrabhsálaí."
 
 #: src/windows/apphub_submission_page.vala:193
 msgid "Submit this manifest for AppHub maintainer review."
 msgstr ""
+"Cuir an léiriú seo isteach le haghaidh athbhreithniú ó chothaitheoirí AppHub."
 
 #: src/windows/apphub_submission_page.vala:321
 msgid "No existing listing or open submission found."
-msgstr ""
+msgstr "Níor aimsíodh aon liostú ná aighneacht oscailte atá ann cheana."
 
 #: src/windows/dialog_window.vala:114
 msgid "App removed"
@@ -2076,7 +2243,7 @@ msgstr "Fíoraigh"
 
 #: src/windows/drop_window.vala:239
 msgid "Verify AppImage with SHA256 hash"
-msgstr "Fíoraigh AppImage le hash SHA256"
+msgstr "Fíoraigh AppImage le hais SHA256"
 
 #: src/windows/drop_window.vala:265
 msgid "SHA256 hash does not match. Verification failed."
@@ -2084,7 +2251,7 @@ msgstr "Ní hionann an hais SHA256. Theip ar an bhfíorú."
 
 #: src/windows/drop_window.vala:433
 msgid "This is a terminal application and will be installed in portable mode."
-msgstr "Is feidhmchlár críochfoirt é seo agus suiteálfar é i mód iniompartha."
+msgstr "Is feidhmchlár teirminéil é seo agus suiteálfar é i mód iniompartha."
 
 #: src/windows/drop_window.vala:506
 msgid "This AppImage is incompatible or corrupted"
@@ -2108,12 +2275,12 @@ msgstr "Athsholáthar rathúil"
 
 #: src/windows/drop_window.vala:850
 msgid "New Terminal at Folder"
-msgstr ""
+msgstr "Teirminéal Nua san Fhillteán"
 
 #: src/windows/drop_window.vala:854 src/utils/ui_utils.vala:22
 #: src/utils/ui_utils.vala:23
 msgid "Sandboxed"
-msgstr ""
+msgstr "I mbosca gainimh"
 
 #: src/windows/drop_window.vala:1337
 msgid "Verify AppImage"
@@ -2140,6 +2307,8 @@ msgid ""
 "To install AppImages, drag and drop them onto this window or double click "
 "the file"
 msgstr ""
+"Chun AppImages a shuiteáil, tarraing agus scaoil iad ar an bhfuinneog seo nó "
+"déchliceáil an comhad"
 
 #: src/windows/main_window.vala:353
 msgid "Get more ..."
@@ -2155,7 +2324,7 @@ msgstr "Brabhsáil na foinsí seo chun AppImages a aimsiú agus a íoslódáil"
 
 #: src/windows/main_window.vala:369
 msgid "AppHub (Recommended)"
-msgstr ""
+msgstr "AppHub (Molta)"
 
 #: src/windows/main_window.vala:402
 msgid "Import AppImages..."
@@ -2163,13 +2332,15 @@ msgstr "Iompórtáil AppImages..."
 
 #: src/windows/main_window.vala:442 src/windows/main_window.vala:524
 msgid "No AppImage apps installed"
-msgstr "No AppImage apps installed"
+msgstr "Níl aon aipeanna AppImage suiteáilte"
 
 #: src/windows/main_window.vala:447
 msgid ""
 "To install AppImages, drag and drop them onto this window or double click "
 "the files"
 msgstr ""
+"Chun AppImages a shuiteáil, tarraing agus scaoil iad ar an bhfuinneog seo nó "
+"déchliceáil na comhaid"
 
 #: src/windows/main_window.vala:524
 msgid "No results found"
@@ -2178,28 +2349,27 @@ msgstr "Níor aimsíodh aon torthaí"
 #: src/windows/main_window.vala:553
 #, c-format
 msgid "Pending Updates"
-msgstr ""
+msgstr "Nuashonruithe ar Feitheamh"
 
 #: src/windows/main_window.vala:555
 msgid "Updated Recently"
-msgstr ""
+msgstr "Nuashonraithe le Déanaí"
 
 #: src/windows/main_window.vala:622 src/windows/main_window.vala:1228
 msgid "My Apps"
-msgstr "Mo Aipeanna"
+msgstr "M’Aipeanna"
 
 #: src/windows/main_window.vala:714 src/windows/main_window.vala:930
 msgid "extracted"
-msgstr "eastósctha"
+msgstr "bainte amach"
 
 #: src/windows/main_window.vala:756 src/windows/main_window.vala:827
 msgid "Update available"
 msgstr "Nuashonrú ar fáil"
 
 #: src/windows/main_window.vala:1000
-#, fuzzy
 msgid "Imported just now"
-msgstr "Nuashonraithe díreach anois"
+msgstr "Iompórtáilte díreach anois"
 
 #: src/windows/main_window.vala:1000
 msgid "Updated just now"
@@ -2210,9 +2380,9 @@ msgid "Installed just now"
 msgstr "Suiteáilte díreach anois"
 
 #: src/windows/main_window.vala:1008
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d min ago"
-msgstr "Nuashonraithe %d nóiméad ó shin"
+msgstr "Iompórtáilte %d nóiméad ó shin"
 
 #: src/windows/main_window.vala:1008
 #, c-format
@@ -2225,9 +2395,9 @@ msgid "Installed %d min ago"
 msgstr "Suiteáilte %d nóiméad ó shin"
 
 #: src/windows/main_window.vala:1016
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d hours ago"
-msgstr "Nuashonraithe %d uair an chloig ó shin"
+msgstr "Iompórtáilte %d uair an chloig ó shin"
 
 #: src/windows/main_window.vala:1016
 #, c-format
@@ -2240,9 +2410,9 @@ msgid "Installed %d hours ago"
 msgstr "Suiteáilte %d uair an chloig ó shin"
 
 #: src/windows/main_window.vala:1023
-#, fuzzy, c-format
+#, c-format
 msgid "Imported %d days ago"
-msgstr "Nuashonraithe %d lá ó shin"
+msgstr "Iompórtáilte %d lá ó shin"
 
 #: src/windows/main_window.vala:1023
 #, c-format
@@ -2280,7 +2450,7 @@ msgstr "Scoir"
 
 #: src/windows/main_window.vala:1066
 msgid "Support AppManager"
-msgstr "Bainisteoir Feidhmchlár Tacaíochta"
+msgstr "Tacaigh le AppManager"
 
 #: src/windows/main_window.vala:1081
 msgid "Buy Me a Coffee"
@@ -2288,7 +2458,7 @@ msgstr "Ceannaigh Caife Dom"
 
 #: src/windows/main_window.vala:1100
 msgid "Become a sponsor on GitHub"
-msgstr "Bí i do urraitheoir ar GitHub"
+msgstr "Bí i d’urraitheoir ar GitHub"
 
 #: src/windows/main_window.vala:1105
 msgid "Sponsor Me ♡"
@@ -2296,11 +2466,11 @@ msgstr "Urraigh mé ♡"
 
 #: src/windows/main_window.vala:1116
 msgid "Star AppManager on GitHub"
-msgstr "Bainisteoir Feidhmchlár Réalta ar GitHub"
+msgstr "Tabhair réalta do AppManager ar GitHub"
 
 #: src/windows/main_window.vala:1121
 msgid "Star AppManager"
-msgstr "Bainisteoir Aipeanna Réalta"
+msgstr "Tabhair réalta do AppManager"
 
 #: src/windows/main_window.vala:1132
 msgid "View contributors on GitHub"
@@ -2325,6 +2495,7 @@ msgstr "Cuardaigh aipeanna..."
 #: src/windows/main_window.vala:1208
 msgid "FUSE is missing, some apps may fail to run."
 msgstr ""
+"Tá FUSE ar iarraidh, d’fhéadfadh go dteipfeadh ar roinnt aipeanna rith."
 
 #: src/windows/main_window.vala:1233
 msgid "Shift+click to launch app"
@@ -2332,7 +2503,7 @@ msgstr "Shift+cliceáil chun an aip a sheoladh"
 
 #: src/windows/main_window.vala:1245
 msgid "Sort apps"
-msgstr ""
+msgstr "Sórtáil aipeanna"
 
 #: src/windows/main_window.vala:1274
 msgid "Switch to grid view"
@@ -2344,23 +2515,23 @@ msgstr "Athraigh go dtí an radharc liosta"
 
 #: src/windows/main_window.vala:1283
 msgid "Default"
-msgstr ""
+msgstr "Réamhshocrú"
 
 #: src/windows/main_window.vala:1286
 msgid "Name (A-Z)"
-msgstr ""
+msgstr "Ainm (A-Z)"
 
 #: src/windows/main_window.vala:1287
 msgid "Name (Z-A)"
-msgstr ""
+msgstr "Ainm (Z-A)"
 
 #: src/windows/main_window.vala:1291
 msgid "Size (smallest first)"
-msgstr ""
+msgstr "Méid (is lú ar dtús)"
 
 #: src/windows/main_window.vala:1292
 msgid "Size (largest first)"
-msgstr ""
+msgstr "Méid (is mó ar dtús)"
 
 #: src/windows/main_window.vala:1478 src/windows/main_window.vala:1569
 #: src/windows/main_window.vala:1614 src/windows/main_window.vala:2731
@@ -2370,11 +2541,11 @@ msgstr "Nuashonruithe ag rith cheana féin"
 
 #: src/windows/main_window.vala:1541
 msgid "Clear pending updates"
-msgstr ""
+msgstr "Glan nuashonruithe ar feitheamh"
 
 #: src/windows/main_window.vala:1603 src/windows/main_window.vala:1630
 msgid "Pending updates cleared"
-msgstr ""
+msgstr "Glanadh nuashonruithe ar feitheamh"
 
 #: src/windows/main_window.vala:1704
 msgid "Update check cancelled"
@@ -2395,7 +2566,7 @@ msgstr "Níl aon rud curtha i scuaine le haghaidh nuashonraithe"
 
 #: src/windows/main_window.vala:1794 src/windows/main_window.vala:1870
 msgid "Canceled"
-msgstr ""
+msgstr "Cealaithe"
 
 #: src/windows/main_window.vala:1910 src/windows/main_window.vala:1929
 #: src/windows/main_window.vala:2293 src/windows/main_window.vala:2350
@@ -2453,7 +2624,7 @@ msgstr "Nuashonrú ar fáil do %s"
 
 #: src/windows/main_window.vala:2389
 msgid "Navigation"
-msgstr "Loingseoireacht"
+msgstr "Nascleanúint"
 
 #: src/windows/main_window.vala:2393
 msgid "Window"
@@ -2465,7 +2636,7 @@ msgstr "Seiceáil le haghaidh nuashonruithe"
 
 #: src/windows/main_window.vala:2396
 msgid "Update apps"
-msgstr ""
+msgstr "Nuashonraigh aipeanna"
 
 #: src/windows/main_window.vala:2397
 msgid "Show main menu"
@@ -2485,11 +2656,11 @@ msgstr "Scoir AppManager"
 
 #: src/windows/main_window.vala:2403
 msgid "Toggle fullscreen"
-msgstr "Scoraigh lánscáileán"
+msgstr "Scoránaigh lánscáileán"
 
 #: src/windows/main_window.vala:2420
 msgid "Credits"
-msgstr "Creidmheasanna"
+msgstr "Creidiúintí"
 
 #: src/windows/main_window.vala:2504
 msgid "Select folder with AppImages"
@@ -2497,7 +2668,7 @@ msgstr "Roghnaigh fillteán le AppImages"
 
 #: src/windows/main_window.vala:2518
 msgid "Cannot import from this location"
-msgstr ""
+msgstr "Ní féidir iompórtáil ón suíomh seo"
 
 #: src/windows/main_window.vala:2519
 #, c-format
@@ -2505,6 +2676,8 @@ msgid ""
 "This folder is inside the install folder (%s). Select a different folder to "
 "import from."
 msgstr ""
+"Tá an fillteán seo taobh istigh den fhillteán suiteála (%s). Roghnaigh "
+"fillteán eile le hiompórtáil uaidh."
 
 #: src/windows/main_window.vala:2530
 msgid "Import AppImages"
@@ -2556,9 +2729,9 @@ msgid "Imported %d app(s)"
 msgstr "Iompórtáladh %d aip"
 
 #: src/windows/main_window.vala:2694
-#, fuzzy, c-format
+#, c-format
 msgid "Skipped %d incompatible architecture app(s)"
-msgstr "Scipeáladh %d aip a bhí suiteáilte cheana"
+msgstr "Scipeáladh %d aip(eanna) le hailtireacht neamh-chomhoiriúnach"
 
 #: src/windows/main_window.vala:2697
 #, c-format
@@ -2605,13 +2778,15 @@ msgstr "Taispeáin an dialóg suiteála go díreach agus AppImages á oscailt"
 
 #: src/windows/preferences_window.vala:120
 msgid "Keep file extension name"
-msgstr ""
+msgstr "Coinnigh iarmhír an chomhaid"
 
 #: src/windows/preferences_window.vala:121
 msgid ""
 "Replace spaces with underscores in installed filenames and keep "
 "the .AppImage extension"
 msgstr ""
+"Cuir fostríocanna in ionad spásanna in ainmneacha comhad suiteáilte agus "
+"coinnigh an iarmhír .AppImage"
 
 #: src/windows/preferences_window.vala:132
 msgid "Automatic updates"
@@ -2643,7 +2818,7 @@ msgstr "Nuashonróidh sé aipeanna go huathoibríoch sa chúlra"
 
 #: src/windows/preferences_window.vala:174
 msgid "Check interval"
-msgstr "Seiceáil an t-eatramh"
+msgstr "Eatramh seiceála"
 
 #: src/windows/preferences_window.vala:177
 msgid "Daily"
@@ -2659,11 +2834,11 @@ msgstr "Míosúil"
 
 #: src/windows/preferences_window.vala:203
 msgid "Enable updates by default"
-msgstr ""
+msgstr "Cumasaigh nuashonruithe de réir réamhshocraithe"
 
 #: src/windows/preferences_window.vala:204
 msgid "Newly installed apps start with app updates on"
-msgstr ""
+msgstr "Tosaíonn aipeanna nuashuiteáilte le nuashonruithe aipe ar siúl"
 
 #: src/windows/preferences_window.vala:211
 msgid "Thumbnails"
@@ -2671,7 +2846,7 @@ msgstr "Mionsamhlacha"
 
 #: src/windows/preferences_window.vala:214
 msgid "AppImage Thumbnailer"
-msgstr "Mionsamhail AppImage"
+msgstr "Gineadóir mionsamhlacha AppImage"
 
 #: src/windows/preferences_window.vala:215
 msgid "Install appimage-thumbnailer to generate thumbnails for AppImages"
@@ -2685,11 +2860,11 @@ msgstr "Folaigh cúlra mionsamhail Nautilus"
 #: src/windows/preferences_window.vala:226
 msgid "Remove the alpha checkerboard behind thumbnails and icons"
 msgstr ""
-"Bain an clár seiceála alfa taobh thiar de na mionsamhlacha agus na ndeilbhíní"
+"Bain an clár seiceála alfa taobh thiar de na mionsamhlacha agus na deilbhíní"
 
 #: src/windows/preferences_window.vala:255
 msgid "AppHub submissions"
-msgstr ""
+msgstr "Aighneachtaí AppHub"
 
 #: src/windows/preferences_window.vala:255
 msgid "GitHub"
@@ -2697,27 +2872,31 @@ msgstr "GitHub"
 
 #: src/windows/preferences_window.vala:257
 msgid "Enable AppImage submission to AppHub"
-msgstr ""
+msgstr "Cumasaigh aighneacht AppImage chuig AppHub"
 
 #: src/windows/preferences_window.vala:257
 msgid "GitHub token settings"
-msgstr ""
+msgstr "Socruithe comhartha GitHub"
 
 #: src/windows/preferences_window.vala:259
 msgid ""
 "A dedicated GitHub token for creating public AppHub pull requests, stored "
 "separately from your update token"
 msgstr ""
+"Comhartha tiomnaithe GitHub chun iarratais tarraingthe poiblí AppHub a "
+"chruthú, stóráilte ar leith ó do chomhartha nuashonraithe"
 
 #: src/windows/preferences_window.vala:260
 msgid ""
 "Authenticate with GitHub to increase API limits and update apps from private "
 "repositories"
 msgstr ""
+"Fíordheimhnigh le GitHub chun teorainneacha API a mhéadú agus aipeanna a "
+"nuashonrú ó stóir phríobháideacha"
 
 #: src/windows/preferences_window.vala:272
 msgid "AppHub personal access token"
-msgstr ""
+msgstr "Comhartha rochtana pearsanta AppHub"
 
 #: src/windows/preferences_window.vala:272
 msgid "Personal access token"
@@ -2725,7 +2904,7 @@ msgstr "Comhartha rochtana pearsanta"
 
 #: src/windows/preferences_window.vala:281
 msgid "Apply AppHub token"
-msgstr ""
+msgstr "Cuir comhartha AppHub i bhfeidhm"
 
 #: src/windows/preferences_window.vala:281
 msgid "Apply token"
@@ -2733,15 +2912,15 @@ msgstr "Cuir comhartha i bhfeidhm"
 
 #: src/windows/preferences_window.vala:289
 msgid "Clear AppHub token"
-msgstr ""
+msgstr "Glan comhartha AppHub"
 
 #: src/windows/preferences_window.vala:289
 msgid "Clear token"
-msgstr "Glan an chomhartha"
+msgstr "Glan an comhartha"
 
 #: src/windows/preferences_window.vala:294
 msgid "AppHub token cleared"
-msgstr ""
+msgstr "Glanadh comhartha AppHub"
 
 #: src/windows/preferences_window.vala:294
 msgid "GitHub token cleared"
@@ -2749,15 +2928,15 @@ msgstr "Glanadh comhartha GitHub"
 
 #: src/windows/preferences_window.vala:300
 msgid "Test AppHub token"
-msgstr ""
+msgstr "Tástáil comhartha AppHub"
 
 #: src/windows/preferences_window.vala:300
 msgid "Test token"
-msgstr "Comhartha tástála"
+msgstr "Tástáil an comhartha"
 
 #: src/windows/preferences_window.vala:301
 msgid "Verify your AppHub account and submission permissions"
-msgstr ""
+msgstr "Fíoraigh do chuntas AppHub agus ceadanna aighneachta"
 
 #: src/windows/preferences_window.vala:302
 msgid "Verify your token works and check rate limit status"
@@ -2766,7 +2945,7 @@ msgstr ""
 
 #: src/windows/preferences_window.vala:327
 msgid "Create an AppHub submission token"
-msgstr ""
+msgstr "Cruthaigh comhartha aighneachta AppHub"
 
 #: src/windows/preferences_window.vala:327
 msgid "Create a token on GitHub"
@@ -2777,21 +2956,27 @@ msgid ""
 "Classic token with public_repo scope; private-repository access is not "
 "required"
 msgstr ""
+"Comhartha clasaiceach le raon public_repo; ní theastaíonn rochtain ar stóir "
+"phríobháideacha"
 
 #: src/windows/preferences_window.vala:329
 msgid ""
 "For private repositories, select the repository and grant Contents read "
 "access"
 msgstr ""
+"I gcás stór príobháideach, roghnaigh an stór agus deonaigh rochtain léite ar "
+"Contents"
 
 #: src/windows/preferences_window.vala:346
 #: src/windows/preferences_window.vala:470
 msgid "Security & Privacy"
-msgstr ""
+msgstr "Slándáil & Príobháideachas"
 
 #: src/windows/preferences_window.vala:347
 msgid "App sandboxing and the folders every sandboxed app may use"
 msgstr ""
+"Bosca gainimh d’aipeanna agus na fillteáin is féidir le gach aip i mbosca "
+"gainimh a úsáid"
 
 #: src/windows/preferences_window.vala:372
 msgid ""
@@ -2800,50 +2985,61 @@ msgid ""
 "sandboxed app never runs it, so turning either of these on turns sandboxing "
 "by default off."
 msgstr ""
+"Tabhair fillteán .home nó .config d’aipeanna nua in aice leis an AppImage, "
+"ionas go dtaistealaíonn a sonraí leis an gcomhad. Is í timpeallacht rite "
+"AppImage a léann iad seo, agus ní ritheann aip i mbosca gainimh í riamh, mar "
+"sin má chuirtear ceachtar acu ar siúl, múchtar an bosca gainimh "
+"réamhshocraithe."
 
 #: src/windows/preferences_window.vala:375
 msgid "Portable .home by default"
-msgstr ""
+msgstr ".home iniompartha de réir réamhshocraithe"
 
 #: src/windows/preferences_window.vala:376
 msgid "Create a .home folder next to every newly installed AppImage"
-msgstr ""
+msgstr "Cruthaigh fillteán .home in aice le gach AppImage nuashuiteáilte"
 
 #: src/windows/preferences_window.vala:382
 msgid "Portable .config by default"
-msgstr ""
+msgstr ".config iniompartha de réir réamhshocraithe"
 
 #: src/windows/preferences_window.vala:383
 msgid "Create a .config folder next to every newly installed AppImage"
-msgstr ""
+msgstr "Cruthaigh fillteán .config in aice le gach AppImage nuashuiteáilte"
 
 #: src/windows/preferences_window.vala:390
 msgid "App sandboxing"
-msgstr ""
+msgstr "Bosca gainimh d’aipeanna"
 
 #: src/windows/preferences_window.vala:394
 msgid "Sandboxing is <b>experimental</b>"
-msgstr ""
+msgstr "Tá an bosca gainimh <b>turgnamhach</b>"
 
 #: src/windows/preferences_window.vala:397
 msgid ""
 "Sandboxed apps may misbehave or stop working entirely. If an app breaks, "
 "turn its sandbox off in that app's security settings."
 msgstr ""
+"D’fhéadfadh aipeanna i mbosca gainimh oibriú go mícheart nó stop a chur le "
+"hoibriú ar fad. Má bhriseann aip, múch a bosca gainimh i socruithe slándála "
+"na haipe sin."
 
 #: src/windows/preferences_window.vala:409
 msgid "Sandbox new apps by default"
-msgstr ""
+msgstr "Cuir aipeanna nua i mbosca gainimh de réir réamhshocraithe"
 
 #: src/windows/preferences_window.vala:410
 msgid ""
 "Apps outside AppHub start on the Standard profile. AppHub downloads use the "
 "store's sandbox template. Apps already installed are left alone."
 msgstr ""
+"Tosaíonn aipeanna lasmuigh de AppHub ar an bpróifíl Caighdeánach. Úsáideann "
+"íoslódálacha AppHub teimpléad bosca gainimh an tsiopa. Fágtar aipeanna atá "
+"suiteáilte cheana féin mar atá siad."
 
 #: src/windows/preferences_window.vala:446
 msgid "Global folder access"
-msgstr ""
+msgstr "Rochtain dhomhanda ar fhillteáin"
 
 #: src/windows/preferences_window.vala:447
 msgid ""
@@ -2851,10 +3047,14 @@ msgid ""
 "Choose read-only or read and write access. A symlink only works if you also "
 "add the folder it points at."
 msgstr ""
+"Fillteáin a roinntear le gach aip i mbosca gainimh, chomh maith lena "
+"ceadanna féin. Roghnaigh rochtain inléite amháin nó léamh agus scríobh. Ní "
+"oibríonn nasc siombalach ach amháin má chuireann tú an fillteán a dtagraíonn "
+"sé dó leis freisin."
 
 #: src/windows/preferences_window.vala:453
 msgid "Add folder"
-msgstr ""
+msgstr "Cuir fillteán leis"
 
 #: src/windows/preferences_window.vala:488
 msgid ""
@@ -2864,15 +3064,24 @@ msgid ""
 "windows. Apps may need reconfiguration or fail; inaccessible files, browser "
 "links and remote folders may not work."
 msgstr ""
+"Tugann an bosca gainimh baile príobháideach do gach aip agus cuireann sé "
+"teorainn le rochtain ar chomhaid, ar ghléasanna agus ar sheirbhísí deisce. "
+"Ní ráthaíocht sábháilteachta é: lagaíonn deontais leathana an leithlisiú, "
+"cuimsíonn fuaim rochtain ar an micreafón, agus is féidir le X11 ionchur agus "
+"fuinneoga aipeanna eile a nochtadh. D’fhéadfadh go mbeadh athchumrú de dhíth "
+"ar aipeanna nó go dteipfeadh orthu; b’fhéidir nach n-oibreoidh comhaid dho-"
+"rochtana, naisc bhrabhsálaí agus fillteáin chianda."
 
 #: src/windows/preferences_window.vala:490
 msgid "Learn more..."
-msgstr ""
+msgstr "Tuilleadh eolais..."
 
 #: src/windows/preferences_window.vala:495
 msgid ""
 "These 15 hidden paths in your home are always shared read-only when present:"
 msgstr ""
+"Roinntear na 15 chosán fholaithe seo i do bhaile i gcónaí mar inléite amháin "
+"nuair atá siad ann:"
 
 #: src/windows/preferences_window.vala:509
 msgid ""
@@ -2908,7 +3117,7 @@ msgstr "Clárú roghchláir dhomhanda, ar dheasca a thaispeánann ceann"
 
 #: src/windows/preferences_window.vala:534
 msgid "About app sandboxing"
-msgstr ""
+msgstr "Maidir le bosca gainimh d’aipeanna"
 
 #: src/windows/preferences_window.vala:693
 msgid "Select Installation Directory"
@@ -2949,7 +3158,7 @@ msgstr "Fan le do thoil fad atá do chuid aipeanna á mbogadh."
 
 #: src/windows/preferences_window.vala:829
 msgid "Stopping background service…"
-msgstr ""
+msgstr "Seirbhís chúlra á stopadh…"
 
 #: src/windows/preferences_window.vala:857
 msgid "Apps moved successfully"
@@ -2958,7 +3167,7 @@ msgstr "Bogadh aipeanna go rathúil"
 #: src/windows/preferences_window.vala:859
 #: src/windows/preferences_window.vala:876
 msgid "Migration Failed"
-msgstr "Theip ar an Imirce"
+msgstr "Theip ar an Aistriú"
 
 #: src/windows/preferences_window.vala:859
 msgid "Unknown error occurred"
@@ -2966,15 +3175,15 @@ msgstr "Tharla earráid anaithnid"
 
 #: src/windows/preferences_window.vala:905
 msgid "Unable to save the AppHub token."
-msgstr ""
+msgstr "Ní féidir comhartha AppHub a shábháil."
 
 #: src/windows/preferences_window.vala:905
 msgid "Unable to save the GitHub token."
-msgstr ""
+msgstr "Ní féidir comhartha GitHub a shábháil."
 
 #: src/windows/preferences_window.vala:908
 msgid "AppHub token saved. Test it to enable submissions."
-msgstr ""
+msgstr "Sábháladh comhartha AppHub. Tástáil é chun aighneachtaí a chumasú."
 
 #: src/windows/preferences_window.vala:908
 msgid "GitHub token saved"
@@ -2982,12 +3191,12 @@ msgstr "Comhartha GitHub sábháilte"
 
 #: src/utils/ui_utils.vala:34 src/utils/ui_utils.vala:35
 msgid "From AppHub"
-msgstr ""
+msgstr "Ó AppHub"
 
 #. (itstool) path: component/id
 #: data/com.github.AppManager.metainfo.xml:3
 msgid "com.github.AppManager"
-msgstr ""
+msgstr "com.github.AppManager"
 
 #. (itstool) path: developer/name
 #. (itstool) path: component/developer_name
@@ -2999,52 +3208,53 @@ msgstr "Arnis Kemlers"
 #. (itstool) path: component/summary
 #: data/com.github.AppManager.metainfo.xml:9
 msgid "Drag-and-drop AppImage installer and management application"
-msgstr "Suiteálaí agus feidhmchlár bainistíochta AppImage tarraing-agus-titim"
+msgstr ""
+"Suiteálaí agus feidhmchlár bainistíochta AppImage le tarraing agus scaoil"
 
 #. (itstool) path: component/metadata_license
 #: data/com.github.AppManager.metainfo.xml:10
 msgid "CC0-1.0"
-msgstr ""
+msgstr "CC0-1.0"
 
 #. (itstool) path: component/project_license
 #: data/com.github.AppManager.metainfo.xml:11
 msgid "GPL-3.0-or-later"
-msgstr ""
+msgstr "GPL-3.0-or-later"
 
 #. (itstool) path: custom/value
 #: data/com.github.AppManager.metainfo.xml:15
 msgid "© 2026 Arnis Kemlers"
-msgstr ""
+msgstr "© 2026 Arnis Kemlers"
 
 #. (itstool) path: bundle/name
 #: data/com.github.AppManager.metainfo.xml:20
 msgid "squashfs-tools (unsquashfs)"
-msgstr ""
+msgstr "squashfs-tools (unsquashfs)"
 
 #. (itstool) path: bundle/copyright
 #: data/com.github.AppManager.metainfo.xml:21
 msgid "© Phillip Lougher"
-msgstr ""
+msgstr "© Phillip Lougher"
 
 #. (itstool) path: bundle/license
 #: data/com.github.AppManager.metainfo.xml:22
 msgid "GPL-2.0-or-later"
-msgstr ""
+msgstr "GPL-2.0-or-later"
 
 #. (itstool) path: bundle/name
 #: data/com.github.AppManager.metainfo.xml:25
 msgid "DwarFS"
-msgstr ""
+msgstr "DwarFS"
 
 #. (itstool) path: bundle/copyright
 #: data/com.github.AppManager.metainfo.xml:26
 msgid "© Marcus Holland-Moritz"
-msgstr ""
+msgstr "© Marcus Holland-Moritz"
 
 #. (itstool) path: bundle/license
 #: data/com.github.AppManager.metainfo.xml:27
 msgid "GPL-3.0"
-msgstr ""
+msgstr "GPL-3.0"
 
 #. (itstool) path: description/p
 #: data/com.github.AppManager.metainfo.xml:35
@@ -3054,34 +3264,34 @@ msgid ""
 "extraction, executable bits, and app updates."
 msgstr ""
 "Le AppManager is féidir leat AppImages a shuiteáil nó a dhíshuiteáil le "
-"sreabhadh oibre tarraing-agus-titim atá coitianta agus atá spreagtha ag "
+"sreabhadh oibre tarraing-agus-scaoil atá coitianta agus atá spreagtha ag "
 "macOS. Láimhseálann sé comhtháthú deisce, eastóscadh deilbhíní, giotáin "
 "inrite, agus nuashonruithe aipeanna."
 
 #. (itstool) path: component/launchable
 #: data/com.github.AppManager.metainfo.xml:37
 msgid "com.github.AppManager.desktop"
-msgstr ""
+msgstr "com.github.AppManager.desktop"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:38
 msgid "https://github.com/kem-a/AppManager"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:39
 msgid "https://github.com/kem-a/AppManager/issues"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager/issues"
 
 #. (itstool) path: component/url
 #: data/com.github.AppManager.metainfo.xml:40
 msgid "https://github.com/kem-a/AppManager/graphs/contributors"
-msgstr ""
+msgstr "https://github.com/kem-a/AppManager/graphs/contributors"
 
 #. (itstool) path: provides/binary
 #: data/com.github.AppManager.metainfo.xml:42
 msgid "app-manager"
-msgstr ""
+msgstr "app-manager"
 
 #~ msgid "Properties"
 #~ msgstr "Airíonna"

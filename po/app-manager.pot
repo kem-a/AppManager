@@ -1278,19 +1278,19 @@ msgid "Run this app isolated from the rest of your files"
 msgstr ""
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland and X11"
+msgid "Legacy"
 msgstr ""
 
 #: src/windows/details_window.vala:1197
-msgid "Prefer Wayland, otherwise X11"
+msgid "Wayland or X11"
 msgstr ""
 
 #: src/windows/details_window.vala:1197
-msgid "Wayland only"
+msgid "Wayland"
 msgstr ""
 
 #: src/windows/details_window.vala:1197
-msgid "X11 only"
+msgid "X11"
 msgstr ""
 
 #: src/windows/details_window.vala:1197
@@ -1402,8 +1402,24 @@ msgstr ""
 msgid "Display"
 msgstr ""
 
-#: src/windows/details_window.vala:1385
-msgid "Prefer Wayland when available; otherwise use X11."
+#: src/windows/details_window.vala:1236
+msgid "Wayland only. In an X11 session the app does not start."
+msgstr ""
+
+#: src/windows/details_window.vala:1236
+msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
+msgstr ""
+
+#: src/windows/details_window.vala:1236
+msgid "Both Wayland and X11. The app chooses, and X11 lets it read and control other X11 windows."
+msgstr ""
+
+#: src/windows/details_window.vala:1236
+msgid "X11 only. The app can read and control other X11 windows."
+msgstr ""
+
+#: src/windows/details_window.vala:1236
+msgid "No display. For command-line and background apps."
 msgstr ""
 
 #: src/windows/details_window.vala:1392 src/windows/details_window.vala:2134
