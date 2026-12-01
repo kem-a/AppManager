@@ -263,6 +263,7 @@ namespace AppManager.Core {
             foreach (var name in manifest.own_names) {
                 rules.add("--own=" + name);
                 rules.add("--own=%s.*".printf(name));
+                rules.add_all(pid_suffixed_names(name, app_pid));
             }
 
             if (manifest.notifications) {
@@ -420,11 +421,28 @@ namespace AppManager.Core {
         };
         public const string EVOLUTION_DATASERVER_NAMESPACE = "org.gnome.evolution.dataserver";
 
-        // How far to enumerate tray-item names from the app's own pid. A few pids
+        // How far to enumerate pid-suffixed names from the app's own pid. A few pids
         // cover an Electron app whose tray lives in a forked helper, and a couple of
         // item ids cover an app with more than one indicator.
-        private const int SNI_PID_SPAN = 15;
+        private const int APP_PID_SPAN = 15;
         private const int SNI_MAX_ITEM = 4;
+
+        /**
+         * KDBusService in Multiple mode claims "<name>-<pid>" and exits when refused
+         * (Kdenlive). Only with /.flatpak-info present does it claim a "name.kdbus-"
+         * sub-name, which "name.*" covers; this sandbox has none. In a pid namespace
+         * SandboxPortal renames it to that sub-name, so these rules serve an app
+         * sharing the host's pids and a launch whose portal did not start. Same pid
+         * span as the tray names below.
+         */
+        private static Gee.ArrayList<string> pid_suffixed_names(string name, int app_pid) {
+            var rules = new Gee.ArrayList<string>();
+            int first = app_pid > 0 ? app_pid : 2;
+            for (int pid = first; pid < first + APP_PID_SPAN; pid++) {
+                rules.add("--own=%s-%d".printf(name, pid));
+            }
+            return rules;
+        }
 
         /**
          * The bus names a StatusNotifierItem tray icon can claim.
@@ -446,7 +464,7 @@ namespace AppManager.Core {
         private static Gee.ArrayList<string> status_notifier_item_names(int app_pid) {
             var rules = new Gee.ArrayList<string>();
             int first = app_pid > 0 ? app_pid : 2;
-            for (int pid = first; pid < first + SNI_PID_SPAN; pid++) {
+            for (int pid = first; pid < first + APP_PID_SPAN; pid++) {
                 for (int item = 1; item <= SNI_MAX_ITEM; item++) {
                     rules.add("--own=org.kde.StatusNotifierItem-%d-%d".printf(pid, item));
                     rules.add("--own=org.freedesktop.StatusNotifierItem-%d-%d".printf(pid, item));

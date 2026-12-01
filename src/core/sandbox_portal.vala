@@ -14,6 +14,12 @@ namespace AppManager.Core {
      * more than the app can do by writing the entry itself; apps built for Flatpak
      * ask the portal and write nothing.
      *
+     * Renamed: "<own name>-<pid>", KDBusService's name for an app that may run
+     * more than once (Kdenlive). Every sandbox numbers its pids from 1, so a second
+     * instance would ask the host bus for the first one's name and quit. The bus
+     * gets "<own name>.kdbus-<unique name>" instead, the name KDBusService picks
+     * under Flatpak, and the app sees its own name in what comes back.
+     *
      * Everything else goes on unchanged, so a call that is not answered here is
      * still the proxy's to refuse. No fake Flatpak identity is involved.
      */
@@ -23,6 +29,8 @@ namespace AppManager.Core {
         private const string BACKGROUND = "org.freedesktop.portal.Background";
         // What is answered here is version 1; SetStatus came with 2.
         private const uint32 BACKGROUND_VERSION = 1;
+        private const string BUS_NAME = "org.freedesktop.DBus";
+        private const string KDBUS_INFIX = ".kdbus-";
 
         public string socket_path { get; private set; }
 
@@ -34,6 +42,12 @@ namespace AppManager.Core {
         private Cancellable cancellable = new Cancellable();
         private DBusConnection? host_bus = null;
         private Mutex host_bus_lock = Mutex();
+        // Own names whose pid-suffixed forms are renamed. None when the app shares
+        // the host's pids, which keep those names unique.
+        private string[] own_names = {};
+        // The app's pid-suffixed names, by the name each has on the bus.
+        private Gee.HashMap<string, string> bus_names = new Gee.HashMap<string, string>();
+        private Mutex bus_names_lock = Mutex();
 
         /**
          * Listens next to `proxy_socket`, which need not exist yet: it is connected to
@@ -46,6 +60,9 @@ namespace AppManager.Core {
             self.record_id = record_id;
             self.home = manifest.home;
             self.desktop_file = manifest.desktop_file;
+            if (!manifest.share_processes) {
+                self.own_names = manifest.own_names;
+            }
             self.socket_path = proxy_socket + "-app";
             GLib.FileUtils.unlink(self.socket_path);
             try {
@@ -191,6 +208,67 @@ namespace AppManager.Core {
             // 0 is success, 2 "ended in some other way": what the portal itself answers.
             response.set_body(new Variant("(ua{sv})", (uint32) (written ? 0 : 2), results));
             return new Variant("(o)", handle);
+        }
+
+        // "<own name>-<digits>" for one of the app's own names.
+        private bool pid_suffixed(string name) {
+            foreach (var own in own_names) {
+                if (!name.has_prefix(own + "-") || name.length == own.length + 1) {
+                    continue;
+                }
+                bool digits = true;
+                for (int i = own.length + 1; i < name.length && digits; i++) {
+                    digits = name[i].isdigit();
+                }
+                if (digits) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // The name `name` has on the bus when it is one of the app's pid-suffixed
+        // names, else null. `owner`, the unique name of a connection asking to own
+        // it, gives it a new one.
+        private string? bus_name_for(string name, string? owner) {
+            if (!pid_suffixed(name)) {
+                return null;
+            }
+            bus_names_lock.lock();
+            try {
+                if (owner != null) {
+                    var own = name.substring(0, name.last_index_of_char('-'));
+                    bus_names[name] = own + KDBUS_INFIX + owner.replace(":", "_").replace(".", "_");
+                }
+                return bus_names[name];
+            } finally {
+                bus_names_lock.unlock();
+            }
+        }
+
+        // The app's name for a bus name given by bus_name_for, else null.
+        private string? app_name_for(string bus_name) {
+            if (!bus_name.contains(KDBUS_INFIX)) {
+                return null;
+            }
+            bus_names_lock.lock();
+            try {
+                foreach (var entry in bus_names.entries) {
+                    if (entry.value == bus_name) {
+                        return entry.key;
+                    }
+                }
+                return null;
+            } finally {
+                bus_names_lock.unlock();
+            }
+        }
+
+        private bool renames() {
+            bus_names_lock.lock();
+            bool any = bus_names.size > 0;
+            bus_names_lock.unlock();
+            return any;
         }
 
         private static bool is_path_element(string value) {
@@ -411,8 +489,11 @@ namespace AppManager.Core {
             // What to send the bus in place of `blob`, one whole message from the
             // app, when it is answered here. Null sends it on as it is.
             private Bytes? instead_of_call(uint8[] blob) {
-                if (blob[1] != (uint8) DBusMessageType.METHOD_CALL || !contains(blob, BACKGROUND)) {
+                if (blob[1] != (uint8) DBusMessageType.METHOD_CALL) {
                     return null;
+                }
+                if (!contains(blob, BACKGROUND)) {
+                    return renamed_call(blob);
                 }
                 state.lock();
                 var name = client_name;
@@ -453,11 +534,22 @@ namespace AppManager.Core {
                 bool wanted = !greeted || (held.size > 0 && (type == (uint8) DBusMessageType.METHOD_RETURN
                     || type == (uint8) DBusMessageType.ERROR));
                 state.unlock();
-                return wanted;
+                // Calls and signals may name a renamed name once there is one.
+                return wanted || (is_call_or_signal(type) && portal.renames());
+            }
+
+            private static bool is_call_or_signal(uint8 type) {
+                return type == (uint8) DBusMessageType.METHOD_CALL || type == (uint8) DBusMessageType.SIGNAL;
             }
 
             // The answer held for the call `blob` replies to, or null to send it on.
             private Bytes? instead_of_reply(uint8[] blob) {
+                state.lock();
+                bool ready = greeted;
+                state.unlock();
+                if (ready && is_call_or_signal(blob[1])) {
+                    return renamed_back(blob);
+                }
                 DBusMessage reply;
                 try {
                     reply = new DBusMessage.from_blob(blob, DBusCapabilityFlags.NONE);
@@ -483,6 +575,93 @@ namespace AppManager.Core {
                 } finally {
                     state.unlock();
                 }
+            }
+
+            // The call with the app's pid-suffixed names replaced by their bus names,
+            // or null when it names none. A call carrying descriptors fails to_blob
+            // and goes on unchanged.
+            private Bytes? renamed_call(uint8[] blob) {
+                bool mentioned = false;
+                foreach (var own in portal.own_names) {
+                    mentioned = mentioned || contains(blob, own + "-");
+                }
+                state.lock();
+                var name = client_name;
+                state.unlock();
+                if (!mentioned || name == null) {
+                    return null;
+                }
+                try {
+                    var call = new DBusMessage.from_blob(blob, DBusCapabilityFlags.UNIX_FD_PASSING);
+                    bool renamed = false;
+                    var destination = call.get_destination();
+                    var first = first_string(call);
+                    if (destination == BUS_NAME && first != null) {
+                        // RequestName, ReleaseName, GetNameOwner and the like name it first.
+                        var bus_name = portal.bus_name_for(first, call.get_member() == "RequestName" ? name : null);
+                        if (bus_name != null) {
+                            set_first_string(call, bus_name);
+                            renamed = true;
+                        }
+                    } else if (destination != null) {
+                        var bus_name = portal.bus_name_for(destination, null);
+                        if (bus_name != null) {
+                            call.set_destination(bus_name);
+                            renamed = true;
+                        }
+                    }
+                    return renamed ? new Bytes(call.to_blob(DBusCapabilityFlags.UNIX_FD_PASSING)) : null;
+                } catch (Error e) {
+                    debug("Sandbox: bus name not renamed: %s", e.message);
+                    return null;
+                }
+            }
+
+            // A call or signal from the bus with bus names turned back into the app's.
+            private Bytes? renamed_back(uint8[] blob) {
+                if (!contains(blob, KDBUS_INFIX)) {
+                    return null;
+                }
+                try {
+                    var message = new DBusMessage.from_blob(blob, DBusCapabilityFlags.UNIX_FD_PASSING);
+                    bool renamed = false;
+                    var destination = message.get_destination();
+                    var app_name = destination != null ? portal.app_name_for(destination) : null;
+                    if (app_name != null) {
+                        message.set_destination(app_name);
+                        renamed = true;
+                    }
+                    // NameAcquired, NameLost and NameOwnerChanged name it first.
+                    var first = message.get_sender() == BUS_NAME ? first_string(message) : null;
+                    app_name = first != null ? portal.app_name_for(first) : null;
+                    if (app_name != null) {
+                        set_first_string(message, app_name);
+                        renamed = true;
+                    }
+                    return renamed ? new Bytes(message.to_blob(DBusCapabilityFlags.UNIX_FD_PASSING)) : null;
+                } catch (Error e) {
+                    debug("Sandbox: bus name not renamed back: %s", e.message);
+                    return null;
+                }
+            }
+
+            private static string? first_string(DBusMessage message) {
+                var body = message.get_body();
+                if (body == null || body.n_children() == 0) {
+                    return null;
+                }
+                var first = body.get_child_value(0);
+                return first.is_of_type(VariantType.STRING) ? first.get_string() : null;
+            }
+
+            private static void set_first_string(DBusMessage message, string value) {
+                var body = message.get_body();
+                var children = new Variant[body.n_children()];
+                children[0] = new Variant.string(value);
+                for (size_t i = 1; i < body.n_children(); i++) {
+                    children[i] = body.get_child_value(i);
+                }
+                message.set_body(new Variant.tuple(children));
             }
 
             private static bool contains(uint8[] blob, string text) {
