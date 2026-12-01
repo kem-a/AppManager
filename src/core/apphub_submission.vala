@@ -62,6 +62,13 @@ namespace AppManager.Core {
         public AppHubMatch(string url, string message) { this.url = url; this.message = message; }
     }
 
+    /** Submission fields found in the release repository; null when nothing fit. */
+    public class AppHubDiscovery : Object {
+        public string? id;
+        public string? metainfo_url;
+        public string? icon_url;
+    }
+
     public class AppHubSubmission : Object {
         public const string REPO = "/repos/xlc-dev/apphub";
         private GitHubClient github;
@@ -147,13 +154,11 @@ namespace AppManager.Core {
                     throw new IOError.INVALID_DATA(_("Flathub did not return application metadata."));
             } else if (type == "url") {
                 var xml = fetch(metadata.get_string_member("url"), cancel);
-                var identity = new AppStreamIdentity(id.has_suffix(".desktop") ? id : id + ".desktop", null);
-                identity.add_xml(xml);
-                if (identity.matched_id() != id) throw new IOError.INVALID_DATA(_("The MetaInfo XML does not identify this application."));
+                if (!identifies(xml, id)) throw new IOError.INVALID_DATA(_("The MetaInfo XML does not identify this application."));
                 // AppHub takes media from remote MetaInfo entries unless the manifest overrides them.
                 var media = metadata.has_member("media") ? metadata.get_object_member("media") : null;
                 if ((media == null || !media.has_member("icon"))
-                    && !Regex.match_simple("<icon\\b[^>]*\\btype=[\"']remote[\"'][^>]*>\\s*https://", xml))
+                    && !Regex.match_simple(REMOTE_ICON, xml))
                     throw new IOError.INVALID_DATA(_("The MetaInfo has no remote HTTPS icon. Add one under media overrides."));
                 if ((media == null || !media.has_member("screenshots"))
                     && !Regex.match_simple("<image\\b[^>]*\\btype=[\"']source[\"'][^>]*>\\s*https://", xml))
@@ -206,6 +211,182 @@ namespace AppManager.Core {
                 return;
             }
             throw new IOError.INVALID_DATA(_("The latest stable release %s does not publish an AppImage. AppHub uses only the newest stable release of a source.").printf(tag));
+        }
+
+        private const string REMOTE_ICON = "<icon\\b[^>]*\\btype=[\"']remote[\"'][^>]*>\\s*https://";
+        private const string[] METAINFO_SUFFIXES = { ".metainfo.xml", ".appdata.xml", ".metainfo.xml.in", ".appdata.xml.in" };
+        // Each candidate icon is one blob download.
+        private const int MAX_ICON_CANDIDATES = 8;
+
+        private static bool identifies(string xml, string id) {
+            var identity = new AppStreamIdentity(id.has_suffix(".desktop") ? id : id + ".desktop", null);
+            identity.add_xml(xml);
+            return identity.matched_id() == id;
+        }
+
+        /**
+         * Best effort prefill from the release repository's default branch: the MetaInfo
+         * for one of `ids` and, when it lists no remote icon, a PNG of the installed icon.
+         * Upstream MetaInfo rarely names an icon, and AppHub does not read the AppImage.
+         */
+        public AppHubDiscovery discover(AppHubSource source, string[] ids, string? icon_name, string? icon_path,
+                                        Cancellable? cancel = null) throws Error {
+            var result = new AppHubDiscovery();
+            if (source.kind == "feed" || ids.length == 0) return result;
+            string raw;
+            var files = repository_files(source, out raw, cancel);
+            string? xml = null;
+            foreach (var path in metainfo_candidates(files, ids)) {
+                var url = raw + Uri.escape_string(path, "/", false);
+                try { xml = fetch(url, cancel); }
+                catch (IOError.CANCELLED e) { throw e; }
+                catch (Error e) { continue; }
+                foreach (var id in ids) {
+                    if (!identifies(xml, id)) continue;
+                    result.id = id;
+                    result.metainfo_url = url;
+                    break;
+                }
+                if (result.id != null) break;
+            }
+            if (result.id == null || Regex.match_simple(REMOTE_ICON, xml)) return result;
+
+            uint8[] local = {};
+            string? local_sha = null;
+            try {
+                if (icon_path != null && GLib.FileUtils.get_data(icon_path, out local)) local_sha = git_blob_sha(local);
+            } catch (FileError e) {}
+            var names = new string[] { result.id };
+            if (icon_name != null) names += icon_stem(icon_name);
+            uint best = 0;
+            foreach (var path in icon_candidates(files, local_sha, names)) {
+                bool identical = files[path] == local_sha;
+                uint8[] data;
+                try { data = identical ? local : blob_data(source, files[path], cancel); }
+                catch (IOError.CANCELLED e) { throw e; }
+                catch (Error e) { continue; }
+                var size = png_icon_size(data);
+                if (size > best) {
+                    best = size;
+                    result.icon_url = raw + Uri.escape_string(path, "/", false);
+                }
+                // The installed icon itself beats a larger namesake.
+                if (identical && best > 0) break;
+            }
+            return result;
+        }
+
+        private static string api_root(AppHubSource source) {
+            return source.kind == "gitlab" ? "https://gitlab.com/api/v4/projects/" + Uri.escape_string(source.repository, null, false)
+                : "https://codeberg.org/api/v1/repos/" + source.repository;
+        }
+
+        /** Default-branch blobs (path to git blob SHA) and the raw URL prefix of that branch. */
+        private Gee.TreeMap<string, string> repository_files(AppHubSource source, out string raw, Cancellable? cancel) throws Error {
+            var files = new Gee.TreeMap<string, string>();
+            string branch;
+            if (source.kind == "github") {
+                var repo = "/repos/" + source.repository;
+                branch = SubmissionJson.text(SubmissionJson.object(github.require("GET", repo, null, cancel)), "default_branch");
+                var tree = SubmissionJson.object(github.require("GET", repo + "/git/trees/" + Uri.escape_string(branch, null, false) + "?recursive=1", null, cancel));
+                add_blobs(files, SubmissionJson.array(SubmissionJson.member(tree, "tree")), "sha");
+                raw = "https://raw.githubusercontent.com/" + source.repository + "/";
+            } else {
+                var api = api_root(source);
+                branch = SubmissionJson.text(SubmissionJson.object(parse_json(fetch(api, cancel))), "default_branch");
+                var escaped = Uri.escape_string(branch, null, false);
+                // Large repositories are listed only in part.
+                bool gitlab = source.kind == "gitlab";
+                for (int page = 1; page <= 20; page++) {
+                    var entries = gitlab
+                        ? parse_json(fetch(api + "/repository/tree?recursive=true&per_page=100&ref=" + escaped + "&page=%d".printf(page), cancel))
+                        : SubmissionJson.object(parse_json(fetch(api + "/git/trees/" + escaped + "?recursive=true&per_page=1000&page=%d".printf(page), cancel))).get_member("tree");
+                    // Codeberg keeps "truncated" set on its last page and answers the next one with a null tree.
+                    if (entries == null || entries.is_null()) break;
+                    var list = SubmissionJson.array(entries);
+                    add_blobs(files, list, gitlab ? "id" : "sha");
+                    if (list.get_length() < (gitlab ? 100 : 1000)) break;
+                }
+                raw = source.kind == "gitlab" ? "https://gitlab.com/" + source.repository + "/-/raw/"
+                    : "https://codeberg.org/" + source.repository + "/raw/branch/";
+            }
+            raw += Uri.escape_string(branch, "/", false) + "/";
+            return files;
+        }
+
+        private static void add_blobs(Gee.Map<string, string> files, Json.Array entries, string sha_key) throws Error {
+            foreach (var node in entries.get_elements()) {
+                var entry = SubmissionJson.object(node);
+                if (SubmissionJson.text(entry, "type") == "blob") files[SubmissionJson.text(entry, "path")] = SubmissionJson.text(entry, sha_key);
+            }
+        }
+
+        private uint8[] blob_data(AppHubSource source, string sha, Cancellable? cancel) throws Error {
+            if (!Regex.match_simple("^[0-9a-f]{40,64}$", sha)) throw new IOError.INVALID_DATA(_("Invalid GitHub blob identity."));
+            var node = source.kind == "github" ? github.require("GET", "/repos/" + source.repository + "/git/blobs/" + sha, null, cancel)
+                : parse_json(fetch(api_root(source) + (source.kind == "gitlab" ? "/repository/blobs/" : "/git/blobs/") + sha, cancel));
+            var obj = SubmissionJson.object(node);
+            if (SubmissionJson.text(obj, "encoding") != "base64") throw new IOError.INVALID_DATA(_("Unexpected GitHub manifest encoding."));
+            return Base64.decode(SubmissionJson.text(obj, "content"));
+        }
+
+        /** Repository paths that may hold the MetaInfo of one of `ids`, best first. */
+        internal static string[] metainfo_candidates(Gee.SortedMap<string, string> files, string[] ids) {
+            var found = new Gee.ArrayList<string>();
+            foreach (var suffix in METAINFO_SUFFIXES) {
+                foreach (var id in ids) {
+                    foreach (var path in files.keys) {
+                        if (Path.get_basename(path) == id + suffix && !(path in found)) found.add(path);
+                    }
+                }
+            }
+            return found.to_array();
+        }
+
+        /** PNGs for the installed icon: the identical file first, then PNGs sharing its or `names`' stem. */
+        internal static string[] icon_candidates(Gee.SortedMap<string, string> files, string? icon_sha, string[] names) {
+            var found = new Gee.ArrayList<string>();
+            var stems = new Gee.HashSet<string>();
+            foreach (var name in names) stems.add(name);
+            foreach (var entry in files.entries) {
+                if (icon_sha == null || entry.value != icon_sha) continue;
+                if (entry.key.down().has_suffix(".png")) found.insert(0, entry.key);
+                // An SVG icon often has rendered PNGs next to it under the same name.
+                stems.add(icon_stem(entry.key));
+            }
+            foreach (var path in files.keys) {
+                if (found.size >= MAX_ICON_CANDIDATES) break;
+                if (path.down().has_suffix(".png") && icon_stem(path) in stems && !(path in found)) found.add(path);
+            }
+            return found.to_array();
+        }
+
+        private static string icon_stem(string path) {
+            var name = Path.get_basename(path);
+            foreach (var extension in new string[] { ".png", ".svg", ".xpm" }) {
+                if (name.down().has_suffix(extension)) return name.substring(0, name.length - extension.length);
+            }
+            return name;
+        }
+
+        internal static string git_blob_sha(uint8[] data) {
+            var checksum = new Checksum(ChecksumType.SHA1);
+            var header = "blob %d".printf(data.length);
+            // The header includes its NUL terminator.
+            checksum.update(header.data, header.length + 1);
+            checksum.update(data, data.length);
+            return checksum.get_string();
+        }
+
+        /** Side of a square PNG of at least 128 px (AppHub's icon minimum), else 0. */
+        internal static uint png_icon_size(uint8[] data) {
+            // PNG signature, then the 13-byte IHDR chunk that holds width and height.
+            uint8[] header = { 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52 };
+            if (data.length < 24) return 0;
+            for (int i = 0; i < header.length; i++) if (data[i] != header[i]) return 0;
+            uint width = (uint) data[16] << 24 | (uint) data[17] << 16 | (uint) data[18] << 8 | data[19];
+            uint height = (uint) data[20] << 24 | (uint) data[21] << 16 | (uint) data[22] << 8 | data[23];
+            return width == height && width >= 128 ? width : 0;
         }
 
         // AppHub uses only the newest stable release of the tagged channel. Forges are ordered by publication date, not API order.
@@ -349,8 +530,14 @@ namespace AppManager.Core {
                 https_url(evidence);
                 var origin = new Json.Object();
                 origin.set_string_member("type", "upstream");
+                var method = "upstream-link";
+                // A page of the release repository itself is repository evidence.
+                try {
+                    var linked = AppHubSource.parse(evidence);
+                    if (linked.kind != "feed" && linked.key == source_key(obj)) method = "upstream-repository";
+                } catch (Error e) {}
                 var proof = new Json.Object();
-                proof.set_string_member("method", "upstream-link");
+                proof.set_string_member("method", method);
                 proof.set_string_member("url", evidence);
                 origin.set_object_member("evidence", proof);
                 obj.set_object_member("origin", origin);

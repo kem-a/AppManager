@@ -25,11 +25,22 @@ namespace AppManager {
         private bool busy;
         private string? pending_toast;
         private Cancellable cancel = new Cancellable();
+        private string? desktop_id;
+        private string? icon_name;
+        private string? icon_path;
+        private bool discovered;
+        private bool kind_chosen;
         public signal void matched(AppHubMatch match);
 
         public AppHubSubmissionPage(InstallationRecord record, AppHubMatch? existing = null) {
             Object(title: _("Submit to AppHub"));
             update_url = record.get_effective_update_link() ?? "";
+            // A Flathub listing needs neither a MetaInfo URL nor an icon; an existing one needs no form.
+            discovered = record.flathub_id != null || existing != null;
+            var desktop = Path.get_basename(record.desktop_file ?? "");
+            desktop_id = desktop.has_suffix(".desktop") ? desktop.substring(0, desktop.length - 8) : null;
+            icon_name = record.original_icon_name;
+            icon_path = record.icon_path;
             var toolbar = new Adw.ToolbarView();
             toolbar.add_top_bar(new Adw.HeaderBar());
             var page = new Adw.PreferencesPage();
@@ -157,6 +168,7 @@ namespace AppManager {
                 metadata_row.visible = metadata_kind.selected == 1;
                 manual_group.visible = metadata_kind.selected == 2;
                 media_group.visible = metadata_kind.selected == 1;
+                kind_chosen = true;
                 reset_review();
             });
             upstream_row.notify["active"].connect(() => {
@@ -189,6 +201,55 @@ namespace AppManager {
             action.sensitive = allowed && !busy;
             if (!allowed) cancel.cancel();
             update_action_tooltip();
+        }
+
+        // Freeze input, while retaining scrolling and back navigation.
+        private void freeze_inputs(bool frozen) {
+            foreach (var row in new Gtk.Widget[] { id_row, slug_row, metadata_row, metadata_kind, upstream_row, evidence_row, tags_row, policy_editor, assets_editor, manual_editor, media_editor }) row.sensitive = !frozen;
+        }
+
+        // Before the first check, fills an empty MetaInfo source from the release repository; a failure changes nothing.
+        private async void discover() {
+            discovered = true;
+            bool wants_metainfo = metadata_kind.selected == 1 ? metadata_row.text.strip() == "" : metadata_kind.selected == 0 && !kind_chosen;
+            var token = TokenStore.get_apphub_request_token();
+            if (!wants_metainfo || token == null) return;
+            var typed = id_row.text.strip();
+            string[] ids = {};
+            if (typed != "") ids = new string[] { typed };
+            else foreach (var id in new string?[] { desktop_id, icon_name }) {
+                if (id != null && AppHubPolicy.valid_id(id) && (ids.length == 0 || ids[0] != id)) ids += id;
+            }
+            AppHubDiscovery? found = null;
+            busy = true;
+            action.sensitive = false;
+            freeze_inputs(true);
+            spinner.visible = true;
+            SourceFunc callback = discover.callback;
+            new Thread<void>("apphub-discover", () => {
+                try {
+                    var service = new AppHubSubmission(new GitHubClient(token, null, "apphub-token-enabled"));
+                    found = service.discover(AppHubSource.parse(update_url), ids, icon_name, icon_path, cancel);
+                } catch (Error e) { debug("AppHub discovery failed: %s", e.message); }
+                Idle.add((owned) callback);
+            });
+            yield;
+            busy = false;
+            spinner.visible = false;
+            freeze_inputs(false);
+            check_access();
+            if (found == null || found.metainfo_url == null || cancel.is_cancelled()) return;
+            if (typed == "") id_row.text = found.id;
+            metadata_kind.selected = 1;
+            metadata_row.text = found.metainfo_url;
+            // The icon only completes the MetaInfo it was found for.
+            if (found.icon_url != null && media_editor.buffer.text.strip() == "{}") {
+                var media = new Json.Object();
+                media.set_string_member("icon", found.icon_url);
+                var node = new Json.Node(Json.NodeType.OBJECT);
+                node.set_object(media);
+                media_editor.buffer.text = GitHubClient.pretty_json(node);
+            }
         }
 
         private void update_action_tooltip() {
@@ -274,6 +335,10 @@ namespace AppManager {
 
         private async void run(bool submit) {
             if (busy || cancel.is_cancelled()) return;
+            if (!submit && !discovered) {
+                yield discover();
+                if (cancel.is_cancelled()) { check_access(); return; }
+            }
             Json.Node manifest;
             try { manifest = submit ? reviewed.copy() : prepare(); }
             catch (Error e) { show_toast(e.message); return; }
@@ -282,8 +347,7 @@ namespace AppManager {
             var slug = slug_row.text;
             busy = true;
             action.sensitive = false;
-            // Freeze input, while retaining scrolling and back navigation.
-            foreach (var row in new Gtk.Widget[] { id_row, slug_row, metadata_row, metadata_kind, upstream_row, evidence_row, tags_row, policy_editor, assets_editor, manual_editor, media_editor }) row.sensitive = false;
+            freeze_inputs(true);
             spinner.visible = true;
             AppHubMatch? found = null;
             string? failure = null;
@@ -306,7 +370,7 @@ namespace AppManager {
             yield;
             busy = false;
             spinner.visible = false;
-            foreach (var row in new Gtk.Widget[] { id_row, slug_row, metadata_row, metadata_kind, upstream_row, evidence_row, tags_row, policy_editor, assets_editor, manual_editor, media_editor }) row.sensitive = true;
+            freeze_inputs(false);
             if (cancel.is_cancelled()) { check_access(); return; }
             action.sensitive = true;
             if (failure != null) {
