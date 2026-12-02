@@ -924,13 +924,38 @@ namespace AppManager.Core {
             }
         }
 
-        /** Refresh the hicolor cache after changing files under ~/.local/share/icons. */
+        /** Refresh icon caches after changing files under ~/.local/share/icons. */
         private static void update_hicolor_icon_cache() {
-            try {
-                Process.spawn_command_line_async("gtk4-update-icon-cache -f -t " +
-                    Path.build_filename(AppPaths.icons_dir, "hicolor"));
-            } catch (Error e) {
-                debug("Icon cache update: %s", e.message);
+            var hicolor_dir = Path.build_filename(AppPaths.icons_dir, "hicolor");
+
+            // Ensure index.theme exists so KDE/Qt icon themes discover user hicolor icons
+            var user_index = Path.build_filename(hicolor_dir, "index.theme");
+            var sys_index = "/usr/share/icons/hicolor/index.theme";
+            if (!GLib.FileUtils.test(user_index, FileTest.EXISTS) && GLib.FileUtils.test(sys_index, FileTest.EXISTS)) {
+                try {
+                    Utils.FileUtils.file_copy(sys_index, user_index);
+                } catch (Error e) {
+                    debug("Copy hicolor index.theme: %s", e.message);
+                }
+            }
+
+            if (Environment.find_program_in_path("gtk4-update-icon-cache") != null) {
+                try {
+                    Process.spawn_command_line_async("gtk4-update-icon-cache -f -t " + Shell.quote(hicolor_dir));
+                } catch (Error e) {
+                    debug("gtk4-update-icon-cache: %s", e.message);
+                }
+            }
+
+            foreach (var kbuild in new string[] { "kbuildsycoca6", "kbuildsycoca5" }) {
+                if (Environment.find_program_in_path(kbuild) != null) {
+                    try {
+                        Process.spawn_command_line_async(kbuild + " --noincremental");
+                    } catch (Error e) {
+                        debug("%s: %s", kbuild, e.message);
+                    }
+                    break;
+                }
             }
         }
 
@@ -1113,11 +1138,13 @@ namespace AppManager.Core {
                 var is_self_install = (original_startup_wm_class == Core.APPLICATION_ID);
                 
                 // Install icon to flat ~/.local/share/icons directory
-                // Skip for AppManager self-install since install_symbolic_icon() handles it in hicolor theme
+                // For AppManager self-install, install_symbolic_icon() places it in hicolor theme
                 var icon_extension = detect_icon_extension(icon_path);
                 var stored_icon = Path.build_filename(AppPaths.icons_dir, "%s%s".printf(icon_name_for_desktop, icon_extension));
                 if (!is_self_install) {
                     Utils.FileUtils.file_copy(icon_path, stored_icon);
+                } else {
+                    install_symbolic_icon();
                 }
 
                 // Export the app's icon-theme files so host components can resolve icons
@@ -2639,12 +2666,7 @@ namespace AppManager.Core {
             }
 
             if (needs_cache_update) {
-                try {
-                    Process.spawn_command_line_async("gtk4-update-icon-cache -f -t " +
-                        Path.build_filename(Environment.get_user_data_dir(), "icons", "hicolor"));
-                } catch (Error e) {
-                    debug("Icon cache update: %s", e.message);
-                }
+                update_hicolor_icon_cache();
             }
         }
 
@@ -2678,12 +2700,7 @@ namespace AppManager.Core {
             }
 
             if (needs_cache_update) {
-                try {
-                    Process.spawn_command_line_async("gtk4-update-icon-cache -f -t " +
-                        Path.build_filename(Environment.get_user_data_dir(), "icons", "hicolor"));
-                } catch (Error e) {
-                    debug("Icon cache update: %s", e.message);
-                }
+                update_hicolor_icon_cache();
             }
         }
     }
