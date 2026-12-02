@@ -974,7 +974,7 @@ namespace AppManager {
 
         private string compute_window_title() {
             var name = Path.get_basename(appimage_path);
-            if (name.down().has_suffix(".appimage")) {
+            if (name.ascii_down().has_suffix(".appimage")) {
                 name = name.substring(0, name.length - ".AppImage".length);
             }
             return name.strip() == "" ? _("AppImage Installer") : name;

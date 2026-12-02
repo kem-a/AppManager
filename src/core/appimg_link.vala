@@ -29,7 +29,7 @@ namespace AppManager.Core {
                 if (name != null) {
                     return name;
                 }
-                return filename.down().has_suffix(".appimage")
+                return filename.ascii_down().has_suffix(".appimage")
                     ? filename.substring(0, filename.length - ".AppImage".length)
                     : filename;
             }
@@ -270,7 +270,7 @@ namespace AppManager.Core {
             if (cleaned.length == 0) {
                 cleaned = "download";
             }
-            if (!cleaned.down().has_suffix(".appimage")) {
+            if (!cleaned.ascii_down().has_suffix(".appimage")) {
                 cleaned += ".AppImage";
             }
             return cleaned;

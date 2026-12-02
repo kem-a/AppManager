@@ -450,13 +450,13 @@ namespace AppManager.Core {
                 foreach (var name in names) {
                     // Without patterns the rules are ARCHITECTURES, in order.
                     if (pattern != null ? glob_match(pattern, name)
-                        : name.down().has_suffix(".appimage") && names_architecture(name, ARCHITECTURE_NAMES[i]))
+                        : name.ascii_down().has_suffix(".appimage") && names_architecture(name, ARCHITECTURE_NAMES[i]))
                         matches.add(name);
                 }
                 // Untagged AppImages count as x86_64; AppHub's ELF check rejects a wrong guess.
                 if (pattern == null && architecture == "x86_64" && matches.size == 0) {
                     foreach (var name in names) {
-                        if (!name.down().has_suffix(".appimage") || names_architecture(name, "ia32|arm32")) continue;
+                        if (!name.ascii_down().has_suffix(".appimage") || names_architecture(name, "ia32|arm32")) continue;
                         bool tagged = false;
                         foreach (var names_pattern in ARCHITECTURE_NAMES) tagged = tagged || names_architecture(name, names_pattern);
                         if (!tagged) matches.add(name);

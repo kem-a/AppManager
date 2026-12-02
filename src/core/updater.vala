@@ -1191,10 +1191,11 @@ namespace AppManager.Core {
             var others = new ArrayList<ReleaseAsset>();
 
             foreach (var asset in assets) {
-                var name_lower = asset.name.down();
+                // ascii_down: down() follows the locale, Turkish maps I to dotless i (issue #250).
+                var name_lower = asset.name.ascii_down();
                 
                 // Check both asset name and URL for .appimage extension
-                if (!name_lower.has_suffix(".appimage") && !asset.download_url.down().has_suffix(".appimage")) {
+                if (!name_lower.has_suffix(".appimage") && !asset.download_url.ascii_down().has_suffix(".appimage")) {
                     continue;
                 }
                 
