@@ -28,8 +28,10 @@ namespace AppManager {
         private static bool opt_background_update = false;
         private static bool opt_update_all = false;
         private static bool opt_update_check = false;
-        // Options read by command_line() take a null arg_data: only then does GApplication
-        // pack them into the options dict that reaches the primary instance.
+        // Raw argv: positional CLI commands never reach the options dict.
+        private string[] cli_args;
+        // Options read from the options dict take a null arg_data: only then does
+        // GApplication pack them into it.
         private const OptionEntry[] options = {
             { "help", 'h', 0, OptionArg.NONE, ref opt_help, "Show help options", null },
             { "version", 0, 0, OptionArg.NONE, ref opt_version, "Display version number", null },
@@ -43,9 +45,10 @@ namespace AppManager {
             { null }
         };
         
-        public Application() {
+        public Application(string[] args) {
             Object(application_id: Core.APPLICATION_ID,
                 flags: ApplicationFlags.HANDLES_OPEN | ApplicationFlags.HANDLES_COMMAND_LINE);
+            cli_args = args;
             settings = new Settings(Core.APPLICATION_ID);
             if (TokenStore.apphub_enabled()) GitHubAuth.get_apphub().verify.begin();
             registry = new InstallationRegistry();
@@ -180,6 +183,160 @@ Examples:
                 }
                 print("Summary: %d updated, %d skipped, %d failed\n", updated, skipped, failed);
                 return failed > 0 ? 6 : 0;
+            }
+
+            return run_cli_command(options);
+        }
+
+        /**
+         * install, uninstall, update and --is-installed open no window, so they run in the
+         * invoking process like --update-all. With no GUI running, that process became the
+         * primary and its GTK startup aborted them without a display (issue #248).
+         * -1 when none was given.
+         */
+        private int run_cli_command(GLib.VariantDict options) {
+            string? cmd_install = null;
+            string? cmd_uninstall = null;
+            string? cmd_update = null;
+            string? cmd_is_installed = null;
+
+            if (options.contains("install")) {
+                cmd_install = options.lookup_value("install", VariantType.BYTESTRING).get_bytestring();
+            }
+            if (options.contains("uninstall")) {
+                cmd_uninstall = options.lookup_value("uninstall", new VariantType("s")).get_string();
+            }
+            if (options.contains("is-installed")) {
+                cmd_is_installed = options.lookup_value("is-installed", VariantType.BYTESTRING).get_bytestring();
+            }
+
+            // Subcommand-style: app-manager install PATH / uninstall PATH / update PATH.
+            // Raw argv still holds the options: skip them and the values of those taking a PATH.
+            string[] words = {};
+            for (int i = 1; i < cli_args.length; i++) {
+                var arg = cli_args[i];
+                if (arg == "--install" || arg == "--uninstall" || arg == "--is-installed") {
+                    i++;
+                } else if (!arg.has_prefix("-")) {
+                    words += arg;
+                }
+            }
+            if (words.length > 0 && (words[0] == "install" || words[0] == "uninstall" || words[0] == "update")) {
+                if (words.length < 2) {
+                    printerr("Error: '%s' requires a PATH argument\n", words[0]);
+                    return 7;
+                }
+                if (words[0] == "install" && cmd_install == null) {
+                    cmd_install = words[1];
+                } else if (words[0] == "uninstall" && cmd_uninstall == null) {
+                    cmd_uninstall = words[1];
+                } else if (words[0] == "update" && cmd_update == null) {
+                    cmd_update = words[1];
+                }
+            }
+
+            var cwd = Environment.get_current_dir();
+            if (cmd_install != null) cmd_install = resolve_cli_path(cwd, cmd_install);
+            if (cmd_uninstall != null) cmd_uninstall = resolve_cli_path(cwd, cmd_uninstall);
+            if (cmd_update != null) cmd_update = resolve_cli_path(cwd, cmd_update);
+            if (cmd_is_installed != null) cmd_is_installed = resolve_cli_path(cwd, cmd_is_installed);
+
+            if (cmd_install != null) {
+                if (AppPaths.is_inside_applications_dir(cmd_install)) {
+                    // Installing moves its input: from here that would be the installation itself.
+                    printerr("Install failed: %s is already inside the install folder (%s)\n",
+                        cmd_install, AppPaths.applications_dir);
+                    return 2;
+                }
+                try {
+                    bool is_upgrade;
+                    bool keep_both = options.contains("keep-both");
+                    var record = installer.install_or_upgrade(cmd_install, out is_upgrade, keep_both);
+                    if (is_upgrade) {
+                        print("Updated %s\n", record.name);
+                    } else {
+                        print("Installed %s\n", record.name);
+                        // Synchronous: check_new_install's thread would die with this process.
+                        if (FlathubPermissions.should_check(record)) {
+                            try {
+                                var found = FlathubPermissions.lookup(FlathubPermissions.candidate_ids(record));
+                                registry.set_flathub_result(record.id, record.source_checksum,
+                                    found != null ? found.app_id : null);
+                            } catch (Error e) {
+                                debug("Flathub check for %s failed: %s", record.id, e.message);
+                            }
+                        }
+                    }
+                    return 0;
+                } catch (Error e) {
+                    if (e is InstallerError.INCOMPATIBLE_ARCHITECTURE) {
+                        printerr("Install failed: This AppImage is built for %s and cannot run on this system\n", e.message);
+                    } else {
+                        printerr("Install failed: %s\n", e.message);
+                    }
+                    return 2;
+                }
+            }
+
+            if (cmd_uninstall != null) {
+                try {
+                    var record = locate_record(cmd_uninstall);
+                    if (record == null) {
+                        printerr("No installation matches %s\n", cmd_uninstall);
+                        return 3;
+                    }
+
+                    try {
+                        installer.uninstall(record, false, true);
+                    } catch (Error e) {
+                        if (e.message.has_prefix("TRASH_FAILED:")) {
+                            installer.uninstall(record, true, true);
+                        } else {
+                            throw e;
+                        }
+                    }
+
+                    print("Removed %s\n", record.name);
+                    return 0;
+                } catch (Error e) {
+                    printerr("Uninstall failed: %s\n", e.message);
+                    return 4;
+                }
+            }
+
+            if (cmd_update != null) {
+                var record = locate_record(cmd_update);
+                if (record == null) {
+                    printerr("No installation matches %s\n", cmd_update);
+                    return 3;
+                }
+                var updater = new Updater(registry, installer);
+                var result = updater.update_single(record, null);
+                var name = result.record.name ?? result.record.id;
+                switch (result.status) {
+                    case UpdateStatus.UPDATED:
+                        print("Updated %s: %s\n", name, result.message);
+                        return 0;
+                    case UpdateStatus.SKIPPED:
+                        print("Skipped %s: %s\n", name, result.message);
+                        return 0;
+                    case UpdateStatus.FAILED:
+                    default:
+                        printerr("Failed %s: %s\n", name, result.message);
+                        return 6;
+                }
+            }
+
+            if (cmd_is_installed != null) {
+                try {
+                    var checksum = Utils.FileUtils.compute_checksum(cmd_is_installed);
+                    var installed = registry.is_installed_checksum(checksum);
+                    print(installed ? "installed\n" : "missing\n");
+                    return installed ? 0 : 1;
+                } catch (Error e) {
+                    printerr("Query failed: %s\n", e.message);
+                    return 5;
+                }
             }
 
             return -1;  // Continue processing
@@ -1115,11 +1272,10 @@ Examples:
          * GLib passes along. Arguments that name no existing file are left alone, since uninstall
          * and update also accept a checksum.
          */
-        private static string resolve_cli_path(GLib.ApplicationCommandLine command_line, string path) {
+        private static string resolve_cli_path(string? cwd, string path) {
             if (Path.is_absolute(path)) {
                 return path;
             }
-            var cwd = command_line.get_cwd();
             if (cwd == null || cwd.strip() == "") {
                 return path;
             }
@@ -1128,23 +1284,6 @@ Examples:
         }
 
         protected override int command_line(GLib.ApplicationCommandLine command_line) {
-            // Extract options from the command line (works for both local and remote invocations)
-            var opts = command_line.get_options_dict();
-            string? cmd_install = null;
-            string? cmd_uninstall = null;
-            string? cmd_update = null;
-            string? cmd_is_installed = null;
-
-            if (opts.contains("install")) {
-                cmd_install = opts.lookup_value("install", VariantType.BYTESTRING).get_bytestring();
-            }
-            if (opts.contains("uninstall")) {
-                cmd_uninstall = opts.lookup_value("uninstall", new VariantType("s")).get_string();
-            }
-            if (opts.contains("is-installed")) {
-                cmd_is_installed = opts.lookup_value("is-installed", VariantType.BYTESTRING).get_bytestring();
-            }
-
             var file_list = new ArrayList<GLib.File>();
 
             // Handle non-option arguments (file paths)
@@ -1159,27 +1298,6 @@ Examples:
                 }
             }
 
-            // Support subcommand-style: app-manager install PATH / uninstall PATH / update PATH
-            // (--install/--uninstall flags are handled by GLib option parser as hidden options)
-            if (args.length > 1 && (args[1] == "install" || args[1] == "uninstall" || args[1] == "update")) {
-                if (args.length < 3) {
-                    command_line.printerr("Error: '%s' requires a PATH argument\n", args[1]);
-                    command_line.set_exit_status(7);
-                    return 7;
-                }
-                if (args[1] == "install" && cmd_install == null) {
-                    cmd_install = args[2];
-                } else if (args[1] == "uninstall" && cmd_uninstall == null) {
-                    cmd_uninstall = args[2];
-                } else if (args[1] == "update" && cmd_update == null) {
-                    cmd_update = args[2];
-                }
-            }
-
-            if (cmd_install != null) cmd_install = resolve_cli_path(command_line, cmd_install);
-            if (cmd_uninstall != null) cmd_uninstall = resolve_cli_path(command_line, cmd_uninstall);
-            if (cmd_update != null) cmd_update = resolve_cli_path(command_line, cmd_update);
-            if (cmd_is_installed != null) cmd_is_installed = resolve_cli_path(command_line, cmd_is_installed);
             debug("command_line: got %u args", args.length);
             for (int _k = 0; _k < args.length; _k++)
                 debug("command_line arg[%d] = %s", _k, args[_k]);
@@ -1200,7 +1318,7 @@ Examples:
                     if (arg.has_prefix("file://")) {
                         file_list.add(File.new_for_uri(arg));
                     } else {
-                        file_list.add(File.new_for_path(resolve_cli_path(command_line, arg)));
+                        file_list.add(File.new_for_path(resolve_cli_path(command_line.get_cwd(), arg)));
                     }
                 }
             }
@@ -1209,103 +1327,6 @@ Examples:
                 for (int k = 0; k < file_list.size; k++) arr[k] = file_list.get(k);
                 this.open(arr, "");
                 return 0;
-            }
-
-            if (cmd_install != null) {
-                if (AppPaths.is_inside_applications_dir(cmd_install)) {
-                    // Installing moves its input: from here that would be the installation itself.
-                    command_line.printerr("Install failed: %s is already inside the install folder (%s)\n",
-                        cmd_install, AppPaths.applications_dir);
-                    command_line.set_exit_status(2);
-                    return 2;
-                }
-                try {
-                    bool is_upgrade;
-                    bool keep_both = opts.contains("keep-both");
-                    var record = installer.install_or_upgrade(cmd_install, out is_upgrade, keep_both);
-                    if (is_upgrade) {
-                        command_line.print("Updated %s\n", record.name);
-                    } else {
-                        FlathubPermissions.check_new_install(registry, record);
-                        command_line.print("Installed %s\n", record.name);
-                    }
-                    return 0;
-                } catch (Error e) {
-                    if (e is InstallerError.INCOMPATIBLE_ARCHITECTURE) {
-                        command_line.printerr("Install failed: This AppImage is built for %s and cannot run on this system\n", e.message);
-                    } else {
-                        command_line.printerr("Install failed: %s\n", e.message);
-                    }
-                    command_line.set_exit_status(2);
-                    return 2;
-                }
-            }
-
-            if (cmd_uninstall != null) {
-                try {
-                    var record = locate_record(cmd_uninstall);
-                    if (record == null) {
-                        command_line.printerr("No installation matches %s\n", cmd_uninstall);
-                        command_line.set_exit_status(3);
-                        return 3;
-                    }
-                    
-                    try {
-                        installer.uninstall(record, false, true);
-                    } catch (Error e) {
-                        if (e.message.has_prefix("TRASH_FAILED:")) {
-                            installer.uninstall(record, true, true);
-                        } else {
-                            throw e;
-                        }
-                    }
-
-                    command_line.print("Removed %s\n", record.name);
-                    return 0;
-                } catch (Error e) {
-                    command_line.printerr("Uninstall failed: %s\n", e.message);
-                    command_line.set_exit_status(4);
-                    return 4;
-                }
-            }
-
-            if (cmd_update != null) {
-                var record = locate_record(cmd_update);
-                if (record == null) {
-                    command_line.printerr("No installation matches %s\n", cmd_update);
-                    command_line.set_exit_status(3);
-                    return 3;
-                }
-                var updater = new Updater(registry, installer);
-                var result = updater.update_single(record, null);
-                var name = result.record.name ?? result.record.id;
-                switch (result.status) {
-                    case UpdateStatus.UPDATED:
-                        command_line.print("Updated %s: %s\n", name, result.message);
-                        return 0;
-                    case UpdateStatus.SKIPPED:
-                        command_line.print("Skipped %s: %s\n", name, result.message);
-                        return 0;
-                    case UpdateStatus.FAILED:
-                    default:
-                        command_line.printerr("Failed %s: %s\n", name, result.message);
-                        command_line.set_exit_status(6);
-                        return 6;
-                }
-            }
-
-            if (cmd_is_installed != null) {
-                try {
-                    var checksum = Utils.FileUtils.compute_checksum(cmd_is_installed);
-                    var installed = registry.is_installed_checksum(checksum);
-                    command_line.print(installed ? "installed\n" : "missing\n");
-                    if (!installed) command_line.set_exit_status(1);
-                    return installed ? 0 : 1;
-                } catch (Error e) {
-                    command_line.printerr("Query failed: %s\n", e.message);
-                    command_line.set_exit_status(5);
-                    return 5;
-                }
             }
 
             this.activate();

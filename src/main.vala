@@ -73,6 +73,6 @@ int main(string[] args) {
         }
     }
 
-    var app = new AppManager.Application();
+    var app = new AppManager.Application(args);
     return app.run(args);
 }
