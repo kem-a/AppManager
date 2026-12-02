@@ -42,7 +42,7 @@ you added supplement every profile, including Strict.
 
 ## Always-shared appearance files
 
-To keep apps looking like your desktop, these 15 hidden paths in your real home
+To keep apps looking like your desktop, these 19 hidden paths in your real home
 folder (`~/`) are **always shared read-only when present**, in every sandbox
 profile, including Strict. This access has no switch; it does not share all hidden
 files or your whole home folder.
@@ -55,9 +55,13 @@ files or your whole home folder.
 ~/.config/Kvantum
 ~/.config/qt5ct
 ~/.config/qt6ct
+~/.config/kdeglobals
 ~/.local/share/icons
 ~/.local/share/themes
 ~/.local/share/fonts
+~/.local/share/color-schemes
+~/.local/share/plasma/look-and-feel
+~/.local/share/plasma/desktoptheme
 ~/.gtkrc-2.0
 ~/.themes
 ~/.icons

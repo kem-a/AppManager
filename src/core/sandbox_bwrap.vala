@@ -449,7 +449,8 @@ x-scheme-handler/https=app-manager-open-uri.desktop
         // Theming folders, named under the host's XDG config and data homes, and under
         // $HOME for the legacy dotfiles.
         private const string[] APPEARANCE_CONFIG = { "gtk-3.0", "gtk-4.0", "dconf", "fontconfig", "Kvantum", "qt5ct", "qt6ct", "kdeglobals" };
-        private const string[] APPEARANCE_DATA = { "icons", "themes", "fonts", "gnome-shell/extensions" };
+        private const string[] APPEARANCE_DATA = { "icons", "themes", "fonts", "gnome-shell/extensions",
+            "color-schemes", "plasma/look-and-feel", "plasma/desktoptheme" };
         private const string[] APPEARANCE_HOME = { ".gtkrc-2.0", ".themes", ".icons", ".fonts" };
 
         /** Host paths every sandbox reads its theming from, in bind order. */
@@ -465,8 +466,11 @@ x-scheme-handler/https=app-manager-open-uri.desktop
             // Theming, read-only, on top of the private home: without these the app
             // renders with the default GTK/Qt theme, fonts and cursor while everything
             // around it does not. Legacy dotfile locations are included because plenty
-            // of apps still read them, and the GNOME extensions tree because a user
-            // gtk.css commonly @imports from it. Sources follow the host's XDG homes;
+            // of apps still read them, the GNOME extensions tree because a user
+            // gtk.css commonly @imports from it, and KDE color schemes and Plasma theme
+            // packages because KDE apps and theme tools look them up by name. Only those
+            // two Plasma folders: the rest of ~/.local/share/plasma holds widget code.
+            // Sources follow the host's XDG homes;
             // inside they land at the defaults, since the sandbox does not set those.
             var sources = host_appearance_paths();
             var inside = new Gee.ArrayList<string>();

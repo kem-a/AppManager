@@ -484,8 +484,10 @@ namespace AppManager {
         private Adw.NavigationPage build_sandbox_info_page() {
             string[] shared_paths = {
                 "~/.config/gtk-3.0", "~/.config/gtk-4.0", "~/.config/dconf", "~/.config/fontconfig",
-                "~/.config/Kvantum", "~/.config/qt5ct", "~/.config/qt6ct",
+                "~/.config/Kvantum", "~/.config/qt5ct", "~/.config/qt6ct", "~/.config/kdeglobals",
                 "~/.local/share/icons", "~/.local/share/themes", "~/.local/share/fonts",
+                "~/.local/share/color-schemes", "~/.local/share/plasma/look-and-feel",
+                "~/.local/share/plasma/desktoptheme",
                 "~/.gtkrc-2.0", "~/.themes", "~/.icons", "~/.fonts", "~/.local/share/gnome-shell/extensions"
             };
             var content = new Gtk.Box(Gtk.Orientation.VERTICAL, 16);
@@ -503,7 +505,7 @@ namespace AppManager {
             explanation.wrap = true;
             content.append(explanation);
 
-            var list_heading = new Gtk.Label(_("These 15 hidden paths in your home are always shared read-only when present:"));
+            var list_heading = new Gtk.Label(_("These 19 hidden paths in your home are always shared read-only when present:"));
             list_heading.xalign = 0;
             list_heading.wrap = true;
             content.append(list_heading);
