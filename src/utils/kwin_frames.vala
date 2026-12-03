@@ -45,6 +45,11 @@ namespace AppManager.Utils {
             if (window is AppManager.DialogWindow) {
                 return;
             }
+            // KWin shows maximize on every resizable window, GNOME hides it on
+            // modal ones. These two have no use for it, so they keep their size.
+            if (window is AppManager.DropWindow || window is AppManager.AppImageInfoWindow) {
+                window.resizable = false;
+            }
             ((Gtk.Widget) window).realize.connect(on_realize);
             window.map.connect(on_map);
             window.notify["title"].connect(on_title);
@@ -71,14 +76,16 @@ namespace AppManager.Utils {
         }
 
         private static void on_mode(Gtk.Window window, bool kwin_draws) {
-            // Undecorated drops GTK's 12px resize margin, which would lie over KWin's bar
-            window.decorated = !kwin_draws;
-            if (kwin_draws) {
-                window.add_css_class("kwin-frame");
-            } else {
-                window.remove_css_class("kwin-frame");
+            // KWin also hides its bar on maximized windows (BorderlessMaximizedWindows).
+            // The window buttons are then in a panel applet, so a framed window
+            // stays as it is.
+            if (!kwin_draws) {
+                return;
             }
-            update_header_bars(window, kwin_draws);
+            // Undecorated drops GTK's 12px resize margin, which would lie over KWin's bar
+            window.decorated = false;
+            window.add_css_class("kwin-frame");
+            update_header_bars(window, true);
         }
 
         private static void on_title(Object object, ParamSpec pspec) {
