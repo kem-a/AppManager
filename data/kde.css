@@ -19,6 +19,7 @@ list.boxed-list-separate > row,
 .card,
 menubutton.card > button,
 .app-grid flowboxchild,
+.navigation-sidebar > row,
 .drop-target-highlight {
     border-radius: 1.25mm;
 }
@@ -152,26 +153,40 @@ switch:focus:focus-visible > slider {
 }
 
 /* Hovered items, as the Breeze Qt style draws them: a 1px frame over a 30%
-   fill. Item views use the selection color, menus the focus color with the
-   frame mixed 15% toward the text. */
+   fill. Item views and rows use the selection color, menus the focus color
+   with the frame mixed 15% toward the text. */
 .app-grid flowboxchild {
     transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 
 .app-grid flowboxchild:hover,
-list.app-list > row.activatable:hover {
+row.activatable:hover,
+row.activatable.has-open-popup {
     border-radius: 1.25mm;
     background-color: color-mix(in srgb, var(--accent-bg-color) 30%, transparent);
     box-shadow: inset 0 0 0 1px var(--accent-bg-color);
 }
 
-popover.menu modelbutton {
+/* A dropdown shows its current item as a row inside its button */
+dropdown > button > box > stack > row.activatable:hover,
+combobox > button > box > stack > row.activatable:hover {
+    background: none;
+    box-shadow: none;
+}
+
+popover.menu modelbutton,
+popover.menu list > row,
+popover.menu listview > row {
     border-radius: 1.25mm;
 }
 
 popover.menu modelbutton:hover,
 popover.menu modelbutton:selected,
-popover.menu modelbutton:active {
+popover.menu modelbutton:active,
+popover.menu list > row:hover,
+popover.menu list > row.has-open-popup,
+popover.menu listview > row:hover,
+popover.menu listview > row.has-open-popup {
     background-color: color-mix(in srgb, var(--kde-button-focus, var(--accent-bg-color)) 30%, transparent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kde-button-focus, var(--accent-bg-color)) 85%, currentColor);
 }
