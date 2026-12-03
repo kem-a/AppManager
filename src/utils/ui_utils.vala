@@ -25,6 +25,15 @@ namespace AppManager.Utils {
             "accent_bg_color", "theme_selected_bg_color_breeze", "accent_fg_color", "theme_selected_fg_color_breeze"
         };
 
+        // kde.css variable, Plasma name (Breeze buttons and switches)
+        private const string[] KDE_BUTTON_VARS = {
+            "kde-button-bg", "theme_button_background_normal_breeze",
+            "kde-button-border", "borders_breeze",
+            "kde-button-hover", "theme_button_decoration_hover_breeze",
+            "kde-button-focus", "theme_button_decoration_focus_breeze",
+            "kde-negative", "error_color_breeze"
+        };
+
         // Cache loaded textures to avoid re-reading from disk on every refresh
         private static Gee.HashMap<string, Gdk.Paintable>? texture_cache = null;
 
@@ -308,6 +317,9 @@ namespace AppManager.Utils {
             var shapes = new Gtk.CssProvider();
             shapes.load_from_resource("/com/github/AppManager/kde.css");
             gtk_style_context_add_provider_for_display_compat(display, shapes, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
+            var flat = new Gtk.CssProvider();
+            flat.load_from_resource("/com/github/AppManager/kde-flat.css");
+            gtk_style_context_add_provider_for_display_compat(display, flat, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 2);
 
             // Plasma writes its scheme to colors.css as *_breeze names that
             // libadwaita never reads (KDE bug 507722), and a running app keeps
@@ -353,6 +365,17 @@ namespace AppManager.Utils {
                     css.append_printf("@define-color %s %s;\n@define-color %s %s;\n",
                         KDE_COLOR_PAIRS[i], bg, KDE_COLOR_PAIRS[i + 2], fg);
                 }
+            }
+            // Missing ones fall back to libadwaita colors in kde.css
+            var vars = new StringBuilder();
+            for (int i = 0; i + 1 < KDE_BUTTON_VARS.length; i += 2) {
+                var value = plasma.lookup(KDE_BUTTON_VARS[i + 1]);
+                if (value != null) {
+                    vars.append_printf("  --%s: %s;\n", KDE_BUTTON_VARS[i], value);
+                }
+            }
+            if (vars.len > 0) {
+                css.append_printf(":root {\n%s}\n", vars.str);
             }
             kde_colors_provider.load_from_string(css.str);
         }

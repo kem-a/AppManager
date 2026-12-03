@@ -1,0 +1,39 @@
+/* Plasma only, loaded just above kde.css (UiUtils.apply_kde_css). GTK lets the
+   higher-priority file win whatever the selector, so kde.css's button frame
+   would also reach the buttons libadwaita keeps flat. Those are listed here
+   again, as libadwaita 1.10 lists them, and only at rest: hovered, pressed and
+   checked flat buttons take kde.css's Breeze states. */
+button.flat:not(:hover):not(:active):not(:checked),
+menubutton.flat > button:not(:hover):not(:active):not(:checked),
+splitbutton.flat > button:not(:hover):not(:active):not(:checked),
+splitbutton.flat > menubutton > button:not(:hover):not(:active):not(:checked),
+dropdown.flat > button:not(:hover):not(:active):not(:checked),
+headerbar button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(:hover):not(:active):not(:checked),
+headerbar button.image-text-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(:hover):not(:active):not(:checked),
+headerbar button.arrow-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(:hover):not(:active):not(:checked),
+headerbar menubutton.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > button:not(:hover):not(:active):not(:checked),
+headerbar splitbutton:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > button:not(:hover):not(:active):not(:checked),
+headerbar splitbutton:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) > menubutton > button:not(:hover):not(:active):not(:checked),
+headerbar dropdown:not(.raised) > button:not(:hover):not(:active):not(:checked),
+searchbar > revealer > box .close:not(:hover):not(:active):not(:checked) {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* The halves of a split button join, round menu buttons stay round */
+splitbutton > button:dir(ltr),
+splitbutton > menubutton > button:dir(rtl) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+splitbutton > button:dir(rtl),
+splitbutton > menubutton > button:dir(ltr) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+menubutton.circular > button,
+menubutton.details-round-button > button {
+    border-radius: 9999px;
+}

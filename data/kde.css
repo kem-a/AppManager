@@ -60,8 +60,95 @@ dialog-host > dialog.alert sheet .body-scrolled-window > viewport {
     border-top-right-radius: var(--window-radius);
 }
 
-dialog.alert .response-area > button {
+/* Buttons: Breeze's frame and states (Breeze GTK theme). Pills, round buttons
+   and badges keep libadwaita's and style.css's look. The --kde-* colors come
+   from Plasma (UiUtils.load_kde_colors). Flat buttons at rest: kde-flat.css. */
+button:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
     border-radius: 1.25mm;
+    font-weight: normal;
+    background-color: var(--kde-button-bg, color-mix(in srgb, currentColor 10%, transparent));
+    box-shadow: inset 0 0 0 1px var(--kde-button-border, color-mix(in srgb, currentColor 25%, transparent)),
+                0 1px 1px rgb(0 0 0 / 12.5%);
+}
+
+button.suggested-action:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
+    color: var(--window-fg-color);
+    background-color: color-mix(in srgb, var(--kde-button-focus, var(--accent-bg-color)) 20%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kde-button-focus, var(--accent-bg-color)) 50%, var(--kde-button-border, transparent)),
+                0 1px 1px rgb(0 0 0 / 12.5%);
+}
+
+button.destructive-action:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
+    color: var(--window-fg-color);
+    background-color: color-mix(in srgb, var(--kde-negative, var(--destructive-bg-color)) 20%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kde-negative, var(--destructive-bg-color)) 50%, var(--kde-button-border, transparent)),
+                0 1px 1px rgb(0 0 0 / 12.5%);
+}
+
+button:checked:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
+    background-color: color-mix(in srgb, currentColor 12.5%, transparent);
+    box-shadow: inset 0 0 0 1px var(--kde-button-border, color-mix(in srgb, currentColor 25%, transparent));
+}
+
+button:hover:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
+    box-shadow: inset 0 0 0 1px var(--kde-button-hover, var(--accent-bg-color)),
+                0 1px 1px rgb(0 0 0 / 12.5%);
+}
+
+button:active:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
+    background-color: color-mix(in srgb, var(--kde-button-hover, var(--accent-bg-color)) 33%, transparent);
+    box-shadow: inset 0 0 0 1px var(--kde-button-hover, var(--accent-bg-color));
+}
+
+/* Breeze shows keyboard focus as the frame color, not as an outline */
+button:focus:focus-visible:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
+    outline-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--kde-button-focus, var(--accent-bg-color)),
+                0 1px 1px rgb(0 0 0 / 12.5%);
+}
+
+/* Switches (Adw.SwitchRow): Breeze's framed track and large framed knob */
+switch {
+    margin: 2px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--window-fg-color) 22%, transparent);
+    border-radius: 12px;
+    color: transparent;
+    background-color: color-mix(in srgb, var(--window-fg-color) 5%, transparent);
+    outline-color: transparent;
+}
+
+switch:checked {
+    border-color: var(--kde-button-hover, var(--accent-bg-color));
+    background-color: color-mix(in srgb, var(--kde-button-hover, var(--accent-bg-color)) 33%, transparent);
+}
+
+switch > slider {
+    min-width: 24px;
+    min-height: 24px;
+    margin: -4px;
+    border: 1px solid var(--kde-button-border, color-mix(in srgb, var(--window-fg-color) 25%, transparent));
+    border-radius: 12px;
+    background-color: var(--kde-button-bg, var(--view-bg-color));
+    box-shadow: 1px 1px 1px rgb(0 0 0 / 12.5%);
+}
+
+switch:dir(ltr):checked > slider,
+switch:dir(rtl):not(:checked) > slider {
+    margin-left: 1px;
+}
+
+switch:dir(ltr):not(:checked) > slider,
+switch:dir(rtl):checked > slider {
+    margin-right: 1px;
+}
+
+switch:hover > slider {
+    border-color: var(--kde-button-hover, var(--accent-bg-color));
+}
+
+switch:focus:focus-visible > slider {
+    border-color: var(--kde-button-focus, var(--accent-bg-color));
 }
 
 /* Windows KWin frames (KwinFrames): the frame has the corners and the shadow */
