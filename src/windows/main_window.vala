@@ -202,12 +202,14 @@ namespace AppManager {
             updates_list_box = new Gtk.ListBox();
             updates_list_box.selection_mode = Gtk.SelectionMode.NONE;
             updates_list_box.add_css_class("boxed-list");
+            updates_list_box.add_css_class("app-list");
             updates_group.add(updates_list_box);
 
             others_group = new Adw.PreferencesGroup();
             apps_list_box = new Gtk.ListBox();
             apps_list_box.selection_mode = Gtk.SelectionMode.NONE;
             apps_list_box.add_css_class("boxed-list");
+            apps_list_box.add_css_class("app-list");
             others_group.add(apps_list_box);
 
             var list_groups = new Gtk.Box(Gtk.Orientation.VERTICAL, 24);
