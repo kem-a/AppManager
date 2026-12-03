@@ -136,6 +136,16 @@ namespace AppManager {
             accent_icons_row.add_prefix(new Gtk.Image.from_icon_name("sidebar-show-symbolic"));
             settings.bind("sidebar-accent-icons", accent_icons_row, "active", GLib.SettingsBindFlags.DEFAULT);
             appearance_group.add(accent_icons_row);
+
+            var desktop = Environment.get_variable("XDG_CURRENT_DESKTOP");
+            if (desktop != null && desktop.contains("KDE")) {
+                var plasma_look_row = new Adw.SwitchRow();
+                plasma_look_row.title = _("Plasma look");
+                plasma_look_row.subtitle = _("Use Plasma colors, Breeze buttons and KWin title bars. Applies after restart");
+                plasma_look_row.add_prefix(new Gtk.Image.from_icon_name("applications-graphics-symbolic"));
+                settings.bind("plasma-look", plasma_look_row, "active", GLib.SettingsBindFlags.DEFAULT);
+                appearance_group.add(plasma_look_row);
+            }
             page.add(appearance_group);
 
             // Automatic updates group

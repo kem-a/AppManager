@@ -396,8 +396,11 @@ Examples:
 
             // Apply shared UI styles (cards/badges) once per app lifecycle.
             UiUtils.ensure_app_card_styles();
-            UiUtils.apply_kde_css();
-            KwinFrames.enable();
+            // Read once: KWin frames cannot be taken off open windows
+            if (settings.get_boolean("plasma-look")) {
+                UiUtils.apply_kde_css();
+                KwinFrames.enable();
+            }
 
             bg_update_service = new BackgroundUpdateService(settings, registry, installer);
             
