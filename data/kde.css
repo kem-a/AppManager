@@ -1,0 +1,72 @@
+/* Plasma only (UiUtils.apply_kde_css): Breeze geometry on libadwaita. KWin's
+   Breeze frame has 5px corners, the Breeze GTK theme 1.25mm for controls.
+   libadwaita variables only: this file also loads without Plasma's colors.css. */
+
+:root {
+    --window-radius: 5px;
+}
+
+entry,
+spinbutton,
+check {
+    border-radius: 1.25mm;
+}
+
+/* Cards and boxed lists: 12px in libadwaita and in style.css */
+list.boxed-list,
+list.content,
+list.boxed-list-separate > row,
+.card,
+menubutton.card > button,
+.app-grid flowboxchild,
+.drop-target-highlight {
+    border-radius: 1.25mm;
+}
+
+list.boxed-list > row:first-child,
+list.content > row:first-child,
+list.boxed-list > row:first-child.expander row.header,
+list.content > row:first-child.expander row.header,
+list.boxed-list-separate > row.expander row.header {
+    border-top-left-radius: 1.25mm;
+    border-top-right-radius: 1.25mm;
+}
+
+list.boxed-list > row:last-child,
+list.content > row:last-child,
+list.boxed-list > row:last-child.expander:not(:checked),
+list.boxed-list > row:last-child.expander:not(:checked) row.header,
+list.content > row:last-child.expander:not(:checked) row.header,
+list.boxed-list > row:last-child.expander:checked list.nested,
+list.content > row:last-child.expander:checked list.nested,
+list.boxed-list > row:last-child.expander:checked list.nested > row:last-child,
+list.content > row:last-child.expander:checked list.nested > row:last-child,
+list.boxed-list-separate > row.expander:not(:checked) row.header,
+list.boxed-list-separate > row.expander.expander:checked list.nested,
+list.boxed-list-separate > row.expander.expander:checked list.nested > row:last-child {
+    border-bottom-left-radius: 1.25mm;
+    border-bottom-right-radius: 1.25mm;
+}
+
+/* Popovers and dialogs follow the window corners */
+popover > contents,
+floating-sheet > sheet,
+dialog-host > dialog.alert sheet {
+    border-radius: var(--window-radius);
+}
+
+dialog-host > dialog.alert sheet .body-scrolled-window > viewport {
+    border-top-left-radius: var(--window-radius);
+    border-top-right-radius: var(--window-radius);
+}
+
+dialog.alert .response-area > button {
+    border-radius: 1.25mm;
+}
+
+/* Windows KWin frames (KwinFrames): the frame has the corners and the shadow */
+window.kwin-frame {
+    box-shadow: none;
+    border-radius: 0;
+    outline: none;
+}

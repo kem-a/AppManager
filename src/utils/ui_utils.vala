@@ -11,6 +11,19 @@ namespace AppManager.Utils {
         private static Gtk.CssProvider? app_css_provider = null;
         private static bool app_css_applied = false;
         private static ulong css_display_handler = 0;
+        private static Gtk.CssProvider? kde_colors_provider = null;
+        private static FileMonitor? kde_colors_monitor = null;
+
+        // libadwaita background, Plasma name, libadwaita foreground, Plasma name
+        private const string[] KDE_COLOR_PAIRS = {
+            "window_bg_color", "theme_bg_color_breeze", "window_fg_color", "theme_fg_color_breeze",
+            "view_bg_color", "theme_base_color_breeze", "view_fg_color", "theme_text_color_breeze",
+            "popover_bg_color", "theme_bg_color_breeze", "popover_fg_color", "theme_fg_color_breeze",
+            "dialog_bg_color", "theme_bg_color_breeze", "dialog_fg_color", "theme_fg_color_breeze",
+            "sidebar_bg_color", "theme_bg_color_breeze", "sidebar_fg_color", "theme_fg_color_breeze",
+            "sidebar_backdrop_color", "theme_unfocused_bg_color_breeze", "sidebar_fg_color", "theme_fg_color_breeze",
+            "accent_bg_color", "theme_selected_bg_color_breeze", "accent_fg_color", "theme_selected_fg_color_breeze"
+        };
 
         // Cache loaded textures to avoid re-reading from disk on every refresh
         private static Gee.HashMap<string, Gdk.Paintable>? texture_cache = null;
@@ -281,6 +294,67 @@ namespace AppManager.Utils {
                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
             );
             app_css_applied = true;
+        }
+
+        // Plasma only: Breeze shapes and Plasma's color scheme, just above
+        // style.css (loaded by Adw.Application) and below the user's gtk.css
+        // (docs/kde-look.md).
+        public static void apply_kde_css() {
+            var desktop = Environment.get_variable("XDG_CURRENT_DESKTOP");
+            var display = Gdk.Display.get_default();
+            if (desktop == null || !desktop.contains("KDE") || display == null) {
+                return;
+            }
+            var shapes = new Gtk.CssProvider();
+            shapes.load_from_resource("/com/github/AppManager/kde.css");
+            gtk_style_context_add_provider_for_display_compat(display, shapes, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
+
+            // Plasma writes its scheme to colors.css as *_breeze names that
+            // libadwaita never reads (KDE bug 507722), and a running app keeps
+            // their old values after a scheme switch. So copy the values as
+            // literals and follow the file.
+            var colors = File.new_for_path(Path.build_filename(Environment.get_user_config_dir(), "gtk-4.0", "colors.css"));
+            kde_colors_provider = new Gtk.CssProvider();
+            load_kde_colors(colors);
+            gtk_style_context_add_provider_for_display_compat(display, kde_colors_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1);
+            try {
+                kde_colors_monitor = colors.monitor_file(FileMonitorFlags.NONE);
+                kde_colors_monitor.changed.connect((file, other, event) => {
+                    // Plasma rewrites the file in place: reload once the write is done
+                    if (event == FileMonitorEvent.CHANGES_DONE_HINT || event == FileMonitorEvent.CREATED ||
+                        event == FileMonitorEvent.DELETED) {
+                        load_kde_colors(colors);
+                    }
+                });
+            } catch (Error e) {
+                warning("Unable to watch %s: %s", colors.get_path(), e.message);
+            }
+        }
+
+        private static void load_kde_colors(File colors) {
+            var plasma = new HashTable<string, string>(str_hash, str_equal);
+            try {
+                string contents;
+                GLib.FileUtils.get_contents(colors.get_path(), out contents);
+                var regex = new Regex("^@define-color\\s+(\\w+)\\s+(#[0-9a-fA-F]{3,8});", RegexCompileFlags.MULTILINE);
+                MatchInfo match;
+                for (regex.match(contents, 0, out match); match.matches(); match.next()) {
+                    plasma.insert(match.fetch(1), match.fetch(2));
+                }
+            } catch (Error e) {
+                // No colors.css: libadwaita keeps its own colors
+            }
+            // A background is only mapped together with its foreground
+            var css = new StringBuilder();
+            for (int i = 0; i + 3 < KDE_COLOR_PAIRS.length; i += 4) {
+                var bg = plasma.lookup(KDE_COLOR_PAIRS[i + 1]);
+                var fg = plasma.lookup(KDE_COLOR_PAIRS[i + 3]);
+                if (bg != null && fg != null) {
+                    css.append_printf("@define-color %s %s;\n@define-color %s %s;\n",
+                        KDE_COLOR_PAIRS[i], bg, KDE_COLOR_PAIRS[i + 2], fg);
+                }
+            }
+            kde_colors_provider.load_from_string(css.str);
         }
 
         public static Gdk.Paintable? load_record_icon(InstallationRecord record) {

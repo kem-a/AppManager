@@ -809,7 +809,7 @@ namespace AppManager {
                 }
             });
 
-            dialog.present(this.get_root() as Gtk.Window);
+            KwinFrames.present_dialog(dialog, this.get_root() as Gtk.Window);
         }
 
         private async void start_migration(string old_path, string new_path, string new_setting) {
@@ -840,7 +840,7 @@ namespace AppManager {
             });
 
             progress_bar.text = _("Stopping background service…");
-            progress_dialog.present(this.get_root() as Gtk.Window);
+            KwinFrames.present_dialog(progress_dialog, this.get_root() as Gtk.Window);
 
             // Kill background daemon if running - it may interfere with migration
             // by monitoring folders and triggering reconciliation. Awaited (not
@@ -901,7 +901,7 @@ namespace AppManager {
             var dialog = new Adw.AlertDialog(title, message);
             dialog.add_response("ok", _("OK"));
             dialog.default_response = "ok";
-            dialog.present(this.get_root() as Gtk.Window);
+            KwinFrames.present_dialog(dialog, this.get_root() as Gtk.Window);
         }
 
         private void show_info_toast(string message) {

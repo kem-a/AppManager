@@ -4,6 +4,7 @@
     <file>ui/main-window-shortcuts.ui</file>
     <file alias="com.github.AppManager.metainfo.xml">../com.github.AppManager.metainfo.xml</file>
     <file alias="style.css">../style.css</file>
+    <file alias="kde.css">../kde.css</file>
     <file compressed="true" alias="update-progress.svg">../icons/update-progress.svg</file>
     <file compressed="true" alias="update-ring.svg">../icons/update-ring.svg</file>
     <file compressed="true" alias="test-passed.svg">../icons/test-passed.svg</file>

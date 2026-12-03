@@ -396,6 +396,8 @@ Examples:
 
             // Apply shared UI styles (cards/badges) once per app lifecycle.
             UiUtils.ensure_app_card_styles();
+            UiUtils.apply_kde_css();
+            KwinFrames.enable();
 
             bg_update_service = new BackgroundUpdateService(settings, registry, installer);
             
@@ -725,7 +727,7 @@ Examples:
             // A parentless dialog is not an application window, so hold the app.
             this.hold();
             dialog.closed.connect(() => this.release());
-            dialog.present(this.get_active_window());
+            KwinFrames.present_dialog(dialog, this.get_active_window());
         }
 
         private void show_drop_window(GLib.File file) {
@@ -742,7 +744,7 @@ Examples:
                     _("Cannot install from this location"),
                     _("This AppImage is already inside the install folder (%s). Move it elsewhere first to install it.").printf(AppPaths.applications_dir));
                 err_dialog.add_response("close", _("Close"));
-                err_dialog.present(this.get_active_window());
+                KwinFrames.present_dialog(err_dialog, this.get_active_window());
                 release_drop_window_lock(path);
                 return;
             }
@@ -853,7 +855,7 @@ Examples:
             var dialog = new Adw.AlertDialog(title, message);
             dialog.add_response("close", _("Close"));
             dialog.set_close_response("close");
-            dialog.present(this.get_active_window());
+            KwinFrames.present_dialog(dialog, this.get_active_window());
         }
 
         /**
@@ -1260,7 +1262,7 @@ Examples:
                         }
                     }
                 });
-                dialog.present(this.get_active_window() ?? main_window);
+                KwinFrames.present_dialog(dialog, this.get_active_window() ?? main_window);
                 return Source.REMOVE;
             });
         }
@@ -1460,7 +1462,7 @@ Examples:
                         uninstall_record(record, parent_window, true, preserve_portable);
                     }
                 });
-                dialog.present(parent_window ?? main_window);
+                KwinFrames.present_dialog(dialog, parent_window ?? main_window);
             } else if (error != null) {
                 var dialog = new Adw.AlertDialog(
                     _("Uninstall failed"),
@@ -1468,7 +1470,7 @@ Examples:
                 );
                 dialog.add_response("close", _("Close"));
                 dialog.set_default_response("close");
-                dialog.present(parent_window ?? main_window);
+                KwinFrames.present_dialog(dialog, parent_window ?? main_window);
             } else {
                 if (parent_window != null && parent_window is MainWindow) {
                     if (permanently) {
@@ -1601,7 +1603,7 @@ Examples:
                     );
                     dialog.add_response("close", _("Close"));
                     dialog.set_close_response("close");
-                    dialog.present(parent_window ?? main_window);
+                    KwinFrames.present_dialog(dialog, parent_window ?? main_window);
                 }
             }
         }
@@ -1613,7 +1615,7 @@ Examples:
             );
             dialog.add_response("close", _("Close"));
             dialog.set_close_response("close");
-            dialog.present(parent_window ?? main_window);
+            KwinFrames.present_dialog(dialog, parent_window ?? main_window);
         }
 
         private InstallationRecord? locate_record(string target) {
@@ -1652,7 +1654,7 @@ Examples:
                 });
             }
 
-            preferences_dialog.present(parent);
+            KwinFrames.present_dialog(preferences_dialog, parent);
         }
 
         /**
