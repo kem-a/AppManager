@@ -140,5 +140,10 @@
       <default>true</default>
       <summary>Color sidebar icons with the accent color</summary>
     </key>
+    <key name="plasma-look" type="b">
+      <default>true</default>
+      <summary>Match the Plasma desktop</summary>
+      <description>On KDE Plasma, use the Plasma color scheme, Breeze buttons and switches, and KWin title bars. Read at startup.</description>
+    </key>
   </schema>
 </schemalist>

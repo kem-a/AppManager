@@ -1243,7 +1243,7 @@ namespace AppManager {
             if (shortcuts_window == null) {
                 return;
             }
-            shortcuts_window.present(this);
+            KwinFrames.present_dialog(shortcuts_window, this);
         }
 
         private GLib.MenuModel build_menu_model() {
@@ -1364,7 +1364,7 @@ namespace AppManager {
             toolbar_view.set_content(content_box);
             dialog.set_child(toolbar_view);
 
-            dialog.present(this);
+            KwinFrames.present_dialog(dialog, this);
         }
 
         private Adw.ToolbarView create_toolbar_with_header(Gtk.Widget content, bool include_menu_button) {
@@ -2759,7 +2759,7 @@ namespace AppManager {
             // Load legal sections from metainfo
             load_legal_sections_from_appdata(dialog);
 
-            dialog.present(this);
+            KwinFrames.present_dialog(dialog, this);
         }
 
         private void load_legal_sections_from_appdata(Adw.AboutDialog dialog) {
@@ -2855,7 +2855,7 @@ namespace AppManager {
                         _("Cannot import from this location"),
                         _("This folder is inside the install folder (%s). Select a different folder to import from.").printf(AppPaths.applications_dir));
                     err_dialog.add_response("close", _("Close"));
-                    err_dialog.present(this);
+                    KwinFrames.present_dialog(err_dialog, this);
                     return;
                 }
                 present_import_options_dialog(folder);
@@ -2885,7 +2885,7 @@ namespace AppManager {
                 }
             });
 
-            dialog.present(this);
+            KwinFrames.present_dialog(dialog, this);
         }
 
         private async void run_folder_import(GLib.File folder, bool move) {
@@ -2948,7 +2948,7 @@ namespace AppManager {
                 }
             });
 
-            progress_dialog.present(this);
+            KwinFrames.present_dialog(progress_dialog, this);
 
             int index = 0;
             foreach (var path in appimages) {

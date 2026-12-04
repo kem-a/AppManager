@@ -1887,7 +1887,7 @@ namespace AppManager {
                     } catch (Error e) {
                         var error_dialog = new Adw.AlertDialog(_("Unable to restore the AppHub profile"), e.message);
                         error_dialog.add_response("ok", _("OK"));
-                        error_dialog.present(this);
+                        KwinFrames.present_dialog(error_dialog, this);
                         sync_profile_row();
                         return;
                     }
@@ -1937,7 +1937,7 @@ namespace AppManager {
                     } catch (Error e) {
                         var error_dialog = new Adw.AlertDialog(_("Unable to check Flathub"), e.message);
                         error_dialog.add_response("ok", _("OK"));
-                        error_dialog.present(this);
+                        KwinFrames.present_dialog(error_dialog, this);
                         sync_profile_row();
                         return;
                     }
@@ -2140,7 +2140,7 @@ namespace AppManager {
                     on_choice(response == "replace");
                 }
             });
-            dialog.present(this);
+            KwinFrames.present_dialog(dialog, this);
         }
 
         // The user's SHA256 for the AppImage file. A match stays until the file changes
@@ -2380,7 +2380,7 @@ namespace AppManager {
                     on_cancel();
                 }
             });
-            dialog.present(this);
+            KwinFrames.present_dialog(dialog, this);
         }
 
         private void present_portable_folder_disable_confirm(Adw.SwitchRow row, string folder_label, PortableHasFunc has_folder, PortableRemoveFunc remove_folder) {
@@ -2400,7 +2400,7 @@ namespace AppManager {
                     row.active = has_folder();
                 }
             });
-            dialog.present(this);
+            KwinFrames.present_dialog(dialog, this);
         }
 
         private const int MAX_ENV_VARS = 5;
@@ -3022,7 +3022,7 @@ namespace AppManager {
                 }
             });
             dialog.closed.connect(sync_shift_held);
-            dialog.present(this);
+            KwinFrames.present_dialog(dialog, this);
         }
 
         // A dialog or popover open while Shift is let go takes the release, which
@@ -3103,7 +3103,7 @@ namespace AppManager {
                 }
             });
             dialog.closed.connect(sync_shift_held);
-            dialog.present(this);
+            KwinFrames.present_dialog(dialog, this);
         }
 
         private void present_extract_warning() {
@@ -3119,7 +3119,7 @@ namespace AppManager {
                     extract_requested(record);
                 }
             });
-            dialog.present(this);
+            KwinFrames.present_dialog(dialog, this);
         }
 
         /** Routes a message to the main window's toast overlay this page lives in. */

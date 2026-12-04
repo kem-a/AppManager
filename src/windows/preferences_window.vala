@@ -136,6 +136,16 @@ namespace AppManager {
             accent_icons_row.add_prefix(new Gtk.Image.from_icon_name("sidebar-show-symbolic"));
             settings.bind("sidebar-accent-icons", accent_icons_row, "active", GLib.SettingsBindFlags.DEFAULT);
             appearance_group.add(accent_icons_row);
+
+            var desktop = Environment.get_variable("XDG_CURRENT_DESKTOP");
+            if (desktop != null && desktop.contains("KDE")) {
+                var plasma_look_row = new Adw.SwitchRow();
+                plasma_look_row.title = _("Plasma look");
+                plasma_look_row.subtitle = _("Use Plasma colors, Breeze buttons and KWin title bars. Applies after restart");
+                plasma_look_row.add_prefix(new Gtk.Image.from_icon_name("applications-graphics-symbolic"));
+                settings.bind("plasma-look", plasma_look_row, "active", GLib.SettingsBindFlags.DEFAULT);
+                appearance_group.add(plasma_look_row);
+            }
             page.add(appearance_group);
 
             // Automatic updates group
@@ -809,7 +819,7 @@ namespace AppManager {
                 }
             });
 
-            dialog.present(this.get_root() as Gtk.Window);
+            KwinFrames.present_dialog(dialog, this.get_root() as Gtk.Window);
         }
 
         private async void start_migration(string old_path, string new_path, string new_setting) {
@@ -840,7 +850,7 @@ namespace AppManager {
             });
 
             progress_bar.text = _("Stopping background service…");
-            progress_dialog.present(this.get_root() as Gtk.Window);
+            KwinFrames.present_dialog(progress_dialog, this.get_root() as Gtk.Window);
 
             // Kill background daemon if running - it may interfere with migration
             // by monitoring folders and triggering reconciliation. Awaited (not
@@ -901,7 +911,7 @@ namespace AppManager {
             var dialog = new Adw.AlertDialog(title, message);
             dialog.add_response("ok", _("OK"));
             dialog.default_response = "ok";
-            dialog.present(this.get_root() as Gtk.Window);
+            KwinFrames.present_dialog(dialog, this.get_root() as Gtk.Window);
         }
 
         private void show_info_toast(string message) {

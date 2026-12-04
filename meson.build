@@ -199,6 +199,41 @@ wayland_sc_lib = static_library('wayland-security-context',
   include_directories: crypto_shim_inc
 )
 
+# KWin title bars for libadwaita windows on Plasma (src/utils/kwin_frames.vala). Needs
+# GTK's Wayland backend and the vendored KDE server-decoration protocol; without
+# them the helper reports that KWin is not there.
+kwin_wayland_dep = dependency('wayland-client', required: false)
+kwin_scanner = find_program('wayland-scanner', required: false)
+gtk_wayland_dep = dependency('gtk4-wayland', required: false)
+kwin_decoration_sources = ['src/utils/kwin_decoration.c']
+kwin_decoration_args = []
+kwin_decoration_deps = [gtk_dep]
+if kwin_wayland_dep.found() and kwin_scanner.found() and gtk_wayland_dep.found()
+  server_decoration_xml = files('data/protocols/server-decoration.xml')
+  kwin_decoration_sources += [
+    custom_target('server-decoration-client-protocol.h',
+      input: server_decoration_xml,
+      output: 'server-decoration-client-protocol.h',
+      command: [kwin_scanner, 'client-header', '@INPUT@', '@OUTPUT@']
+    ),
+    custom_target('server-decoration-protocol.c',
+      input: server_decoration_xml,
+      output: 'server-decoration-protocol.c',
+      command: [kwin_scanner, 'private-code', '@INPUT@', '@OUTPUT@']
+    ),
+  ]
+  kwin_decoration_args += ['-DHAVE_KWIN_DECORATION']
+  kwin_decoration_deps += [gtk_wayland_dep, kwin_wayland_dep]
+endif
+
+kwin_decoration_inc = include_directories('src/utils')
+kwin_decoration_lib = static_library('kwin-decoration',
+  kwin_decoration_sources,
+  c_args: kwin_decoration_args,
+  dependencies: kwin_decoration_deps,
+  include_directories: kwin_decoration_inc
+)
+
 # The development test suite lives locally and may be absent from a checkout.
 local_tests_available = false
 if get_option('build_tests')
@@ -342,8 +377,9 @@ if get_option('build_tests')
   apphub_ui_test = executable('apphub-ui-test',
     core_sources + app_ui_sources + app_resources + files('tests/apphub_ui_test.vala'),
     dependencies: [adw_dep, gtk_dep, gio_dep, gio_unix_dep, glib_dep, gmodule_dep, json_glib_dep, gee_dep, libsoup_dep, libsecret_dep],
-    link_with: [crypto_shim_lib, seccomp_filter_lib, wayland_sc_lib],
-    include_directories: crypto_shim_inc
+    link_with: [crypto_shim_lib, seccomp_filter_lib, wayland_sc_lib, kwin_decoration_lib],
+    include_directories: [crypto_shim_inc, kwin_decoration_inc],
+    vala_args: ['--pkg', 'kwin-decoration']
   )
   test('apphub-ui', find_program('python3'),
     args: [files('tests/apphub_ui_test.py'), apphub_ui_test, meson.project_build_root() / 'data'],
