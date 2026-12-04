@@ -17,7 +17,7 @@ namespace AppManager {
         private Adw.ActionRow? thumbnailer_row = null;
         private Adw.PreferencesGroup? global_dirs_group = null;
         private Gee.ArrayList<Adw.ActionRow> global_dir_rows = new Gee.ArrayList<Adw.ActionRow>();
-        private Adw.ActionRow? global_add_row = null;
+        private Adw.ButtonRow? global_add_row = null;
         private const string GTK_CONFIG_SUBDIR = "gtk-4.0";
         private const string APP_CSS_FILENAME = "AppManager.css";
         private const string APP_CSS_IMPORT_LINE = "@import url(\"AppManager.css\");";
@@ -468,19 +468,10 @@ namespace AppManager {
             global_dirs_group.description = _("Folders shared with every sandboxed app, in addition to its own permissions. Choose read-only or read and write access. A symlink only works if you also add the folder it points at.");
             global_dirs_group.sensitive = AppPaths.sandbox_available;
 
-            var add_folder_button = new Gtk.Button();
-            add_folder_button.child = new Adw.ButtonContent() {
-                icon_name = "list-add-symbolic",
-                label = _("Add folder")
-            };
-            add_folder_button.add_css_class("flat");
-            add_folder_button.halign = Gtk.Align.CENTER;
-            add_folder_button.margin_top = 8;
-            add_folder_button.margin_bottom = 8;
-            add_folder_button.clicked.connect(on_add_global_dir);
-            global_add_row = new Adw.ActionRow();
-            global_add_row.activatable = false;
-            global_add_row.child = add_folder_button;
+            global_add_row = new Adw.ButtonRow();
+            global_add_row.title = _("Add folder");
+            global_add_row.start_icon_name = "list-add-symbolic";
+            global_add_row.activated.connect(on_add_global_dir);
 
             page.add(global_dirs_group);
             reload_global_dir_rows();
