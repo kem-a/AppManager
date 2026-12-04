@@ -1113,11 +1113,13 @@ namespace AppManager.Core {
                 var is_self_install = (original_startup_wm_class == Core.APPLICATION_ID);
                 
                 // Install icon to flat ~/.local/share/icons directory
-                // Skip for AppManager self-install since install_symbolic_icon() handles it in hicolor theme
+                // For AppManager self-install, install_symbolic_icon() places it in hicolor theme
                 var icon_extension = detect_icon_extension(icon_path);
                 var stored_icon = Path.build_filename(AppPaths.icons_dir, "%s%s".printf(icon_name_for_desktop, icon_extension));
                 if (!is_self_install) {
                     Utils.FileUtils.file_copy(icon_path, stored_icon);
+                } else {
+                    install_symbolic_icon();
                 }
 
                 // Export the app's icon-theme files so host components can resolve icons
