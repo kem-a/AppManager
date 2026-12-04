@@ -37,6 +37,7 @@ namespace AppManager {
         private Gee.HashMap<string, UpdateIndicator> update_indicators; // outlive row rebuilds so animations continue
         private Gee.HashMap<string, GLib.Cancellable> single_update_cancellables; // per-app updates started from details
         private Gee.HashMap<string, string> failed_update_keys; // key -> error message
+        private Gee.HashSet<string> extracting_keys; // also in updating_records while the extract job runs
         private DetailsWindow? active_details_window;
         private const string SHORTCUTS_RESOURCE = "/com/github/AppManager/ui/main-window-shortcuts.ui";
         private const string APPDATA_RESOURCE = "/com/github/AppManager/com.github.AppManager.metainfo.xml";
@@ -109,6 +110,7 @@ namespace AppManager {
             this.update_indicators = new Gee.HashMap<string, UpdateIndicator>();
             this.single_update_cancellables = new Gee.HashMap<string, GLib.Cancellable>();
             this.failed_update_keys = new Gee.HashMap<string, string>();
+            this.extracting_keys = new Gee.HashSet<string>();
             connect_updater_signals();
             this.active_details_window = null;
             this.app_rows = new Gee.ArrayList<Adw.PreferencesRow>();
@@ -2555,6 +2557,28 @@ namespace AppManager {
             sync_details_window_state(record);
         }
 
+        // Extraction reinstalls the app, so its row is kept like an updating one
+        // and pulses until Application ends the job.
+        public void begin_extract_indicator(InstallationRecord record) {
+            var key = record_state_key(record);
+            extracting_keys.add(key);
+            updating_records.set(key, record);
+            var indicator = new UpdateIndicator();
+            indicator.pixel_size = 20;
+            indicator.show_phase(UpdatePhase.INSTALLING);
+            update_indicators.set(key, indicator);
+            refresh_installations();
+        }
+
+        // Success and failure alike: the toast or error dialog reports the outcome.
+        public void end_extract_indicator(InstallationRecord record) {
+            var key = record_state_key(record);
+            extracting_keys.remove(key);
+            updating_records.unset(key);
+            update_indicators.unset(key);
+            refresh_installations();
+        }
+
         // An upgrade unregisters the old record before registering the new one.
         // Keep the old record listed in between so the row does not blink out.
         private InstallationRecord[] with_updating_records(InstallationRecord[] records) {
@@ -3026,6 +3050,10 @@ namespace AppManager {
 
         private void show_detail_page(InstallationRecord record) {
             var key = record_state_key(record);
+            // The listed record is being uninstalled and replaced.
+            if (extracting_keys.contains(key)) {
+                return;
+            }
             var has_update = pending_update_keys.contains(key);
             var is_updating = updating_records.has_key(key);
             var details_window = new DetailsWindow(record, registry, installer, has_update);

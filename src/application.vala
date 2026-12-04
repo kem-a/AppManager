@@ -1554,7 +1554,11 @@ Examples:
             InstallationRecord? new_record = null;
             Error? error = null;
             string? staging_dir = null;
+            var window = parent_window as MainWindow;
 
+            if (window != null) {
+                window.begin_extract_indicator(record);
+            }
             begin_job();
             new Thread<void>("appmgr-extract", () => {
                 string staged_path = "";
@@ -1588,6 +1592,9 @@ Examples:
 
             yield;
             end_job();
+            if (window != null) {
+                window.end_extract_indicator(record);
+            }
 
             if (error != null) {
                 present_extract_error(parent_window, record, error.message);
