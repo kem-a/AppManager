@@ -103,6 +103,7 @@ core_sources = files(
   'src/core/installation_registry.vala',
   'src/core/custom_values_store.vala',
   'src/core/directory_monitor.vala',
+  'src/core/hidden_folders.vala',
   'src/core/app_image_metadata.vala',
   'src/core/app_image_assets.vala',
   'src/core/fuse_support.vala',

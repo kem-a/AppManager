@@ -122,9 +122,16 @@ namespace AppManager {
             sanitize_filenames_row.add_prefix(new Gtk.Image.from_icon_name("text-x-generic-symbolic"));
             settings.bind("sanitize-filenames-default", sanitize_filenames_row, "active", GLib.SettingsBindFlags.DEFAULT);
 
+            var hide_folders_row = new Adw.SwitchRow();
+            hide_folders_row.title = _("Hide app folders");
+            hide_folders_row.subtitle = _("Hide the .home, .config and .sandbox folders next to apps in the file manager");
+            hide_folders_row.add_prefix(new Gtk.Image.from_icon_name("view-conceal-symbolic"));
+            settings.bind("hide-app-folders", hide_folders_row, "active", GLib.SettingsBindFlags.DEFAULT);
+
             install_group.add(install_dir_row);
             install_group.add(skip_drop_row);
             install_group.add(sanitize_filenames_row);
+            install_group.add(hide_folders_row);
             page.add(install_group);
 
             var appearance_group = new Adw.PreferencesGroup();

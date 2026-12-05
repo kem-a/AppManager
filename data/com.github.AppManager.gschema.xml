@@ -66,6 +66,11 @@
       <summary>Keep the .AppImage extension on installed filenames</summary>
       <description>When enabled, AppManager preserves the .AppImage suffix on installed filenames and replaces spaces with underscores. Applies to new installations and upgrades.</description>
     </key>
+    <key name="hide-app-folders" type="b">
+      <default>true</default>
+      <summary>Hide app folders in file managers</summary>
+      <description>When enabled, AppManager lists the .home, .config and .sandbox folders next to installed AppImages in a .hidden file in the applications folder, which file managers honoring it hide. Showing hidden files still shows them. A .hidden file AppManager did not create is left untouched.</description>
+    </key>
     <key name="app-list-view-mode" type="s">
       <default>'list'</default>
       <summary>App list view mode</summary>

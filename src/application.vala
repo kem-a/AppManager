@@ -10,6 +10,8 @@ namespace AppManager {
         // Portable apps that reconcile dropped because their file went missing, by path.
         private HashTable<string, InstallationRecord> removed_records =
             new HashTable<string, InstallationRecord>(str_hash, str_equal);
+        // The folder whose .hidden list was last synced.
+        private string? hidden_folders_dir = null;
         private InstallationRegistry registry;
         private Installer installer;
         private Settings settings;
@@ -419,6 +421,10 @@ Examples:
             });
             directory_monitor.file_appeared.connect(on_file_appeared);
             directory_monitor.start();
+            settings.changed["hide-app-folders"].connect((key) => { sync_hidden_folders(); });
+            settings.changed["applications-dir"].connect((key) => { sync_hidden_folders(); });
+            registry.changed.connect(sync_hidden_folders);
+            sync_hidden_folders();
             backfill_appstream_metadata.begin();
             // Catch AppImages replaced by their own updater while AppManager was closed.
             var records = registry.list();
@@ -1344,6 +1350,18 @@ Examples:
                     removed_records.insert(record.installed_path, record);
                 }
             }
+        }
+
+        private void sync_hidden_folders() {
+            // GSettings reports a change only for a key read since its handler was connected.
+            settings.get_string("applications-dir");
+            var dir = AppPaths.applications_dir;
+            // After a folder move, the old folder's list has nothing left to hide.
+            if (hidden_folders_dir != null && hidden_folders_dir != dir) {
+                HiddenFolders.sync(hidden_folders_dir, new InstallationRecord[0], false);
+            }
+            hidden_folders_dir = dir;
+            HiddenFolders.sync(dir, registry.list(), settings.get_boolean("hide-app-folders"));
         }
 
         /**
