@@ -1083,7 +1083,7 @@ x-scheme-handler/https=app-manager-open-uri.desktop
             foreach (var name in manifest.xdg_dirs) {
                 if (name == "home:ro" || name == "home:rw") host_home_access = name;
             }
-            if (host_home_access != null) add2(host_home_access.has_suffix(":ro") ? "--ro-bind" : "--bind", home, home);
+            if (host_home_access != null) bind_folder(host_home_access.has_suffix(":ro") ? "--ro-bind" : "--bind", home, home, true);
             foreach (var name in manifest.xdg_dirs) {
                 string runtime_mode;
                 var runtime_path = SandboxConfig.runtime_grant(name, out runtime_mode);
@@ -1091,12 +1091,15 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                     add_runtime_grant(runtime_path, runtime_mode);
                     continue;
                 }
+                // Bound below, once the theming they may widen is in place.
+                string base_name, base_mode;
+                if (SandboxConfig.base_dir_grant(name, out base_name, out base_mode) != null) continue;
                 bool read_only = name.has_suffix(":ro");
                 var location = (read_only || name.has_suffix(":rw")) ? name.substring(0, name.length - 3) : name;
                 if (location == "home") continue;
                 var flag = read_only ? "--ro-bind-try" : "--bind-try";
                 if (location == "removable-media") {
-                    foreach (var mount_base in new string[] { "/media", "/mnt", "/run/media" }) add2(flag, mount_base, mount_base);
+                    foreach (var mount_base in new string[] { "/media", "/mnt", "/run/media" }) bind_folder(flag, mount_base, mount_base, true);
                     continue;
                 }
                 string requested;
@@ -1104,7 +1107,7 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                 if (dir == null) {
                     continue;
                 }
-                add2(flag, dir, dir);
+                bind_folder(flag, dir, dir);
                 add_folder_alias(flag, requested, dir);
             }
 
@@ -1119,12 +1122,14 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                 var flag = writable ? "--bind-try" : "--ro-bind-try";
                 // "-try" so a folder the user has since deleted degrades to "the app
                 // cannot see it" rather than "the app will not start".
-                add2(flag, path, path);
+                bind_folder(flag, path, path);
                 add_folder_alias(flag, requested, path);
             }
+            hide_host_state(host_home_access != null);
+            string? storage = null;
             if (host_home_access != null) {
                 // Host-home access must not remove the app's private writable storage.
-                var storage = "/run/app-manager-home";
+                storage = "/run/app-manager-home";
                 add2("--bind", manifest.home, storage);
                 add_host_appearance(storage);
                 setenv("XDG_CONFIG_HOME", storage + "/.config");
@@ -1133,6 +1138,11 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                 var cache = host_cache_dir(manifest.app_id);
                 if (cache != null) add2("--bind", cache, cache);
                 else setenv("XDG_CACHE_HOME", storage + "/.cache");
+            }
+            foreach (var name in manifest.xdg_dirs) {
+                string base_name, base_mode;
+                var relative = SandboxConfig.base_dir_grant(name, out base_name, out base_mode);
+                if (relative != null) add_base_dir_grant(relative, base_name, base_mode, storage);
             }
             // Login entries stay private even when the real home or ~/.config is
             // granted: apps that ignore XDG_CONFIG_HOME would plant an unconfined one.
@@ -1208,7 +1218,123 @@ x-scheme-handler/https=app-manager-open-uri.desktop
             if (requested == home) {
                 return;
             }
-            add2(flag, resolved, requested);
+            bind_folder(flag, resolved, requested);
+        }
+
+        // A folder grant bound so far; broad ones are the home and removable media.
+        private class FolderBind {
+            public string flag;
+            public string source;
+            public string dest;
+            public bool broad;
+        }
+        private Gee.ArrayList<FolderBind> folder_binds = new Gee.ArrayList<FolderBind>();
+
+        private void bind_folder(string flag, string source, string dest, bool broad = false) {
+            add2(flag, source, dest);
+            var bind = new FolderBind();
+            bind.flag = flag;
+            bind.source = source;
+            bind.dest = dest;
+            bind.broad = broad;
+            folder_binds.add(bind);
+        }
+
+        // AppManager's own folders: the apps folder, its data and its cache.
+        private string[] host_state_dirs() {
+            var dirs = new Gee.ArrayList<string>();
+            if (manifest.appimage.strip() != "") dirs.add(Path.get_dirname(manifest.appimage));
+            dirs.add(Path.build_filename(Environment.get_user_data_dir(), DATA_DIRNAME));
+            dirs.add(Path.build_filename(Environment.get_user_cache_dir(), DATA_DIRNAME));
+            return dirs.to_array();
+        }
+
+        /**
+         * Hides what a folder grant exposes of AppManager itself, as flatpak hides
+         * ~/.var/app and its own folder from apps with host or home access: the apps
+         * folder (other apps' AppImages and private homes, AppManager's own binary),
+         * the data folder (app list and sandbox manifests, so an app cannot widen its
+         * own sandbox) and the cache (every sandbox's cache). A sandbox without home
+         * access sees none of them either. A folder granted inside one of them is
+         * bound again on top: an explicit grant still wins.
+         */
+        private void hide_host_state(bool home_shared) {
+            var hidden = new Gee.ArrayList<string>();
+            foreach (var path in host_state_dirs()) {
+                // bwrap would have to create a missing mount point, which fails under
+                // a read-only grant and litters the host under a writable one.
+                if (!GLib.FileUtils.test(path, FileTest.IS_DIR)) continue;
+                var resolved = SandboxConfig.canonicalize(path);
+                bool granted = false;
+                foreach (var bind in folder_binds) {
+                    if (!bind.broad && SandboxConfig.canonicalize(bind.source) == resolved) granted = true;
+                }
+                if (granted) continue;
+                foreach (var bind in folder_binds) {
+                    var source = SandboxConfig.canonicalize(bind.source);
+                    if (!resolved.has_prefix(source + "/")) continue;
+                    var dest = bind.dest + resolved.substring(source.length);
+                    // Never the home itself or above it (an apps folder set to ~).
+                    if (dest == home || home.has_prefix(dest + "/") || dest in hidden) continue;
+                    add("--tmpfs", dest);
+                    hidden.add(dest);
+                }
+            }
+            foreach (var bind in folder_binds) {
+                if (bind.broad) continue;
+                foreach (var dest in hidden) {
+                    if (bind.dest.has_prefix(dest + "/")) {
+                        add2(bind.flag, bind.source, bind.dest);
+                        break;
+                    }
+                }
+            }
+            // The app's own cache sits in AppManager's. With the home shared it is
+            // bound again right after this anyway.
+            var cache = host_cache_dir(manifest.app_id);
+            if (cache == null || home_shared) return;
+            foreach (var dest in hidden) {
+                if (cache.has_prefix(dest + "/")) {
+                    add2("--bind", cache, cache);
+                    break;
+                }
+            }
+        }
+
+        /**
+         * A shared theming folder made writable (or created): the host folder under
+         * the XDG config or data home, bound where the app reads it, under its own
+         * XDG home, as flatpak binds it into ~/.var/app/<id>. It comes after the
+         * read-only theming bind it widens: Inkscape asks for ~/.config/gtk-3.0
+         * writable to keep GTK bookmarks.
+         */
+        private void add_base_dir_grant(string relative, string base_name, string mode, string? storage) {
+            var inside_home = storage ?? home;
+            var inside = base_name == "config" ? Path.build_filename(inside_home, ".config")
+                                               : Path.build_filename(inside_home, ".local", "share");
+            var path = Path.build_filename(SandboxConfig.host_base_dir(base_name), relative);
+            if (mode == "create" && DirUtils.create_with_parents(path, 0700) != 0) {
+                warning("Sandbox: cannot create %s: %s", path, Posix.strerror(Posix.errno));
+                return;
+            }
+            if (!GLib.FileUtils.test(path, FileTest.EXISTS)) return;
+            // A symlink must not lead the grant out of what the theming bind already
+            // shows, nor onto the home, the login entries or AppManager's own folders.
+            var source = SandboxConfig.canonicalize(path);
+            var root = SandboxConfig.shared_appearance_root(path);
+            var shown = root != null ? SandboxConfig.canonicalize(root) : null;
+            var real_home = SandboxConfig.canonicalize(home);
+            var refused = new Gee.ArrayList<string>();
+            foreach (var dir in host_state_dirs()) refused.add(SandboxConfig.canonicalize(dir));
+            refused.add(SandboxConfig.canonicalize(Path.build_filename(Environment.get_user_config_dir(), "autostart")));
+            bool blocked = shown == null || !(source == shown || source.has_prefix(shown + "/"))
+                || source == real_home || real_home.has_prefix(source + "/");
+            foreach (var dir in refused) blocked = blocked || source == dir || source.has_prefix(dir + "/");
+            if (blocked) {
+                warning("Sandbox: refusing xdg-%s grant %s, it resolves to %s", base_name, relative, source);
+                return;
+            }
+            add2(mode == "ro" ? "--ro-bind-try" : "--bind-try", source, Path.build_filename(inside, relative));
         }
 
         private void add_buses() {

@@ -540,6 +540,28 @@ namespace AppManager {
             services.add_css_class("caption");
             content.append(services);
 
+            var hidden_heading = new Gtk.Label(_("An app with access to your whole home folder still cannot see these folders:"));
+            hidden_heading.xalign = 0;
+            hidden_heading.wrap = true;
+            content.append(hidden_heading);
+
+            string[] hidden_folders = {
+                _("The applications folder, with other apps, their private folders and AppManager itself"),
+                _("AppManager's app list and sandbox settings (%s)").printf("~/.local/share/app-manager"),
+                _("Other sandboxed apps' caches (%s)").printf("~/.cache/app-manager")
+            };
+            var hidden = new Gtk.Label("• " + string.joinv("\n• ", hidden_folders));
+            hidden.xalign = 0;
+            hidden.wrap = true;
+            hidden.add_css_class("caption");
+            content.append(hidden);
+
+            var home_note = new Gtk.Label(_("It can still change files that run outside the sandbox, such as your shell startup files. Give write access to your whole home only to apps you trust."));
+            home_note.xalign = 0;
+            home_note.wrap = true;
+            home_note.add_css_class("caption");
+            content.append(home_note);
+
             var scrolled = new Gtk.ScrolledWindow();
             scrolled.hscrollbar_policy = Gtk.PolicyType.NEVER;
             scrolled.child = content;

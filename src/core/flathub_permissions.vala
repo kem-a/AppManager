@@ -201,6 +201,8 @@ namespace AppManager.Core {
 
             var others = new HashMap<string, bool>();
             var runtime = new HashMap<string, string>();
+            // "xdg-config/<path>" and "xdg-data/<path>", keyed without the mode.
+            var base_dirs = new HashMap<string, string>();
             // Paths with no switch of their own, judged once every grant is known.
             var unmapped = new ArrayList<string>();
             foreach (var entry in strings(permissions, "filesystems")) {
@@ -230,12 +232,27 @@ namespace AppManager.Core {
                 }
                 string runtime_mode;
                 var runtime_path = SandboxConfig.runtime_grant(entry, out runtime_mode);
+                string base_name, base_mode;
+                var base_path = SandboxConfig.base_dir_grant(entry, out base_name, out base_mode);
+                bool base_entry = spec.has_prefix("xdg-config/") || spec.has_prefix("xdg-data/") || spec.has_prefix("xdg-cache/");
                 if (!(mode in new string[] { "ro", "rw", "create" })) {
                     skipped.add("--filesystem=" + entry);
                 } else if (runtime_path != null) {
                     if (!runtime.has_key(runtime_path) || mode_rank(runtime_mode) > mode_rank(runtime.get(runtime_path))) {
                         runtime.set(runtime_path, runtime_mode);
                     }
+                } else if (base_path != null) {
+                    // A shared theming folder: reading it needs no grant of its own.
+                    if (base_mode != "ro") {
+                        var key = "xdg-%s/%s".printf(base_name, base_path);
+                        if (!base_dirs.has_key(key) || mode_rank(base_mode) > mode_rank(base_dirs.get(key))) {
+                            base_dirs.set(key, base_mode);
+                        }
+                    }
+                } else if (base_entry) {
+                    // Any other folder under the XDG homes stays closed, also with a
+                    // granted home: the app reads its own redirected XDG homes.
+                    skipped.add("--filesystem=" + entry);
                 } else if (folder == null && locations.length == 0) {
                     unmapped.add(entry);
                 } else if (folder != null) {
@@ -249,6 +266,7 @@ namespace AppManager.Core {
             var other_dirs = new ArrayList<string>();
             foreach (var location in others.keys) other_dirs.add(location + (others.get(location) ? ":rw" : ":ro"));
             foreach (var path in runtime.keys) other_dirs.add("xdg-run/%s:%s".printf(path, runtime.get(path)));
+            foreach (var key in base_dirs.keys) other_dirs.add("%s:%s".printf(key, base_dirs.get(key)));
             other_dirs.sort();
             record.sandbox_other_dirs = other_dirs.size > 0 ? other_dirs.to_array() : null;
             var reachable = reachable_paths(record);
@@ -285,9 +303,6 @@ namespace AppManager.Core {
         // (what runtime_grant refuses) and the like, which no grant here reaches.
         private static string? host_path(string spec) {
             if (spec.has_prefix("~/")) return Path.build_filename(Environment.get_home_dir(), spec.substring(2));
-            if (spec.has_prefix("xdg-config/")) return Path.build_filename(Environment.get_user_config_dir(), spec.substring("xdg-config/".length));
-            if (spec.has_prefix("xdg-data/")) return Path.build_filename(Environment.get_user_data_dir(), spec.substring("xdg-data/".length));
-            if (spec.has_prefix("xdg-cache/")) return Path.build_filename(Environment.get_user_cache_dir(), spec.substring("xdg-cache/".length));
             if (spec.has_prefix("/")) return spec;
             return null;
         }

@@ -448,6 +448,53 @@ namespace AppManager.Core {
         }
 
         /**
+         * The path below the host's XDG config or data home a Flatpak
+         * "xdg-config/<path>[:ro|:rw|:create]" or "xdg-data/<path>" grant names, with
+         * its base ("config" or "data") and mode (rw when unstated), or null when it
+         * is not one or is not inside the shared theming. Only those are honoured:
+         * the grant can widen what every sandbox already reads (Inkscape's GTK 3
+         * bookmarks), never open another host folder such as the launchers.
+         */
+        public static string? base_dir_grant(string token, out string base_name, out string mode) {
+            base_name = "";
+            mode = "rw";
+            var spec = token.strip();
+            string? prefix = null;
+            foreach (var candidate in new string[] { "xdg-config", "xdg-data" }) {
+                if (spec.has_prefix(candidate + "/")) prefix = candidate;
+            }
+            if (prefix == null) return null;
+            spec = spec.substring(prefix.length + 1);
+            foreach (var suffix in new string[] { "ro", "rw", "create" }) {
+                if (spec.has_suffix(":" + suffix)) {
+                    mode = suffix;
+                    spec = spec.substring(0, spec.length - suffix.length - 1);
+                    break;
+                }
+            }
+            if (spec == "") return null;
+            var parts = spec.split("/");
+            foreach (var part in parts) {
+                if (part == "" || part == "." || part == ".." || ":" in part) return null;
+            }
+            base_name = prefix.substring("xdg-".length);
+            return shared_appearance_root(Path.build_filename(host_base_dir(base_name), spec)) != null ? spec : null;
+        }
+
+        /** The host's XDG home for a base_dir_grant base. */
+        public static string host_base_dir(string base_name) {
+            return base_name == "config" ? Environment.get_user_config_dir() : Environment.get_user_data_dir();
+        }
+
+        /** The shared theming path that holds `path`, or null. */
+        public static string? shared_appearance_root(string path) {
+            foreach (var shared in SandboxBwrap.host_appearance_paths()) {
+                if (path == shared || path.has_prefix(shared + "/")) return shared;
+            }
+            return null;
+        }
+
+        /**
          * A granted-folder entry without its ":rw" access suffix.
          */
         public static string strip_access_suffix(string entry) {

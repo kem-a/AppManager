@@ -45,7 +45,9 @@ you added supplement every profile, including Strict.
 To keep apps looking like your desktop, these 19 hidden paths in your real home
 folder (`~/`) are **always shared read-only when present**, in every sandbox
 profile, including Strict. This access has no switch; it does not share all hidden
-files or your whole home folder.
+files or your whole home folder. An app's own permissions can make one of them
+writable: Inkscape's Flathub permissions ask for `~/.config/gtk-3.0`, where GTK
+keeps file chooser bookmarks.
 
 ```text
 ~/.config/gtk-3.0
@@ -135,6 +137,12 @@ installs** are supported; extracted apps cannot currently be sandboxed.
 - **Broad grants weaken isolation.** Full session bus, your whole home, or device
   access gives an app more reach. Game-controller access also exposes other input
   devices. Only grant what the app needs.
+- **Your whole home still hides AppManager's folders.** An app with access to
+  your whole home cannot see the applications folder (other apps, their private
+  folders and AppManager itself), `~/.local/share/app-manager` (the app list and
+  sandbox settings) or `~/.cache/app-manager` (other sandboxed apps' caches). It
+  can still change files that run outside the sandbox, such as your shell startup
+  files, so give write access to your whole home only to apps you trust.
 - **Location uses AppManager's switch.** Your desktop may not prompt or list the
   app separately because requests pass through AppManager's proxy. Use its
   Location switch to control that app; the desktop's global switch still applies.
