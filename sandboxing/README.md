@@ -103,9 +103,15 @@ installs** are supported; extracted apps cannot currently be sandboxed.
 
 - **Private settings and accounts.** The app starts with a separate home folder
   beside the AppImage (`<app>.sandbox`), so it may ask you to configure accounts
-  and settings again. Your old real-home configuration stays intact, and turning
+  and settings again. File managers hide this folder while **Hide app folders**
+  is on in Preferences. Your old real-home configuration stays intact, and turning
   sandboxing off uses it again. Existing portable `.home`/`.config` data is moved
   into the sandbox when enabled and is not moved back when disabled.
+- **Only AppManager's launchers are sandboxed.** The app runs sandboxed when you
+  start it from the app menu, its desktop actions, its command in `~/.local/bin`
+  or its autostart entry. Running the AppImage file itself, by double-clicking it
+  in the Applications folder or from a terminal, starts it through its own
+  AppImage runtime outside the sandbox, with your real home folder and settings.
 - **Online accounts and mail.** Mail and calendar apps that use GNOME Online
   Accounts need the **Online accounts** service. It also reaches Evolution Data
   Server, Contacts, Settings and passphrase prompts, so the app can access every
