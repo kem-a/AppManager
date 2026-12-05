@@ -61,9 +61,23 @@ dialog-host > dialog.alert sheet .body-scrolled-window > viewport {
     border-top-right-radius: var(--window-radius);
 }
 
+/* Breeze frames menus and popups in the border color (KDE HIG: overlaid popups
+   need a contrasting outline). Drawn as libadwaita's high contrast style draws
+   it, so the popover keeps its size and shadow. */
+popover > contents {
+    box-shadow: 0 0 0 1px var(--kde-button-border, rgb(0 0 0 / 5%)),
+                0 1px 5px 1px rgb(0 0 0 / 9%),
+                0 2px 14px 3px rgb(0 0 0 / 5%);
+}
+
+popover > arrow {
+    border-color: var(--kde-button-border, transparent);
+}
+
 /* Buttons: Breeze's frame and states (Breeze GTK theme). Pills, round buttons
-   and badges keep libadwaita's and style.css's look. The --kde-* colors come
-   from Plasma (UiUtils.load_kde_colors). Flat buttons at rest: kde-flat.css. */
+   and badges keep libadwaita's and style.css's shape; accent fills are tinted
+   further down. The --kde-* colors come from Plasma (UiUtils.load_kde_colors).
+   Flat buttons at rest: kde-flat.css. */
 button:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
     border-radius: 1.25mm;
     font-weight: normal;
@@ -72,11 +86,26 @@ button:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.canc
                 0 1px 1px rgb(0 0 0 / 12.5%);
 }
 
+/* Breeze tints its default button with the selection color, not the focus color */
 button.suggested-action:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
     color: var(--window-fg-color);
-    background-color: color-mix(in srgb, var(--kde-button-focus, var(--accent-bg-color)) 20%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kde-button-focus, var(--accent-bg-color)) 50%, var(--kde-button-border, transparent)),
+    background-color: color-mix(in srgb, var(--accent-bg-color) 20%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-bg-color) 50%, var(--kde-button-border, transparent)),
                 0 1px 1px rgb(0 0 0 / 12.5%);
+}
+
+/* Solid accent fills drawn the same way: white on Plasma's selection blue is
+   2.4:1 (docs/ui-check/fix-plan-kde.md, DK1) */
+button.pill.suggested-action,
+button.card.accent {
+    color: var(--window-fg-color);
+    background-color: color-mix(in srgb, var(--accent-bg-color) 20%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-bg-color) 50%, var(--kde-button-border, transparent)),
+                0 1px 1px rgb(0 0 0 / 12.5%);
+}
+
+button.card.accent label {
+    color: inherit;
 }
 
 button.destructive-action:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
@@ -120,8 +149,8 @@ switch {
 }
 
 switch:checked {
-    border-color: var(--kde-button-hover, var(--accent-bg-color));
-    background-color: color-mix(in srgb, var(--kde-button-hover, var(--accent-bg-color)) 33%, transparent);
+    border-color: var(--accent-bg-color);
+    background-color: color-mix(in srgb, var(--accent-bg-color) 33%, transparent);
 }
 
 switch > slider {
@@ -167,6 +196,20 @@ row.activatable.has-open-popup {
     box-shadow: inset 0 0 0 1px var(--accent-bg-color);
 }
 
+/* Sidebar: the selection outweighs hover, as in Breeze (DK3) */
+.navigation-sidebar > row:selected,
+.navigation-sidebar > row:selected:hover,
+.navigation-sidebar > row:selected:active {
+    background-color: color-mix(in srgb, var(--accent-bg-color) 50%, transparent);
+    box-shadow: inset 0 0 0 1px var(--accent-bg-color);
+}
+
+/* On it accent icons (style.css .accent-icons) fall to 2.5:1; Breeze draws a
+   selected item's icon in its text color */
+.navigation-sidebar > row:selected .filter-icon {
+    color: inherit;
+}
+
 /* A dropdown shows its current item as a row inside its button */
 dropdown > button > box > stack > row.activatable:hover,
 combobox > button > box > stack > row.activatable:hover {
@@ -196,4 +239,21 @@ window.kwin-frame {
     box-shadow: none;
     border-radius: 0;
     outline: none;
+}
+
+/* The main window's header bars have Plasma's header color
+   (UiUtils.load_kde_colors). One stacked with other bars keeps the full height
+   and loses the padding above it, so the color joins KWin's bar and runs level
+   across sidebar and content. */
+window.kwin-frame overlay-split-view toolbarview > .top-bar .collapse-spacing {
+    padding-top: 0;
+}
+
+window.kwin-frame overlay-split-view toolbarview > .top-bar .collapse-spacing headerbar {
+    min-height: 46px;
+}
+
+window.kwin-frame overlay-split-view toolbarview > .top-bar .collapse-spacing headerbar > windowhandle > box {
+    padding-top: 6px;
+    padding-bottom: 6px;
 }

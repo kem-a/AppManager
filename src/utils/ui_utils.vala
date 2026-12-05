@@ -396,6 +396,20 @@ namespace AppManager.Utils {
             if (vars.len > 0) {
                 css.append_printf(":root {\n%s}\n", vars.str);
             }
+            // Under KWin's bar the main window's header bars (the only ones
+            // in a split view) take Plasma's header color, as Dolphin's
+            // toolbar does. On small windows it read as a fat title bar.
+            string[] headers = { "", "theme_header_background_breeze", "theme_header_foreground_breeze",
+                ":backdrop", "theme_header_background_backdrop_breeze", "theme_header_foreground_backdrop_breeze" };
+            var border = plasma.lookup("borders_breeze");
+            for (int i = 0; i + 2 < headers.length; i += 3) {
+                var bg = plasma.lookup(headers[i + 1]);
+                var fg = plasma.lookup(headers[i + 2]);
+                if (bg != null && fg != null) {
+                    css.append_printf("window.kwin-frame overlay-split-view headerbar%s { background-color: %s; color: %s; box-shadow: %s; }\n",
+                        headers[i], bg, fg, border != null ? "inset 0 -1px " + border : "none");
+                }
+            }
             kde_colors_provider.load_from_string(css.str);
         }
 
