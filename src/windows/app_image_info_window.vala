@@ -25,6 +25,7 @@ namespace AppManager {
             this.appimage_path = appimage_path;
             this.metadata = metadata;
             build_ui(location, origin, app_name, app_version, icon);
+            UiUtils.close_on_escape(this);
         }
 
         private void build_ui(string location, string? origin, string app_name, string? app_version, Gdk.Paintable? icon) {

@@ -13,7 +13,6 @@ namespace AppManager {
         private Adw.EntryRow? install_dir_row = null;
         private Gtk.Button? browse_button = null;
         private Gtk.Button? reset_button = null;
-        private Gtk.Button? apply_button = null;
         private Adw.ActionRow? thumbnailer_row = null;
         private Adw.PreferencesGroup? global_dirs_group = null;
         private Gee.ArrayList<Adw.ActionRow> global_dir_rows = new Gee.ArrayList<Adw.ActionRow>();
@@ -48,9 +47,9 @@ namespace AppManager {
                     if (this.install_dir_row != null) {
                         this.install_dir_row.select_region(0, 0);
                     }
-                    // Then move focus to apply button
-                    if (this.apply_button != null) {
-                        this.apply_button.grab_focus();
+                    // Then move focus to the browse button
+                    if (this.browse_button != null) {
+                        this.browse_button.grab_focus();
                     }
                     return GLib.Source.REMOVE;
                 });
@@ -95,20 +94,12 @@ namespace AppManager {
             reset_button.clicked.connect(on_reset_clicked);
             this.reset_button = reset_button;
 
-            // Apply button
-            apply_button = new Gtk.Button.from_icon_name("object-select-symbolic");
-            apply_button.valign = Gtk.Align.CENTER;
-            apply_button.add_css_class("flat");
-            apply_button.add_css_class("success");
-            apply_button.tooltip_text = _("Apply changes");
-            apply_button.clicked.connect(on_apply_install_dir);
-
             install_dir_row.add_suffix(reset_button);
             install_dir_row.add_suffix(browse_button);
-            install_dir_row.add_suffix(apply_button);
-            
-            // Allow Enter key to apply
-            install_dir_row.entry_activated.connect(on_apply_install_dir);
+
+            // The row's own apply button shows only after an edit; Enter applies too.
+            install_dir_row.show_apply_button = true;
+            install_dir_row.apply.connect(on_apply_install_dir);
 
             var skip_drop_row = new Adw.SwitchRow();
             skip_drop_row.title = _("Skip drag-and-drop window");
@@ -230,7 +221,7 @@ namespace AppManager {
             var default_updates_row = new Adw.SwitchRow();
             default_updates_row.title = _("Enable updates by default");
             default_updates_row.subtitle = _("Newly installed apps start with app updates on");
-            default_updates_row.add_prefix(new Gtk.Image.from_icon_name("emblem-ok-symbolic"));
+            default_updates_row.add_prefix(new Gtk.Image.from_icon_name("object-select-symbolic"));
             settings.bind("default-updates-enabled", default_updates_row, "active", GLib.SettingsBindFlags.DEFAULT);
             updates_group.add(default_updates_row);
 
@@ -393,8 +384,8 @@ namespace AppManager {
 
             // A separate mechanism from sandboxing, and listed first for that reason.
             // They are still alternatives, not layers: only the AppImage runtime reads
-            // a portable folder, and a sandboxed app never runs it, so switching either
-            // side on switches the other off rather than leaving a dead folder behind.
+            // a portable folder, and a sandboxed app never runs it, so only one side can
+            // be on, rather than leaving a dead folder behind.
             var portable_group = new Adw.PreferencesGroup();
             portable_group.title = _("Portable folders");
             portable_group.description = _("Give new apps a .home or .config folder next to the AppImage, so their data travels with the file. The AppImage runtime is what reads these, and a sandboxed app never runs it, so turning either of these on turns sandboxing by default off.");
@@ -445,27 +436,31 @@ namespace AppManager {
             sandbox_group.add(default_sandbox_row);
             page.add(sandbox_group);
 
-            bool exclusive_suppress = false;
-            default_sandbox_row.notify["active"].connect(() => {
-                if (exclusive_suppress || !default_sandbox_row.active) {
-                    return;
+            // The side that is off is locked with the reason, instead of being
+            // switched off silently when the other side is switched on.
+            var sandbox_subtitle = default_sandbox_row.subtitle;
+            var home_subtitle = portable_home_row.subtitle;
+            var config_subtitle = portable_config_row.subtitle;
+            var portable_lock = _("Off while new apps are sandboxed by default");
+            ToggleDefaultFunc sync_exclusive = () => {
+                bool portable_on = portable_home_row.active || portable_config_row.active;
+                if (AppPaths.sandbox_available) {
+                    bool lock_sandbox = portable_on && !default_sandbox_row.active;
+                    default_sandbox_row.sensitive = !lock_sandbox;
+                    default_sandbox_row.subtitle = lock_sandbox
+                        ? _("Off while new apps get portable folders") : sandbox_subtitle;
                 }
-                exclusive_suppress = true;
-                portable_home_row.active = false;
-                portable_config_row.active = false;
-                exclusive_suppress = false;
-            });
-            ToggleDefaultFunc on_portable_default_toggled = () => {
-                if (exclusive_suppress
-                    || !(portable_home_row.active || portable_config_row.active)) {
-                    return;
-                }
-                exclusive_suppress = true;
-                default_sandbox_row.active = false;
-                exclusive_suppress = false;
+                bool lock_home = default_sandbox_row.active && !portable_home_row.active;
+                portable_home_row.sensitive = !lock_home;
+                portable_home_row.subtitle = lock_home ? portable_lock : home_subtitle;
+                bool lock_config = default_sandbox_row.active && !portable_config_row.active;
+                portable_config_row.sensitive = !lock_config;
+                portable_config_row.subtitle = lock_config ? portable_lock : config_subtitle;
             };
-            portable_home_row.notify["active"].connect(() => on_portable_default_toggled());
-            portable_config_row.notify["active"].connect(() => on_portable_default_toggled());
+            default_sandbox_row.notify["active"].connect(() => sync_exclusive());
+            portable_home_row.notify["active"].connect(() => sync_exclusive());
+            portable_config_row.notify["active"].connect(() => sync_exclusive());
+            sync_exclusive();
 
             // The subpage is rebuilt on every visit, so rows tracked for the previous
             // group must be forgotten rather than removed from this fresh one.
@@ -728,6 +723,9 @@ namespace AppManager {
                     var folder = dialog.select_folder.end(res);
                     if (folder != null) {
                         install_dir_row.text = folder.get_path();
+                        // A folder picked here is a deliberate choice: apply it (the
+                        // move confirmation still follows).
+                        on_apply_install_dir();
                     }
                 } catch (Error e) {
                     if (!(e is IOError.CANCELLED)) {

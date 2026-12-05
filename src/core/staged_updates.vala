@@ -17,6 +17,8 @@ namespace AppManager.Core {
         // Why the last attempt to install this update failed, shown as the
         // library's failure badge; null while the update is untried.
         public string? failure { get; set; }
+        // A desktop notification already told the user about this update.
+        public bool announced { get; set; }
 
         public StagedUpdate(string record_id, string record_name, string? available_version, bool version_is_release = false) {
             Object();
@@ -37,6 +39,7 @@ namespace AppManager.Core {
             this.discovered_at = obj.get_int_member_with_default("discovered_at", 0);
             var failure = obj.get_string_member_with_default("failure", "");
             this.failure = failure.length > 0 ? failure : null;
+            this.announced = obj.get_boolean_member_with_default("announced", false);
         }
 
         public Json.Node to_json() {
@@ -55,6 +58,10 @@ namespace AppManager.Core {
             if (failure != null) {
                 builder.set_member_name("failure");
                 builder.add_string_value(failure);
+            }
+            if (announced) {
+                builder.set_member_name("announced");
+                builder.add_boolean_value(true);
             }
             builder.end_object();
             return builder.get_root();
@@ -178,6 +185,20 @@ namespace AppManager.Core {
          */
         public StagedUpdate? get_for_record(string record_id) {
             return staged.get(record_id);
+        }
+
+        /**
+         * Counts the staged updates not announced yet and marks them announced.
+         */
+        public int take_unannounced() {
+            int count = 0;
+            foreach (var update in staged.values) {
+                if (!update.announced) {
+                    update.announced = true;
+                    count++;
+                }
+            }
+            return count;
         }
 
         /**

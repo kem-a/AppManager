@@ -230,6 +230,8 @@ namespace AppManager {
                 }
                 return false;
             });
+            // Esc goes through close_request, so the installing guard above still holds.
+            UiUtils.close_on_escape(this);
 
             var toolbar_view = new Adw.ToolbarView();
             content = toolbar_view;
@@ -267,7 +269,6 @@ namespace AppManager {
             
             // Verification failed banner
             verification_banner = new Adw.Banner(_("SHA256 hash does not match. Verification failed."));
-            verification_banner.add_css_class("error");
             verification_banner.use_markup = false;
             verification_banner.revealed = false;
             toolbar_view.add_top_bar(verification_banner);
@@ -322,6 +323,7 @@ namespace AppManager {
             
             // Create verification badge (initially hidden)
             verification_badge = new Gtk.Image();
+            verification_badge.add_css_class("accent-badge");
             verification_badge.set_pixel_size(24);
             verification_badge.halign = Gtk.Align.END;
             verification_badge.valign = Gtk.Align.END;
@@ -330,10 +332,11 @@ namespace AppManager {
 
             sandbox_badge = UiUtils.sandbox_indicator();
 
-            app_column = build_icon_column_with_overlay(app_icon_overlay, out app_name_label, resolved_app_name, true, sandbox_badge);
+            app_column = build_icon_column_with_overlay(app_icon_overlay, out app_name_label, resolved_app_name, sandbox_badge);
             drag_box.append(app_column);
             setup_double_click(app_column, appimage_path, run_appimage_standalone);
             setup_context_menu(app_column);
+            setup_keyboard_install(app_column);
             sync_sandbox_state();
 
             arrow_icon = new Gtk.Image.from_icon_name("go-next-symbolic");
@@ -848,6 +851,9 @@ namespace AppManager {
 
         private void setup_context_menu(Gtk.Widget widget) {
             var menu = new GLib.Menu();
+            var install_section = new GLib.Menu();
+            install_section.append(_("Install"), "appicon.install");
+            menu.append_section(null, install_section);
             var primary = new GLib.Menu();
             primary.append(_("Open"), "appicon.open");
             primary.append(_("Get Info"), "appicon.info");
@@ -865,6 +871,9 @@ namespace AppManager {
             menu.append_section(null, sandbox_section);
 
             var actions = new GLib.SimpleActionGroup();
+            var install_action = new GLib.SimpleAction("install", null);
+            install_action.activate.connect(() => start_install());
+            actions.add_action(install_action);
             var open_action = new GLib.SimpleAction("open", null);
             open_action.activate.connect(() => run_appimage_standalone());
             actions.add_action(open_action);
@@ -907,6 +916,46 @@ namespace AppManager {
                 popover.popup();
             });
             widget.add_controller(gesture);
+        }
+
+        // The keyboard path to install: the app icon takes the focus (and the
+        // selection), Enter on the selected icon installs as a drop on the folder
+        // does, Menu or Shift+F10 opens its context menu.
+        private void setup_keyboard_install(Gtk.Widget widget) {
+            widget.focusable = true;
+            var focus = new Gtk.EventControllerFocus();
+            focus.enter.connect(() => select_column(widget, appimage_path));
+            widget.add_controller(focus);
+
+            var keys = new Gtk.EventControllerKey();
+            keys.key_pressed.connect((keyval, keycode, state) => {
+                bool menu_key = keyval == Gdk.Key.Menu
+                    || (keyval == Gdk.Key.F10 && Gdk.ModifierType.SHIFT_MASK in state);
+                if (menu_key) {
+                    select_column(widget, appimage_path);
+                    var rect = Gdk.Rectangle();
+                    rect.x = widget.get_width() / 2;
+                    rect.y = widget.get_height() / 2;
+                    rect.width = 1;
+                    rect.height = 1;
+                    context_popover.set_pointing_to(rect);
+                    context_popover.popup();
+                    return true;
+                }
+                if (keyval != Gdk.Key.Return && keyval != Gdk.Key.KP_Enter && keyval != Gdk.Key.ISO_Enter) {
+                    return false;
+                }
+                // A click elsewhere clears the selection; Enter then selects first.
+                if (!widget.has_css_class("selected")) {
+                    select_column(widget, appimage_path);
+                } else {
+                    start_install();
+                }
+                return true;
+            });
+            widget.add_controller(keys);
+
+            this.map.connect(() => widget.grab_focus());
         }
 
         private void sync_sandbox_state() {
@@ -1287,7 +1336,7 @@ namespace AppManager {
             return folder_bounds.contains_point(point);
         }
 
-        private Gtk.Box build_icon_column(Gtk.Widget icon_widget, out Gtk.Label label, string text, bool emphasize = false) {
+        private Gtk.Box build_icon_column(Gtk.Widget icon_widget, out Gtk.Label label, string text) {
             var column = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
             column.halign = Gtk.Align.CENTER;
             column.valign = Gtk.Align.START; // Keep icons aligned even if labels wrap to multiple lines
@@ -1300,17 +1349,12 @@ namespace AppManager {
             var attrs = new Pango.AttrList();
             attrs.insert(Pango.attr_weight_new(Pango.Weight.BOLD));
             label.set_attributes(attrs);
-            if (emphasize) {
-                label.add_css_class("title-5");
-            } else {
-                label.add_css_class("title-6");
-            }
             column.append(label);
 
             return column;
         }
 
-        private Gtk.Box build_icon_column_with_overlay(Gtk.Overlay icon_overlay, out Gtk.Label label, string text, bool emphasize = false, Gtk.Widget? label_prefix = null) {
+        private Gtk.Box build_icon_column_with_overlay(Gtk.Overlay icon_overlay, out Gtk.Label label, string text, Gtk.Widget? label_prefix = null) {
             var column = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
             column.halign = Gtk.Align.CENTER;
             column.valign = Gtk.Align.START;
@@ -1323,11 +1367,6 @@ namespace AppManager {
             var attrs = new Pango.AttrList();
             attrs.insert(Pango.attr_weight_new(Pango.Weight.BOLD));
             label.set_attributes(attrs);
-            if (emphasize) {
-                label.add_css_class("title-5");
-            } else {
-                label.add_css_class("title-6");
-            }
             if (label_prefix != null) {
                 // A hidden prefix takes no spacing, so the name stays centred without it.
                 var title_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
@@ -1383,48 +1422,73 @@ namespace AppManager {
             });
             button_box.append(cancel_button);
 
+            // A mismatch is shown here and keeps the window open for another try.
+            var mismatch_label = new Gtk.Label(_("SHA256 hash does not match. Verification failed."));
+            mismatch_label.wrap = true;
+            mismatch_label.add_css_class("error");
+            mismatch_label.visible = false;
+            content.append(mismatch_label);
+
             var verify_btn = new Gtk.Button.with_label(_("Verify"));
             verify_btn.add_css_class("suggested-action");
-            verify_btn.clicked.connect(() => {
-                var entered_hash = entry.get_text().strip().down();
-                perform_verification(entered_hash);
-                dialog.close();
-            });
+            verify_btn.sensitive = false;
             button_box.append(verify_btn);
 
-            // Allow Enter key to verify
-            entry.activate.connect(() => {
-                var entered_hash = entry.get_text().strip().down();
-                perform_verification(entered_hash);
-                dialog.close();
+            // Verify only a well-formed hash: anything else would fail without a word.
+            entry.changed.connect(() => {
+                verify_btn.sensitive = normalize_sha256(entry.get_text()) != null;
+                mismatch_label.visible = false;
+                entry.remove_css_class("error");
             });
+            DialogCallback verify = () => {
+                var hash = normalize_sha256(entry.get_text());
+                if (hash == null) {
+                    return;
+                }
+                if (perform_verification(hash)) {
+                    dialog.close();
+                } else {
+                    mismatch_label.visible = true;
+                    entry.add_css_class("error");
+                }
+            };
+            verify_btn.clicked.connect(() => verify());
+            entry.activate.connect(() => verify());
 
             content.append(button_box);
             toolbar_view.set_content(content);
+            UiUtils.close_on_escape(dialog);
 
             dialog.present();
         }
 
-        private void perform_verification(string entered_hash) {
-            if (entered_hash == "") {
-                return;
-            }
-
-            // Strip common prefixes like "sha256:" or "SHA256:"
-            var hash = entered_hash;
-            if (hash.down().has_prefix("sha256:")) {
+        // 64 hex digits, optionally prefixed with "sha256:"; lower case, or null.
+        private static string? normalize_sha256(string text) {
+            var hash = text.strip().down();
+            if (hash.has_prefix("sha256:")) {
                 hash = hash.substring(7).strip();
             }
+            if (hash.length != 64) {
+                return null;
+            }
+            for (int i = 0; i < hash.length; i++) {
+                if (!hash[i].isxdigit()) {
+                    return null;
+                }
+            }
+            return hash;
+        }
 
+        private bool perform_verification(string hash) {
             var actual_hash = metadata.checksum.down();
-            
-            if (hash.down() == actual_hash) {
+            if (hash == actual_hash) {
                 user_verified_sha256 = actual_hash;
                 set_verification_state(VerificationState.VERIFIED);
-            } else {
-                user_verified_sha256 = null;
-                set_verification_state(VerificationState.FAILED);
+                return true;
             }
+            user_verified_sha256 = null;
+            set_verification_state(VerificationState.FAILED);
+            return false;
         }
 
         private void set_verification_state(VerificationState state) {
@@ -1436,7 +1500,7 @@ namespace AppManager {
             switch (verification_state) {
                 case VerificationState.VERIFIED:
                     // Gold when the user's own hash matched, blue for an appimg:// link's hash
-                    verification_badge.set_from_icon_name(user_verified_sha256 != null ? "verify-gold" : "verify-ok");
+                    verification_badge.set_from_icon_name(user_verified_sha256 != null ? "verify-gold" : "verify-ok-symbolic");
                     verification_badge.visible = true;
                     verification_banner.revealed = false;
                     // Re-enable drag if it was disabled
@@ -1492,7 +1556,8 @@ namespace AppManager {
                 badge.valign = Gtk.Align.END;
                 
                 if (verification_state == VerificationState.VERIFIED) {
-                    badge.set_from_icon_name(user_verified_sha256 != null ? "verify-gold" : "verify-ok");
+                    badge.set_from_icon_name(user_verified_sha256 != null ? "verify-gold" : "verify-ok-symbolic");
+                badge.add_css_class("accent-badge");
                     overlay.add_overlay(badge);
                 } else {
                     // Show warning badge for unverified apps

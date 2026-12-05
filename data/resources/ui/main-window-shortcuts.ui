@@ -13,6 +13,15 @@
                         <child>
                             <object class="AdwPreferencesGroup" id="navigation_group">
                                 <child>
+                                    <object class="AdwActionRow" id="shortcut_install_file">
+                                        <child type="suffix">
+                                            <object class="GtkShortcutLabel">
+                                                <property name="accelerator">&lt;Primary&gt;o</property>
+                                            </object>
+                                        </child>
+                                    </object>
+                                </child>
+                                <child>
                                     <object class="AdwActionRow" id="shortcut_check_updates">
                                         <child type="suffix">
                                             <object class="GtkShortcutLabel">
@@ -44,6 +53,24 @@
                                         <child type="suffix">
                                             <object class="GtkShortcutLabel">
                                                 <property name="accelerator">&lt;Primary&gt;f</property>
+                                            </object>
+                                        </child>
+                                    </object>
+                                </child>
+                                <child>
+                                    <object class="AdwActionRow" id="shortcut_sidebar">
+                                        <child type="suffix">
+                                            <object class="GtkShortcutLabel">
+                                                <property name="accelerator">F9</property>
+                                            </object>
+                                        </child>
+                                    </object>
+                                </child>
+                                <child>
+                                    <object class="AdwActionRow" id="shortcut_preferences">
+                                        <child type="suffix">
+                                            <object class="GtkShortcutLabel">
+                                                <property name="accelerator">&lt;Primary&gt;comma</property>
                                             </object>
                                         </child>
                                     </object>

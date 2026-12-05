@@ -10,6 +10,9 @@ namespace AppManager {
         private Gtk.Label title_label;
         private Gtk.Box title_box;
         private bool actions_initialized = false;
+        private Gtk.Button? cancel_button = null;
+        // Response ids that leave a prompt without acting; Esc presses the one present.
+        private const string[] CANCEL_RESPONSES = { "cancel", "stop", "done", "dismiss", "close" };
 
         public DialogWindow(Application app, Gtk.Window? parent, string title, Gtk.Image? icon = null) {
             Object(application: app,
@@ -58,6 +61,25 @@ namespace AppManager {
             action_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 12);
             action_box.halign = Gtk.Align.FILL;
             action_box.hexpand = true;
+
+            // An instance controller: in Vala, Gtk.Widget.add_shortcut() is the class
+            // method and would add one more shortcut to every DialogWindow. The response
+            // runs from idle: closing the window inside its own controller crashes GTK.
+            var shortcuts = new Gtk.ShortcutController();
+            shortcuts.add_shortcut(new Gtk.Shortcut(new Gtk.KeyvalTrigger(Gdk.Key.Escape, 0),
+                new Gtk.CallbackAction(() => {
+                    Idle.add(() => {
+                        if (cancel_button != null && cancel_button.sensitive) {
+                            cancel_button.clicked();
+                        } else {
+                            close();
+                        }
+                        return Source.REMOVE;
+                    });
+                    return true;
+                })));
+            // Cast: on a window, add_controller() resolves to Gtk.ShortcutManager's.
+            ((Gtk.Widget) this).add_controller(shortcuts);
         }
 
         public void append_body(Gtk.Widget widget) {
@@ -90,6 +112,8 @@ namespace AppManager {
             action_box.halign = Gtk.Align.FILL;
             action_box.hexpand = true;
             actions_initialized = false;
+            cancel_button = null;
+            set_default_widget(null);
 
             if (icon != null) {
                 body_box.append(icon);
@@ -106,10 +130,16 @@ namespace AppManager {
             button.halign = Gtk.Align.FILL;
             button.hexpand = true;
             button.set_size_request(-1, 40);
+            action_box.append(button);
+            // The highlighted button is also the one Return activates: it takes the focus.
             if (is_default) {
                 button.add_css_class("suggested-action");
+                set_default_widget(button);
+                set_focus(button);
             }
-            action_box.append(button);
+            if (response_id in CANCEL_RESPONSES) {
+                cancel_button = button;
+            }
             button.clicked.connect(() => {
                 option_selected(response_id);
                 if (close_on_click) {

@@ -16,8 +16,8 @@ namespace AppManager {
         private Adw.PreferencesGroup others_group;
         private Adw.PreferencesPage general_page;
         private Gtk.Stack content_stack;
-        private Gtk.Box empty_state_box;
-        private Gtk.Label empty_state_label;
+        private Adw.StatusPage empty_state_page;
+        private Gtk.Button empty_state_install_button;
         private Gee.ArrayList<Adw.PreferencesRow> app_rows;
         private Adw.Dialog? shortcuts_window;
         private Adw.NavigationView navigation_view;
@@ -28,6 +28,8 @@ namespace AppManager {
         private Gtk.Button? clear_updates_button;
         private Gtk.Label? update_button_label_widget;
         private Adw.Spinner? update_button_spinner_widget;
+        private Adw.Clamp? apps_title_clamp;
+        private Gtk.Image? update_button_icon_widget;
         private UpdateWorkflowState update_state = UpdateWorkflowState.READY_TO_CHECK;
         private GLib.Cancellable? update_cancellable;
         private int single_probe_count = 0;
@@ -241,7 +243,7 @@ namespace AppManager {
             grid_scroll.set_vexpand(true);
             grid_scroll.set_child(animated_grid);
 
-            empty_state_box = build_empty_state();
+            empty_state_page = build_empty_state();
 
             content_stack = new Gtk.Stack();
             content_stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE);
@@ -249,7 +251,7 @@ namespace AppManager {
             content_stack.set_vexpand(true);
             content_stack.add_named(general_page, "list");
             content_stack.add_named(grid_scroll, "grid");
-            content_stack.add_named(empty_state_box, "empty");
+            content_stack.add_named(empty_state_page, "empty");
             content_stack.set_visible_child_name("list");
 
             // GNOME-style hint overlay: title + subtitle, centered in
@@ -281,6 +283,11 @@ namespace AppManager {
             root_page = new Adw.NavigationPage(root_toolbar, "main");
             root_page.title = _("AppManager");
             navigation_view.add(root_page);
+            // Type to search on the app list only: a pushed details page keeps its keys.
+            search_bar.set_key_capture_widget(this);
+            navigation_view.notify["visible-page"].connect(() => {
+                search_bar.set_key_capture_widget(navigation_view.visible_page == root_page ? this : null);
+            });
 
             // Pages push inside the content, so the sidebar stays next to the details page.
             split_view = new Adw.OverlaySplitView();
@@ -379,33 +386,30 @@ namespace AppManager {
             app_rows.clear();
         }
 
-        private Gtk.Box build_empty_state() {
-            empty_state_label = new Gtk.Label(_("No AppImage apps installed"));
-            empty_state_label.add_css_class("title-1");
-            empty_state_label.set_wrap(true);
-            empty_state_label.set_justify(Gtk.Justification.CENTER);
-
-            var subtitle = new Gtk.Label(_("To install AppImages, drag and drop them onto this window or double click the files"));
-            subtitle.add_css_class("dim-label");
-            subtitle.set_wrap(true);
-            subtitle.set_justify(Gtk.Justification.CENTER);
-            subtitle.set_margin_top(12);
-
-            var box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
-            box.set_hexpand(true);
-            box.set_vexpand(true);
-            box.set_halign(Gtk.Align.CENTER);
-            box.set_valign(Gtk.Align.CENTER);
-            box.append(empty_state_label);
-            box.append(subtitle);
-
-            return box;
+        private Adw.StatusPage build_empty_state() {
+            var page = new Adw.StatusPage();
+            empty_state_install_button = new Gtk.Button.with_label(_("Install AppImage…"));
+            empty_state_install_button.add_css_class("pill");
+            empty_state_install_button.add_css_class("suggested-action");
+            empty_state_install_button.halign = Gtk.Align.CENTER;
+            empty_state_install_button.action_name = "win.install_file";
+            page.child = empty_state_install_button;
+            return page;
         }
 
-        private void show_empty_state(string message) {
-            if (empty_state_label != null) {
-                empty_state_label.set_text(message);
+        // No apps at all invites an install; a search or filter that matches
+        // nothing says so, without the install hint.
+        private void show_empty_state(bool no_results) {
+            if (no_results) {
+                empty_state_page.icon_name = "edit-find-symbolic";
+                empty_state_page.title = _("No results found");
+                empty_state_page.description = _("Try a different search or filter");
+            } else {
+                empty_state_page.icon_name = APPLICATION_ID;
+                empty_state_page.title = _("No AppImage apps installed");
+                empty_state_page.description = _("To install AppImages, drag and drop them onto this window or double click the files");
             }
+            empty_state_install_button.visible = !no_results;
             if (apps_title_bar != null) {
                 apps_title_bar.set_visible(false);
             }
@@ -466,8 +470,7 @@ namespace AppManager {
             update_clear_button_visibility();
 
             if (filtered_list.size == 0) {
-                var message = (current_search_query != "" || current_filter != "all") ? _("No results found") : _("No AppImage apps installed");
-                show_empty_state(message);
+                show_empty_state(current_search_query != "" || current_filter != "all");
                 return;
             }
 
@@ -907,7 +910,8 @@ namespace AppManager {
                 text_box.valign = Gtk.Align.CENTER;
                 text_box.append(name_box);
 
-                var subtitle = build_row_subtitle(record);
+                // A failed update shows its reason in place of size and date, not only on hover.
+                var subtitle = failed_update_keys.get(record_state_key(record)) ?? build_row_subtitle(record);
                 if (subtitle != "") {
                     var subtitle_label = new Gtk.Label(subtitle);
                     // The trailing "extracted" is bold: the details badge for it is plain.
@@ -999,9 +1003,9 @@ namespace AppManager {
             cell_box.set_valign(Gtk.Align.START);
 
             // The label caps set the column width, so they shrink with the icon.
-            int icon_size = 64, badge_size = 20, name_chars = 12, time_chars = 14;
+            int icon_size = 64, badge_size = 20, name_chars = 12;
             if (grid_icon_size == "large") {
-                icon_size = 96; badge_size = 24; name_chars = 16; time_chars = 18;
+                icon_size = 96; badge_size = 24; name_chars = 16;
             } else if (grid_icon_size == "small") {
                 icon_size = 48; badge_size = 16; name_chars = 10;
             }
@@ -1065,18 +1069,6 @@ namespace AppManager {
                 size_label.add_css_class("caption");
                 size_label.set_halign(Gtk.Align.CENTER);
                 cell_box.append(size_label);
-            }
-
-            // Install/update time line, left out of small cells
-            var time_text = grid_icon_size != "small" ? format_time_label(record) : null;
-            if (time_text != null) {
-                var time_label = new Gtk.Label(time_text);
-                time_label.add_css_class("dim-label");
-                time_label.add_css_class("caption");
-                time_label.set_ellipsize(Pango.EllipsizeMode.END);
-                time_label.set_max_width_chars(time_chars);
-                time_label.set_halign(Gtk.Align.CENTER);
-                cell_box.append(time_label);
             }
 
             // Store record reference for click handling
@@ -1148,7 +1140,7 @@ namespace AppManager {
             for (int i = 0; i < parts.size; i++) {
                 arr[i] = parts.get(i);
             }
-            return string.joinv(" ･ ", arr);
+            return string.joinv(" · ", arr);
         }
 
         private string record_size_cache_key(InstallationRecord record) {
@@ -1250,6 +1242,7 @@ namespace AppManager {
             var menu = new GLib.Menu();
 
             var import_section = new GLib.Menu();
+            import_section.append(_("Install AppImage…"), "win.install_file");
             import_section.append(_("Import AppImages..."), "win.import_folder");
             menu.append_section(null, import_section);
 
@@ -1258,6 +1251,10 @@ namespace AppManager {
                 _fullscreen_active ? _("Leave Fullscreen") : _("Fullscreen"),
                 "win.toggle_fullscreen");
             menu.append_section(null, fullscreen_menu_section);
+
+            var support_section = new GLib.Menu();
+            support_section.append(_("Support AppManager"), "win.show_sponsor");
+            menu.append_section(null, support_section);
 
             var middle_section = new GLib.Menu();
             middle_section.append(_("Preferences"), "app.show_preferences");
@@ -1382,16 +1379,6 @@ namespace AppManager {
                 search_button.tooltip_text = _("Search");
                 header.pack_start(search_button);
 
-                // Sponsor button opens dialog
-                var sponsor_button = new Gtk.Button();
-                sponsor_button.icon_name = "emblem-favorite-symbolic";
-                sponsor_button.tooltip_text = _("Support this project");
-                sponsor_button.add_css_class("flat");
-                sponsor_button.clicked.connect(() => {
-                    present_sponsor_dialog();
-                });
-                header.pack_start(sponsor_button);
-
                 main_menu_button = new Gtk.MenuButton();
                 main_menu_button.set_icon_name("open-menu-symbolic");
                 main_menu_button.menu_model = build_menu_model();
@@ -1430,7 +1417,6 @@ namespace AppManager {
                 fuse_banner = new Adw.Banner(_("FUSE is missing, some apps may fail to run.") +
                     " <a href=\"https://github.com/AppImage/AppImageKit/wiki/FUSE\">" + _("Learn more") + "</a>");
                 fuse_banner.use_markup = true;
-                fuse_banner.add_css_class("warning");
                 fuse_banner.button_label = _("Dismiss");
                 fuse_banner.button_clicked.connect(() => {
                     settings.set_boolean("fuse-banner-dismissed", true);
@@ -1482,7 +1468,12 @@ namespace AppManager {
 
                 apps_title_bar.append(title_column);
                 apps_title_bar.append(view_sort_button);
-                toolbar.add_top_bar(apps_title_bar);
+                // In list view the bar lines up with the list, which the page clamps
+                // (Adw.Clamp's defaults, as Adw.PreferencesPage uses).
+                apps_title_clamp = new Adw.Clamp();
+                apps_title_clamp.maximum_size = view_mode == "list" ? 600 : int.MAX;
+                apps_title_clamp.child = apps_title_bar;
+                toolbar.add_top_bar(apps_title_clamp);
             }
 
             toolbar.set_content(content);
@@ -1491,6 +1482,10 @@ namespace AppManager {
 
         private void update_view_toggle_icon() {
             update_grid_zoom_actions();
+            if (apps_title_clamp != null) {
+                // The grid is not clamped, so the bar spans the width there.
+                apps_title_clamp.maximum_size = view_mode == "list" ? 600 : int.MAX;
+            }
             if (view_sort_button == null) {
                 return;
             }
@@ -1663,6 +1658,22 @@ namespace AppManager {
             import_folder_action.activate.connect(present_import_folder_dialog);
             add_window_action(import_folder_action);
 
+            var install_file_action = new GLib.SimpleAction("install_file", null);
+            install_file_action.activate.connect(present_install_file_dialog);
+            add_window_action(install_file_action);
+
+            var sponsor_action = new GLib.SimpleAction("show_sponsor", null);
+            sponsor_action.activate.connect(present_sponsor_dialog);
+            add_window_action(sponsor_action);
+
+            var sidebar_action = new GLib.SimpleAction("toggle_sidebar", null);
+            sidebar_action.activate.connect(() => {
+                if (split_view != null) {
+                    split_view.show_sidebar = !split_view.show_sidebar;
+                }
+            });
+            add_window_action(sidebar_action);
+
             var show_menu_action = new GLib.SimpleAction("show_menu", null);
             show_menu_action.activate.connect(() => {
                 if (main_menu_button != null) {
@@ -1809,8 +1820,14 @@ namespace AppManager {
                 update_button_spinner_widget.set_valign(Gtk.Align.CENTER);
                 button_box.append(update_button_spinner_widget);
 
+                // Icon and label, so the header bar draws it flat like its neighbours
+                // (the class AdwButtonContent would set); only "Update Apps" stays blue.
+                update_button_icon_widget = new Gtk.Image.from_icon_name("software-update-available-symbolic");
+                update_button_icon_widget.set_valign(Gtk.Align.CENTER);
+                button_box.append(update_button_icon_widget);
+                update_button.add_css_class("image-text-button");
+
                 update_button_label_widget = new Gtk.Label("");
-                update_button_label_widget.add_css_class("title-6");
                 update_button_label_widget.set_valign(Gtk.Align.CENTER);
                 button_box.append(update_button_label_widget);
 
@@ -2263,6 +2280,7 @@ namespace AppManager {
             }
 
             update_button_spinner_widget.set_visible(busy);
+            update_button_icon_widget.set_visible(!busy);
 
             string label;
             switch (state) {
@@ -2723,16 +2741,19 @@ namespace AppManager {
                 }
                 var navigation = builder.get_object("navigation_group") as Adw.PreferencesGroup;
                 if (navigation != null) {
-                    navigation.title = _("Navigation");
+                    navigation.title = _("General");
                 }
                 var window_group = builder.get_object("window_group") as Adw.PreferencesGroup;
                 if (window_group != null) {
                     window_group.title = _("Window");
                 }
+                assign_shortcut_title(builder, "shortcut_install_file", _("Install AppImage…"));
                 assign_shortcut_title(builder, "shortcut_check_updates", _("Check for updates"));
                 assign_shortcut_title(builder, "shortcut_update_apps", _("Update apps"));
                 assign_shortcut_title(builder, "shortcut_main_menu", _("Show main menu"));
                 assign_shortcut_title(builder, "shortcut_search", _("Search"));
+                assign_shortcut_title(builder, "shortcut_sidebar", _("Toggle sidebar"));
+                assign_shortcut_title(builder, "shortcut_preferences", _("Preferences"));
                 assign_shortcut_title(builder, "shortcut_show_overlay", _("Show shortcuts"));
                 assign_shortcut_title(builder, "shortcut_about", _("About AppManager"));
                 assign_shortcut_title(builder, "shortcut_close_window", _("Close window"));
@@ -2836,6 +2857,34 @@ namespace AppManager {
             }
         }
 
+        // A keyboard and pointer path to install one AppImage, beside drag and drop.
+        private void present_install_file_dialog() {
+            var filter = new Gtk.FileFilter();
+            filter.name = _("AppImages");
+            filter.add_mime_type("application/vnd.appimage");
+            filter.add_mime_type("application/x-iso9660-appimage");
+            filter.add_suffix("AppImage");
+            filter.add_suffix("appimage");
+            var filters = new GLib.ListStore(typeof(Gtk.FileFilter));
+            filters.append(filter);
+
+            var file_dialog = new Gtk.FileDialog();
+            file_dialog.filters = filters;
+            file_dialog.default_filter = filter;
+            file_dialog.open.begin(this, null, (obj, res) => {
+                GLib.File? file = null;
+                try {
+                    file = file_dialog.open.end(res);
+                } catch (Error e) {
+                    // Cancelled
+                    return;
+                }
+                if (file != null) {
+                    app_ref.open_drop_window(file);
+                }
+            });
+        }
+
         private void present_import_folder_dialog() {
             var file_dialog = new Gtk.FileDialog();
             file_dialog.set_title(_("Select folder with AppImages"));
@@ -2923,7 +2972,6 @@ namespace AppManager {
                 _("Importing AppImages…"),
                 _("Installing %d AppImage(s)…").printf(total));
             progress_dialog.add_response("cancel", _("Cancel"));
-            progress_dialog.set_response_appearance("cancel", Adw.ResponseAppearance.DESTRUCTIVE);
             progress_dialog.close_response = "cancel";
             progress_dialog.can_close = false;
 

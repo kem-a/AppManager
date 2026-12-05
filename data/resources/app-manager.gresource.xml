@@ -10,7 +10,7 @@
     <file compressed="true" alias="update-ring.svg">../icons/update-ring.svg</file>
     <file compressed="true" alias="test-passed.svg">../icons/test-passed.svg</file>
     <file compressed="true" alias="icons/hicolor/scalable/status/software-update-available-symbolic.svg">../icons/software-update-available-symbolic.svg</file>
-    <file compressed="true" alias="icons/hicolor/scalable/status/verify-ok.svg">../icons/verify-ok.svg</file>
+    <file compressed="true" alias="icons/hicolor/scalable/status/verify-ok-symbolic.svg">../icons/verify-ok-symbolic.svg</file>
     <file compressed="true" alias="icons/hicolor/scalable/status/verify-gold.svg">../icons/verify-gold.svg</file>
     <file compressed="true" alias="icons/hicolor/scalable/status/verify-failed.svg">../icons/verify-failed.svg</file>
     <file compressed="true" alias="icons/hicolor/scalable/status/verify-warning.svg">../icons/verify-warning.svg</file>

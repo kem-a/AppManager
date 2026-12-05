@@ -17,13 +17,20 @@
     color: @destructive_fg_color;
 }
 .card.terminal,
-.app-card.terminal {
+.app-card.terminal,
+.info-chip.terminal {
     background-color: #535252ff;
     color: #ffffff;
 }
 .card.terminal label,
-.app-card.terminal label {
+.app-card.terminal label,
+.info-chip.terminal label {
     color: #ffffff;
+}
+/* Details page: static facts as flat chips, next to the badges that are buttons (cards). */
+.info-chip {
+    border-radius: 999px;
+    background-color: alpha(currentColor, 0.08);
 }
 .app-card-label {
     border-radius: 999px;
@@ -44,11 +51,11 @@
     min-height: 18px;
 }
 .extracted-app .title > label {
-    color: @accent_color;
+    color: var(--accent-color);
     font-weight: bold;
 }
 .update-indicator {
-    color: @accent_color;
+    color: var(--accent-color);
     font-size: 10px;
 }
 .main-apps-page > scrolledwindow > viewport > clamp > box {
@@ -73,7 +80,7 @@
     padding: 12px 8px 8px 8px;
 }
 .grid-update-indicator {
-    color: @accent_color;
+    color: var(--accent-color);
     font-size: 10px;
     background-color: @window_bg_color;
     border-radius: 50%;
@@ -91,7 +98,7 @@
 
 /* The details button carries the same persistent failure state as the library. */
 .update-failed-button {
-    color: @warning_color;
+    color: var(--warning-color);
 }
 .cancel-update-button,
 .clear-updates-button {
@@ -100,7 +107,8 @@
     padding: 3px;
     border-width: 0;
     border-radius: 999px;
-    background-color: alpha(currentColor, 0.08);
+    /* Flat at rest, like the header bar's other icon buttons */
+    background-color: transparent;
     box-shadow: none;
     transition: background-color 150ms ease;
 }
@@ -180,13 +188,20 @@ menubutton.details-round-button > button {
 
 /* "Delete Permanently", last item of the menu's last section. */
 popover.details-delete-menu box:last-child > box > modelbutton:last-child {
-    color: @destructive_color;
+    color: var(--destructive-color);
 }
 
 /* Filter sidebar: accent icons (Preferences toggle), bold title on the selected filter
-   (as in the kiwi Nautilus fix). */
+   (as in the kiwi Nautilus fix). Standalone accent colors use libadwaita's variables, as
+   kiwi does: the legacy @accent_color rendered as the darker accent background in a live
+   GNOME session (2026-12-05). */
 .accent-icons .filter-icon {
-    color: @accent_color;
+    color: var(--accent-color);
+}
+/* AppHub check (verify-ok-symbolic): the rosette takes the accent, the check its text color. */
+.accent-badge {
+    color: var(--accent-fg-color);
+    -gtk-icon-palette: success var(--accent-bg-color);
 }
 .navigation-sidebar > row:selected .filter-title {
     font-weight: 600;

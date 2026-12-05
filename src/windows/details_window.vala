@@ -57,6 +57,7 @@ namespace AppManager {
         // Resets the SHA256 row of an open Privacy & Security page to the current record.
         private UpdateFunc? sync_checksum_row = null;
         private Gtk.Image header_shield;
+        private Gtk.MenuButton app_menu_button;
         // Typed text not yet saved. Focus passing through a row is not an edit.
         private bool unsaved_edits = false;
 
@@ -238,6 +239,7 @@ namespace AppManager {
             // Assemble final layout
             var toolbar = new Adw.ToolbarView();
             var header = new Adw.HeaderBar();
+            header.pack_end(app_menu_button);
             toolbar.add_top_bar(header);
 
             var content_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
@@ -250,7 +252,6 @@ namespace AppManager {
                 var fuse_banner = new Adw.Banner(_("FUSE is missing, this app cannot run.") +
                     " <a href=\"https://github.com/AppImage/AppImageKit/wiki/FUSE\">" + _("Learn more") + "</a>");
                 fuse_banner.use_markup = true;
-                fuse_banner.add_css_class("warning");
                 fuse_banner.revealed = true;
                 content_box.append(fuse_banner);
             }
@@ -352,7 +353,7 @@ namespace AppManager {
 
             header_box.append(info_box);
 
-            // Delete menu, bottom right of the card, level with the Open button.
+            // App menu (Get Info, Trash, Delete), at the end of the page's header bar.
             var trash_action = new SimpleAction("trash", null);
             // Extracted installs and files outside home have no Trash to go to.
             trash_action.set_enabled(record.mode != InstallMode.EXTRACTED && is_path_trashable());
@@ -381,26 +382,15 @@ namespace AppManager {
             delete_popover.add_css_class("details-delete-menu");
             delete_popover.closed.connect(sync_shift_held);
 
-            var menu_button = new Gtk.MenuButton();
-            menu_button.icon_name = "open-menu-symbolic";
-            menu_button.tooltip_text = _("More actions");
-            menu_button.popover = delete_popover;
-            menu_button.insert_action_group("details", delete_actions);
-            menu_button.add_css_class("details-round-button");
-            menu_button.add_css_class("flat");
-            menu_button.set_halign(Gtk.Align.END);
-            menu_button.set_valign(Gtk.Align.END);
-            menu_button.margin_end = 12;
-            menu_button.margin_bottom = 20;
-
-            // An overlay, so the name and description keep the full width.
-            var header_overlay = new Gtk.Overlay();
-            header_overlay.set_child(header_box);
-            header_overlay.add_overlay(menu_button);
+            app_menu_button = new Gtk.MenuButton();
+            app_menu_button.icon_name = "view-more-symbolic";
+            app_menu_button.tooltip_text = _("App Menu");
+            app_menu_button.popover = delete_popover;
+            app_menu_button.insert_action_group("details", delete_actions);
 
             var header_row = new Adw.PreferencesRow();
             header_row.set_activatable(false);
-            header_row.set_child(header_overlay);
+            header_row.set_child(header_box);
             header_group.add(header_row);
 
             return header_group;
@@ -1002,7 +992,8 @@ namespace AppManager {
             var available = record.has_update_source(link);
             // Sensitivity first: the notify handler skips saving while locked.
             row.sensitive = available;
-            row.tooltip_text = available ? null : _("Enter valid update link below");
+            // Visible, not only on hover: why the switch is locked.
+            row.subtitle = available ? "" : _("Enter valid update link below");
             row.active = available && record.updates_enabled;
         }
 
@@ -1180,9 +1171,10 @@ namespace AppManager {
 
         // The update dot, here leading from this page to the Flathub profile. It is
         // shown once after install, until the profile list has been opened.
-        private static Gtk.Label build_flathub_notice_dot(bool visible) {
-            var dot = new Gtk.Label("●");
-            dot.add_css_class("update-indicator");
+        // An info icon, not the "update available" dot: the two meant different things.
+        private static Gtk.Image build_flathub_notice_dot(bool visible) {
+            var dot = new Gtk.Image.from_icon_name("dialog-information-symbolic");
+            dot.add_css_class("accent");
             dot.valign = Gtk.Align.CENTER;
             dot.tooltip_text = _("Flathub permissions available");
             dot.visible = visible;
@@ -2905,9 +2897,10 @@ namespace AppManager {
             return version != "" && version.get_char(0).isdigit() ? "v%s".printf(version) : version;
         }
 
+        // Static facts: a flat chip, so only the badges that are buttons look clickable.
         private Gtk.Box create_info_card(string text) {
             var card = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
-            card.add_css_class("card");
+            card.add_css_class("info-chip");
             
             var label = new Gtk.Label(text);
             label.add_css_class("caption");

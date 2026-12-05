@@ -487,6 +487,8 @@ Examples:
             string[] update_apps_accels = { "<Primary><Shift>u" };
             string[] menu_accels = { "F10" };
             string[] fullscreen_accels = { "F11" };
+            string[] install_file_accels = { "<Primary>o" };
+            string[] sidebar_accels = { "F9" };
             this.set_accels_for_action("app.show_shortcuts", shortcut_accels);
             this.set_accels_for_action("app.show_preferences", preferences_accels);
             this.set_accels_for_action("app.close_window", close_accels);
@@ -495,6 +497,8 @@ Examples:
             this.set_accels_for_action("win.update_apps", update_apps_accels);
             this.set_accels_for_action("win.show_menu", menu_accels);
             this.set_accels_for_action("win.toggle_fullscreen", fullscreen_accels);
+            this.set_accels_for_action("win.install_file", install_file_accels);
+            this.set_accels_for_action("win.toggle_sidebar", sidebar_accels);
         }
 
         protected override void shutdown() {
@@ -910,7 +914,8 @@ Examples:
             badge.halign = Gtk.Align.END;
             badge.valign = Gtk.Align.END;
             // An AppHub download matched the official catalog: same blue check as the app list.
-            badge.set_from_icon_name(appimg_policies.has_key(appimage_path) ? "verify-ok" : "verify-warning");
+            badge.set_from_icon_name(appimg_policies.has_key(appimage_path) ? "verify-ok-symbolic" : "verify-warning");
+            badge.add_css_class("accent-badge");
             overlay.add_overlay(badge);
 
             return overlay;

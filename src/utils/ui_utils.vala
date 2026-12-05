@@ -47,12 +47,31 @@ namespace AppManager.Utils {
             return image;
         }
 
+        // Esc closes the window through close(), so close_request guards still run.
+        // An instance controller: in Vala, Gtk.Widget.add_shortcut() is the class method
+        // and would bind Esc on every window of that class, the main one included. The
+        // close runs from idle: destroying the window inside its own controller crashes GTK.
+        public static void close_on_escape(Gtk.Window window) {
+            var shortcuts = new Gtk.ShortcutController();
+            shortcuts.add_shortcut(new Gtk.Shortcut(new Gtk.KeyvalTrigger(Gdk.Key.Escape, 0),
+                new Gtk.CallbackAction(() => {
+                    Idle.add(() => {
+                        window.close();
+                        return Source.REMOVE;
+                    });
+                    return true;
+                })));
+            // Cast: on a window, add_controller() resolves to Gtk.ShortcutManager's.
+            ((Gtk.Widget) window).add_controller(shortcuts);
+        }
+
         // Checkmark for the bottom-right corner of an app icon: gold once the user
         // verified its SHA256, blue when the AppHub catalog listed this exact file, else none.
         public static Gtk.Image? app_badge(InstallationRecord record, int pixel_size) {
             bool verified = record.verified_sha256 != null;
             if (!verified && record.apphub_verified_sha256 == null) return null;
-            var image = new Gtk.Image.from_icon_name(verified ? "verify-gold" : "verify-ok");
+            var image = new Gtk.Image.from_icon_name(verified ? "verify-gold" : "verify-ok-symbolic");
+            image.add_css_class("accent-badge");
             image.pixel_size = pixel_size;
             image.halign = Gtk.Align.END;
             image.valign = Gtk.Align.END;

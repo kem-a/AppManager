@@ -325,6 +325,14 @@ X-XDP-Autostart=com.github.AppManager
                 }
             }
 
+            // An update already announced stays quiet: no second notification for it.
+            var announced = new Gee.HashSet<string>();
+            foreach (var update in staged_updates.list()) {
+                if (update.announced) {
+                    announced.add(update.record_id + "|" + (update.available_version ?? ""));
+                }
+            }
+
             // Clear previous staged updates and add newly discovered ones
             staged_updates.clear();
             foreach (var staged in unknown) {
@@ -347,10 +355,17 @@ X-XDP-Autostart=com.github.AppManager
                 }
             }
 
+            foreach (var update in staged_updates.list()) {
+                if (announced.contains(update.record_id + "|" + (update.available_version ?? ""))) {
+                    update.announced = true;
+                }
+            }
+            int fresh = staged_updates.take_unannounced();
+
             // Save staged updates to disk
             staged_updates.save();
 
-            if (updates_available > 0) {
+            if (updates_available > 0 && fresh > 0) {
                 send_notification(
                     _("App updates available"),
                     _("%d app update(s) available").printf(updates_available)
@@ -505,7 +520,12 @@ X-XDP-Autostart=com.github.AppManager
             // Reload staged updates from disk
             staged_updates.load();
 
-            if (staged_updates.has_updates()) {
+            if (!staged_updates.has_updates()) {
+                log_debug("background daemon: no staged updates found on login");
+            } else if (staged_updates.take_unannounced() == 0) {
+                log_debug("background daemon: staged updates already announced, no notification on login");
+            } else {
+                staged_updates.save();
                 int count = staged_updates.count();
 
                 log_debug("background daemon: found %d staged update(s) on login, sending notification".printf(count));
@@ -513,8 +533,6 @@ X-XDP-Autostart=com.github.AppManager
                     _("App updates available"),
                     _("%d app update(s) available").printf(count)
                 );
-            } else {
-                log_debug("background daemon: no staged updates found on login");
             }
         }
 
