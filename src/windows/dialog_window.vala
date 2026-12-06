@@ -33,6 +33,7 @@ namespace AppManager {
             header.set_show_end_title_buttons(false);
             header.set_show_start_title_buttons(false);
             header.margin_top = 20;
+            this.title = title;
             title_label = new Gtk.Label(title);
             title_label.add_css_class("title-4");
             title_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
@@ -96,6 +97,7 @@ namespace AppManager {
          * clears the body and buttons so the caller can rebuild them in place.
          */
         public void reset(string title, Gtk.Image? icon = null) {
+            this.title = title;
             title_label.set_text(title);
             while (title_box.get_first_child() != title_label) {
                 title_box.remove(title_box.get_first_child());

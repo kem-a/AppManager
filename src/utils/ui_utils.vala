@@ -47,6 +47,32 @@ namespace AppManager.Utils {
             return image;
         }
 
+        // Adwaita icon name, Breeze symbolic name: Breeze lacks these, so GTK draws
+        // its red image-missing or a full-color icon. Adwaita first keeps GNOME as is.
+        private const string[] ICON_FALLBACKS = {
+            "preferences-system-notifications-symbolic", "notifications-symbolic",
+            "auth-smartcard-symbolic", "drive-removable-media-usb-pendrive-symbolic",
+            "bluetooth-active-symbolic", "network-bluetooth-symbolic",
+            "screen-shared-symbolic", "select-rectangular-symbolic",
+            "web-browser-symbolic", "internet-web-browser-symbolic",
+            "preferences-desktop-appearance-symbolic", "preferences-desktop-theme-global-symbolic",
+            "system-software-install-symbolic", "install-symbolic",
+            "application-certificate-symbolic", "view-certificate-import-symbolic",
+            "x-office-document-symbolic", "applications-office-symbolic",
+            "video-display-symbolic", "monitor-symbolic",
+            "input-gaming-symbolic", "applications-games-symbolic",
+            "image-x-generic-symbolic", "view-preview-symbolic"
+        };
+
+        public static Gtk.Image symbolic_image(string icon_name) {
+            for (int i = 0; i + 1 < ICON_FALLBACKS.length; i += 2) {
+                if (ICON_FALLBACKS[i] == icon_name) {
+                    return new Gtk.Image.from_gicon(new ThemedIcon.from_names({ icon_name, ICON_FALLBACKS[i + 1] }));
+                }
+            }
+            return new Gtk.Image.from_icon_name(icon_name);
+        }
+
         // Esc closes the window through close(), so close_request guards still run.
         // An instance controller: in Vala, Gtk.Widget.add_shortcut() is the class method
         // and would bind Esc on every window of that class, the main one included. The

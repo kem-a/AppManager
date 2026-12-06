@@ -108,6 +108,13 @@ button.card.accent label {
     color: inherit;
 }
 
+.clickable-icon-column.selected > label,
+.clickable-icon-column.selected > box > label {
+    color: var(--window-fg-color);
+    background-color: color-mix(in srgb, var(--accent-bg-color) 20%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-bg-color) 50%, var(--kde-button-border, transparent));
+}
+
 button.destructive-action:not(.pill):not(.circular):not(.card):not(.details-round-button):not(.cancel-update-button):not(.clear-updates-button) {
     color: var(--window-fg-color);
     background-color: color-mix(in srgb, var(--kde-negative, var(--destructive-bg-color)) 20%, transparent);

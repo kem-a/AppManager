@@ -1093,7 +1093,7 @@ namespace AppManager {
         private Adw.EntryRow build_webpage_row() {
             var webpage_row = new Adw.EntryRow();
             webpage_row.title = _("Web Page");
-            webpage_row.add_prefix(new Gtk.Image.from_icon_name("web-browser-symbolic"));
+            webpage_row.add_prefix(UiUtils.symbolic_image("web-browser-symbolic"));
             webpage_row.text = record.get_effective_web_page() ?? "";
             
             var restore_webpage_button = create_restore_button(record.custom_web_page != null);
@@ -1248,7 +1248,7 @@ namespace AppManager {
             if (subtitle != null) {
                 row.subtitle = subtitle;
             }
-            row.add_prefix(new Gtk.Image.from_icon_name(icon_name));
+            row.add_prefix(UiUtils.symbolic_image(icon_name));
             row.active = active;
             return row;
         }
@@ -1427,7 +1427,7 @@ namespace AppManager {
             display_row.notify["selected"].connect(() => {
                 display_row.tooltip_text = sandbox_display_tooltips()[display_row.selected];
             });
-            display_row.add_prefix(new Gtk.Image.from_icon_name("video-display-symbolic"));
+            display_row.add_prefix(UiUtils.symbolic_image("video-display-symbolic"));
             access_group.add(display_row);
 
             var dbus_row = build_permission_row(
@@ -2571,7 +2571,7 @@ namespace AppManager {
         ) {
             var row = new Adw.EntryRow();
             row.title = title;
-            row.add_prefix(new Gtk.Image.from_icon_name(icon_name));
+            row.add_prefix(UiUtils.symbolic_image(icon_name));
             row.text = get_effective() ?? "";
             
             var restore_button = create_restore_button(get_custom() != null);
@@ -3086,7 +3086,10 @@ namespace AppManager {
 
             dialog.add_response("cancel", _("Cancel"));
             dialog.add_response("delete", confirm_label);
-            dialog.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE);
+            // Moving to the Trash can be undone, so only deleting is destructive
+            if (permanently) {
+                dialog.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE);
+            }
             dialog.set_close_response("cancel");
             dialog.set_default_response("cancel");
             dialog.response.connect((response) => {

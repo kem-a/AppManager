@@ -2869,6 +2869,7 @@ namespace AppManager {
             filters.append(filter);
 
             var file_dialog = new Gtk.FileDialog();
+            file_dialog.title = _("Install AppImage");
             file_dialog.filters = filters;
             file_dialog.default_filter = filter;
             file_dialog.open.begin(this, null, (obj, res) => {
@@ -3174,7 +3175,7 @@ namespace AppManager {
         public FilterRow(string key, string title, string icon_name, int section) {
             this.key = key;
             this.section = section;
-            var icon = new Gtk.Image.from_icon_name(icon_name);
+            var icon = UiUtils.symbolic_image(icon_name);
             icon.add_css_class("filter-icon");
             var title_label = new Gtk.Label(title);
             title_label.add_css_class("filter-title");

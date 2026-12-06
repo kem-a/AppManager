@@ -175,6 +175,7 @@ namespace AppManager {
 
             resolved_app_name = extract_app_name();
             app_name_label.set_text(resolved_app_name);
+            app_column.update_property(Gtk.AccessibleProperty.LABEL, _("Install %s").printf(resolved_app_name), -1);
             sync_sandbox_state();
             title = compute_window_title();
             footer_label.set_text(appimage_path);
@@ -923,6 +924,7 @@ namespace AppManager {
         // does, Menu or Shift+F10 opens its context menu.
         private void setup_keyboard_install(Gtk.Widget widget) {
             widget.focusable = true;
+            widget.update_property(Gtk.AccessibleProperty.LABEL, _("Install %s").printf(resolved_app_name), -1);
             var focus = new Gtk.EventControllerFocus();
             focus.enter.connect(() => select_column(widget, appimage_path));
             widget.add_controller(focus);
@@ -1355,7 +1357,11 @@ namespace AppManager {
         }
 
         private Gtk.Box build_icon_column_with_overlay(Gtk.Overlay icon_overlay, out Gtk.Label label, string text, Gtk.Widget? label_prefix = null) {
-            var column = new Gtk.Box(Gtk.Orientation.VERTICAL, 6);
+            // A button for screen readers: Enter installs, and GTK drops the
+            // accessible name of a plain box (generic role)
+            var column = (Gtk.Box) Object.new(typeof(Gtk.Box),
+                orientation: Gtk.Orientation.VERTICAL, spacing: 6,
+                accessible_role: Gtk.AccessibleRole.BUTTON);
             column.halign = Gtk.Align.CENTER;
             column.valign = Gtk.Align.START;
             column.append(icon_overlay);

@@ -232,7 +232,7 @@ namespace AppManager {
             thumbnailer_row = new Adw.ActionRow();
             thumbnailer_row.title = _("AppImage Thumbnailer");
             thumbnailer_row.subtitle = _("Install appimage-thumbnailer to generate thumbnails for AppImages");
-            thumbnailer_row.add_prefix(new Gtk.Image.from_icon_name("image-x-generic-symbolic"));
+            thumbnailer_row.add_prefix(UiUtils.symbolic_image("image-x-generic-symbolic"));
             thumbnailer_row.activatable = true;
             thumbnailer_row.add_suffix(new Gtk.Image.from_icon_name("external-link-symbolic"));
             thumbnailer_row.activated.connect(() => {
@@ -243,7 +243,7 @@ namespace AppManager {
             var thumbnail_background_row = new Adw.SwitchRow();
             thumbnail_background_row.title = _("Hide Nautilus thumbnail background");
             thumbnail_background_row.subtitle = _("Remove the alpha checkerboard behind thumbnails and icons");
-            thumbnail_background_row.add_prefix(new Gtk.Image.from_icon_name("preferences-desktop-appearance-symbolic"));
+            thumbnail_background_row.add_prefix(UiUtils.symbolic_image("preferences-desktop-appearance-symbolic"));
             settings.bind("remove-thumbnail-checkerboard", thumbnail_background_row, "active", GLib.SettingsBindFlags.DEFAULT);
 
             settings.changed["remove-thumbnail-checkerboard"].connect(() => {
@@ -394,6 +394,7 @@ namespace AppManager {
             portable_home_row.title = _("Portable .home by default");
             portable_home_row.subtitle = _("Create a .home folder next to every newly installed AppImage");
             portable_home_row.add_prefix(new Gtk.Image.from_icon_name("user-home-symbolic"));
+            portable_home_row.add_css_class("reason-row");
             settings.bind("portable-home-default", portable_home_row, "active", GLib.SettingsBindFlags.DEFAULT);
             portable_group.add(portable_home_row);
 
@@ -401,6 +402,7 @@ namespace AppManager {
             portable_config_row.title = _("Portable .config by default");
             portable_config_row.subtitle = _("Create a .config folder next to every newly installed AppImage");
             portable_config_row.add_prefix(new Gtk.Image.from_icon_name("emblem-system-symbolic"));
+            portable_config_row.add_css_class("reason-row");
             settings.bind("portable-config-default", portable_config_row, "active", GLib.SettingsBindFlags.DEFAULT);
             portable_group.add(portable_config_row);
             page.add(portable_group);
@@ -428,6 +430,7 @@ namespace AppManager {
             default_sandbox_row.title = _("Sandbox new apps by default");
             default_sandbox_row.subtitle = _("Apps outside AppHub start on the Standard profile. AppHub downloads use the store's sandbox template. Apps already installed are left alone.");
             default_sandbox_row.add_prefix(new Gtk.Image.from_icon_name("security-high-symbolic"));
+            default_sandbox_row.add_css_class("reason-row");
             settings.bind("default-sandbox-enabled", default_sandbox_row, "active", GLib.SettingsBindFlags.DEFAULT);
             if (!AppPaths.sandbox_available) {
                 default_sandbox_row.sensitive = false;
