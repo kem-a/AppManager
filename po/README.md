@@ -71,32 +71,32 @@ To start a translation for a language that doesn't exist yet:
 
 ## Translation Status
 
-Counted with `./scripts/translations.sh --check-only` on 2026-12-01, out of 671 strings.
+Counted with `./scripts/translations.sh --check-only` on 2026-12-06, out of 719 strings.
 
 | Language | Code | Translated | Fuzzy |
 | -------- | ---- | ---------- | ----- |
-| Arabic | ar | 100.0% (671) | 0 |
-| German | de | 100.0% (671) | 0 |
-| Greek | el | 100.0% (671) | 0 |
-| Spanish | es | 100.0% (671) | 0 |
-| Estonian | et | 100.0% (671) | 0 |
-| Finnish | fi | 100.0% (671) | 0 |
-| French | fr | 100.0% (671) | 0 |
-| Irish | ga | 100.0% (671) | 0 |
-| Italian | it | 100.0% (671) | 0 |
-| Japanese | ja | 100.0% (671) | 0 |
-| Kazakh | kk | 100.0% (671) | 0 |
-| Korean | ko | 100.0% (671) | 0 |
-| Lithuanian | lt | 100.0% (671) | 0 |
-| Latvian | lv | 100.0% (671) | 0 |
-| Norwegian Bokmål | nb | 100.0% (671) | 0 |
-| Dutch | nl | 100.0% (671) | 0 |
-| Polish | pl | 100.0% (671) | 0 |
-| Portuguese (Brazil) | pt_BR | 100.0% (671) | 0 |
-| Swedish | sv | 100.0% (671) | 0 |
-| Ukrainian | uk | 100.0% (671) | 0 |
-| Vietnamese | vi | 100.0% (671) | 0 |
-| Chinese (Simplified) | zh_CN | 100.0% (671) | 0 |
+| Arabic | ar | 100.0% (719) | 0 |
+| German | de | 100.0% (719) | 0 |
+| Greek | el | 100.0% (719) | 0 |
+| Spanish | es | 100.0% (719) | 0 |
+| Estonian | et | 100.0% (719) | 0 |
+| Finnish | fi | 100.0% (719) | 0 |
+| French | fr | 100.0% (719) | 0 |
+| Irish | ga | 100.0% (719) | 0 |
+| Italian | it | 100.0% (719) | 0 |
+| Japanese | ja | 100.0% (719) | 0 |
+| Kazakh | kk | 100.0% (719) | 0 |
+| Korean | ko | 100.0% (719) | 0 |
+| Lithuanian | lt | 100.0% (719) | 0 |
+| Latvian | lv | 100.0% (719) | 0 |
+| Norwegian Bokmål | nb | 100.0% (719) | 0 |
+| Dutch | nl | 100.0% (719) | 0 |
+| Polish | pl | 100.0% (719) | 0 |
+| Portuguese (Brazil) | pt_BR | 100.0% (719) | 0 |
+| Swedish | sv | 100.0% (719) | 0 |
+| Ukrainian | uk | 100.0% (719) | 0 |
+| Vietnamese | vi | 100.0% (719) | 0 |
+| Chinese (Simplified) | zh_CN | 100.0% (719) | 0 |
 
 ## Note
 
