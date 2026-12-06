@@ -180,7 +180,7 @@ namespace AppManager {
             title = compute_window_title();
             footer_label.set_text(appimage_path);
             var install_dir_name = Path.get_basename(AppPaths.applications_dir);
-            subtitle.set_text(_("Drag and drop to install into %s").printf(install_dir_name));
+            subtitle.set_text(_("Drop the app on the folder to install it in %s").printf(install_dir_name));
             verify_button.set_sensitive(true);
 
             // Before check_compatibility(), which has the last word on the drag target.
@@ -242,8 +242,8 @@ namespace AppManager {
             header.set_show_end_title_buttons(true);
             
             // Add Verify button to headerbar
-            verify_button = new Gtk.Button.with_label(_("Verify"));
-            verify_button.tooltip_text = _("Verify AppImage with SHA256 hash");
+            verify_button = new Gtk.Button.with_label(_("Verify…"));
+            verify_button.tooltip_text = _("Verify AppImage with SHA256 Hash");
             verify_button.clicked.connect(present_verification_dialog);
             header.pack_end(verify_button);
             
@@ -299,7 +299,7 @@ namespace AppManager {
             ((Gtk.Widget) this).add_controller(deselect_click);
 
             var install_dir_name = Path.get_basename(AppPaths.applications_dir);
-            subtitle = new Gtk.Label(_("Drag and drop to install into %s").printf(install_dir_name));
+            subtitle = new Gtk.Label(_("Drop the app on the folder to install it in %s").printf(install_dir_name));
             subtitle.add_css_class("dim-label");
             subtitle.halign = Gtk.Align.CENTER;
             subtitle.wrap = true;
@@ -430,17 +430,17 @@ namespace AppManager {
             // Use app icon with warning badge overlay
             var icon_overlay = create_dialog_icon_with_badge(null, true);
 
-            var dialog = new DialogWindow(app_ref, this, _("Open %s?").printf(resolved_app_name), null);
+            var dialog = new DialogWindow(app_ref, this, _("Install “%s”?").printf(resolved_app_name), null);
             dialog.append_body(icon_overlay);
 
-            var warning_text = _("Origins of %s application can not be verified. Are you sure you want to open it?").printf(resolved_app_name);
+            var warning_text = _("The source of %s cannot be verified").printf(resolved_app_name);
             var warning_markup = "<b>%s</b>".printf(GLib.Markup.escape_text(warning_text, -1));
             dialog.append_body(UiUtils.create_wrapped_label(warning_markup, true));
             
             if (is_terminal_app) {
-                dialog.append_body(UiUtils.create_wrapped_label(_("This is a terminal application and will be installed in portable mode."), false, true));
+                dialog.append_body(UiUtils.create_wrapped_label(_("This is a terminal application and will be installed in portable mode"), false, true));
             } else {
-                dialog.append_body(UiUtils.create_wrapped_label(_("Install the AppImage to add it to your applications."), false, true));
+                dialog.append_body(UiUtils.create_wrapped_label(_("Install the AppImage to add it to your applications"), false, true));
             }
 
             dialog.add_option("install", _("Install"));
@@ -578,15 +578,15 @@ namespace AppManager {
             var icon_overlay = create_dialog_icon_with_badge(record, true);
 
             bool installed_newer = relation == VersionRelation.INSTALLED_NEWER;
-            var dialog = new DialogWindow(app_ref, this, _("Replace %s?").printf(record.name), null);
+            var dialog = new DialogWindow(app_ref, this, _("Replace “%s”?").printf(record.name), null);
             dialog.append_body(icon_overlay);
             string replace_text;
             if (relation == VersionRelation.CANDIDATE_NEWER) {
-                replace_text = _("An older item named \"%s\" already exists in this location. Do you want to replace it with newer one you're copying?").printf(record.name);
+                replace_text = _("An older version of “%s” is already installed").printf(record.name);
             } else if (installed_newer) {
-                replace_text = _("A newer item named %s already exists in this location. Do you want to replace it with the older one you're copying?").printf(record.name);
+                replace_text = _("A newer version of “%s” is already installed").printf(record.name);
             } else {
-                replace_text = _("An item named %s already exists in this location. Do you want to replace it with one you're copying?").printf(record.name);
+                replace_text = _("“%s” is already installed").printf(record.name);
             }
             if (relation != VersionRelation.SAME && relation != VersionRelation.UNKNOWN
                 && record.version != null && resolved_app_version != null) {
@@ -596,7 +596,7 @@ namespace AppManager {
             dialog.append_body(UiUtils.create_wrapped_label(GLib.Markup.escape_text(replace_text, -1), true));
             var replace_is_default = !installed_newer;
             dialog.add_option("keep-both", _("Keep Both"));
-            dialog.add_option("stop", _("Stop"), !replace_is_default);
+            dialog.add_option("stop", _("Cancel"), !replace_is_default);
             dialog.add_option("replace", _("Replace"), replace_is_default);
 
             install_prompt_visible = true;
@@ -746,7 +746,7 @@ namespace AppManager {
             installing = false;
             set_drag_spinner_install_active(false);
             cleanup_staging_dir(staging_dir);
-            var title = _("Installation failed");
+            var title = _("Installation Failed");
             
             var error_icon = new Gtk.Image.from_icon_name("dialog-error-symbolic");
             error_icon.set_pixel_size(64);
@@ -1407,13 +1407,13 @@ namespace AppManager {
             content.margin_start = 24;
             content.margin_end = 24;
 
-            var description = new Gtk.Label(_("Verify the authenticity of this AppImage."));
+            var description = new Gtk.Label(_("Verify the authenticity of this AppImage"));
             description.wrap = true;
             description.halign = Gtk.Align.CENTER;
             content.append(description);
 
             var entry = new Gtk.Entry();
-            entry.set_placeholder_text(_("Enter the SHA256 hash "));
+            entry.set_placeholder_text(_("Enter the SHA256 hash"));
             entry.hexpand = true;
             entry.max_width_chars = 64;
             content.append(entry);

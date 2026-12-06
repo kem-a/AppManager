@@ -101,7 +101,7 @@ namespace AppManager.Utils {
             image.pixel_size = pixel_size;
             image.halign = Gtk.Align.END;
             image.valign = Gtk.Align.END;
-            var label = verified ? _("SHA256 verified") : _("From AppHub");
+            var label = verified ? _("SHA256 Verified") : _("From AppHub");
             image.tooltip_text = label;
             image.update_property(Gtk.AccessibleProperty.LABEL, label, -1);
             return image;

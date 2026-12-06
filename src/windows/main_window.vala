@@ -260,7 +260,7 @@ namespace AppManager {
             hint_title.add_css_class("title-2");
             hint_title.set_halign(Gtk.Align.CENTER);
 
-            var hint_subtitle = new Gtk.Label(_("To install AppImages, drag and drop them onto this window or double click the file"));
+            var hint_subtitle = new Gtk.Label(_("Drop AppImages onto this window or open them to install"));
             hint_subtitle.add_css_class("dim-label");
             hint_subtitle.set_halign(Gtk.Align.CENTER);
             hint_subtitle.set_wrap(true);
@@ -402,12 +402,12 @@ namespace AppManager {
         private void show_empty_state(bool no_results) {
             if (no_results) {
                 empty_state_page.icon_name = "edit-find-symbolic";
-                empty_state_page.title = _("No results found");
+                empty_state_page.title = _("No Results Found");
                 empty_state_page.description = _("Try a different search or filter");
             } else {
                 empty_state_page.icon_name = APPLICATION_ID;
-                empty_state_page.title = _("No AppImage apps installed");
-                empty_state_page.description = _("To install AppImages, drag and drop them onto this window or double click the files");
+                empty_state_page.title = _("No Apps Installed");
+                empty_state_page.description = _("Drop AppImages onto this window or open them to install");
             }
             empty_state_install_button.visible = !no_results;
             if (apps_title_bar != null) {
@@ -578,9 +578,9 @@ namespace AppManager {
             add_filter_row("manual", _("Manually Verified"), "application-certificate-symbolic", 2);
             add_filter_row("auto", _("Auto Verified"), "object-select-symbolic", 2);
             add_filter_row("unverified", _("Unverified"), "dialog-question-symbolic", 2);
-            add_filter_row("unsandboxed", _("Not sandboxed"), "security-low-symbolic", 2);
+            add_filter_row("unsandboxed", _("Not Sandboxed"), "security-low-symbolic", 2);
             add_filter_row("extracted", _("Extracted"), "folder-symbolic", 2);
-            add_filter_row("wont-update", _("Updates disabled"), "action-unavailable-symbolic", 3);
+            add_filter_row("wont-update", _("Updates Disabled"), "action-unavailable-symbolic", 3);
             add_filter_row("updates", _("Updates"), "software-update-available-symbolic", 3);
             sync_filter_selection();
             // Only activation (click, Enter) picks a filter. Focus moves select rows too,
@@ -624,7 +624,7 @@ namespace AppManager {
 
             var sidebar_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
             sidebar_box.append(filter_list);
-            sidebar_box.append(sidebar_heading(_("Find more AppImages")));
+            sidebar_box.append(sidebar_heading(_("Find More AppImages")));
             sidebar_box.append(links_list);
 
             var scroll = new Gtk.ScrolledWindow();
@@ -1243,7 +1243,7 @@ namespace AppManager {
 
             var import_section = new GLib.Menu();
             import_section.append(_("Install AppImage…"), "win.install_file");
-            import_section.append(_("Import AppImages..."), "win.import_folder");
+            import_section.append(_("Import AppImages…"), "win.import_folder");
             menu.append_section(null, import_section);
 
             fullscreen_menu_section = new GLib.Menu();
@@ -1258,7 +1258,7 @@ namespace AppManager {
 
             var middle_section = new GLib.Menu();
             middle_section.append(_("Preferences"), "app.show_preferences");
-            middle_section.append(_("Keyboard shortcuts"), "app.show_shortcuts");
+            middle_section.append(_("Keyboard Shortcuts"), "app.show_shortcuts");
             middle_section.append(_("About AppManager"), "app.show_about");
             menu.append_section(null, middle_section);
 
@@ -1311,7 +1311,7 @@ namespace AppManager {
             var sponsor_btn = new Gtk.Button();
             sponsor_btn.add_css_class("pill");
             sponsor_btn.add_css_class("suggested-action");
-            sponsor_btn.set_tooltip_text(_("Become a sponsor on GitHub"));
+            sponsor_btn.set_tooltip_text(_("Become a Sponsor on GitHub"));
             var sponsor_content = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
             sponsor_content.set_halign(Gtk.Align.CENTER);
             var github_icon = new Gtk.Image.from_icon_name("github-symbolic");
@@ -1343,7 +1343,7 @@ namespace AppManager {
             // Contributors button
             var contributors_btn = new Gtk.Button();
             contributors_btn.add_css_class("pill");
-            contributors_btn.set_tooltip_text(_("View contributors on GitHub"));
+            contributors_btn.set_tooltip_text(_("View Contributors on GitHub"));
             var contributors_content = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
             contributors_content.set_halign(Gtk.Align.CENTER);
             var contributors_icon = new Gtk.Image.from_icon_name("system-users-symbolic");
@@ -1382,7 +1382,7 @@ namespace AppManager {
                 main_menu_button = new Gtk.MenuButton();
                 main_menu_button.set_icon_name("open-menu-symbolic");
                 main_menu_button.menu_model = build_menu_model();
-                main_menu_button.tooltip_text = _("More actions");
+                main_menu_button.tooltip_text = _("Main Menu");
                 header.pack_end(main_menu_button);
                 ensure_update_button(header);
             }
@@ -1397,7 +1397,7 @@ namespace AppManager {
                 }
                 
                 search_entry = new Gtk.SearchEntry();
-                search_entry.placeholder_text = _("Search apps...");
+                search_entry.placeholder_text = _("Search apps…");
                 search_entry.set_hexpand(true);
                 search_entry.search_changed.connect(on_search_changed);
 
@@ -1414,7 +1414,7 @@ namespace AppManager {
                 toolbar.add_top_bar(search_bar);
 
                 // FUSE is not installed warning banner
-                fuse_banner = new Adw.Banner(_("FUSE is missing, some apps may fail to run.") +
+                fuse_banner = new Adw.Banner(_("FUSE is missing, some apps may fail to run") +
                     " <a href=\"https://github.com/AppImage/AppImageKit/wiki/FUSE\">" + _("Learn more") + "</a>");
                 fuse_banner.use_markup = true;
                 fuse_banner.button_label = _("Dismiss");
@@ -1452,7 +1452,7 @@ namespace AppManager {
                 var sort_popover = new Gtk.PopoverMenu.from_model(build_sort_menu());
                 sort_popover.add_child(build_icon_size_row(), "icon-size");
                 view_sort_button.set_popover(sort_popover);
-                view_sort_button.set_dropdown_tooltip(_("Sort apps"));
+                view_sort_button.set_dropdown_tooltip(_("Sort Apps"));
                 update_view_toggle_icon();
                 view_sort_button.clicked.connect(() => {
                     if (view_mode == "list") {
@@ -1491,10 +1491,10 @@ namespace AppManager {
             }
             if (view_mode == "list") {
                 view_sort_button.set_icon_name("view-grid-symbolic");
-                view_sort_button.set_tooltip_text(_("Switch to grid view"));
+                view_sort_button.set_tooltip_text(_("Grid View"));
             } else {
                 view_sort_button.set_icon_name("view-list-symbolic");
-                view_sort_button.set_tooltip_text(_("Switch to list view"));
+                view_sort_button.set_tooltip_text(_("List View"));
             }
         }
 
@@ -1512,13 +1512,13 @@ namespace AppManager {
             menu.append_section(null, default_section);
 
             var name_section = new GLib.Menu();
-            name_section.append(_("Name (A-Z)"), "win.sort::name-asc");
-            name_section.append(_("Name (Z-A)"), "win.sort::name-desc");
+            name_section.append(_("Name (A–Z)"), "win.sort::name-asc");
+            name_section.append(_("Name (Z–A)"), "win.sort::name-desc");
             menu.append_section(null, name_section);
 
             var size_section = new GLib.Menu();
-            size_section.append(_("Size (smallest first)"), "win.sort::size-asc");
-            size_section.append(_("Size (largest first)"), "win.sort::size-desc");
+            size_section.append(_("Size (Smallest First)"), "win.sort::size-asc");
+            size_section.append(_("Size (Largest First)"), "win.sort::size-desc");
             menu.append_section(null, size_section);
 
             return menu;
@@ -1838,7 +1838,7 @@ namespace AppManager {
             if (cancel_button == null) {
                 cancel_button = new Gtk.Button();
                 cancel_button.set_icon_name("process-stop-symbolic");
-                cancel_button.set_tooltip_text(_("Cancel update"));
+                cancel_button.set_tooltip_text(_("Cancel Update"));
                 cancel_button.add_css_class("cancel-update-button");
                 cancel_button.set_valign(Gtk.Align.CENTER);
                 cancel_button.set_visible(false);
@@ -1847,7 +1847,7 @@ namespace AppManager {
             if (clear_updates_button == null) {
                 clear_updates_button = new Gtk.Button();
                 clear_updates_button.set_icon_name("edit-clear-all-symbolic");
-                clear_updates_button.set_tooltip_text(_("Clear pending updates"));
+                clear_updates_button.set_tooltip_text(_("Clear Pending Updates"));
                 clear_updates_button.add_css_class("clear-updates-button");
                 clear_updates_button.set_valign(Gtk.Align.CENTER);
                 clear_updates_button.set_visible(false);
@@ -2100,7 +2100,7 @@ namespace AppManager {
             app_ref.end_job();
 
             if (cancellable != null && cancellable.is_cancelled()) {
-                add_toast(_("Canceled"));
+                add_toast(_("Cancelled"));
                 updating_records.clear();
                 update_indicators.clear();
                 foreach (var record in records) {
@@ -2176,7 +2176,7 @@ namespace AppManager {
             var cancelled = cancellable.is_cancelled()
                 && (result == null || result.status == UpdateStatus.FAILED);
             if (cancelled) {
-                add_toast(_("Canceled"));
+                add_toast(_("Cancelled"));
                 updating_records.unset(key);
                 update_indicators.unset(key);
                 failed_update_keys.unset(key);
@@ -2285,16 +2285,16 @@ namespace AppManager {
             string label;
             switch (state) {
                 case UpdateWorkflowState.CHECKING:
-                    label = _("Checking updates");
+                    label = _("Checking for Updates");
                     break;
                 case UpdateWorkflowState.READY_TO_UPDATE:
                     label = _("Update Apps");
                     break;
                 case UpdateWorkflowState.UPDATING:
-                    label = _("Updating apps");
+                    label = _("Updating Apps");
                     break;
                 default:
-                    label = _("Check updates");
+                    label = _("Check for Updates");
                     break;
             }
             update_button_label_widget.set_text(label);
@@ -2729,7 +2729,7 @@ namespace AppManager {
                     warning("Failed to create shortcuts window");
                     return;
                 }
-                shortcuts_window.title = _("Keyboard shortcuts");
+                shortcuts_window.title = _("Keyboard Shortcuts");
                 // Adw.Dialog disposes its presentation window on close; rebuild on the next visit.
                 shortcuts_window.closed.connect(() => {
                     shortcuts_window = null;
@@ -2888,7 +2888,7 @@ namespace AppManager {
 
         private void present_import_folder_dialog() {
             var file_dialog = new Gtk.FileDialog();
-            file_dialog.set_title(_("Select folder with AppImages"));
+            file_dialog.set_title(_("Select Folder with AppImages"));
             file_dialog.select_folder.begin(this, null, (obj, res) => {
                 GLib.File folder;
                 try {
@@ -2902,7 +2902,7 @@ namespace AppManager {
                 }
                 if (AppPaths.is_inside_applications_dir(folder.get_path())) {
                     var err_dialog = new Adw.AlertDialog(
-                        _("Cannot import from this location"),
+                        _("Cannot Import from This Location"),
                         _("This folder is inside the install folder (%s). Select a different folder to import from.").printf(AppPaths.applications_dir));
                     err_dialog.add_response("close", _("Close"));
                     KwinFrames.present_dialog(err_dialog, this);

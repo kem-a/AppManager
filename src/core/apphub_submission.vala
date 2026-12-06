@@ -851,7 +851,7 @@ namespace AppManager.Core {
             // The committed file is the pretty form; enforce the catalog limit on
             // exactly the bytes that will be written.
             var manifest_json = GitHubClient.pretty_json(manifest) + "\n";
-            if (manifest_json.length > 65536) throw new IOError.INVALID_ARGUMENT(_("The application manifest exceeds AppHub's 64 KiB limit."));
+            if (manifest_json.length > 65536) throw new IOError.INVALID_ARGUMENT(_("The application manifest exceeds AppHub’s 64 KiB limit."));
             validate_sources(manifest, cancel);
             var path = "apps/" + slug + ".json";
             if (manifests.has_key(path)) throw new IOError.EXISTS(_("That listing slug is already in use. Choose another."));

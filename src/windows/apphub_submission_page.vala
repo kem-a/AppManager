@@ -45,15 +45,15 @@ namespace AppManager {
             toolbar.add_top_bar(new Adw.HeaderBar());
             var page = new Adw.PreferencesPage();
             var group = new Adw.PreferencesGroup();
-            group.title = _("Application listing");
+            group.title = _("Application Listing");
             group.description = _("AppHub reviews one listing per AppStream ID. Submitting creates a public manifest and pull request in your GitHub account.");
             id_row = entry(_("AppStream ID"), record.flathub_id ?? record.appstream_id ?? "");
-            slug_row = entry(_("Listing slug"), make_slug(record.original_name ?? record.name));
+            slug_row = entry(_("Listing Slug"), make_slug(record.original_name ?? record.name));
             var source_row = new Adw.ActionRow();
-            source_row.title = _("Update source");
+            source_row.title = _("Update Source");
             source_row.subtitle = Markup.escape_text(update_url);
             group.add(source_row);
-            tags_row = entry(_("Optional tag glob, ex. %s").printf("desktop-v*"), record.update_tag_pattern ?? "");
+            tags_row = entry(_("Optional tag glob, for example %s").printf("desktop-v*"), record.update_tag_pattern ?? "");
             tags_row.tooltip_text = _("Optional release tag pattern that picks one channel when a repository publishes several");
             try { tags_row.visible = AppHubSource.parse(update_url).kind != "feed"; }
             catch (Error e) { tags_row.visible = false; }
@@ -68,16 +68,16 @@ namespace AppManager {
             metadata_row.visible = false;
             group.add(metadata_row);
             upstream_row = new Adw.SwitchRow();
-            upstream_row.title = _("Published or endorsed by upstream");
+            upstream_row.title = _("Published or Endorsed by Upstream");
             upstream_row.subtitle = _("Otherwise the listing is marked third-party");
             group.add(upstream_row);
-            evidence_row = entry(_("Upstream evidence HTTPS URL"), "");
+            evidence_row = entry(_("Upstream Evidence HTTPS URL"), "");
             evidence_row.visible = false;
             group.add(evidence_row);
             page.add(group);
 
             var manual_group = new Adw.PreferencesGroup();
-            manual_group.title = _("Manual AppStream source (JSON)");
+            manual_group.title = _("Manual AppStream Source (JSON)");
             manual_group.description = _("Use only when upstream has no AppStream metadata. Supply metadata, a public icon URL, and at least one screenshot. See the catalog guide for the format.");
             manual_editor = editor("{\n  \"type\": \"manual\",\n  \"metadata\": {\n    \"id\": \"org.example.App\",\n    \"name\": \"Example\",\n    \"summary\": \"A short summary\",\n    \"description\": [{\"type\": \"paragraph\", \"content\": [{\"type\": \"text\", \"value\": \"Describe the application.\"}]}],\n    \"projectLicense\": \"MIT\",\n    \"developer\": {\"name\": \"Example developers\"},\n    \"homepage\": \"https://example.org\",\n    \"categories\": [\"Utility\"]\n  },\n  \"media\": {\n    \"icon\": \"https://example.org/icon.png\",\n    \"screenshots\": [{\"caption\": \"Main window\", \"source\": \"https://example.org/screenshot.png\"}]\n  }\n}");
             manual_group.add(scroll_editor(manual_editor));
@@ -85,7 +85,7 @@ namespace AppManager {
             page.add(manual_group);
 
             var media_group = new Adw.PreferencesGroup();
-            media_group.title = _("MetaInfo media overrides (optional JSON)");
+            media_group.title = _("MetaInfo Media Overrides (Optional JSON)");
             media_group.description = _("Leave {} when the MetaInfo lists a remote HTTPS icon and screenshots. Otherwise add an icon URL, screenshots, or both, in the media format of the catalog guide.");
             media_editor = editor("{}");
             media_group.add(scroll_editor(media_editor, 80));
@@ -93,21 +93,21 @@ namespace AppManager {
             page.add(media_group);
 
             var policy_group = new Adw.PreferencesGroup();
-            policy_group.title = _("Required sandbox access (AppHub v1 JSON)");
-            policy_group.description = _("Prefilled from this app's AppManager sandbox permissions. AppHub enforces these for every installation, so review them before submitting.");
+            policy_group.title = _("Required Sandbox Access (AppHub v1 JSON)");
+            policy_group.description = _("Prefilled from this app’s AppManager sandbox permissions. AppHub enforces these for every installation, so review them before submitting.");
             string[] policy_notes;
             var policy_json = AppHubSubmission.sandbox_policy_json(record, out policy_notes);
             policy_editor = editor(policy_json);
             policy_group.add(scroll_editor(policy_editor));
             if (policy_notes.length > 0) {
                 var notes_row = new Adw.ActionRow();
-                notes_row.title = _("Review before submitting");
+                notes_row.title = _("Review Before Submitting");
                 notes_row.subtitle = string.joinv("\n", policy_notes);
                 policy_group.add(notes_row);
             }
             page.add(policy_group);
             var assets_group = new Adw.PreferencesGroup();
-            assets_group.title = _("Architecture filename patterns (optional JSON)");
+            assets_group.title = _("Architecture Filename Patterns (Optional JSON)");
             assets_group.description = _("Leave {} for automatic detection. For ambiguous filenames, use architecture keys and filename patterns ending in .AppImage.");
             assets_editor = editor(assets_prefill(record.update_asset_pattern));
             assets_group.add(scroll_editor(assets_editor, 80));
@@ -115,7 +115,7 @@ namespace AppManager {
 
             var guide_group = new Adw.PreferencesGroup();
             var guide = new Adw.ButtonRow();
-            guide.title = _("AppHub catalog and sandbox guide");
+            guide.title = _("AppHub Catalog and Sandbox Guide");
             guide.end_icon_name = "external-link-symbolic";
             guide.activated.connect(() => {
                 UiUtils.open_url("https://github.com/xlc-dev/apphub/blob/main/docs/catalog.md");
@@ -136,7 +136,7 @@ namespace AppManager {
             spinner.visible = false;
             spinner.valign = Gtk.Align.CENTER;
             button_box.append(spinner);
-            action_label = new Gtk.Label(_("Check submission"));
+            action_label = new Gtk.Label(_("Check Submission"));
             action_label.valign = Gtk.Align.CENTER;
             button_box.append(action_label);
             action.child = button_box;
@@ -147,7 +147,7 @@ namespace AppManager {
                 if (destination != null) { UiUtils.open_url(destination); return; }
                 run.begin(reviewed != null);
             });
-            action.tooltip_text = _("Review the listing information, then check for existing listings and submissions.");
+            action.tooltip_text = _("Review the listing information, then check for existing listings and submissions");
             box.append(action);
             var footer = new Adw.PreferencesGroup();
             footer.add(box);
@@ -254,13 +254,13 @@ namespace AppManager {
 
         private void update_action_tooltip() {
             if (!TokenStore.apphub_enabled() || !GitHubAuth.get_apphub().ready) {
-                action.tooltip_text = _("AppHub submissions are disabled. Verify the dedicated token in Preferences → AppHub submissions.");
+                action.tooltip_text = _("AppHub submissions are disabled. Verify the dedicated token in Preferences → AppHub Submissions.");
             } else if (destination != null) {
-                action.tooltip_text = _("Open the existing AppHub listing or submission in your browser.");
+                action.tooltip_text = _("Open the existing AppHub listing or submission in your browser");
             } else if (reviewed != null) {
-                action.tooltip_text = _("Submit this manifest for AppHub maintainer review.");
+                action.tooltip_text = _("Submit this manifest for AppHub maintainer review");
             } else {
-                action.tooltip_text = _("Review the listing information, then check for existing listings and submissions.");
+                action.tooltip_text = _("Review the listing information, then check for existing listings and submissions");
             }
         }
 
@@ -317,7 +317,7 @@ namespace AppManager {
             reviewed = null;
             destination = null;
             if (!busy) {
-                action_label.label = _("Check submission");
+                action_label.label = _("Check Submission");
                 update_action_tooltip();
             }
         }
@@ -376,7 +376,7 @@ namespace AppManager {
             if (failure != null) {
                 if (authentication_failed) GitHubAuth.get_apphub().invalidate();
                 reviewed = null;
-                action_label.label = _("Check submission");
+                action_label.label = _("Check Submission");
                 update_action_tooltip();
                 show_toast(failure);
             } else if (found != null) {
@@ -389,7 +389,7 @@ namespace AppManager {
                 reviewed = manifest;
                 action_label.label = _("Submit to AppHub");
                 update_action_tooltip();
-                show_toast(service.source_warning ?? _("No existing listing or open submission found."));
+                show_toast(service.source_warning ?? _("No existing listing or open submission found"));
             }
         }
     }

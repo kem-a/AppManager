@@ -244,12 +244,12 @@ namespace AppManager {
 
             var content_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
 
-            path_banner = new Adw.Banner(_("⚠️ '%s' is not in $PATH. App will not launch from the terminal").printf(AppPaths.local_bin_dir));
+            path_banner = new Adw.Banner(_("%s is not in $PATH, so the terminal command will not work").printf(AppPaths.local_bin_dir));
             content_box.append(path_banner);
             update_path_banner_visibility();
 
             if (FuseSupport.record_cannot_mount(record)) {
-                var fuse_banner = new Adw.Banner(_("FUSE is missing, this app cannot run.") +
+                var fuse_banner = new Adw.Banner(_("FUSE is missing, this app cannot run") +
                     " <a href=\"https://github.com/AppImage/AppImageKit/wiki/FUSE\">" + _("Learn more") + "</a>");
                 fuse_banner.use_markup = true;
                 fuse_banner.revealed = true;
@@ -375,7 +375,7 @@ namespace AppManager {
             delete_menu.append_section(null, info_section);
             var delete_section = new GLib.Menu();
             delete_section.append(_("Move to Trash"), "details.trash");
-            delete_section.append(_("Delete Permanently"), "details.delete");
+            delete_section.append(_("Delete Permanently…"), "details.delete");
             delete_menu.append_section(null, delete_section);
             var delete_popover = new Gtk.PopoverMenu.from_model(delete_menu);
             // Colors the last item (style.css).
@@ -641,7 +641,7 @@ namespace AppManager {
             
             // Version card, with the incoming version while an update is pending
             version_card = create_info_card("");
-            version_card.set_tooltip_text(_("App version"));
+            version_card.set_tooltip_text(_("App Version"));
             // Long tags on both sides must not widen the window.
             ((Gtk.Label) version_card.get_first_child()).ellipsize = Pango.EllipsizeMode.MIDDLE;
             cards_box.append(version_card);
@@ -705,7 +705,7 @@ namespace AppManager {
             // Command line arguments
             var current_args = record.get_effective_commandline_args() ?? "";
             var exec_row = new Adw.EntryRow();
-            exec_row.title = _("Command line arguments");
+            exec_row.title = _("Command Line Arguments");
             exec_row.text = current_args;
             exec_row.add_prefix(new Gtk.Image.from_icon_name("utilities-terminal-symbolic"));
             
@@ -795,14 +795,14 @@ namespace AppManager {
             var body_text = _("Update info lets AppManager fetch new builds for you. Paste the download link and AppManager will do the rest.");
             body_text += "\n\n" + _("Currently GitHub and GitLab URL formats are fully supported. Direct download links also work if the server provides Last-Modified or Content-Length headers.");
             var info_group = new Adw.PreferencesGroup();
-            info_group.title = _("Update links");
+            info_group.title = _("Update Links");
             info_group.description = body_text;
             prefs_page.add(info_group);
 
             // Enable / disable updates toggle, with the pre-release channel below it.
             var toggle_group = new Adw.PreferencesGroup();
             var enable_updates_row = new Adw.SwitchRow();
-            enable_updates_row.title = _("Enable app updates");
+            enable_updates_row.title = _("Enable App Updates");
             enable_updates_row.add_prefix(new Gtk.Image.from_icon_name("software-update-available-symbolic"));
             toggle_group.add(enable_updates_row);
             prefs_page.add(toggle_group);
@@ -831,7 +831,7 @@ namespace AppManager {
         }
         private Adw.PreferencesGroup build_update_info_group(Adw.SwitchRow enable_updates_row, Adw.PreferencesGroup toggle_group) {
             var update_group = new Adw.PreferencesGroup();
-            update_group.title = _("Update details");
+            update_group.title = _("Update Details");
             
             var has_zsync = record.zsync_update_info != null && record.zsync_update_info.strip() != "";
             // gh-releases-zsync resolves through the GitHub releases API, so it can
@@ -841,7 +841,7 @@ namespace AppManager {
 
             // Pre-release toggle row (created early so update_row can reference it)
             var prerelease_row = new Adw.SwitchRow();
-            prerelease_row.title = _("Pre-release Updates");
+            prerelease_row.title = _("Pre-Release Updates");
             prerelease_row.subtitle = _("Include pre-release versions when checking for updates");
             prerelease_row.add_prefix(new Gtk.Image.from_icon_name("starred-symbolic"));
             prerelease_row.active = record.prerelease_enabled;
@@ -868,10 +868,10 @@ namespace AppManager {
             update_group.add(update_row);
 
             // Pick a channel and one AppImage from GitHub or GitLab releases; zsync and direct links name one file.
-            var tag_row = build_glob_row(_("Optional tag glob, ex. %s").printf("desktop-v*"),
+            var tag_row = build_glob_row(_("Optional tag glob, for example %s").printf("desktop-v*"),
                 _("Optional release tag pattern that picks one channel when a repository publishes several"),
                 "user-bookmarks-symbolic", record.update_tag_pattern, (value) => { record.update_tag_pattern = value; });
-            var asset_row = build_glob_row(_("Optional glob, ex. %s").printf("oss-Bitwarden-*-x86_64.AppImage"),
+            var asset_row = build_glob_row(_("Optional glob, for example %s").printf("oss-Bitwarden-*-x86_64.AppImage"),
                 _("Optional filename pattern that picks one AppImage when a release has several"),
                 "edit-find-symbolic", record.update_asset_pattern, (value) => { record.update_asset_pattern = value; });
             var release_link = !has_zsync && is_release_link(update_row.text);
@@ -1129,7 +1129,7 @@ namespace AppManager {
             var open_web_button = new Gtk.Button.from_icon_name("external-link-symbolic");
             open_web_button.add_css_class("flat");
             open_web_button.set_valign(Gtk.Align.CENTER);
-            open_web_button.tooltip_text = _("Open web page");
+            open_web_button.tooltip_text = _("Open Web Page");
             open_web_button.set_visible(webpage_row.text.strip().length > 0);
             open_web_button.clicked.connect(() => {
                 var url = webpage_row.text.strip();
@@ -1176,7 +1176,7 @@ namespace AppManager {
             var dot = new Gtk.Image.from_icon_name("dialog-information-symbolic");
             dot.add_css_class("accent");
             dot.valign = Gtk.Align.CENTER;
-            dot.tooltip_text = _("Flathub permissions available");
+            dot.tooltip_text = _("Flathub Permissions Available");
             dot.visible = visible;
             return dot;
         }
@@ -1269,11 +1269,11 @@ namespace AppManager {
                 if (!supported) {
                     notice_row.title = _("Sandboxing is not available for this app");
                     notice_row.subtitle = record.mode == InstallMode.EXTRACTED
-                        ? _("Only apps installed in portable mode can be sandboxed.")
-                        : _("AppManager cannot sandbox itself.");
+                        ? _("Only apps installed in portable mode can be sandboxed")
+                        : _("AppManager cannot sandbox itself");
                 } else {
                     notice_row.title = _("Sandboxing requires bubblewrap");
-                    notice_row.subtitle = _("Install the bubblewrap and xdg-dbus-proxy packages to use this.");
+                    notice_row.subtitle = _("Install the bubblewrap and xdg-dbus-proxy packages to use this");
                 }
                 notice_row.add_prefix(new Gtk.Image.from_icon_name("dialog-warning-symbolic"));
                 notice_group.add(notice_row);
@@ -1285,7 +1285,7 @@ namespace AppManager {
             profile_group.description = _("A sandboxed app gets its own home folder and cannot read the rest of yours. Standard keeps the network and sound working; Strict takes both away. Apps that need something you have not granted may fail to start or silently misbehave.");
             // A separate string keeps the translations of the paragraph above.
             if (supported) {
-                profile_group.description += " " + _("Portable .home and .config folders are available only while the sandbox is off. Turning it on moves their contents into the sandbox's home folder.");
+                profile_group.description += " " + _("Portable .home and .config folders are available only while the sandbox is off. Turning it on moves their contents into the sandbox’s home folder.");
             }
 
             var profile_order = new Gee.ArrayList<string>();
@@ -1375,7 +1375,7 @@ namespace AppManager {
             profile_group.add(profile_row);
             if (record.apphub_id != null) {
                 var source_row = new Adw.ActionRow();
-                source_row.title = _("AppHub sandbox template");
+                source_row.title = _("AppHub Sandbox Template");
                 source_row.subtitle = record.apphub_id;
                 source_row.add_prefix(new Gtk.Image.from_icon_name("folder-download-symbolic"));
                 profile_group.add(source_row);
@@ -1386,18 +1386,18 @@ namespace AppManager {
             // reads these folders and a sandboxed launch never runs it. Shown only with
             // the sandbox off.
             var portable_group = new Adw.PreferencesGroup();
-            portable_group.title = _("Portable folders");
-            portable_group.description = _("The AppImage runtime redirects the app's home and config into folders next to the AppImage, so its data travels with the file. A sandboxed app never runs that runtime, so this and the sandbox are alternatives.");
+            portable_group.title = _("Portable Folders");
+            portable_group.description = _("The AppImage runtime redirects the app’s home and config into folders next to the AppImage, so its data travels with the file. A sandboxed app never runs that runtime, so this and the sandbox are alternatives.");
 
             var portable_home_row = new Adw.SwitchRow();
-            portable_home_row.title = _("Portable .home folder");
-            portable_home_row.subtitle = _("Store the app's home directory in a .home folder next to the AppImage");
+            portable_home_row.title = _("Portable .home Folder");
+            portable_home_row.subtitle = _("Store the app’s home directory in a .home folder next to the AppImage");
             portable_home_row.add_prefix(new Gtk.Image.from_icon_name("user-home-symbolic"));
             portable_group.add(portable_home_row);
 
             var portable_config_row = new Adw.SwitchRow();
-            portable_config_row.title = _("Portable .config folder");
-            portable_config_row.subtitle = _("Store the app's config in a .config folder next to the AppImage");
+            portable_config_row.title = _("Portable .config Folder");
+            portable_config_row.subtitle = _("Store the app’s config in a .config folder next to the AppImage");
             portable_config_row.add_prefix(new Gtk.Image.from_icon_name("emblem-system-symbolic"));
             portable_group.add(portable_config_row);
             prefs_page.add(portable_group);
@@ -1412,7 +1412,7 @@ namespace AppManager {
 
             var audio_row = build_permission_row(
                 _("Sound"),
-                _("Includes microphone: playback and recording share one connection."),
+                _("Includes microphone: playback and recording share one connection"),
                 "audio-speakers-symbolic",
                 record.sandbox_allow_audio);
             access_group.add(audio_row);
@@ -1431,7 +1431,7 @@ namespace AppManager {
             access_group.add(display_row);
 
             var dbus_row = build_permission_row(
-                _("Full session bus"),
+                _("Full Session Bus"),
                 _("Unfiltered access to desktop services. Weakens the sandbox, so grant it only to apps you trust."),
                 "dialog-warning-symbolic",
                 record.sandbox_allow_dbus);
@@ -1443,7 +1443,7 @@ namespace AppManager {
             devices_group.title = _("Devices");
 
             var gpu_row = build_permission_row(
-                _("Hardware acceleration"),
+                _("Hardware Acceleration"),
                 _("Access to the graphics card. Without it most apps fall back to software rendering."),
                 "chip-symbolic",
                 record.sandbox_allow_gpu);
@@ -1451,20 +1451,20 @@ namespace AppManager {
 
             var camera_row = build_permission_row(
                 _("Camera"),
-                _("Direct device access."),
+                _("Direct device access"),
                 "camera-photo-symbolic",
                 record.sandbox_allow_camera);
             devices_group.add(camera_row);
 
             var input_row = build_permission_row(
-                _("Game controllers"),
-                _("Also exposes keyboards and mice, so grant it only to apps that need a gamepad."),
+                _("Game Controllers"),
+                _("Also exposes keyboards and mice, so grant it only to apps that need a gamepad"),
                 "input-gaming-symbolic",
                 record.sandbox_allow_input);
             devices_group.add(input_row);
 
             var security_keys_row = build_permission_row(
-                _("Security keys"),
+                _("Security Keys"),
                 _("FIDO2 and U2F keys. Plug the key in before starting the app."),
                 "auth-smartcard-symbolic",
                 record.sandbox_allow_security_keys);
@@ -1487,25 +1487,25 @@ namespace AppManager {
             services_group.add(notifications_row);
 
             var accessibility_row = build_permission_row(
-                _("Accessibility"), _("Connect to the desktop accessibility service through a filtered bus."),
+                _("Accessibility"), _("Connect to the desktop accessibility service through a filtered bus"),
                 "preferences-desktop-accessibility-symbolic", Core.SandboxConfig.service_enabled(record, "accessibility"));
             service_rows.set("accessibility", accessibility_row);
             services_group.add(accessibility_row);
 
             var location_row = build_permission_row(
-                _("Location"), _("Reaches the system location service. AppManager alone enforces this - it does not appear in your desktop's location settings."), "find-location-symbolic",
+                _("Location"), _("Reaches the system location service. AppManager alone enforces this: it does not appear in your desktop’s location settings."), "find-location-symbolic",
                 Core.SandboxConfig.service_enabled(record, "location"));
             service_rows.set("location", location_row);
             services_group.add(location_row);
 
             var network_info_row = build_permission_row(
-                _("Network information"), _("Read network status and interface information from NetworkManager."),
+                _("Network Information"), _("Read network status and interface information from NetworkManager"),
                 "network-workgroup-symbolic", Core.SandboxConfig.service_enabled(record, "network-information"));
             service_rows.set("network-information", network_info_row);
             services_group.add(network_info_row);
 
             var online_accounts_row = build_permission_row(
-                _("Online accounts"), _("Use GNOME Online Accounts and Evolution Data Server to read and change mail, calendar and contact data. The app can reach every configured account, so grant it only to apps you trust."),
+                _("Online Accounts"), _("Use GNOME Online Accounts and Evolution Data Server to read and change mail, calendar and contact data. The app can reach every configured account, so grant it only to apps you trust."),
                 "system-users-symbolic", Core.SandboxConfig.service_enabled(record, "online-accounts"));
             service_rows.set("online-accounts", online_accounts_row);
             services_group.add(online_accounts_row);
@@ -1517,13 +1517,13 @@ namespace AppManager {
             services_group.add(keyring_row);
 
             var polkit_row = build_permission_row(
-                _("System authentication"), _("Unlock with your system password or fingerprint. The app can also see your other processes and read their command lines and environment, so grant it only to apps you trust."),
+                _("System Authentication"), _("Unlock with your system password or fingerprint. The app can also see your other processes and read their command lines and environment, so grant it only to apps you trust."),
                 "system-lock-screen-symbolic", Core.SandboxConfig.service_enabled(record, "system-authentication"));
             service_rows.set("system-authentication", polkit_row);
             services_group.add(polkit_row);
 
             var screenshots_row = build_permission_row(
-                _("Screenshots"), _("Take screenshots with the desktop's screenshot tool. They are saved in Pictures, so the app also needs that folder."),
+                _("Screenshots"), _("Take screenshots with the desktop’s screenshot tool. They are saved in Pictures, so the app also needs that folder."),
                 "screen-shared-symbolic", Core.SandboxConfig.service_enabled(record, "screenshots"));
             service_rows.set("screenshots", screenshots_row);
             services_group.add(screenshots_row);
@@ -1538,7 +1538,7 @@ namespace AppManager {
             // anything outside the XDG set the app still needs - including the real target
             // of a symlink, which a bind of the link alone leaves dangling.
             var add_folder_row = new Adw.ButtonRow();
-            add_folder_row.title = _("Add Folder");
+            add_folder_row.title = _("Add Folder…");
             add_folder_row.start_icon_name = "list-add-symbolic";
             var extra_rows = new Gee.ArrayList<Adw.ComboRow>();
 
@@ -1565,7 +1565,7 @@ namespace AppManager {
             prefs_page.add(folders_group);
 
             var imported_group = new Adw.PreferencesGroup();
-            imported_group.title = _("Additional imported permissions");
+            imported_group.title = _("Additional Imported Permissions");
             imported_group.description = _("Access defined by the AppHub template. Choosing Standard or Strict replaces these permissions.");
             var imported_rows = new Gee.ArrayList<Adw.ActionRow>();
             UpdateFunc sync_imported_permissions = () => {
@@ -1587,7 +1587,7 @@ namespace AppManager {
                 }
                 if (record.sandbox_system_bus == "full") {
                     var row = new Adw.ActionRow();
-                    row.title = _("Full system bus");
+                    row.title = _("Full System Bus");
                     imported_group.add(row);
                     imported_rows.add(row);
                 }
@@ -1607,8 +1607,8 @@ namespace AppManager {
                 }
                 if (record.sandbox_share_processes || record.sandbox_share_ipc) {
                     var row = new Adw.ActionRow();
-                    row.title = record.sandbox_share_processes ? _("Host process access") : _("Host IPC access");
-                    if (record.sandbox_share_processes && record.sandbox_share_ipc) row.subtitle = _("Host IPC access");
+                    row.title = record.sandbox_share_processes ? _("Host Process Access") : _("Host IPC Access");
+                    if (record.sandbox_share_processes && record.sandbox_share_ipc) row.subtitle = _("Host IPC Access");
                     imported_group.add(row);
                     imported_rows.add(row);
                 }
@@ -1629,7 +1629,7 @@ namespace AppManager {
             // page shows everything the app can reach, but only editable there.
             var global_dirs = Core.SandboxConfig.global_extra_dirs();
             var global_group = new Adw.PreferencesGroup();
-            global_group.title = _("Global sandbox");
+            global_group.title = _("Global Sandbox");
             global_group.description = _("Folders granted to every sandboxed app. Change them in AppManager preferences.");
             foreach (var entry in global_dirs) {
                 var global_path = Core.SandboxConfig.strip_access_suffix(entry);
@@ -1759,7 +1759,7 @@ namespace AppManager {
 
                 var remove_button = new Gtk.Button.from_icon_name("user-trash-symbolic");
                 remove_button.valign = Gtk.Align.CENTER;
-                remove_button.tooltip_text = _("Remove folder");
+                remove_button.tooltip_text = _("Remove Folder");
                 remove_button.add_css_class("flat");
                 remove_button.clicked.connect(() => {
                     var kept = new Gee.ArrayList<string>();
@@ -1877,8 +1877,8 @@ namespace AppManager {
                     try {
                         Core.SandboxConfig.restore_apphub_profile(record);
                     } catch (Error e) {
-                        var error_dialog = new Adw.AlertDialog(_("Unable to restore the AppHub profile"), e.message);
-                        error_dialog.add_response("ok", _("OK"));
+                        var error_dialog = new Adw.AlertDialog(_("Unable to Restore the AppHub Profile"), e.message);
+                        error_dialog.add_response("ok", _("Close"));
                         KwinFrames.present_dialog(error_dialog, this);
                         sync_profile_row();
                         return;
@@ -1927,8 +1927,8 @@ namespace AppManager {
                     try {
                         flathub_choice = lookup_flathub.end(res);
                     } catch (Error e) {
-                        var error_dialog = new Adw.AlertDialog(_("Unable to check Flathub"), e.message);
-                        error_dialog.add_response("ok", _("OK"));
+                        var error_dialog = new Adw.AlertDialog(_("Unable to Check Flathub"), e.message);
+                        error_dialog.add_response("ok", _("Close"));
                         KwinFrames.present_dialog(error_dialog, this);
                         sync_profile_row();
                         return;
@@ -2116,7 +2116,7 @@ namespace AppManager {
         private void present_sandbox_migration_conflict(MigrationChoiceFunc on_choice,
                                                         MigrationCancelFunc on_cancel) {
             var dialog = new Adw.AlertDialog(
-                _("This app already has sandbox data"),
+                _("This App Already Has Sandbox Data"),
                 _("Its portable folders and its sandboxed home both hold data. Merge keeps what is already in the sandbox and moves the rest in. Replace discards the sandboxed data and uses the portable folders instead.")
             );
             dialog.add_response("cancel", _("Cancel"));
@@ -2276,8 +2276,8 @@ namespace AppManager {
 
             var on = _("On");
             var off = _("Off");
-            string[] switch_labels = { _("Network"), _("Sound"), _("Full session bus"), _("Full system bus"),
-                _("Hardware acceleration"), _("Camera"), _("Game controllers"), _("Security keys") };
+            string[] switch_labels = { _("Network"), _("Sound"), _("Full Session Bus"), _("Full System Bus"),
+                _("Hardware Acceleration"), _("Camera"), _("Game Controllers"), _("Security Keys") };
             bool[] before = { record.sandbox_allow_network, record.sandbox_allow_audio, record.sandbox_allow_dbus,
                 record.sandbox_system_bus == "full", record.sandbox_allow_gpu, record.sandbox_allow_camera,
                 record.sandbox_allow_input, record.sandbox_allow_security_keys };
@@ -2292,8 +2292,8 @@ namespace AppManager {
 
             string[] services = { "notifications", "accessibility", "location", "network-information",
                 "online-accounts", "keyring", "system-authentication", "screenshots", "bluetooth" };
-            string[] service_labels = { _("Notifications"), _("Accessibility"), _("Location"), _("Network information"),
-                _("Online accounts"), _("Keyring"), _("System authentication"), _("Screenshots"), _("Bluetooth") };
+            string[] service_labels = { _("Notifications"), _("Accessibility"), _("Location"), _("Network Information"),
+                _("Online Accounts"), _("Keyring"), _("System Authentication"), _("Screenshots"), _("Bluetooth") };
             for (int i = 0; i < services.length; i++) {
                 add_change(service_labels[i],
                     Core.SandboxConfig.service_enabled(record, services[i]) ? on : off,
@@ -2326,13 +2326,13 @@ namespace AppManager {
             }
 
             var box = new Gtk.Box(Gtk.Orientation.VERTICAL, 12);
-            var changes_label = new Gtk.Label(count > 0 ? _("Changes") : _("The current settings already match."));
+            var changes_label = new Gtk.Label(count > 0 ? _("Changes") : _("The current settings already match"));
             changes_label.halign = Gtk.Align.START;
             changes_label.add_css_class(count > 0 ? "heading" : "dim-label");
             box.append(changes_label);
             if (count > 0) box.append(changes);
             if (skipped.length > 0) {
-                var skipped_label = new Gtk.Label(_("Not applied"));
+                var skipped_label = new Gtk.Label(_("Not Applied"));
                 skipped_label.halign = Gtk.Align.START;
                 skipped_label.add_css_class("heading");
                 box.append(skipped_label);
@@ -2354,7 +2354,7 @@ namespace AppManager {
             scroller.child = box;
 
             var dialog = new Adw.AlertDialog(
-                _("Flathub permissions"),
+                _("Flathub Permissions"),
                 _("Flathub lists these permissions for %s. AppManager cannot confirm that this AppImage is the same app, so review them before applying. Flatpak apps also open files through a desktop portal the sandbox does not provide, so file access may need adjusting.").printf(flathub.app_id)
             );
             dialog.extra_child = scroller;
@@ -2377,8 +2377,8 @@ namespace AppManager {
 
         private void present_portable_folder_disable_confirm(Adw.SwitchRow row, string folder_label, PortableHasFunc has_folder, PortableRemoveFunc remove_folder) {
             var dialog = new Adw.AlertDialog(
-                _("Remove portable %s folder?").printf(folder_label),
-                _("The %s folder next to this AppImage will be permanently removed, including any data it contains.").printf(folder_label)
+                _("Remove Portable %s Folder?").printf(folder_label),
+                _("The %s folder next to this AppImage will be permanently removed, including any data it contains").printf(folder_label)
             );
             dialog.add_response("cancel", _("Cancel"));
             dialog.add_response("remove", _("Remove Data"));
@@ -2492,7 +2492,7 @@ namespace AppManager {
                 var delete_button = new Gtk.Button.from_icon_name("user-trash-symbolic");
                 delete_button.add_css_class("flat");
                 delete_button.set_valign(Gtk.Align.CENTER);
-                delete_button.tooltip_text = _("Remove variable");
+                delete_button.tooltip_text = _("Remove Variable");
                 delete_button.clicked.connect(() => {
                     env_rows.remove(row);
                     env_expander.remove(row);
@@ -2651,7 +2651,7 @@ namespace AppManager {
 
         private Adw.EntryRow build_icon_row() {
             return build_customizable_entry_row(
-                _("Icon name"),
+                _("Icon Name"),
                 "image-x-generic-symbolic",
                 () => record.get_effective_icon_name(),
                 () => record.original_icon_name,
@@ -2673,8 +2673,8 @@ namespace AppManager {
 
         private Adw.SwitchRow build_nodisplay_row() {
             var nodisplay_row = new Adw.SwitchRow();
-            nodisplay_row.title = _("Hide from app drawer");
-            nodisplay_row.subtitle = _("Don't show in application menu");
+            nodisplay_row.title = _("Hide from App Drawer");
+            nodisplay_row.subtitle = _("Don’t show in application menu");
             nodisplay_row.add_prefix(new Gtk.Image.from_icon_name("view-conceal-symbolic"));
             var nodisplay_current = desktop_props.get("NoDisplay") ?? "false";
             nodisplay_row.active = (nodisplay_current.down() == "true");
@@ -2742,7 +2742,7 @@ namespace AppManager {
                         var conflict = record.bin_conflict_slug;
                         path_row.active = false;
                         if (conflict != null) {
-                            show_toast(_("Not added to $PATH: '%s' already exists in %s")
+                            show_toast(_("Not added to $PATH: “%s” already exists in %s")
                                 .printf(conflict, AppPaths.local_bin_dir));
                         }
                     }
@@ -2780,7 +2780,7 @@ namespace AppManager {
             var button = new Gtk.Button.from_icon_name("edit-undo-symbolic");
             button.add_css_class("flat");
             button.set_valign(Gtk.Align.CENTER);
-            button.tooltip_text = _("Restore default");
+            button.tooltip_text = _("Restore Default");
             button.set_visible(visible);
             return button;
         }
@@ -2824,7 +2824,7 @@ namespace AppManager {
 
             set_round(round);
             stop_button.sensitive = updating && !installing && !cancel_pressed;
-            stop_button.set_tooltip_text(installing ? _("Installation cannot be cancelled") : _("Cancel update"));
+            stop_button.set_tooltip_text(installing ? _("Installation cannot be cancelled") : _("Cancel Update"));
 
             bool clear = update_available && shift_held;
             action_labels.visible_child_name = clear ? "clear" : update_available ? "update" : "open";
@@ -2894,6 +2894,10 @@ namespace AppManager {
         }
 
         private static string format_version(string version) {
+            // Some AppImages declare the literal version "unknown": show no version then
+            if (version.ascii_down() == "unknown") {
+                return "";
+            }
             return version != "" && version.get_char(0).isdigit() ? "v%s".printf(version) : version;
         }
 
@@ -3001,7 +3005,7 @@ namespace AppManager {
         private void present_permanent_delete_warning() {
             var app_name = record.name ?? Path.get_basename(record.installed_path);
             var body = _("<b>%s</b> will be permanently deleted. This action cannot be undone.").printf(GLib.Markup.escape_text(app_name));
-            var dialog = new Adw.AlertDialog(_("Delete permanently?"), null);
+            var dialog = new Adw.AlertDialog(_("Delete Permanently?"), null);
             dialog.set_body_use_markup(true);
             dialog.set_body(body);
             dialog.add_response("cancel", _("Cancel"));
@@ -3039,7 +3043,7 @@ namespace AppManager {
             string delete_row_title;
             string delete_row_subtitle;
             if (permanently) {
-                title = _("Delete permanently?");
+                title = _("Delete Permanently?");
                 confirm_label = _("Delete Permanently");
                 body = _("<b>%s</b> will be permanently deleted. This action cannot be undone.").printf(GLib.Markup.escape_text(app_name));
                 delete_row_title = _("Delete All Data");
@@ -3047,7 +3051,7 @@ namespace AppManager {
             } else {
                 title = _("Move to Trash?");
                 confirm_label = _("Move to Trash");
-                body = _("<b>%s</b> will be moved to the Trash.").printf(GLib.Markup.escape_text(app_name));
+                body = _("<b>%s</b> will be moved to the Trash").printf(GLib.Markup.escape_text(app_name));
                 delete_row_title = _("Trash All Data");
                 delete_row_subtitle = _("Move user data to Trash along with the app");
             }
@@ -3104,10 +3108,18 @@ namespace AppManager {
 
         private void present_extract_warning() {
             var body = _("Extracting will unpack the application so it opens faster, but it will consume more disk space. This action cannot be reversed automatically.");
-            var dialog = new Adw.AlertDialog(_("Extract application?"), body);
+            // install_sync drops the profile of an extracted record (SandboxConfig.supports_record)
+            if (record.sandbox_enabled()) {
+                body += "\n\n" + _("Only portable apps can be sandboxed. The extracted app runs without the sandbox, with full access to files and devices.");
+            }
+            // Extraction keeps these folders, but nothing reads them afterwards
+            if (Installer.has_portable_folders(record) || Installer.has_sandbox_home(record)) {
+                body += "\n\n" + _("The app’s portable and sandbox folders stay where they are, but the extracted app does not use them.");
+            }
+            var dialog = new Adw.AlertDialog(_("Extract Application?"), body);
             dialog.add_response("cancel", _("Cancel"));
+            // Plain, not destructive: no data is lost (GNOME_HIG.md:1548)
             dialog.add_response("extract", _("Extract"));
-            dialog.set_response_appearance("extract", Adw.ResponseAppearance.DESTRUCTIVE);
             dialog.set_close_response("cancel");
             dialog.set_default_response("cancel");
             dialog.response.connect((response) => {

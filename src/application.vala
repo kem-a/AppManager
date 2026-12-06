@@ -568,7 +568,7 @@ Examples:
             try {
                 link = AppimgLink.parse(uri);
             } catch (Error e) {
-                present_appimg_error(_("Invalid install link"), e.message);
+                present_appimg_error(_("Invalid Install Link"), e.message);
                 return;
             }
 
@@ -576,7 +576,7 @@ Examples:
             try {
                 download_dir = Utils.FileUtils.create_temp_dir("appimg-download-");
             } catch (Error e) {
-                present_appimg_error(_("Download failed"), e.message);
+                present_appimg_error(_("Download Failed"), e.message);
                 return;
             }
             appimg_download_dirs.add(download_dir);
@@ -719,7 +719,7 @@ Examples:
                         window.download_failed(error != null ? error.message : _("Download failed"));
                     }
                 } else if (!cancelled) {
-                    present_appimg_error(_("Download failed"), error.message);
+                    present_appimg_error(_("Download Failed"), error.message);
                 }
             } else {
                 if (link.sandbox_policy != null) appimg_policies.set(downloaded_path, link.sandbox_policy);
@@ -754,7 +754,7 @@ Examples:
 
             if (AppPaths.is_inside_applications_dir(path)) {
                 var err_dialog = new Adw.AlertDialog(
-                    _("Cannot install from this location"),
+                    _("Cannot Install from This Location"),
                     _("This AppImage is already inside the install folder (%s). Move it elsewhere first to install it.").printf(AppPaths.applications_dir));
                 err_dialog.add_response("close", _("Close"));
                 KwinFrames.present_dialog(err_dialog, this.get_active_window());
@@ -792,7 +792,7 @@ Examples:
             } catch (Error e) {
                 release_drop_window_lock(appimage_path);
                 critical("Failed to read AppImage metadata: %s", e.message);
-                quick_install_present_error(_("Cannot read AppImage"), e.message, reuse);
+                quick_install_present_error(_("Cannot Read AppImage"), e.message, reuse);
                 return;
             }
 
@@ -922,7 +922,7 @@ Examples:
         }
 
         private void quick_install_present_warning(string appimage_path, string app_name, bool is_self_app, DialogWindow? reuse = null) {
-            var title = _("Open %s?").printf(app_name);
+            var title = _("Install “%s”?").printf(app_name);
             var dialog = reuse ?? new DialogWindow(this, this.get_active_window(), title, null);
             if (reuse != null) {
                 reuse.reset(title);
@@ -938,11 +938,11 @@ Examples:
             dialog.append_body(quick_install_build_icon_with_badge(appimage_path));
 
             if (!from_apphub) {
-                var warning_text = _("Origins of %s application can not be verified. Are you sure you want to open it?").printf(app_name);
+                var warning_text = _("The source of %s cannot be verified").printf(app_name);
                 var warning_markup = "<b>%s</b>".printf(GLib.Markup.escape_text(warning_text, -1));
                 dialog.append_body(UiUtils.create_wrapped_label(warning_markup, true));
             }
-            dialog.append_body(UiUtils.create_wrapped_label(_("Install the AppImage to add it to your applications."), false, true));
+            dialog.append_body(UiUtils.create_wrapped_label(_("Install the AppImage to add it to your applications"), false, true));
 
             // Run keeps the dialog open so the app can still be installed afterwards.
             dialog.add_option("run", _("Run"), false, false);
@@ -974,7 +974,7 @@ Examples:
         }
 
         private void quick_install_present_replace(string appimage_path, InstallationRecord record, string? candidate_version, int relation, DialogWindow? reuse = null) {
-            var title = _("Replace %s?").printf(record.name);
+            var title = _("Replace “%s”?").printf(record.name);
             var dialog = reuse ?? new DialogWindow(this, this.get_active_window(), title, null);
             if (reuse != null) {
                 reuse.reset(title);
@@ -985,11 +985,11 @@ Examples:
             bool installed_newer = relation == -1;
             string replace_text;
             if (relation == 1) {
-                replace_text = _("An older item named \"%s\" already exists in this location. Do you want to replace it with newer one you're copying?").printf(record.name);
+                replace_text = _("An older version of “%s” is already installed").printf(record.name);
             } else if (installed_newer) {
-                replace_text = _("A newer item named %s already exists in this location. Do you want to replace it with the older one you're copying?").printf(record.name);
+                replace_text = _("A newer version of “%s” is already installed").printf(record.name);
             } else {
-                replace_text = _("An item named %s already exists in this location. Do you want to replace it with one you're copying?").printf(record.name);
+                replace_text = _("“%s” is already installed").printf(record.name);
             }
             if (relation != 0 && record.version != null && candidate_version != null) {
                 var versions = _("Installed: %s | Incoming: %s").printf(record.version, candidate_version);
@@ -999,7 +999,7 @@ Examples:
 
             var replace_is_default = !installed_newer;
             dialog.add_option("keep-both", _("Keep Both"));
-            dialog.add_option("stop", _("Stop"), !replace_is_default);
+            dialog.add_option("stop", _("Cancel"), !replace_is_default);
             dialog.add_option("replace", _("Replace"), replace_is_default);
 
             dialog.close_request.connect(() => {
@@ -1142,7 +1142,7 @@ Examples:
             error_icon.set_pixel_size(64);
             error_icon.halign = Gtk.Align.CENTER;
 
-            var dialog = new DialogWindow(this, parent, _("Installation failed"), error_icon);
+            var dialog = new DialogWindow(this, parent, _("Installation Failed"), error_icon);
             dialog.append_body(UiUtils.create_wrapped_label(GLib.Markup.escape_text(message, -1), true));
             dialog.add_option("dismiss", _("Dismiss"));
             dialog.present();
@@ -1259,8 +1259,8 @@ Examples:
             // Defer to idle so a window (main or self-install) exists to parent the dialog.
             Idle.add(() => {
                 var dialog = new Adw.AlertDialog(
-                    _("Leftover portable folder found"),
-                    _("A leftover portable folder was found next to AppManager (%s). AppManager does not support portable mode for itself. The folder may contain apps installed while this bug was active - move anything you need out of it (e.g. AppImages under its Applications subfolder), then delete it.").printf(dir)
+                    _("Leftover Portable Folder Found"),
+                    _("A leftover portable folder was found next to AppManager (%s). AppManager does not support portable mode for itself. The folder may contain apps installed while this bug was active. Move anything you need out of it (for example AppImages under its Applications subfolder), then delete it.").printf(dir)
                 );
                 dialog.add_response("ignore", _("Ignore"));
                 dialog.add_response("trash", _("Move to Trash"));
@@ -1475,8 +1475,8 @@ Examples:
             if (trash_failed) {
                 // Offer to delete permanently as fallback
                 var dialog = new Adw.AlertDialog(
-                    _("Cannot move to trash"),
-                    _("%s could not be moved to the trash. Do you want to delete it permanently instead?\n\nThis action cannot be undone.").printf(app_name)
+                    _("Cannot Move to Trash"),
+                    _("%s could not be moved to the Trash. Delete it permanently instead?\n\nThis action cannot be undone.").printf(app_name)
                 );
                 dialog.add_response("cancel", _("Cancel"));
                 dialog.add_response("delete", _("Delete Permanently"));
@@ -1491,7 +1491,7 @@ Examples:
                 KwinFrames.present_dialog(dialog, parent_window ?? main_window);
             } else if (error != null) {
                 var dialog = new Adw.AlertDialog(
-                    _("Uninstall failed"),
+                    _("Uninstall Failed"),
                     _("%s could not be removed: %s").printf(record.name, error.message)
                 );
                 dialog.add_response("close", _("Close"));
@@ -1570,7 +1570,7 @@ Examples:
         public void extract_installation(InstallationRecord record, Gtk.Window? parent_window) {
             var source_path = record.installed_path ?? "";
             if (record.mode != InstallMode.PORTABLE || source_path.strip() == "") {
-                present_extract_error(parent_window, record, _("Extraction is only available for portable installations."));
+                present_extract_error(parent_window, record, _("Extraction is only available for portable installations"));
                 return;
             }
 
@@ -1598,14 +1598,12 @@ Examples:
                 } catch (Error e) {
                     error = e;
                     // reinstall() uninstalls first. When the extraction failed after
-                    // that, put the portable app back from the staged copy.
+                    // that, put the portable app back from the staged copy. Its
+                    // folders were kept in place.
                     if (staged_path != "" && File.new_for_path(staged_path).query_exists()
                         && !File.new_for_path(source_path).query_exists()) {
                         try {
-                            var restored_path = installer.restore(staged_path, record).installed_path;
-                            restore_trashed_portable_folder("%s.home".printf(restored_path));
-                            restore_trashed_portable_folder("%s.config".printf(restored_path));
-                            restore_trashed_portable_folder("%s.sandbox".printf(restored_path));
+                            installer.restore(staged_path, record);
                         } catch (Error restore_error) {
                             warning("Could not put %s back after the failed extraction: %s", record.name, restore_error.message);
                         }
@@ -1631,8 +1629,8 @@ Examples:
                     ((MainWindow)parent_window).add_toast(_("Extracted for faster launch"));
                 } else {
                     var dialog = new Adw.AlertDialog(
-                        _("Extraction complete"),
-                        _("%s was extracted and will open faster.").printf(new_record.name)
+                        _("Extraction Complete"),
+                        _("%s was extracted and will open faster").printf(new_record.name)
                     );
                     dialog.add_response("close", _("Close"));
                     dialog.set_close_response("close");
@@ -1643,7 +1641,7 @@ Examples:
 
         private void present_extract_error(Gtk.Window? parent_window, InstallationRecord record, string message) {
             var dialog = new Adw.AlertDialog(
-                _("Extraction failed"),
+                _("Extraction Failed"),
                 _("%s could not be extracted: %s").printf(record.name, message)
             );
             dialog.add_response("close", _("Close"));

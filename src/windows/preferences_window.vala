@@ -65,7 +65,7 @@ namespace AppManager {
             install_group.description = _("Configure where AppImages are installed (default: ~/Applications)");
 
             var install_dir_row = new Adw.EntryRow();
-            install_dir_row.title = _("Installation directory");
+            install_dir_row.title = _("Install Folder");
             install_dir_row.add_prefix(new Gtk.Image.from_icon_name("folder-symbolic"));
 
             // Get current value - show actual path or placeholder for default
@@ -81,7 +81,7 @@ namespace AppManager {
             var browse_button = new Gtk.Button.from_icon_name("folder-open-symbolic");
             browse_button.valign = Gtk.Align.CENTER;
             browse_button.add_css_class("flat");
-            browse_button.tooltip_text = _("Browse for folder");
+            browse_button.tooltip_text = _("Choose Folder");
             browse_button.clicked.connect(on_browse_clicked);
             this.browse_button = browse_button;
 
@@ -89,7 +89,7 @@ namespace AppManager {
             var reset_button = new Gtk.Button.from_icon_name("edit-undo-symbolic");
             reset_button.valign = Gtk.Align.CENTER;
             reset_button.add_css_class("flat");
-            reset_button.tooltip_text = _("Reset to default");
+            reset_button.tooltip_text = _("Reset to Default");
             reset_button.visible = (current_custom != null && current_custom.strip() != "");
             reset_button.clicked.connect(on_reset_clicked);
             this.reset_button = reset_button;
@@ -102,19 +102,19 @@ namespace AppManager {
             install_dir_row.apply.connect(on_apply_install_dir);
 
             var skip_drop_row = new Adw.SwitchRow();
-            skip_drop_row.title = _("Skip drag-and-drop window");
+            skip_drop_row.title = _("Skip Drop Window");
             skip_drop_row.subtitle = _("Show install dialog directly when opening AppImages");
             skip_drop_row.add_prefix(new Gtk.Image.from_icon_name("window-new-symbolic"));
             settings.bind("skip-drop-window", skip_drop_row, "active", GLib.SettingsBindFlags.DEFAULT);
 
             var sanitize_filenames_row = new Adw.SwitchRow();
-            sanitize_filenames_row.title = _("Keep file extension name");
+            sanitize_filenames_row.title = _("Terminal-Friendly File Names");
             sanitize_filenames_row.subtitle = _("Replace spaces with underscores in installed filenames and keep the .AppImage extension");
             sanitize_filenames_row.add_prefix(new Gtk.Image.from_icon_name("text-x-generic-symbolic"));
             settings.bind("sanitize-filenames-default", sanitize_filenames_row, "active", GLib.SettingsBindFlags.DEFAULT);
 
             var hide_folders_row = new Adw.SwitchRow();
-            hide_folders_row.title = _("Hide app folders");
+            hide_folders_row.title = _("Hide App Folders");
             hide_folders_row.subtitle = _("Hide the .home, .config and .sandbox folders next to apps in the file manager");
             hide_folders_row.add_prefix(new Gtk.Image.from_icon_name("view-conceal-symbolic"));
             settings.bind("hide-app-folders", hide_folders_row, "active", GLib.SettingsBindFlags.DEFAULT);
@@ -129,7 +129,7 @@ namespace AppManager {
             appearance_group.title = _("Appearance");
 
             var accent_icons_row = new Adw.SwitchRow();
-            accent_icons_row.title = _("Accent colored sidebar icons");
+            accent_icons_row.title = _("Accent-Colored Sidebar Icons");
             accent_icons_row.subtitle = _("Show the sidebar icons in the system accent color");
             accent_icons_row.add_prefix(new Gtk.Image.from_icon_name("sidebar-show-symbolic"));
             settings.bind("sidebar-accent-icons", accent_icons_row, "active", GLib.SettingsBindFlags.DEFAULT);
@@ -138,7 +138,7 @@ namespace AppManager {
             var desktop = Environment.get_variable("XDG_CURRENT_DESKTOP");
             if (desktop != null && desktop.contains("KDE")) {
                 var plasma_look_row = new Adw.SwitchRow();
-                plasma_look_row.title = _("Plasma look");
+                plasma_look_row.title = _("Plasma Look");
                 plasma_look_row.subtitle = _("Use Plasma colors, Breeze buttons and KWin title bars. Applies after restart");
                 plasma_look_row.add_prefix(new Gtk.Image.from_icon_name("applications-graphics-symbolic"));
                 settings.bind("plasma-look", plasma_look_row, "active", GLib.SettingsBindFlags.DEFAULT);
@@ -148,14 +148,14 @@ namespace AppManager {
 
             // Automatic updates group
             var updates_group = new Adw.PreferencesGroup();
-            updates_group.title = _("Automatic updates");
+            updates_group.title = _("Automatic Updates");
             updates_group.description = _("Configure automatic update checking");
 
             // Add log button to header
             var log_button = new Gtk.Button.from_icon_name("text-x-generic-symbolic");
             log_button.valign = Gtk.Align.CENTER;
             log_button.add_css_class("flat");
-            log_button.tooltip_text = _("Open update log");
+            log_button.tooltip_text = _("Open Update Log");
             var log_file = File.new_for_path(AppPaths.updates_log_file);
             log_button.sensitive = log_file.query_exists();
             log_button.clicked.connect(() => {
@@ -169,7 +169,7 @@ namespace AppManager {
 
             // Background update check expander row
             var auto_check_expander = new Adw.ExpanderRow();
-            auto_check_expander.title = _("Background update check");
+            auto_check_expander.title = _("Background Update Check");
             auto_check_expander.subtitle = _("Will notify when new app updates are available");
             auto_check_expander.add_prefix(new Gtk.Image.from_icon_name("software-update-available-symbolic"));
             auto_check_expander.show_enable_switch = true;
@@ -182,7 +182,7 @@ namespace AppManager {
 
             // Auto update apps toggle (inside expander)
             var auto_update_row = new Adw.SwitchRow();
-            auto_update_row.title = _("Auto update apps");
+            auto_update_row.title = _("Auto Update Apps");
             auto_update_row.subtitle = _("Will update apps automatically in background");
             auto_update_row.add_prefix(new Gtk.Image.from_icon_name("view-refresh-symbolic"));
             settings.bind("auto-update-apps", auto_update_row, "active", GLib.SettingsBindFlags.DEFAULT);
@@ -219,7 +219,7 @@ namespace AppManager {
             updates_group.add(auto_check_expander);
 
             var default_updates_row = new Adw.SwitchRow();
-            default_updates_row.title = _("Enable updates by default");
+            default_updates_row.title = _("Enable Updates by Default");
             default_updates_row.subtitle = _("Newly installed apps start with app updates on");
             default_updates_row.add_prefix(new Gtk.Image.from_icon_name("object-select-symbolic"));
             settings.bind("default-updates-enabled", default_updates_row, "active", GLib.SettingsBindFlags.DEFAULT);
@@ -241,7 +241,7 @@ namespace AppManager {
             thumbnails_group.add(thumbnailer_row);
 
             var thumbnail_background_row = new Adw.SwitchRow();
-            thumbnail_background_row.title = _("Hide Nautilus thumbnail background");
+            thumbnail_background_row.title = _("Hide Nautilus Thumbnail Background");
             thumbnail_background_row.subtitle = _("Remove the alpha checkerboard behind thumbnails and icons");
             thumbnail_background_row.add_prefix(UiUtils.symbolic_image("preferences-desktop-appearance-symbolic"));
             settings.bind("remove-thumbnail-checkerboard", thumbnail_background_row, "active", GLib.SettingsBindFlags.DEFAULT);
@@ -271,9 +271,9 @@ namespace AppManager {
 
         private Adw.PreferencesGroup build_github_token_group(bool apphub) {
             var group = new Adw.PreferencesGroup();
-            group.title = apphub ? _("AppHub submissions") : _("GitHub");
+            group.title = apphub ? _("AppHub Submissions") : _("GitHub");
             var expander = new Adw.ExpanderRow();
-            expander.title = apphub ? _("Enable AppImage submission to AppHub") : _("GitHub token settings");
+            expander.title = apphub ? _("Enable AppImage Submission to AppHub") : _("GitHub Token Settings");
             expander.subtitle = apphub
                 ? _("A dedicated GitHub token for creating public AppHub pull requests, stored separately from your update token")
                 : _("Authenticate with GitHub to increase API limits and update apps from private repositories");
@@ -288,7 +288,7 @@ namespace AppManager {
             group.add(expander);
             var auth = apphub ? GitHubAuth.get_apphub() : GitHubAuth.get_updates();
             var token_row = new Adw.PasswordEntryRow();
-            token_row.title = apphub ? _("AppHub personal access token") : _("Personal access token");
+            token_row.title = apphub ? _("AppHub Personal Access Token") : _("Personal Access Token");
             token_row.add_prefix(new Gtk.Image.from_icon_name("dialog-password-symbolic"));
             var current_token = apphub ? TokenStore.get_apphub_token() : TokenStore.get_token();
             token_row.text = current_token ?? "";
@@ -297,7 +297,7 @@ namespace AppManager {
             apply.valign = Gtk.Align.CENTER;
             apply.add_css_class("flat");
             apply.add_css_class("success");
-            apply.tooltip_text = apphub ? _("Apply AppHub token") : _("Apply token");
+            apply.tooltip_text = apphub ? _("Apply AppHub Token") : _("Apply Token");
             apply.clicked.connect(() => { save_github_token(token_row.text.strip(), apphub); });
             token_row.add_suffix(apply);
             token_row.entry_activated.connect(() => { save_github_token(token_row.text.strip(), apphub); });
@@ -305,7 +305,7 @@ namespace AppManager {
             var clear = new Gtk.Button.from_icon_name("edit-clear-symbolic");
             clear.valign = Gtk.Align.CENTER;
             clear.add_css_class("flat");
-            clear.tooltip_text = apphub ? _("Clear AppHub token") : _("Clear token");
+            clear.tooltip_text = apphub ? _("Clear AppHub Token") : _("Clear Token");
             clear.clicked.connect(() => {
                 token_row.text = "";
                 if (apphub) TokenStore.clear_apphub_token();
@@ -316,7 +316,7 @@ namespace AppManager {
             expander.add_row(token_row);
 
             var test_row = new Adw.ActionRow();
-            test_row.title = apphub ? _("Test AppHub token") : _("Test token");
+            test_row.title = apphub ? _("Test AppHub Token") : _("Test Token");
             test_row.subtitle = apphub ? _("Verify your AppHub account and submission permissions")
                 : _("Verify your token works and check rate limit status");
             test_row.add_prefix(new Gtk.Image.from_icon_name("object-select-symbolic"));
@@ -343,7 +343,7 @@ namespace AppManager {
             if (auth.enabled && !auth.ready && !auth.checking && current_token != null) auth.verify.begin();
 
             var help = new Adw.ActionRow();
-            help.title = apphub ? _("Create an AppHub submission token") : _("Create a token on GitHub");
+            help.title = apphub ? _("Create an AppHub Submission Token") : _("Create a Token on GitHub");
             help.subtitle = apphub ? _("Classic token with public_repo scope; private-repository access is not required")
                 : _("For private repositories, select the repository and grant Contents read access");
             help.add_prefix(new Gtk.Image.from_icon_name("help-about-symbolic"));
@@ -362,7 +362,7 @@ namespace AppManager {
             var row = new Adw.ActionRow();
             // ActionRow titles are Pango markup, so a bare "&" is invalid and the title
             // silently fails to render. Keep the string clean for translators.
-            row.title = Markup.escape_text(_("Security & Privacy"));
+            row.title = Markup.escape_text(_("Privacy & Security"));
             row.subtitle = _("App sandboxing and the folders every sandboxed app may use");
             row.add_prefix(new Gtk.Image.from_icon_name("security-high-symbolic"));
             row.add_suffix(new Gtk.Image.from_icon_name("go-next-symbolic"));
@@ -387,11 +387,11 @@ namespace AppManager {
             // a portable folder, and a sandboxed app never runs it, so only one side can
             // be on, rather than leaving a dead folder behind.
             var portable_group = new Adw.PreferencesGroup();
-            portable_group.title = _("Portable folders");
-            portable_group.description = _("Give new apps a .home or .config folder next to the AppImage, so their data travels with the file. The AppImage runtime is what reads these, and a sandboxed app never runs it, so turning either of these on turns sandboxing by default off.");
+            portable_group.title = _("Portable Folders");
+            portable_group.description = _("Give new apps a .home or .config folder next to the AppImage, so their data travels with the file. The AppImage runtime reads these folders and a sandboxed app never runs it, so portable folders and sandboxing by default cannot both be on.");
 
             var portable_home_row = new Adw.SwitchRow();
-            portable_home_row.title = _("Portable .home by default");
+            portable_home_row.title = _("Portable .home by Default");
             portable_home_row.subtitle = _("Create a .home folder next to every newly installed AppImage");
             portable_home_row.add_prefix(new Gtk.Image.from_icon_name("user-home-symbolic"));
             portable_home_row.add_css_class("reason-row");
@@ -399,7 +399,7 @@ namespace AppManager {
             portable_group.add(portable_home_row);
 
             var portable_config_row = new Adw.SwitchRow();
-            portable_config_row.title = _("Portable .config by default");
+            portable_config_row.title = _("Portable .config by Default");
             portable_config_row.subtitle = _("Create a .config folder next to every newly installed AppImage");
             portable_config_row.add_prefix(new Gtk.Image.from_icon_name("emblem-system-symbolic"));
             portable_config_row.add_css_class("reason-row");
@@ -408,14 +408,14 @@ namespace AppManager {
             page.add(portable_group);
 
             var sandbox_group = new Adw.PreferencesGroup();
-            sandbox_group.title = _("App sandboxing");
+            sandbox_group.title = _("App Sandboxing");
 
             var warning_row = new Adw.ActionRow();
             // ActionRow titles are Pango markup, so the emphasis goes in the string.
             warning_row.title = _("Sandboxing is <b>experimental</b>");
             // ActionRow subtitles are Pango markup, so this string must stay free of
             // bare ampersands or it silently fails to render.
-            warning_row.subtitle = _("Sandboxed apps may misbehave or stop working entirely. If an app breaks, turn its sandbox off in that app's security settings.");
+            warning_row.subtitle = _("Sandboxed apps may misbehave or stop working entirely. If an app breaks, turn its sandbox off in that app’s security settings.");
             var warning_icon = new Gtk.Image.from_icon_name("dialog-warning-symbolic");
             warning_icon.add_css_class("warning");
             warning_row.add_prefix(warning_icon);
@@ -427,14 +427,14 @@ namespace AppManager {
             sandbox_group.add(warning_row);
 
             var default_sandbox_row = new Adw.SwitchRow();
-            default_sandbox_row.title = _("Sandbox new apps by default");
-            default_sandbox_row.subtitle = _("Apps outside AppHub start on the Standard profile. AppHub downloads use the store's sandbox template. Apps already installed are left alone.");
+            default_sandbox_row.title = _("Sandbox New Apps by Default");
+            default_sandbox_row.subtitle = _("Apps outside AppHub start on the Standard profile. AppHub downloads use the store’s sandbox template. Apps already installed are left alone.");
             default_sandbox_row.add_prefix(new Gtk.Image.from_icon_name("security-high-symbolic"));
             default_sandbox_row.add_css_class("reason-row");
             settings.bind("default-sandbox-enabled", default_sandbox_row, "active", GLib.SettingsBindFlags.DEFAULT);
             if (!AppPaths.sandbox_available) {
                 default_sandbox_row.sensitive = false;
-                default_sandbox_row.subtitle = _("Install the bubblewrap and xdg-dbus-proxy packages to use this.");
+                default_sandbox_row.subtitle = _("Install the bubblewrap and xdg-dbus-proxy packages to use this");
             }
             sandbox_group.add(default_sandbox_row);
             page.add(sandbox_group);
@@ -469,12 +469,12 @@ namespace AppManager {
             // group must be forgotten rather than removed from this fresh one.
             global_dir_rows.clear();
             global_dirs_group = new Adw.PreferencesGroup();
-            global_dirs_group.title = _("Global folder access");
+            global_dirs_group.title = _("Global Folder Access");
             global_dirs_group.description = _("Folders shared with every sandboxed app, in addition to its own permissions. Choose read-only or read and write access. A symlink only works if you also add the folder it points at.");
             global_dirs_group.sensitive = AppPaths.sandbox_available;
 
             global_add_row = new Adw.ButtonRow();
-            global_add_row.title = _("Add folder");
+            global_add_row.title = _("Add Folder…");
             global_add_row.start_icon_name = "list-add-symbolic";
             global_add_row.activated.connect(on_add_global_dir);
 
@@ -484,7 +484,7 @@ namespace AppManager {
             var toolbar = new Adw.ToolbarView();
             toolbar.add_top_bar(new Adw.HeaderBar());
             toolbar.set_content(page);
-            return new Adw.NavigationPage(toolbar, _("Security & Privacy"));
+            return new Adw.NavigationPage(toolbar, _("Privacy & Security"));
         }
 
         private Adw.NavigationPage build_sandbox_info_page() {
@@ -504,9 +504,9 @@ namespace AppManager {
 
             var explanation = new Gtk.Label(null);
             explanation.set_markup(
-                Markup.escape_text(_("Sandboxing gives each app a private home and limits file, device and desktop-service access. It is not a safety guarantee: broad grants weaken isolation, sound includes microphone access, and X11 can expose other apps' input and windows. Apps may need reconfiguration or fail; inaccessible files, browser links and remote folders may not work.")) +
+                Markup.escape_text(_("Sandboxing gives each app a private home and limits file, device and desktop-service access. It is not a safety guarantee: broad grants weaken isolation, sound includes microphone access, and X11 can expose other apps’ input and windows. Apps may need reconfiguration or fail; inaccessible files, browser links and remote folders may not work.")) +
                 " <a href=\"https://github.com/kem-a/AppManager/blob/main/sandboxing/README.md\">" +
-                Markup.escape_text(_("Learn more...")) + "</a>");
+                Markup.escape_text(_("Learn more")) + "</a>");
             explanation.xalign = 0;
             explanation.wrap = true;
             content.append(explanation);
@@ -550,8 +550,8 @@ namespace AppManager {
 
             string[] hidden_folders = {
                 _("The applications folder, with other apps, their private folders and AppManager itself"),
-                _("AppManager's app list and sandbox settings (%s)").printf("~/.local/share/app-manager"),
-                _("Other sandboxed apps' caches (%s)").printf("~/.cache/app-manager")
+                _("AppManager’s app list and sandbox settings (%s)").printf("~/.local/share/app-manager"),
+                _("Other sandboxed apps’ caches (%s)").printf("~/.cache/app-manager")
             };
             var hidden = new Gtk.Label("• " + string.joinv("\n• ", hidden_folders));
             hidden.xalign = 0;
@@ -572,7 +572,7 @@ namespace AppManager {
             var toolbar = new Adw.ToolbarView();
             toolbar.add_top_bar(new Adw.HeaderBar());
             toolbar.content = scrolled;
-            var page = new Adw.NavigationPage(toolbar, _("About app sandboxing"));
+            var page = new Adw.NavigationPage(toolbar, _("About App Sandboxing"));
             // Clear the selection the label gets with its automatic focus. Keep the
             // focus: with none, Escape never reaches the dialog.
             page.map.connect(() => {
@@ -606,7 +606,7 @@ namespace AppManager {
 
                 var remove_button = new Gtk.Button.from_icon_name("user-trash-symbolic");
                 remove_button.valign = Gtk.Align.CENTER;
-                remove_button.tooltip_text = _("Remove folder");
+                remove_button.tooltip_text = _("Remove Folder");
                 remove_button.add_css_class("flat");
                 remove_button.clicked.connect(() => remove_global_dir(path));
                 row.add_suffix(remove_button);
@@ -731,7 +731,7 @@ namespace AppManager {
 
         private void on_browse_clicked() {
             var dialog = new Gtk.FileDialog();
-            dialog.title = _("Select Installation Directory");
+            dialog.title = _("Select Install Folder");
             dialog.modal = true;
             
             // Set initial folder to current value
@@ -811,7 +811,7 @@ namespace AppManager {
                 // No apps, just update setting
                 settings.set_string("applications-dir", new_setting);
                 update_reset_button_visibility(new_setting);
-                show_info_toast(_("Installation directory updated"));
+                show_info_toast(_("Install folder updated"));
                 return;
             }
 
@@ -854,7 +854,7 @@ namespace AppManager {
 
             // Create progress dialog
             // No Cancel: it was never connected, and a half-done move has no way back.
-            var progress_dialog = new Adw.AlertDialog(_("Moving Apps…"), _("Please wait while your apps are being moved."));
+            var progress_dialog = new Adw.AlertDialog(_("Moving Apps…"), _("This may take a while"));
             progress_dialog.can_close = false;
             
             var progress_bar = new Gtk.ProgressBar();
@@ -930,7 +930,7 @@ namespace AppManager {
 
         private void show_error_dialog(string title, string message) {
             var dialog = new Adw.AlertDialog(title, message);
-            dialog.add_response("ok", _("OK"));
+            dialog.add_response("ok", _("Close"));
             dialog.default_response = "ok";
             KwinFrames.present_dialog(dialog, this.get_root() as Gtk.Window);
         }
@@ -946,7 +946,7 @@ namespace AppManager {
 
         private bool save_github_token(string token, bool apphub = false, bool toast = true) {
             if (!(apphub ? TokenStore.set_apphub_token(token) : TokenStore.set_token(token))) {
-                show_info_toast(apphub ? _("Unable to save the AppHub token.") : _("Unable to save the GitHub token."));
+                show_info_toast(apphub ? _("Unable to save the AppHub token") : _("Unable to save the GitHub token"));
                 return false;
             }
             if (toast) show_info_toast(apphub ? _("AppHub token saved. Test it to enable submissions.") : _("GitHub token saved"));

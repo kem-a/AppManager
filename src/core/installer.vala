@@ -400,9 +400,9 @@ namespace AppManager.Core {
                 }
             }
 
-            // Preserve portable folders only when staying in PORTABLE mode (user data survives upgrades).
-            // When switching to EXTRACTED the folders serve no purpose and go along with the uninstall.
-            bool preserve_portable = (old_record.mode == InstallMode.PORTABLE && mode == InstallMode.PORTABLE);
+            // A portable install keeps its .home, .config and .sandbox folders: user data
+            // survives upgrades, and extraction leaves it in place instead of trashing it.
+            bool preserve_portable = (old_record.mode == InstallMode.PORTABLE);
 
             try {
                 uninstall(old_record, false, preserve_portable);

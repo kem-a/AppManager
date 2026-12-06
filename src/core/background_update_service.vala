@@ -367,7 +367,7 @@ X-XDP-Autostart=com.github.AppManager
 
             if (updates_available > 0 && fresh > 0) {
                 send_notification(
-                    _("App updates available"),
+                    _("App Updates Available"),
                     _("%d app update(s) available").printf(updates_available)
                 );
             }
@@ -419,7 +419,7 @@ X-XDP-Autostart=com.github.AppManager
 
             if (failed > 0) {
                 send_notification(
-                    _("App updates failed"),
+                    _("App Updates Failed"),
                     _("%d app update(s) failed").printf(failed)
                 );
             }
@@ -530,7 +530,7 @@ X-XDP-Autostart=com.github.AppManager
 
                 log_debug("background daemon: found %d staged update(s) on login, sending notification".printf(count));
                 send_notification(
-                    _("App updates available"),
+                    _("App Updates Available"),
                     _("%d app update(s) available").printf(count)
                 );
             }

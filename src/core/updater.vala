@@ -1307,7 +1307,7 @@ namespace AppManager.Core {
                 return _("Downloaded file is not a valid AppImage");
             }
             if (!metadata.is_architecture_compatible()) {
-                return _("AppImage architecture '%s' is incompatible with this system").printf(metadata.architecture ?? "unknown");
+                return _("AppImage architecture “%s” is incompatible with this system").printf(metadata.architecture ?? "unknown");
             }
 
             // 3. Extract .desktop and compare Name=
@@ -1359,7 +1359,7 @@ namespace AppManager.Core {
                 return null;
             }
 
-            return _("App identity mismatch: expected '%s' but got '%s'").printf(bundled_name, desktop_name.strip());
+            return _("App identity mismatch: expected “%s” but got “%s”").printf(bundled_name, desktop_name.strip());
         }
 
         /**
@@ -1424,7 +1424,7 @@ namespace AppManager.Core {
                 throw new GLib.IOError.FAILED(_("GitHub access forbidden (403). Your token may lack the required permissions."));
             }
             if (status == 404) {
-                throw new GLib.IOError.FAILED(_("GitHub repository or release asset not found (404). Check the address and your token's repository access."));
+                throw new GLib.IOError.FAILED(_("GitHub repository or release asset not found (404). Check the address and your token’s repository access."));
             }
         }
 

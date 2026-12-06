@@ -122,7 +122,7 @@ namespace AppManager {
                 updates.add(make_row(_("Update Type"), parts[0]));
                 if (parts.length > 1) {
                     var url = string.joinv("|", parts[1:parts.length]);
-                    updates.add(make_row(_("Update URL"), url));
+                    updates.add(make_row(_("Update Link"), url));
                 }
             } else {
                 updates.add(make_row(_("Update Info"), _("Not available")));
