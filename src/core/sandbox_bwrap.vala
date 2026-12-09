@@ -277,7 +277,13 @@ namespace AppManager.Core {
             if (supports_flag("--disable-userns")) {
                 add1("--disable-userns");
             }
-            add1("--die-with-parent");
+            // In its own pid namespace bwrap's pid 1 stays until the last process
+            // exits, which a launcher that backgrounds the app and exits (VS Code's
+            // cli.js) needs. --die-with-parent would kill it once the first process
+            // exits; the supervisor waits for pid 1 instead (SandboxLauncher).
+            if (manifest.share_processes) {
+                add1("--die-with-parent");
+            }
             // A new session detaches the app from the launching terminal's controlling
             // tty, which is what stops TIOCSTI-style keystroke injection back into it.
             // It also breaks job control, so a command-line app keeps its tty: the

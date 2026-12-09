@@ -32,6 +32,14 @@ namespace AppManager.Core {
      */
     public class SandboxLauncher {
         private static Posix.pid_t supervised_pid = 0;
+        // bwrap's pid 1 once it is this process's child, see wait_for_init().
+        private static Posix.pid_t sandbox_init = 0;
+        private static bool signal_forwarded = false;
+
+        [CCode (cname = "prctl", cheader_filename = "sys/prctl.h")]
+        private static extern int prctl(int option, ulong arg2);
+        [CCode (cname = "PR_SET_CHILD_SUBREAPER", cheader_filename = "sys/prctl.h")]
+        private extern const int PR_SET_CHILD_SUBREAPER;
 
         /**
          * Parses the sandbox-run argument list, starts the app and waits for it.
@@ -278,6 +286,15 @@ namespace AppManager.Core {
                 builder.info_fd = info[1];
                 builder.block_fd = block[0];
             }
+            // In its own pid namespace the sandbox lasts until its last process
+            // exits, not its first: VS Code's launcher starts the editor in the
+            // background and exits. bwrap names its pid 1 on --info-fd, and as a
+            // subreaper this process inherits it when the outer bwrap exits.
+            bool own_init = !manifest.share_processes && open_pipe(info);
+            if (own_init) {
+                builder.info_fd = info[1];
+                prctl(PR_SET_CHILD_SUBREAPER, 1);
+            }
 
             int status;
             var argv = (!deferred || builder.block_fd >= 0) ? builder.compose(target, app_args.to_array()) : null;
@@ -301,10 +318,20 @@ namespace AppManager.Core {
                     close_fd(ref block[0]);
                     released = pid > 0 && release_with_proxy(proxy, pid, info[0], block[1]);
                 }
+                Posix.pid_t init = -1;
+                if (own_init) {
+                    close_fd(ref info[1]);
+                    init = (pid > 0) ? read_child_pid(info[0]) : -1;
+                }
                 if (proxy != null && !deferred) {
                     proxy.detach_sync_fd();
                 }
-                status = (pid > 0) ? wait_for(pid) : 3;
+                bool killed = false;
+                status = (pid > 0) ? wait_for(pid, out killed) : 3;
+                // The mount, bus and guard stay up for whatever is still running.
+                if (init > 0) {
+                    wait_for_init(init, killed);
+                }
                 if (guard != null) {
                     guard.stop();
                 }
@@ -489,6 +516,10 @@ namespace AppManager.Core {
                 }
                 data.append(buffer[0:n]);
             }
+            // A bwrap that failed before reporting wrote nothing.
+            if (data.len == 0) {
+                return -1;
+            }
             try {
                 var parser = new Json.Parser();
                 parser.load_from_data((string) data.data, (ssize_t) data.len);
@@ -521,9 +552,11 @@ namespace AppManager.Core {
         }
 
         /**
-         * Waits for the sandbox and returns the status to exit with.
+         * Waits for the sandbox and returns the status to exit with. `killed` tells
+         * whether a signal ended it.
          */
-        private static int wait_for(Posix.pid_t pid) {
+        private static int wait_for(Posix.pid_t pid, out bool killed) {
+            killed = false;
             int wait_status = 0;
             while (Posix.waitpid(pid, out wait_status, 0) < 0) {
                 if (Posix.errno == Posix.EINTR) {
@@ -540,14 +573,42 @@ namespace AppManager.Core {
             // exposes no WIFEXITED/WEXITSTATUS.
             int signum = wait_status & 0x7f;
             if (signum != 0) {
+                killed = true;
                 return 128 + signum;
             }
             return (wait_status >> 8) & 0xff;
         }
 
+        /**
+         * Waits for bwrap's pid 1, which exits with the last process in the sandbox.
+         * The outer bwrap is gone by now, so pid 1 is this process's child unless the
+         * outer bwrap reaped it first. When the outer bwrap was killed or a signal
+         * was forwarded, the rest of the sandbox goes too, as before pid 1 outlived
+         * the first process.
+         */
+        private static void wait_for_init(Posix.pid_t init, bool kill_rest) {
+            int wait_status = 0;
+            // Only a child is safe to signal: its pid is not reused before it is reaped.
+            if (Posix.waitpid(init, out wait_status, Posix.WNOHANG) != 0) {
+                return;
+            }
+            sandbox_init = init;
+            if (kill_rest || signal_forwarded) {
+                // pid 1 of a pid namespace drops unhandled signals from outside;
+                // SIGKILL ends the namespace with it.
+                Posix.kill(init, Posix.Signal.KILL);
+            }
+            while (Posix.waitpid(init, out wait_status, 0) < 0 && Posix.errno == Posix.EINTR) {
+            }
+            sandbox_init = 0;
+        }
+
         private static void forward_signal(int sig) {
+            signal_forwarded = true;
             if (supervised_pid > 0) {
                 Posix.kill(supervised_pid, sig);
+            } else if (sandbox_init > 0) {
+                Posix.kill(sandbox_init, Posix.Signal.KILL);
             }
         }
 
