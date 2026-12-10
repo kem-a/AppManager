@@ -58,6 +58,7 @@ namespace AppManager {
         private UpdateFunc? sync_checksum_row = null;
         private Gtk.Image header_shield;
         private Gtk.MenuButton app_menu_button;
+        private Gtk.Button trash_button;
         // Typed text not yet saved. Focus passing through a row is not an edit.
         private bool unsaved_edits = false;
 
@@ -265,7 +266,6 @@ namespace AppManager {
             var header_group = new Adw.PreferencesGroup();
             
             var header_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 16);
-            header_box.set_halign(Gtk.Align.START);
             header_box.add_css_class("details-header");
             
             // App icon on the left
@@ -290,6 +290,8 @@ namespace AppManager {
             var info_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 4);
             info_box.set_valign(Gtk.Align.FILL);
             info_box.set_vexpand(true);
+            // Fills the card, so the trash button can sit at its right end.
+            info_box.set_hexpand(true);
             
             // App name
             var name_label = new Gtk.Label(record.name);
@@ -330,6 +332,8 @@ namespace AppManager {
                 desc_label.set_lines(2);
                 desc_label.set_single_line_mode(false);
                 desc_label.set_valign(Gtk.Align.START);
+                // Keeps its 40-character width in the column that now fills the card.
+                desc_label.set_halign(Gtk.Align.START);
                 info_box.append(desc_label);
             }
 
@@ -338,26 +342,46 @@ namespace AppManager {
             spacer.set_vexpand(true);
             info_box.append(spacer);
             
-            // Open/Update button and launch spinner
+            // Open/Update button, launch spinner and trash button
             var open_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
-            open_box.set_halign(Gtk.Align.START);
             open_box.set_valign(Gtk.Align.END);
 
             cannot_mount = FuseSupport.record_cannot_mount(record);
+
+            // Removing an app is common, so it sits on the Open row, not in the menu, at the
+            // card's right end, away from Open. No Shift variant: Shift already turns Open
+            // into Clear, and the menu has Delete.
+            // Extracted installs and files outside home have no Trash to go to.
+            // Built before the action slot, whose refresh sets its sensitivity.
+            bool trashable = record.mode != InstallMode.EXTRACTED && is_path_trashable();
+            trash_button = new Gtk.Button.from_icon_name(trashable ? "user-trash-symbolic" : "edit-delete-symbolic");
+            trash_button.add_css_class("flat");
+            trash_button.add_css_class("details-round-button");
+            if (!trashable) {
+                trash_button.add_css_class("details-delete-button");
+            }
+            trash_button.set_valign(Gtk.Align.CENTER);
+            trash_button.set_hexpand(true);
+            trash_button.set_halign(Gtk.Align.END);
+            // Mirrors the header's left margin (style.css).
+            trash_button.set_margin_end(12);
+            trash_button.tooltip_text = trashable ? _("Move to Trash") : _("Delete Permanently…");
+            trash_button.clicked.connect(() => request_uninstall(!trashable));
+
             open_box.append(build_action_slot());
 
             launch_spinner = new Adw.Spinner();
             launch_spinner.set_visible(false);
             open_box.append(launch_spinner);
+            open_box.append(trash_button);
             info_box.append(open_box);
 
             header_box.append(info_box);
 
-            // App menu (Get Info, Trash, Delete), at the end of the page's header bar.
-            var trash_action = new SimpleAction("trash", null);
-            // Extracted installs and files outside home have no Trash to go to.
-            trash_action.set_enabled(record.mode != InstallMode.EXTRACTED && is_path_trashable());
-            trash_action.activate.connect(() => request_uninstall(false));
+            // App menu (Check for Updates, Get Info, Delete), at the end of the page's header bar.
+            var check_action = new SimpleAction("check", null);
+            // The same check as the Test row of App Updates.
+            check_action.activate.connect(() => check_update_requested(record));
             var delete_action = new SimpleAction("delete", null);
             delete_action.activate.connect(() => request_uninstall(true));
             var info_action = new SimpleAction("info", null);
@@ -365,16 +389,16 @@ namespace AppManager {
             info_action.set_enabled(record.mode != InstallMode.EXTRACTED);
             info_action.activate.connect(() => show_info_window.begin());
             var delete_actions = new SimpleActionGroup();
+            delete_actions.add_action(check_action);
             delete_actions.add_action(info_action);
-            delete_actions.add_action(trash_action);
             delete_actions.add_action(delete_action);
 
             var delete_menu = new GLib.Menu();
             var info_section = new GLib.Menu();
+            info_section.append(_("Check for Updates"), "details.check");
             info_section.append(_("Get Info"), "details.info");
             delete_menu.append_section(null, info_section);
             var delete_section = new GLib.Menu();
-            delete_section.append(_("Move to Trash"), "details.trash");
             delete_section.append(_("Delete Permanently…"), "details.delete");
             delete_menu.append_section(null, delete_section);
             var delete_popover = new Gtk.PopoverMenu.from_model(delete_menu);
@@ -387,6 +411,14 @@ namespace AppManager {
             app_menu_button.tooltip_text = _("App Menu");
             app_menu_button.popover = delete_popover;
             app_menu_button.insert_action_group("details", delete_actions);
+            // Test row rules: updates on, a source, nothing running. Read on open, since
+            // the switch and the link live on the App Updates page.
+            app_menu_button.notify["active"].connect(() => {
+                if (app_menu_button.active) {
+                    check_action.set_enabled(!update_loading && record.updates_enabled
+                        && record.has_update_source(record.get_effective_update_link()));
+                }
+            });
 
             var header_row = new Adw.PreferencesRow();
             header_row.set_activatable(false);
@@ -2883,6 +2915,12 @@ namespace AppManager {
             set_round(round);
             stop_button.sensitive = updating && !installing && !cancel_pressed;
             stop_button.set_tooltip_text(installing ? _("Installation cannot be cancelled") : _("Cancel Update"));
+            // The update would install it again right after.
+            trash_button.sensitive = !updating;
+            // A check from the menu changes nothing else on this page.
+            if (launch_spinner != null) {
+                launch_spinner.visible = launching || (loading && !updating);
+            }
 
             bool clear = update_available && shift_held;
             action_labels.visible_child_name = clear ? "clear" : update_available ? "update" : "open";

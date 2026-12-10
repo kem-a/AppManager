@@ -171,7 +171,7 @@ button.open-button {
     padding: 4px 16px;
 }
 
-/* Delete menu, and the round stop control the Open/Update pill turns into
+/* Trash button, and the round stop control the Open/Update pill turns into
    while updating. Same height as the pill. */
 button.details-round-button,
 menubutton.details-round-button > button {
@@ -179,6 +179,11 @@ menubutton.details-round-button > button {
     min-height: 32px;
     padding: 0;
     border-radius: 999px;
+}
+
+/* The trash button's delete variant, for records with no Trash. */
+button.details-delete-button {
+    color: var(--destructive-color);
 }
 
 /* Stop mark inside the update ring of the round stop control. */
