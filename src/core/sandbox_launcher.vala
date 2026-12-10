@@ -295,6 +295,13 @@ namespace AppManager.Core {
                 builder.info_fd = info[1];
                 prctl(PR_SET_CHILD_SUBREAPER, 1);
             }
+            // Running instances share $XDG_RUNTIME_DIR, so a second launch finds the
+            // first one's single-instance socket there (VS Code). With shared pids the
+            // session bus is a per-launch link in it, which a shared dir would keep.
+            var runtime = !manifest.share_processes ? SandboxRuntimeDir.acquire(manifest.app_id) : null;
+            if (runtime != null) {
+                builder.shared_runtime_dir = runtime.path;
+            }
 
             int status;
             var argv = (!deferred || builder.block_fd >= 0) ? builder.compose(target, app_args.to_array()) : null;
@@ -359,6 +366,9 @@ namespace AppManager.Core {
             }
             if (link_pipe != null) {
                 GLib.FileUtils.unlink(link_pipe);
+            }
+            if (runtime != null) {
+                runtime.release();
             }
             mount.release();
             return status;

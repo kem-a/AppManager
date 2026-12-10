@@ -34,6 +34,7 @@ namespace AppManager.Core {
         public string? bus_socket_dir = null;       // proxy sockets created after bwrap starts
         public int info_fd = -1;                    // bwrap reports the app's pid here
         public int block_fd = -1;                   // bwrap waits on this before the app runs
+        public string? shared_runtime_dir = null;   // $XDG_RUNTIME_DIR shared by running instances
 
         private SandboxManifest manifest;
         private string mount_dir;
@@ -339,9 +340,18 @@ namespace AppManager.Core {
         }
 
         private void add_runtime_dir() {
-            add1("--perms");
-            add1("0700");
-            add("--tmpfs", runtime_base);
+            if (shared_runtime_dir != null) {
+                add2("--bind", shared_runtime_dir, runtime_base);
+                // AppManager's corner stays this launch's own, so the payload mount, the
+                // link FIFO and the helper files never land in the shared directory.
+                add1("--perms");
+                add1("0700");
+                add("--tmpfs", helper_dir());
+            } else {
+                add1("--perms");
+                add1("0700");
+                add("--tmpfs", runtime_base);
+            }
             // The AppImage payload, mounted outside and bound at the identical path so
             // $APPDIR means the same thing on both sides.
             add2("--ro-bind", mount_dir, mount_dir);

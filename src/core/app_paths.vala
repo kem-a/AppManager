@@ -241,9 +241,10 @@ namespace AppManager.Core {
 
         /**
          * The value $XDG_RUNTIME_DIR has, or should have. The sandbox reproduces this
-         * path inside itself as a tmpfs, so it has to be a single answer that holds on
-         * both sides - hence the explicit fallback rather than leaving it unset, which
-         * only happens outside a normal login session.
+         * path inside itself (the app's shared runtime dir, or a tmpfs), so it has to
+         * be a single answer that holds on both sides - hence the explicit fallback
+         * rather than leaving it unset, which only happens outside a normal login
+         * session.
          */
         public static string sandbox_runtime_base {
             owned get {

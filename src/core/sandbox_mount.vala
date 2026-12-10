@@ -288,7 +288,7 @@ namespace AppManager.Core {
          * Places or removes a whole-file POSIX record lock. `blocking` waits for a
          * conflicting holder; otherwise a conflict returns false immediately.
          */
-        private static bool set_lock(int fd, int type, bool blocking) {
+        internal static bool set_lock(int fd, int type, bool blocking) {
             Posix.Flock fl = Posix.Flock();
             fl.l_type = type;
             fl.l_whence = Posix.SEEK_SET;

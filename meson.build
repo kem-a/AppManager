@@ -114,6 +114,7 @@ core_sources = files(
   'src/core/sandbox_manifest.vala',
   'src/core/sandbox_identity.vala',
   'src/core/sandbox_mount.vala',
+  'src/core/sandbox_runtime_dir.vala',
   'src/core/sandbox_suspend_guard.vala',
   'src/core/sandbox_bwrap.vala',
   'src/core/sandbox_dbus_proxy.vala',
