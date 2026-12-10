@@ -30,8 +30,11 @@ register a global menu on desktops that show one. These have no switch. An AppHu
 template that turns the system bus off also turns off the sleep notices.
 
 Folder selectors offer **Off**, **Read-only**, or **Read and write**. Use **Add
-folder** at the bottom of **Folders** to add other folders, then choose their
-access.
+Folder…** at the bottom of **Folders** to add other folders, then choose their
+access. **Home**, the first row, shares your whole home folder. Read and write
+access to Home covers all other folders, so their rows are cleared and hidden, and
+lets the app change files that run outside the sandbox. Grant it only to apps you
+trust.
 The Display selector lets you choose Wayland, X11, prefer Wayland with an X11
 fallback, or neither. A small shield beside an app's icon indicates sandboxing is
 enabled.

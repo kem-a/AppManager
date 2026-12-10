@@ -1542,6 +1542,32 @@ namespace AppManager {
             add_folder_row.start_icon_name = "list-add-symbolic";
             var extra_rows = new Gee.ArrayList<Adw.ComboRow>();
 
+            // Read and write on the whole home makes the folder rows below meaningless.
+            var home_row = build_folder_permission_row(
+                _("Home"), "user-home-symbolic", "home");
+            folders_group.add(home_row);
+            // A lasting state, so a banner rather than a dialog on every change. Also
+            // shown when a template granted it.
+            var home_banner = new Adw.Banner("");
+            home_banner.button_label = _("Dismiss");
+            // Home access the banner was dismissed at; a different level shows it again.
+            int home_dismissed_at = 0;
+            home_banner.button_clicked.connect(() => {
+                home_dismissed_at = Core.SandboxConfig.folder_access(record, "home");
+                home_banner.revealed = false;
+                // A pointer click leaves focus invisible: show the ring briefly so the
+                // row the banner was about stands out.
+                var window = (Gtk.Window) home_row.get_root();
+                bool ring_was_visible = window.focus_visible;
+                window.focus_visible = true;
+                home_row.grab_focus();
+                if (!ring_was_visible) {
+                    Timeout.add(1500, () => {
+                        window.focus_visible = false;
+                        return Source.REMOVE;
+                    });
+                }
+            });
             var downloads_row = build_folder_permission_row(
                 _("Downloads"), "folder-download-symbolic", "downloads");
             folders_group.add(downloads_row);
@@ -1592,6 +1618,7 @@ namespace AppManager {
                     imported_rows.add(row);
                 }
                 foreach (var permission in record.sandbox_other_dirs ?? new string[0]) {
+                    if (permission.has_prefix("home:")) continue;
                     var row = new Adw.ActionRow();
                     row.title = permission;
                     row.subtitle = _("Folders");
@@ -1675,6 +1702,7 @@ namespace AppManager {
                 foreach (var service in service_rows.keys) {
                     service_rows.get(service).active = Core.SandboxConfig.service_enabled(record, service);
                 }
+                home_row.selected        = Core.SandboxConfig.folder_access(record, "home");
                 downloads_row.selected   = Core.SandboxConfig.folder_access(record, "downloads");
                 documents_row.selected   = Core.SandboxConfig.folder_access(record, "documents");
                 desktop_row.selected     = Core.SandboxConfig.folder_access(record, "desktop");
@@ -1705,10 +1733,27 @@ namespace AppManager {
                     service_rows.get(service).sensitive = !Core.SandboxConfig.service_has_full_bus(record, service);
                 }
                 folders_group.visible = show_permissions;
+                int home_access = Core.SandboxConfig.folder_access(record, "home");
+                // The title stays while the banner hides, so it never changes mid-animation.
+                if (home_access != 0) {
+                    home_banner.title = home_access == 2
+                        ? _("This app can read and change your whole home folder")
+                        : _("This app can read your whole home folder");
+                }
+                if (home_access != home_dismissed_at) home_dismissed_at = 0;
+                home_banner.revealed = show_permissions && home_access != 0 && home_dismissed_at == 0;
+                bool show_folders = home_access != 2;
+                foreach (var row in new Adw.ComboRow[] { downloads_row, documents_row, desktop_row, pictures_row, videos_row, music_row }) {
+                    row.visible = show_folders;
+                }
+                bool other_imported = false;
+                foreach (var entry in record.sandbox_other_dirs ?? new string[0]) {
+                    if (!entry.has_prefix("home:")) other_imported = true;
+                }
                 imported_group.visible = show_permissions && (
                     record.sandbox_share_processes || record.sandbox_share_ipc || record.sandbox_system_bus == "full"
                     || (record.sandbox_allow_media_controls && record.sandbox_media_names != null && record.sandbox_media_names.length > 0)
-                    || (record.sandbox_other_dirs != null && record.sandbox_other_dirs.length > 0)
+                    || other_imported
                     || Core.SandboxConfig.additional_session_rules(record).length > 0
                     || (record.sandbox_system_rules != null && record.sandbox_system_rules.length > 0)
                     || (record.sandbox_extra_devices != null && record.sandbox_extra_devices.length > 0));
@@ -1826,6 +1871,17 @@ namespace AppManager {
                 foreach (var service in service_rows.keys) {
                     var active = service_rows.get(service).active;
                     if (active != previous_services.get(service)) Core.SandboxConfig.set_service_access(record, service, active);
+                }
+                // Cleared only on the switch to Read and write: a template's home and
+                // folder grants survive edits elsewhere on the page.
+                bool home_opened = home_row.selected == 2 && Core.SandboxConfig.folder_access(record, "home") != 2;
+                Core.SandboxConfig.set_folder_access(record, "home", (int) home_row.selected);
+                if (home_opened) {
+                    suppress = true;
+                    foreach (var row in new Adw.ComboRow[] { downloads_row, documents_row, desktop_row, pictures_row, videos_row, music_row }) {
+                        row.selected = 0;
+                    }
+                    suppress = false;
                 }
                 Core.SandboxConfig.set_folder_access(record, "downloads", (int) downloads_row.selected);
                 Core.SandboxConfig.set_folder_access(record, "documents", (int) documents_row.selected);
@@ -2012,6 +2068,7 @@ namespace AppManager {
             input_row.notify["active"].connect(() => on_permission_toggled());
             security_keys_row.notify["active"].connect(() => on_permission_toggled());
             foreach (var row in service_rows.values) row.notify["active"].connect(() => on_permission_toggled());
+            home_row.notify["selected"].connect(() => on_permission_toggled());
             downloads_row.notify["selected"].connect(() => on_permission_toggled());
             documents_row.notify["selected"].connect(() => on_permission_toggled());
             desktop_row.notify["selected"].connect(() => on_permission_toggled());
@@ -2043,6 +2100,7 @@ namespace AppManager {
 
             var toolbar = new Adw.ToolbarView();
             toolbar.add_top_bar(new Adw.HeaderBar());
+            toolbar.add_top_bar(home_banner);
             toolbar.set_content(prefs_page);
 
             return new Adw.NavigationPage(toolbar, _("Privacy & Security"));

@@ -211,6 +211,11 @@ namespace AppManager.Core {
          * AppDir would need a different (read-only bind) path that is not implemented.
          */
         public static int folder_access(InstallationRecord record, string location) {
+            // The whole home is a template token, not one of the XDG folder flags.
+            if (location == "home") {
+                if ("home:rw" in (record.sandbox_other_dirs ?? new string[0])) return 2;
+                return "home:ro" in (record.sandbox_other_dirs ?? new string[0]) ? 1 : 0;
+            }
             bool allowed = false;
             switch (location) {
                 case "downloads": allowed = record.sandbox_allow_downloads; break;
@@ -225,6 +230,16 @@ namespace AppManager.Core {
         }
 
         public static void set_folder_access(InstallationRecord record, string location, int access) {
+            if (location == "home") {
+                // Keep the other tokens (removable media, xdg-run, theming paths).
+                var others = new Gee.ArrayList<string>();
+                foreach (var entry in record.sandbox_other_dirs ?? new string[0]) {
+                    if (entry != "home:ro" && entry != "home:rw") others.add(entry);
+                }
+                if (access != 0) others.add(access == 1 ? "home:ro" : "home:rw");
+                record.sandbox_other_dirs = others.size == 0 ? null : others.to_array();
+                return;
+            }
             bool allowed = access != 0;
             switch (location) {
                 case "downloads": record.sandbox_allow_downloads = allowed; break;
