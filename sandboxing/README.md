@@ -160,6 +160,12 @@ installs** are supported; extracted apps cannot currently be sandboxed.
   just before the suspend and resumes it afterwards. This needs systemd and
   logind; without them the app still runs, unprotected. Apps that are not
   sandboxed start through their own AppImage runtime and are not protected.
+- **No containers or toolbox inside the sandbox.** A terminal in a sandboxed app,
+  such as VS Code's, cannot run `toolbox` or `podman`. Both need to create or join
+  user namespaces, which the sandbox blocks so an app cannot undo its own
+  restrictions. On Fedora, `toolbox` even reports "command not found", because
+  its loader path under `/run/host` does not exist inside. Use a host terminal for
+  these tools, or turn sandboxing off for development apps that depend on them.
 - **Some apps need compatibility adjustments.** Detected Chromium/Electron and
   WebKitGTK apps run with their internal sandbox disabled because it conflicts
   with this one; AppManager's outer sandbox remains active. Custom themes
