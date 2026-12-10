@@ -110,6 +110,7 @@ namespace AppManager.Core {
             add_security_keys();
             add_extra_devices();
             add_folders();
+            add_ssh_config();
             add_buses();
             add_a11y_bus();
             add_seccomp();
@@ -337,6 +338,84 @@ namespace AppManager.Core {
                 return;
             }
             ro_bind_try(target, target);
+        }
+
+        // ssh's limit for nested Include. content_fd writes before bwrap reads, and a
+        // pipe holds at least one page, so a larger file keeps its original instead.
+        private const int SSH_INCLUDE_DEPTH = 16;
+        private const int64 SSH_CONFIG_MAX_SIZE = 4096;
+
+        /**
+         * ssh refuses an included config file that neither root nor the user owns
+         * ("Bad owner or permissions"), and with only the user mapped into the user
+         * namespace, root's files show up as nobody's. Fedora's ssh_config includes
+         * ssh_config.d, which includes the crypto policy, so ssh failed outright and
+         * git could not push. Every file the system config includes is replaced by a
+         * copy the user owns, at the path its links lead to. The system config itself
+         * is not checked by ssh. The copies are taken at launch.
+         */
+        private void add_ssh_config() {
+            add_ssh_includes("/etc/ssh/ssh_config", new Gee.HashSet<string>(), 0);
+        }
+
+        private void add_ssh_includes(string config, Gee.HashSet<string> seen, int depth) {
+            string text;
+            try {
+                GLib.FileUtils.get_contents(config, out text);
+            } catch (FileError e) {
+                return;
+            }
+            MatchInfo info;
+            foreach (var line in text.split("\n")) {
+                if (!/^\s*include(?:\s*=\s*|\s+)(.+?)\s*$/i.match(line, 0, out info)) {
+                    continue;
+                }
+                foreach (var word in Regex.split_simple("\\s+", info.fetch(1))) {
+                    var pattern = word.replace("\"", "");
+                    // The user's own files pass the check already.
+                    if (pattern == "" || pattern.has_prefix("~")) {
+                        continue;
+                    }
+                    if (!Path.is_absolute(pattern)) {
+                        pattern = Path.build_filename("/etc/ssh", pattern);
+                    }
+                    var matches = Posix.Glob();
+                    if (matches.glob(pattern) != 0) {
+                        continue;
+                    }
+                    foreach (var path in matches.pathv) {
+                        add_ssh_copy(path, seen, depth);
+                    }
+                }
+            }
+        }
+
+        private void add_ssh_copy(string path, Gee.HashSet<string> seen, int depth) {
+            var real = Posix.realpath(path);
+            // /etc and /usr come from the host as they are, so the file is there to cover.
+            if (real == null || !seen.add(real) || !(real.has_prefix("/etc/") || real.has_prefix("/usr/"))) {
+                return;
+            }
+            Posix.Stat st;
+            if (Posix.stat(real, out st) != 0 || !Posix.S_ISREG(st.st_mode) || st.st_size > SSH_CONFIG_MAX_SIZE) {
+                return;
+            }
+            // A group- or world-writable file fails on the host too, so it stays as it is.
+            if (st.st_uid != Posix.getuid() && (st.st_mode & 022) == 0) {
+                uint8[] bytes;
+                try {
+                    GLib.FileUtils.get_data(real, out bytes);
+                } catch (FileError e) {
+                    return;
+                }
+                var fd = data_fd_bytes(bytes);
+                if (fd >= 0) {
+                    add2("--ro-bind-data", fd.to_string(), real);
+                }
+            }
+            if (depth + 1 < SSH_INCLUDE_DEPTH) {
+                add_ssh_includes(real, seen, depth + 1);
+            }
         }
 
         private void add_runtime_dir() {
