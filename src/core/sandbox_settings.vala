@@ -38,6 +38,8 @@ namespace AppManager.Core {
 
         // Settings portal keys GTK 4 reads on Wayland, with their settings.ini names.
         // Only settings every GTK 4 knows, since an unknown key warns on each start.
+        // gtk-font-rendering (GTK 4.16) is the exception: without "manual" GTK
+        // ignores the font settings that gtk_settings_ini() converts below.
         // The input method is left out: the host's may be unreachable from inside.
         private const string[] GTK_KEYS = {
             "org.gnome.desktop.wm.preferences", "button-layout", "gtk-decoration-layout",
@@ -49,6 +51,7 @@ namespace AppManager.Core {
             "org.gnome.desktop.interface", "cursor-theme", "gtk-cursor-theme-name",
             "org.gnome.desktop.interface", "cursor-size", "gtk-cursor-theme-size",
             "org.gnome.desktop.interface", "font-name", "gtk-font-name",
+            "org.gnome.desktop.interface", "font-rendering", "gtk-font-rendering",
             "org.gnome.desktop.interface", "text-scaling-factor", "gtk-xft-dpi",
             "org.gnome.desktop.interface", "cursor-blink", "gtk-cursor-blink",
             "org.gnome.desktop.interface", "cursor-blink-time", "gtk-cursor-blink-time",
@@ -108,6 +111,21 @@ namespace AppManager.Core {
                     // text-scaling-factor: Xft counts 1/1024ths of a 96 dpi inch.
                     ini.set_integer("Settings", name, (int) (value.get_double() * 96 * 1024));
                 }
+            }
+            // Hinting, antialiasing and subpixel order, converted as GTK 4 converts
+            // them from the portal (gdk/wayland/gdksettings-wayland.c).
+            var iface = namespaces.lookup_value("org.gnome.desktop.interface", VariantType.VARDICT);
+            var hinting = iface != null ? iface.lookup_value("font-hinting", VariantType.STRING) : null;
+            if (hinting != null) {
+                ini.set_integer("Settings", "gtk-xft-hinting", hinting.get_string() == "none" ? 0 : 1);
+                ini.set_string("Settings", "gtk-xft-hintstyle", "hint" + hinting.get_string());
+            }
+            var antialiasing = iface != null ? iface.lookup_value("font-antialiasing", VariantType.STRING) : null;
+            if (antialiasing != null) {
+                var mode = antialiasing.get_string();
+                var order = iface.lookup_value("font-rgba-order", VariantType.STRING);
+                ini.set_integer("Settings", "gtk-xft-antialias", mode == "none" ? 0 : 1);
+                ini.set_string("Settings", "gtk-xft-rgba", mode != "rgba" ? "none" : order != null ? order.get_string() : "rgb");
             }
             return ini.has_group("Settings") ? ini.to_data() : null;
         }
