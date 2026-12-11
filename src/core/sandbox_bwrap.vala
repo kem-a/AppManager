@@ -748,6 +748,8 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                 setenv("XDG_CONFIG_DIRS", config_dirs);
             }
             foreach (var name in new string[] { "XCURSOR_THEME", "XCURSOR_SIZE", "GTK_THEME", "QT_QPA_PLATFORMTHEME" }) copy_env(name);
+            // Font rendering tweaks, such as FreeType stem darkening.
+            foreach (var name in new string[] { "FREETYPE_PROPERTIES", "QT_NO_SYNTHESIZED_BOLD" }) copy_env(name);
             foreach (var name in Environment.list_variables()) {
                 if (name.has_prefix("LC_")) {
                     copy_env(name);
