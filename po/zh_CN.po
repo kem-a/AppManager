@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: app-manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 23:15+0200\n"
+"POT-Creation-Date: 2026-12-13 01:24+0200\n"
 "PO-Revision-Date: 2026-01-27 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: Chinese (Simplified)\n"
@@ -38,12 +38,12 @@ msgid "Install"
 msgstr "安装"
 
 #: src/application.vala:645 src/application.vala:950 src/application.vala:1002
-#: src/application.vala:1481 src/windows/details_window.vala:2122
-#: src/windows/details_window.vala:2361 src/windows/details_window.vala:2383
-#: src/windows/details_window.vala:3011 src/windows/details_window.vala:3091
-#: src/windows/details_window.vala:3120 src/windows/drop_window.vala:447
+#: src/application.vala:1481 src/windows/details_window.vala:2212
+#: src/windows/details_window.vala:2451 src/windows/details_window.vala:2473
+#: src/windows/details_window.vala:3107 src/windows/details_window.vala:3187
+#: src/windows/details_window.vala:3216 src/windows/drop_window.vala:447
 #: src/windows/drop_window.vala:599 src/windows/drop_window.vala:1425
-#: src/windows/main_window.vala:2926 src/windows/main_window.vala:2975
+#: src/windows/main_window.vala:2877 src/windows/main_window.vala:2926
 #: src/windows/preferences_window.vala:827
 msgid "Cancel"
 msgstr "取消"
@@ -63,7 +63,7 @@ msgid "Downloading %s"
 msgstr "正在下载 %s"
 
 #: src/application.vala:686 src/windows/drop_window.vala:140
-#: src/windows/main_window.vala:2986
+#: src/windows/main_window.vala:2937
 msgid "Starting…"
 msgstr "正在启动…"
 
@@ -73,10 +73,10 @@ msgstr "下载失败"
 
 #: src/application.vala:738 src/application.vala:759 src/application.vala:865
 #: src/application.vala:869 src/application.vala:1497 src/application.vala:1635
-#: src/application.vala:1647 src/windows/details_window.vala:1881
-#: src/windows/details_window.vala:1931 src/windows/dialog_window.vala:166
+#: src/application.vala:1647 src/windows/details_window.vala:1969
+#: src/windows/details_window.vala:2019 src/windows/dialog_window.vala:166
 #: src/windows/drop_window.vala:253 src/windows/drop_window.vala:263
-#: src/windows/main_window.vala:2907 src/windows/preferences_window.vala:933
+#: src/windows/main_window.vala:2858 src/windows/preferences_window.vala:933
 msgid "Close"
 msgstr "关闭"
 
@@ -162,7 +162,7 @@ msgstr "已安装：%s | 传入：%s"
 msgid "Keep Both"
 msgstr "保留两者"
 
-#: src/application.vala:1003 src/windows/details_window.vala:2124
+#: src/application.vala:1003 src/windows/details_window.vala:2214
 #: src/windows/drop_window.vala:600
 msgid "Replace"
 msgstr "替换"
@@ -185,7 +185,7 @@ msgstr "未知版本"
 msgid "Version %s"
 msgstr "版本 %s"
 
-#: src/application.vala:1119 src/windows/details_window.vala:467
+#: src/application.vala:1119 src/windows/details_window.vala:499
 #: src/windows/drop_window.vala:722 src/windows/drop_window.vala:859
 msgid "Open"
 msgstr "打开"
@@ -198,8 +198,8 @@ msgstr "完成"
 msgid "Installation Failed"
 msgstr "安装失败"
 
-#: src/application.vala:1147 src/windows/drop_window.vala:759
-#: src/windows/main_window.vala:1420
+#: src/application.vala:1147 src/windows/details_window.vala:1584
+#: src/windows/drop_window.vala:759 src/windows/main_window.vala:1420
 msgid "Dismiss"
 msgstr "关闭"
 
@@ -225,7 +225,7 @@ msgstr "忽略"
 
 #: src/application.vala:1266 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:377 src/windows/details_window.vala:3053
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:3149
 msgid "Move to Trash"
 msgstr "移到回收站"
 
@@ -250,7 +250,7 @@ msgstr ""
 
 #: src/application.vala:1482 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:3012 src/windows/details_window.vala:3047
+#: src/windows/details_window.vala:3108 src/windows/details_window.vala:3143
 msgid "Delete Permanently"
 msgstr "永久删除"
 
@@ -1063,7 +1063,7 @@ msgid "File"
 msgstr "文件"
 
 #: src/windows/app_image_info_window.vala:85
-#: src/windows/details_window.vala:1496 src/windows/details_window.vala:2295
+#: src/windows/details_window.vala:1528 src/windows/details_window.vala:2385
 msgid "Location"
 msgstr "位置"
 
@@ -1110,7 +1110,7 @@ msgid "Update Type"
 msgstr "更新类型"
 
 #: src/windows/app_image_info_window.vala:125
-#: src/windows/details_window.vala:1020
+#: src/windows/details_window.vala:1052
 msgid "Update Link"
 msgstr "更新链接"
 
@@ -1126,113 +1126,117 @@ msgstr "不可用"
 msgid "Filesystem"
 msgstr "文件系统"
 
-#: src/windows/details_window.vala:247
+#: src/windows/details_window.vala:248
 #, c-format
 msgid "%s is not in $PATH, so the terminal command will not work"
 msgstr "%s 不在 $PATH 中，因此终端命令将无法使用"
 
-#: src/windows/details_window.vala:252
+#: src/windows/details_window.vala:253
 msgid "FUSE is missing, this app cannot run"
 msgstr "缺少 FUSE，此应用无法运行"
 
-#: src/windows/details_window.vala:253 src/windows/main_window.vala:1418
+#: src/windows/details_window.vala:254 src/windows/main_window.vala:1418
 #: src/windows/preferences_window.vala:509
 msgid "Learn more"
 msgstr "了解更多"
 
-#: src/windows/details_window.vala:316
+#: src/windows/details_window.vala:318
 #, c-format
 msgid "By %s"
 msgstr "开发者：%s"
 
-#: src/windows/details_window.vala:374 src/windows/drop_window.vala:860
-msgid "Get Info"
-msgstr "查看信息"
-
-#: src/windows/details_window.vala:378
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:402
 msgid "Delete Permanently…"
 msgstr "永久删除…"
 
-#: src/windows/details_window.vala:387
+#: src/windows/details_window.vala:398 src/windows/main_window.vala:2297
+msgid "Check for Updates"
+msgstr "检查更新"
+
+#: src/windows/details_window.vala:399 src/windows/drop_window.vala:860
+msgid "Get Info"
+msgstr "查看信息"
+
+#: src/windows/details_window.vala:411
 msgid "App Menu"
 msgstr "应用菜单"
 
-#: src/windows/details_window.vala:431 src/windows/details_window.vala:610
-#: src/windows/details_window.vala:1166 src/windows/details_window.vala:1301
+#: src/windows/details_window.vala:463 src/windows/details_window.vala:642
+#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1333
 #: src/windows/drop_window.vala:986
 msgid "AppHub"
 msgstr "AppHub"
 
-#: src/windows/details_window.vala:468
+#: src/windows/details_window.vala:500
 msgid "Update"
 msgstr "更新"
 
-#: src/windows/details_window.vala:469 src/windows/details_window.vala:2849
+#: src/windows/details_window.vala:501 src/windows/details_window.vala:2945
 msgid "Clear"
 msgstr "清除"
 
-#: src/windows/details_window.vala:625 src/windows/drop_window.vala:864
+#: src/windows/details_window.vala:657 src/windows/drop_window.vala:864
 msgid "Show in Files"
 msgstr "在文件管理器中显示"
 
-#: src/windows/details_window.vala:627 src/windows/details_window.vala:1161
+#: src/windows/details_window.vala:659 src/windows/details_window.vala:1193
 msgid "Portable"
 msgstr "便携"
 
-#: src/windows/details_window.vala:627 src/windows/main_window.vala:582
+#: src/windows/details_window.vala:659 src/windows/main_window.vala:582
 msgid "Extracted"
 msgstr "已解压"
 
-#: src/windows/details_window.vala:644
+#: src/windows/details_window.vala:676
 msgid "App Version"
 msgstr "版本"
 
-#: src/windows/details_window.vala:657
+#: src/windows/details_window.vala:689
 msgid "Terminal"
 msgstr "终端"
 
-#: src/windows/details_window.vala:665
+#: src/windows/details_window.vala:697
 msgid "This app supports efficient delta updates"
 msgstr "此应用支持高效的增量更新"
 
-#: src/windows/details_window.vala:671
+#: src/windows/details_window.vala:703
 msgid "Hidden"
 msgstr "已隐藏"
 
-#: src/windows/details_window.vala:679
+#: src/windows/details_window.vala:711
 msgid "Web"
 msgstr "网页"
 
-#: src/windows/details_window.vala:708
+#: src/windows/details_window.vala:740
 msgid "Command Line Arguments"
 msgstr "命令行参数"
 
-#: src/windows/details_window.vala:748 src/windows/details_window.vala:828
+#: src/windows/details_window.vala:780 src/windows/details_window.vala:860
 msgid "App Updates"
 msgstr "应用更新"
 
-#: src/windows/details_window.vala:749
+#: src/windows/details_window.vala:781
 msgid "Edit app update details"
 msgstr "编辑应用更新详情"
 
-#: src/windows/details_window.vala:752 src/windows/details_window.vala:817
-#: src/windows/details_window.vala:2277
+#: src/windows/details_window.vala:784 src/windows/details_window.vala:849
+#: src/windows/details_window.vala:2367
 msgid "On"
 msgstr "开启"
 
-#: src/windows/details_window.vala:752 src/windows/details_window.vala:817
-#: src/windows/details_window.vala:1161 src/windows/details_window.vala:1240
-#: src/windows/details_window.vala:1299 src/windows/details_window.vala:2278
+#: src/windows/details_window.vala:784 src/windows/details_window.vala:849
+#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1272
+#: src/windows/details_window.vala:1331 src/windows/details_window.vala:2368
 msgid "Off"
 msgstr "关闭"
 
-#: src/windows/details_window.vala:769
+#: src/windows/details_window.vala:801
 #: src/windows/apphub_submission_page.vala:36
 #: src/windows/apphub_submission_page.vala:390
 msgid "Submit to AppHub"
 msgstr "提交到 AppHub"
 
-#: src/windows/details_window.vala:795
+#: src/windows/details_window.vala:827
 msgid ""
 "Update info lets AppManager fetch new builds for you. Paste the download "
 "link and AppManager will do the rest."
@@ -1240,7 +1244,7 @@ msgstr ""
 "更新信息让 AppManager 能够为您获取新版本。粘贴下载链接，AppManager 会完成剩余"
 "工作。"
 
-#: src/windows/details_window.vala:796
+#: src/windows/details_window.vala:828
 msgid ""
 "Currently GitHub and GitLab URL formats are fully supported. Direct download "
 "links also work if the server provides Last-Modified or Content-Length "
@@ -1249,126 +1253,126 @@ msgstr ""
 "目前完全支持 GitHub 和 GitLab URL 格式。如果服务器提供 Last-Modified 或 "
 "Content-Length 头，直接下载链接也可以使用。"
 
-#: src/windows/details_window.vala:798
+#: src/windows/details_window.vala:830
 msgid "Update Links"
 msgstr "更新链接"
 
-#: src/windows/details_window.vala:805
+#: src/windows/details_window.vala:837
 msgid "Enable App Updates"
 msgstr "启用应用更新"
 
-#: src/windows/details_window.vala:834
+#: src/windows/details_window.vala:866
 msgid "Update Details"
 msgstr "更新详情"
 
-#: src/windows/details_window.vala:844
+#: src/windows/details_window.vala:876
 msgid "Pre-Release Updates"
 msgstr "预发布更新"
 
-#: src/windows/details_window.vala:845
+#: src/windows/details_window.vala:877
 msgid "Include pre-release versions when checking for updates"
 msgstr "检查更新时包含预发布版本"
 
-#: src/windows/details_window.vala:866
+#: src/windows/details_window.vala:898
 msgid "Update link is managed by the embedded zsync update mechanism"
 msgstr "更新链接由嵌入的 zsync 更新机制管理"
 
-#: src/windows/details_window.vala:871
+#: src/windows/details_window.vala:903
 #: src/windows/apphub_submission_page.vala:56
 #, c-format
 msgid "Optional tag glob, for example %s"
 msgstr "可选的标签通配符模式，例如 %s"
 
-#: src/windows/details_window.vala:872
+#: src/windows/details_window.vala:904
 #: src/windows/apphub_submission_page.vala:57
 msgid ""
 "Optional release tag pattern that picks one channel when a repository "
 "publishes several"
 msgstr "可选的发布标签匹配模式，用于在仓库发布多个渠道时选择其中一个"
 
-#: src/windows/details_window.vala:874
+#: src/windows/details_window.vala:906
 #, c-format
 msgid "Optional glob, for example %s"
 msgstr "可选的通配符模式，例如 %s"
 
-#: src/windows/details_window.vala:875
+#: src/windows/details_window.vala:907
 msgid ""
 "Optional filename pattern that picks one AppImage when a release has several"
 msgstr "可选的文件名匹配模式，用于在一个版本包含多个 AppImage 时选择其中一个"
 
-#: src/windows/details_window.vala:996
+#: src/windows/details_window.vala:1028
 msgid "Enter valid update link below"
 msgstr "请在下方输入有效的更新链接"
 
-#: src/windows/details_window.vala:1095
+#: src/windows/details_window.vala:1127
 msgid "Web Page"
 msgstr "网页"
 
-#: src/windows/details_window.vala:1132
+#: src/windows/details_window.vala:1164
 msgid "Open Web Page"
 msgstr "打开网页"
 
-#: src/windows/details_window.vala:1164 src/windows/details_window.vala:1299
+#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1331
 msgid "Standard"
 msgstr "标准"
 
-#: src/windows/details_window.vala:1165 src/windows/details_window.vala:1299
+#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1331
 msgid "Strict"
 msgstr "严格"
 
-#: src/windows/details_window.vala:1167 src/windows/details_window.vala:1307
+#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1339
 #: src/windows/apphub_submission_page.vala:65
 msgid "Flathub"
 msgstr "Flathub"
 
-#: src/windows/details_window.vala:1168 src/windows/details_window.vala:1299
+#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1331
 msgid "Custom"
 msgstr "自定义"
 
-#: src/windows/details_window.vala:1179
+#: src/windows/details_window.vala:1211
 msgid "Flathub Permissions Available"
 msgstr "有可用的 Flathub 权限"
 
-#: src/windows/details_window.vala:1188 src/windows/details_window.vala:2048
+#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2138
 #: src/windows/preferences_window.vala:365
 #: src/windows/preferences_window.vala:487
 msgid "Privacy & Security"
 msgstr "隐私与安全"
 
-#: src/windows/details_window.vala:1189
+#: src/windows/details_window.vala:1221
 msgid "Run this app isolated from the rest of your files"
 msgstr "运行此应用时将其与您的其他文件隔离"
 
-#: src/windows/details_window.vala:1223
+#: src/windows/details_window.vala:1255
 msgid "Wayland"
 msgstr "Wayland"
 
-#: src/windows/details_window.vala:1223
+#: src/windows/details_window.vala:1255
 msgid "Wayland or X11"
 msgstr "Wayland 或 X11"
 
-#: src/windows/details_window.vala:1223
+#: src/windows/details_window.vala:1255
 msgid "Legacy"
 msgstr "传统"
 
-#: src/windows/details_window.vala:1223
+#: src/windows/details_window.vala:1255
 msgid "X11"
 msgstr "X11"
 
-#: src/windows/details_window.vala:1223
+#: src/windows/details_window.vala:1255
 msgid "None"
 msgstr "无"
 
-#: src/windows/details_window.vala:1228
+#: src/windows/details_window.vala:1260
 msgid "Wayland only. In an X11 session the app does not start."
 msgstr "仅 Wayland。在 X11 会话中应用无法启动。"
 
-#: src/windows/details_window.vala:1229
+#: src/windows/details_window.vala:1261
 msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
 msgstr ""
 "在 Wayland 会话中使用 Wayland，在 X11 会话中使用 X11。绝不同时使用两者。"
 
-#: src/windows/details_window.vala:1230
+#: src/windows/details_window.vala:1262
 msgid ""
 "Both Wayland and X11. The app chooses, and X11 lets it read and control "
 "other X11 windows."
@@ -1376,51 +1380,51 @@ msgstr ""
 "同时提供 Wayland 和 X11。由应用自行选择，而 X11 允许其读取和控制其他 X11 窗"
 "口。"
 
-#: src/windows/details_window.vala:1231
+#: src/windows/details_window.vala:1263
 msgid "X11 only. The app can read and control other X11 windows."
 msgstr "仅 X11。应用可以读取和控制其他 X11 窗口。"
 
-#: src/windows/details_window.vala:1232
+#: src/windows/details_window.vala:1264
 msgid "No display. For command-line and background apps."
 msgstr "无显示。适用于命令行和后台应用。"
 
-#: src/windows/details_window.vala:1240 src/windows/details_window.vala:1640
-#: src/windows/details_window.vala:1743 src/windows/details_window.vala:2305
+#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
+#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
 #: src/windows/preferences_window.vala:603
 msgid "Read-only"
 msgstr "只读"
 
-#: src/windows/details_window.vala:1240 src/windows/details_window.vala:1640
-#: src/windows/details_window.vala:1743 src/windows/details_window.vala:2305
+#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
+#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
 #: src/windows/preferences_window.vala:603
 msgid "Read and write"
 msgstr "读写"
 
-#: src/windows/details_window.vala:1270
+#: src/windows/details_window.vala:1302
 msgid "Sandboxing is not available for this app"
 msgstr "此应用无法使用沙盒"
 
-#: src/windows/details_window.vala:1272
+#: src/windows/details_window.vala:1304
 msgid "Only apps installed in portable mode can be sandboxed"
 msgstr "只有以便携模式安装的应用才能使用沙盒"
 
-#: src/windows/details_window.vala:1273
+#: src/windows/details_window.vala:1305
 msgid "AppManager cannot sandbox itself"
 msgstr "AppManager 无法将自身放入沙盒"
 
-#: src/windows/details_window.vala:1275
+#: src/windows/details_window.vala:1307
 msgid "Sandboxing requires bubblewrap"
 msgstr "沙盒需要 bubblewrap"
 
-#: src/windows/details_window.vala:1276 src/windows/preferences_window.vala:437
+#: src/windows/details_window.vala:1308 src/windows/preferences_window.vala:437
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this"
 msgstr "请安装 bubblewrap 和 xdg-dbus-proxy 软件包以使用此功能"
 
-#: src/windows/details_window.vala:1284
+#: src/windows/details_window.vala:1316
 msgid "Sandbox"
 msgstr "沙盒"
 
-#: src/windows/details_window.vala:1285
+#: src/windows/details_window.vala:1317
 msgid ""
 "A sandboxed app gets its own home folder and cannot read the rest of yours. "
 "Standard keeps the network and sound working; Strict takes both away. Apps "
@@ -1431,7 +1435,7 @@ msgstr ""
 "“严格”则将两者都移除。需要未授予权限的应用可能无法启动，或在无提示的情况下运"
 "行异常。"
 
-#: src/windows/details_window.vala:1288
+#: src/windows/details_window.vala:1320
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox’s home folder."
@@ -1439,19 +1443,19 @@ msgstr ""
 "便携 .home 和 .config 文件夹仅在沙盒关闭时可用。开启沙盒会将其内容移入沙盒的"
 "主文件夹。"
 
-#: src/windows/details_window.vala:1296
+#: src/windows/details_window.vala:1328
 msgid "Profile"
 msgstr "配置方案"
 
-#: src/windows/details_window.vala:1378
+#: src/windows/details_window.vala:1410
 msgid "AppHub Sandbox Template"
 msgstr "AppHub 沙盒模板"
 
-#: src/windows/details_window.vala:1389 src/windows/preferences_window.vala:390
+#: src/windows/details_window.vala:1421 src/windows/preferences_window.vala:390
 msgid "Portable Folders"
 msgstr "便携文件夹"
 
-#: src/windows/details_window.vala:1390
+#: src/windows/details_window.vala:1422
 msgid ""
 "The AppImage runtime redirects the app’s home and config into folders next "
 "to the AppImage, so its data travels with the file. A sandboxed app never "
@@ -1460,131 +1464,131 @@ msgstr ""
 "AppImage 运行时会将应用的主目录和配置重定向到 AppImage 旁边的文件夹中，使其数"
 "据随文件一起移动。沙盒中的应用不会运行该运行时，因此此功能与沙盒只能二选一。"
 
-#: src/windows/details_window.vala:1393
+#: src/windows/details_window.vala:1425
 msgid "Portable .home Folder"
 msgstr "便携 .home 文件夹"
 
-#: src/windows/details_window.vala:1394
+#: src/windows/details_window.vala:1426
 msgid "Store the app’s home directory in a .home folder next to the AppImage"
 msgstr "将应用的主目录存储在 AppImage 旁边的 .home 文件夹中"
 
-#: src/windows/details_window.vala:1399
+#: src/windows/details_window.vala:1431
 msgid "Portable .config Folder"
 msgstr "便携 .config 文件夹"
 
-#: src/windows/details_window.vala:1400
+#: src/windows/details_window.vala:1432
 msgid "Store the app’s config in a .config folder next to the AppImage"
 msgstr "将应用的配置存储在 AppImage 旁边的 .config 文件夹中"
 
-#: src/windows/details_window.vala:1406
+#: src/windows/details_window.vala:1438
 msgid "Access"
 msgstr "访问权限"
 
-#: src/windows/details_window.vala:1410 src/windows/details_window.vala:2279
+#: src/windows/details_window.vala:1442 src/windows/details_window.vala:2369
 msgid "Network"
 msgstr "网络"
 
-#: src/windows/details_window.vala:1414 src/windows/details_window.vala:2279
+#: src/windows/details_window.vala:1446 src/windows/details_window.vala:2369
 msgid "Sound"
 msgstr "声音"
 
-#: src/windows/details_window.vala:1415
+#: src/windows/details_window.vala:1447
 msgid "Includes microphone: playback and recording share one connection"
 msgstr "包括麦克风：播放和录音共用一个连接"
 
-#: src/windows/details_window.vala:1421 src/windows/details_window.vala:2291
+#: src/windows/details_window.vala:1453 src/windows/details_window.vala:2381
 msgid "Display"
 msgstr "显示"
 
-#: src/windows/details_window.vala:1434 src/windows/details_window.vala:2279
+#: src/windows/details_window.vala:1466 src/windows/details_window.vala:2369
 msgid "Full Session Bus"
 msgstr "完整会话总线"
 
-#: src/windows/details_window.vala:1435
+#: src/windows/details_window.vala:1467
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
 msgstr "不经过滤地访问桌面服务。这会削弱沙盒，因此请仅授予您信任的应用。"
 
-#: src/windows/details_window.vala:1443 src/windows/details_window.vala:1604
+#: src/windows/details_window.vala:1475 src/windows/details_window.vala:1663
 msgid "Devices"
 msgstr "设备"
 
-#: src/windows/details_window.vala:1446 src/windows/details_window.vala:2280
+#: src/windows/details_window.vala:1478 src/windows/details_window.vala:2370
 msgid "Hardware Acceleration"
 msgstr "硬件加速"
 
-#: src/windows/details_window.vala:1447
+#: src/windows/details_window.vala:1479
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
 msgstr "访问显卡。没有它，大多数应用会退回到软件渲染。"
 
-#: src/windows/details_window.vala:1453 src/windows/details_window.vala:2280
+#: src/windows/details_window.vala:1485 src/windows/details_window.vala:2370
 msgid "Camera"
 msgstr "摄像头"
 
-#: src/windows/details_window.vala:1454
+#: src/windows/details_window.vala:1486
 msgid "Direct device access"
 msgstr "直接访问设备"
 
-#: src/windows/details_window.vala:1460 src/windows/details_window.vala:2280
+#: src/windows/details_window.vala:1492 src/windows/details_window.vala:2370
 msgid "Game Controllers"
 msgstr "游戏控制器"
 
-#: src/windows/details_window.vala:1461
+#: src/windows/details_window.vala:1493
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a gamepad"
 msgstr "也会暴露键盘和鼠标，因此请仅授予需要游戏手柄的应用"
 
-#: src/windows/details_window.vala:1467 src/windows/details_window.vala:2280
+#: src/windows/details_window.vala:1499 src/windows/details_window.vala:2370
 msgid "Security Keys"
 msgstr "安全密钥"
 
-#: src/windows/details_window.vala:1468
+#: src/windows/details_window.vala:1500
 msgid "FIDO2 and U2F keys. Plug the key in before starting the app."
 msgstr "FIDO2 和 U2F 密钥。请在启动应用程序前插入密钥。"
 
-#: src/windows/details_window.vala:1474 src/windows/details_window.vala:2296
+#: src/windows/details_window.vala:1506 src/windows/details_window.vala:2386
 msgid "Bluetooth"
 msgstr "蓝牙"
 
-#: src/windows/details_window.vala:1481
+#: src/windows/details_window.vala:1513
 msgid "Services"
 msgstr "服务"
 
-#: src/windows/details_window.vala:1484 src/windows/details_window.vala:2295
+#: src/windows/details_window.vala:1516 src/windows/details_window.vala:2385
 msgid "Notifications"
 msgstr "通知"
 
-#: src/windows/details_window.vala:1490 src/windows/details_window.vala:2295
+#: src/windows/details_window.vala:1522 src/windows/details_window.vala:2385
 msgid "Accessibility"
 msgstr "无障碍"
 
-#: src/windows/details_window.vala:1490
+#: src/windows/details_window.vala:1522
 msgid "Connect to the desktop accessibility service through a filtered bus"
 msgstr "通过过滤后的总线连接桌面无障碍服务"
 
-#: src/windows/details_window.vala:1496
+#: src/windows/details_window.vala:1528
 msgid ""
 "Reaches the system location service. AppManager alone enforces this: it does "
 "not appear in your desktop’s location settings."
 msgstr ""
 "访问系统位置服务。此设置仅由 AppManager 执行，不会出现在桌面的位置设置中。"
 
-#: src/windows/details_window.vala:1502 src/windows/details_window.vala:2295
+#: src/windows/details_window.vala:1534 src/windows/details_window.vala:2385
 msgid "Network Information"
 msgstr "网络信息"
 
-#: src/windows/details_window.vala:1502
+#: src/windows/details_window.vala:1534
 msgid "Read network status and interface information from NetworkManager"
 msgstr "从 NetworkManager 读取网络状态和接口信息"
 
-#: src/windows/details_window.vala:1508 src/windows/details_window.vala:2296
+#: src/windows/details_window.vala:1540 src/windows/details_window.vala:2386
 msgid "Online Accounts"
 msgstr "在线账户"
 
-#: src/windows/details_window.vala:1508
+#: src/windows/details_window.vala:1540
 msgid ""
 "Use GNOME Online Accounts and Evolution Data Server to read and change mail, "
 "calendar and contact data. The app can reach every configured account, so "
@@ -1593,11 +1597,11 @@ msgstr ""
 "使用 GNOME 在线账户和 Evolution Data Server 读取和更改邮件、日历和联系人数"
 "据。应用可以访问所有已配置的账户，因此请仅授予您信任的应用。"
 
-#: src/windows/details_window.vala:1514 src/windows/details_window.vala:2296
+#: src/windows/details_window.vala:1546 src/windows/details_window.vala:2386
 msgid "Keyring"
 msgstr "密钥环"
 
-#: src/windows/details_window.vala:1514
+#: src/windows/details_window.vala:1546
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
@@ -1605,11 +1609,11 @@ msgstr ""
 "在 GNOME 密钥环或 KWallet 中保存登录信息。应用也能读取其中存储的所有密码，因"
 "此请仅授予您信任的应用。"
 
-#: src/windows/details_window.vala:1520 src/windows/details_window.vala:2296
+#: src/windows/details_window.vala:1552 src/windows/details_window.vala:2386
 msgid "System Authentication"
 msgstr "系统身份验证"
 
-#: src/windows/details_window.vala:1520
+#: src/windows/details_window.vala:1552
 msgid ""
 "Unlock with your system password or fingerprint. The app can also see your "
 "other processes and read their command lines and environment, so grant it "
@@ -1618,22 +1622,22 @@ msgstr ""
 "使用系统密码或指纹解锁。应用还能看到您的其他进程并读取其命令行和环境变量，因"
 "此请仅授予您信任的应用。"
 
-#: src/windows/details_window.vala:1526 src/windows/details_window.vala:2296
+#: src/windows/details_window.vala:1558 src/windows/details_window.vala:2386
 msgid "Screenshots"
 msgstr "截图"
 
-#: src/windows/details_window.vala:1526
+#: src/windows/details_window.vala:1558
 msgid ""
 "Take screenshots with the desktop’s screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
 msgstr ""
 "使用桌面的截图工具截图。截图保存在“图片”中，因此应用也需要访问该文件夹。"
 
-#: src/windows/details_window.vala:1534 src/windows/details_window.vala:1597
+#: src/windows/details_window.vala:1566 src/windows/details_window.vala:1656
 msgid "Folders"
 msgstr "文件夹"
 
-#: src/windows/details_window.vala:1535
+#: src/windows/details_window.vala:1567
 msgid ""
 "Folders shared with the app. Choose read-only or read and write access. "
 "Other folders stay hidden, including anything you pick in a file dialog "
@@ -1642,128 +1646,140 @@ msgstr ""
 "与应用共享的文件夹。可选择只读或读写访问。其他文件夹保持隐藏，包括您在应用内"
 "文件对话框中选择的任何内容。"
 
-#: src/windows/details_window.vala:1541 src/windows/preferences_window.vala:477
+#: src/windows/details_window.vala:1573 src/windows/preferences_window.vala:477
 msgid "Add Folder…"
 msgstr "添加文件夹…"
 
-#: src/windows/details_window.vala:1546 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1579
+msgid "Home"
+msgstr ""
+
+#: src/windows/details_window.vala:1604 src/windows/details_window.vala:2394
 msgid "Downloads"
 msgstr "下载"
 
-#: src/windows/details_window.vala:1549 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1607 src/windows/details_window.vala:2394
 msgid "Documents"
 msgstr "文档"
 
-#: src/windows/details_window.vala:1552 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1610 src/windows/details_window.vala:2394
 msgid "Desktop"
 msgstr "桌面"
 
-#: src/windows/details_window.vala:1555 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1613 src/windows/details_window.vala:2394
 msgid "Pictures"
 msgstr "图片"
 
-#: src/windows/details_window.vala:1558 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2394
 msgid "Videos"
 msgstr "视频"
 
-#: src/windows/details_window.vala:1561 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2394
 msgid "Music"
 msgstr "音乐"
 
-#: src/windows/details_window.vala:1568
+#: src/windows/details_window.vala:1626
 msgid "Additional Imported Permissions"
 msgstr "其他导入的权限"
 
-#: src/windows/details_window.vala:1569
+#: src/windows/details_window.vala:1627
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
 msgstr "由 AppHub 模板定义的访问权限。选择“标准”或“严格”将替换这些权限。"
 
-#: src/windows/details_window.vala:1577
+#: src/windows/details_window.vala:1635
 msgid "Session bus"
 msgstr "会话总线"
 
-#: src/windows/details_window.vala:1584
+#: src/windows/details_window.vala:1642
 msgid "System bus"
 msgstr "系统总线"
 
-#: src/windows/details_window.vala:1590 src/windows/details_window.vala:2279
+#: src/windows/details_window.vala:1648 src/windows/details_window.vala:2369
 msgid "Full System Bus"
 msgstr "完整系统总线"
 
-#: src/windows/details_window.vala:1610
+#: src/windows/details_window.vala:1669
 msgid "Host Process Access"
 msgstr "主机进程访问"
 
-#: src/windows/details_window.vala:1610 src/windows/details_window.vala:1611
+#: src/windows/details_window.vala:1669 src/windows/details_window.vala:1670
 msgid "Host IPC Access"
 msgstr "主机 IPC 访问"
 
-#: src/windows/details_window.vala:1619
+#: src/windows/details_window.vala:1678
 msgid "Media controls"
 msgstr "媒体控制"
 
-#: src/windows/details_window.vala:1632
+#: src/windows/details_window.vala:1691
 msgid "Global Sandbox"
 msgstr "全局沙盒"
 
-#: src/windows/details_window.vala:1633
+#: src/windows/details_window.vala:1692
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
 msgstr "授予所有沙盒应用的文件夹。请在 AppManager 首选项中更改。"
 
-#: src/windows/details_window.vala:1762 src/windows/preferences_window.vala:609
+#: src/windows/details_window.vala:1772
+msgid "This app can read and change your whole home folder"
+msgstr ""
+
+#: src/windows/details_window.vala:1773
+msgid "This app can read your whole home folder"
+msgstr ""
+
+#: src/windows/details_window.vala:1839 src/windows/preferences_window.vala:609
 msgid "Remove Folder"
 msgstr "移除文件夹"
 
-#: src/windows/details_window.vala:1880
+#: src/windows/details_window.vala:1968
 msgid "Unable to Restore the AppHub Profile"
 msgstr "无法恢复 AppHub 配置方案"
 
-#: src/windows/details_window.vala:1930
+#: src/windows/details_window.vala:2018
 msgid "Unable to Check Flathub"
 msgstr "无法检查 Flathub"
 
-#: src/windows/details_window.vala:1937
+#: src/windows/details_window.vala:2025
 msgid "This app was not found on Flathub"
 msgstr "在 Flathub 上未找到此应用"
 
-#: src/windows/details_window.vala:1980
+#: src/windows/details_window.vala:2068
 msgid ".home"
 msgstr ".home"
 
-#: src/windows/details_window.vala:1997
+#: src/windows/details_window.vala:2085
 msgid ".config"
 msgstr ".config"
 
-#: src/windows/details_window.vala:2024 src/windows/preferences_window.vala:665
+#: src/windows/details_window.vala:2113 src/windows/preferences_window.vala:665
 msgid "Select Folder to Share"
 msgstr "选择要共享的文件夹"
 
-#: src/windows/details_window.vala:2053 src/windows/details_window.vala:2096
+#: src/windows/details_window.vala:2143 src/windows/details_window.vala:2186
 msgid "Advanced Settings"
 msgstr "高级设置"
 
-#: src/windows/details_window.vala:2054
+#: src/windows/details_window.vala:2144
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
 msgstr "更改应用图标、启动窗口类、关键词、$PATH 或环境变量"
 
-#: src/windows/details_window.vala:2071
+#: src/windows/details_window.vala:2161
 msgid "App Settings"
 msgstr "应用设置"
 
-#: src/windows/details_window.vala:2084
+#: src/windows/details_window.vala:2174
 msgid "Extract AppImage…"
 msgstr "解压 AppImage…"
 
-#: src/windows/details_window.vala:2119
+#: src/windows/details_window.vala:2209
 msgid "This App Already Has Sandbox Data"
 msgstr "此应用已有沙盒数据"
 
-#: src/windows/details_window.vala:2120
+#: src/windows/details_window.vala:2210
 msgid ""
 "Its portable folders and its sandboxed home both hold data. Merge keeps what "
 "is already in the sandbox and moves the rest in. Replace discards the "
@@ -1772,15 +1788,15 @@ msgstr ""
 "其便携文件夹和沙盒主文件夹中都有数据。“合并”会保留沙盒中已有的内容，并将其余"
 "内容移入。“替换”会丢弃沙盒数据，改用便携文件夹。"
 
-#: src/windows/details_window.vala:2123
+#: src/windows/details_window.vala:2213
 msgid "Merge"
 msgstr "合并"
 
-#: src/windows/details_window.vala:2142
+#: src/windows/details_window.vala:2232
 msgid "Verification"
 msgstr "验证"
 
-#: src/windows/details_window.vala:2143
+#: src/windows/details_window.vala:2233
 msgid ""
 "Enter the SHA256 checksum the developer publishes to confirm this AppImage "
 "is the exact file they released. A match adds a golden checkmark to the app "
@@ -1789,36 +1805,36 @@ msgstr ""
 "输入开发者公布的 SHA256 校验和，以确认此 AppImage 正是其发布的文件。匹配后，"
 "应用图标上会显示金色对勾，直到文件被更新或替换。"
 
-#: src/windows/details_window.vala:2145
+#: src/windows/details_window.vala:2235
 msgid "SHA256 Checksum"
 msgstr "SHA256 校验和"
 
-#: src/windows/details_window.vala:2162 src/windows/drop_window.vala:1438
+#: src/windows/details_window.vala:2252 src/windows/drop_window.vala:1438
 msgid "Verify"
 msgstr "验证"
 
-#: src/windows/details_window.vala:2197 src/windows/drop_window.vala:272
+#: src/windows/details_window.vala:2287 src/windows/drop_window.vala:272
 #: src/windows/drop_window.vala:1432
 msgid "SHA256 hash does not match. Verification failed."
 msgstr "SHA256 哈希不匹配。验证失败。"
 
-#: src/windows/details_window.vala:2329
+#: src/windows/details_window.vala:2419
 msgid "Changes"
 msgstr "更改"
 
-#: src/windows/details_window.vala:2329
+#: src/windows/details_window.vala:2419
 msgid "The current settings already match"
 msgstr "当前设置已经相符"
 
-#: src/windows/details_window.vala:2335
+#: src/windows/details_window.vala:2425
 msgid "Not Applied"
 msgstr "未应用"
 
-#: src/windows/details_window.vala:2357
+#: src/windows/details_window.vala:2447
 msgid "Flathub Permissions"
 msgstr "Flathub 权限"
 
-#: src/windows/details_window.vala:2358
+#: src/windows/details_window.vala:2448
 #, c-format
 msgid ""
 "Flathub lists these permissions for %s. AppManager cannot confirm that this "
@@ -1830,191 +1846,191 @@ msgstr ""
 "因此请先检查这些权限再应用。Flatpak 应用还会通过桌面门户打开文件，而沙盒不提"
 "供该门户，因此文件访问权限可能需要调整。"
 
-#: src/windows/details_window.vala:2362
+#: src/windows/details_window.vala:2452
 msgid "Apply"
 msgstr "应用"
 
-#: src/windows/details_window.vala:2380
+#: src/windows/details_window.vala:2470
 #, c-format
 msgid "Remove Portable %s Folder?"
 msgstr "移除便携 %s 文件夹？"
 
-#: src/windows/details_window.vala:2381
+#: src/windows/details_window.vala:2471
 #, c-format
 msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
 "any data it contains"
 msgstr "此 AppImage 旁边的 %s 文件夹将被永久移除，包括其中的所有数据"
 
-#: src/windows/details_window.vala:2384
+#: src/windows/details_window.vala:2474
 msgid "Remove Data"
 msgstr "移除数据"
 
-#: src/windows/details_window.vala:2402
+#: src/windows/details_window.vala:2492
 msgid "Environment Variables"
 msgstr "环境变量"
 
-#: src/windows/details_window.vala:2403
+#: src/windows/details_window.vala:2493
 msgid "Set custom environment variables for this app"
 msgstr "为此应用设置自定义环境变量"
 
-#: src/windows/details_window.vala:2466
+#: src/windows/details_window.vala:2556
 msgid "NAME"
 msgstr "名称"
 
-#: src/windows/details_window.vala:2482
+#: src/windows/details_window.vala:2572
 msgid "value"
 msgstr "值"
 
-#: src/windows/details_window.vala:2495
+#: src/windows/details_window.vala:2585
 msgid "Remove Variable"
 msgstr "删除变量"
 
-#: src/windows/details_window.vala:2512
+#: src/windows/details_window.vala:2602
 msgid "Add Environment Variable"
 msgstr "添加环境变量"
 
-#: src/windows/details_window.vala:2611
+#: src/windows/details_window.vala:2701
 msgid "App Name"
 msgstr "应用名称"
 
-#: src/windows/details_window.vala:2626
+#: src/windows/details_window.vala:2716
 msgid "Keywords"
 msgstr "关键词"
 
-#: src/windows/details_window.vala:2643 src/windows/main_window.vala:687
+#: src/windows/details_window.vala:2733 src/windows/main_window.vala:687
 msgid "Categories"
 msgstr "分类"
 
-#: src/windows/details_window.vala:2654
+#: src/windows/details_window.vala:2744
 msgid "Icon Name"
 msgstr "图标名称"
 
-#: src/windows/details_window.vala:2665
+#: src/windows/details_window.vala:2755
 msgid "Startup WM Class"
 msgstr "启动窗口类"
 
-#: src/windows/details_window.vala:2676
+#: src/windows/details_window.vala:2766
 msgid "Hide from App Drawer"
 msgstr "从应用列表中隐藏"
 
-#: src/windows/details_window.vala:2677
+#: src/windows/details_window.vala:2767
 msgid "Don’t show in application menu"
 msgstr "不在应用程序菜单中显示"
 
-#: src/windows/details_window.vala:2692
+#: src/windows/details_window.vala:2782
 msgid "Add to $PATH"
 msgstr "添加到 $PATH"
 
-#: src/windows/details_window.vala:2693
+#: src/windows/details_window.vala:2783
 #, c-format
 msgid "Create a launcher in %s so you can run it from the terminal"
 msgstr "在 %s 创建启动器以便从终端运行"
 
-#: src/windows/details_window.vala:2745
+#: src/windows/details_window.vala:2835
 #, c-format
 msgid "Not added to $PATH: “%s” already exists in %s"
 msgstr "未添加到 $PATH：'%s' 已存在于 %s 中"
 
-#: src/windows/details_window.vala:2767
+#: src/windows/details_window.vala:2857
 msgid "Submit this app for inclusion in the AppHub catalog"
 msgstr "提交此应用以收录到 AppHub 目录"
 
-#: src/windows/details_window.vala:2768
+#: src/windows/details_window.vala:2858
 msgid "View the existing AppHub listing or submission"
 msgstr "查看现有的 AppHub 条目或提交"
 
-#: src/windows/details_window.vala:2783
+#: src/windows/details_window.vala:2873
 msgid "Restore Default"
 msgstr "恢复默认"
 
-#: src/windows/details_window.vala:2827
+#: src/windows/details_window.vala:2917
 msgid "Installation cannot be cancelled"
 msgstr "无法取消安装"
 
-#: src/windows/details_window.vala:2827 src/windows/main_window.vala:1841
+#: src/windows/details_window.vala:2917 src/windows/main_window.vala:1841
 msgid "Cancel Update"
 msgstr "取消更新"
 
-#: src/windows/details_window.vala:2849 src/windows/preferences_window.vala:325
+#: src/windows/details_window.vala:2945 src/windows/preferences_window.vala:325
 msgid "Test"
 msgstr "测试"
 
-#: src/windows/details_window.vala:2850
+#: src/windows/details_window.vala:2946
 msgid "Update Available"
 msgstr "有可用更新"
 
-#: src/windows/details_window.vala:2850
+#: src/windows/details_window.vala:2946
 msgid "Manual Update Link"
 msgstr "手动更新链接"
 
-#: src/windows/details_window.vala:3007 src/windows/details_window.vala:3048
+#: src/windows/details_window.vala:3103 src/windows/details_window.vala:3144
 #, c-format
 msgid "<b>%s</b> will be permanently deleted. This action cannot be undone."
 msgstr "<b>%s</b> 将被永久删除。此操作无法撤销。"
 
-#: src/windows/details_window.vala:3008 src/windows/details_window.vala:3046
+#: src/windows/details_window.vala:3104 src/windows/details_window.vala:3142
 msgid "Delete Permanently?"
 msgstr "永久删除？"
 
-#: src/windows/details_window.vala:3049
+#: src/windows/details_window.vala:3145
 msgid "Delete All Data"
 msgstr "删除所有数据"
 
-#: src/windows/details_window.vala:3050
+#: src/windows/details_window.vala:3146
 msgid "Permanently erase user data to save space"
 msgstr "永久清除用户数据以节省空间"
 
-#: src/windows/details_window.vala:3052
+#: src/windows/details_window.vala:3148
 msgid "Move to Trash?"
 msgstr "移到回收站？"
 
-#: src/windows/details_window.vala:3054
+#: src/windows/details_window.vala:3150
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash"
 msgstr "<b>%s</b> 将被移到回收站"
 
-#: src/windows/details_window.vala:3055
+#: src/windows/details_window.vala:3151
 msgid "Trash All Data"
 msgstr "将所有数据移到回收站"
 
-#: src/windows/details_window.vala:3056
+#: src/windows/details_window.vala:3152
 msgid "Move user data to Trash along with the app"
 msgstr "将用户数据与应用一起移到回收站"
 
-#: src/windows/details_window.vala:3072
+#: src/windows/details_window.vala:3168
 msgid "Keep User Data"
 msgstr "保留用户数据"
 
-#: src/windows/details_window.vala:3073
+#: src/windows/details_window.vala:3169
 msgid "Allow restoring personal settings &amp; content"
 msgstr "允许恢复个人设置 &amp; 内容"
 
-#: src/windows/details_window.vala:3110
+#: src/windows/details_window.vala:3206
 msgid ""
 "Extracting will unpack the application so it opens faster, but it will "
 "consume more disk space. This action cannot be reversed automatically."
 msgstr ""
 "解压将展开应用程序以便更快打开，但会占用更多磁盘空间。此操作无法自动撤销。"
 
-#: src/windows/details_window.vala:3113
+#: src/windows/details_window.vala:3209
 msgid ""
 "Only portable apps can be sandboxed. The extracted app runs without the "
 "sandbox, with full access to files and devices."
 msgstr ""
 "只有便携应用才能使用沙盒。解压后的应用将在沙盒外运行，可完全访问文件和设备。"
 
-#: src/windows/details_window.vala:3117
+#: src/windows/details_window.vala:3213
 msgid ""
 "The app’s portable and sandbox folders stay where they are, but the "
 "extracted app does not use them."
 msgstr "应用的便携文件夹和沙盒文件夹会保留在原处，但解压后的应用不会使用它们。"
 
-#: src/windows/details_window.vala:3119
+#: src/windows/details_window.vala:3215
 msgid "Extract Application?"
 msgstr "解压应用程序？"
 
-#: src/windows/details_window.vala:3122
+#: src/windows/details_window.vala:3218
 msgid "Extract"
 msgstr "解压"
 
@@ -2556,8 +2572,8 @@ msgid "Zoom In"
 msgstr "放大"
 
 #: src/windows/main_window.vala:1781 src/windows/main_window.vala:1878
-#: src/windows/main_window.vala:1923 src/windows/main_window.vala:3121
-#: src/windows/main_window.vala:3144
+#: src/windows/main_window.vala:1923 src/windows/main_window.vala:3072
+#: src/windows/main_window.vala:3095
 msgid "Updates already running"
 msgstr "更新已在运行中"
 
@@ -2606,10 +2622,6 @@ msgstr "更新应用"
 #: src/windows/main_window.vala:2294
 msgid "Updating Apps"
 msgstr "正在更新应用"
-
-#: src/windows/main_window.vala:2297
-msgid "Check for Updates"
-msgstr "检查更新"
 
 #: src/windows/main_window.vala:2358
 msgid "No installed apps to update"
@@ -2683,89 +2695,89 @@ msgstr "切换全屏"
 msgid "Credits"
 msgstr "致谢"
 
-#: src/windows/main_window.vala:2863
+#: src/windows/main_window.vala:2814
 msgid "AppImages"
 msgstr "AppImage 文件"
 
-#: src/windows/main_window.vala:2872
+#: src/windows/main_window.vala:2823
 msgid "Install AppImage"
 msgstr "安装 AppImage"
 
-#: src/windows/main_window.vala:2891
+#: src/windows/main_window.vala:2842
 msgid "Select Folder with AppImages"
 msgstr "选择包含 AppImages 的文件夹"
 
-#: src/windows/main_window.vala:2905
+#: src/windows/main_window.vala:2856
 msgid "Cannot Import from This Location"
 msgstr "无法从此位置导入"
 
-#: src/windows/main_window.vala:2906
+#: src/windows/main_window.vala:2857
 #, c-format
 msgid ""
 "This folder is inside the install folder (%s). Select a different folder to "
 "import from."
 msgstr "此文件夹位于安装文件夹（%s）内。请选择其他文件夹进行导入。"
 
-#: src/windows/main_window.vala:2917
+#: src/windows/main_window.vala:2868
 msgid "Import AppImages"
 msgstr "导入 AppImages"
 
-#: src/windows/main_window.vala:2918
+#: src/windows/main_window.vala:2869
 #, c-format
 msgid "Install AppImages found in %s"
 msgstr "安装在 %s 中找到的 AppImages"
 
-#: src/windows/main_window.vala:2920
+#: src/windows/main_window.vala:2871
 msgid "Move AppImages"
 msgstr "移动 AppImages"
 
-#: src/windows/main_window.vala:2927
+#: src/windows/main_window.vala:2878
 msgid "Import"
 msgstr "导入"
 
-#: src/windows/main_window.vala:2957
+#: src/windows/main_window.vala:2908
 #, c-format
 msgid "Failed to read folder: %s"
 msgstr "无法读取文件夹：%s"
 
-#: src/windows/main_window.vala:2962
+#: src/windows/main_window.vala:2913
 msgid "No AppImage files found in folder"
 msgstr "文件夹中未找到 AppImage 文件"
 
-#: src/windows/main_window.vala:2973
+#: src/windows/main_window.vala:2924
 msgid "Importing AppImages…"
 msgstr "正在导入 AppImages…"
 
-#: src/windows/main_window.vala:2974
+#: src/windows/main_window.vala:2925
 #, c-format
 msgid "Installing %d AppImage(s)…"
 msgstr "正在安装 %d 个 AppImage…"
 
-#: src/windows/main_window.vala:2996
+#: src/windows/main_window.vala:2947
 msgid "Cancelling…"
 msgstr "正在取消…"
 
-#: src/windows/main_window.vala:3013
+#: src/windows/main_window.vala:2964
 #, c-format
 msgid "%d of %d: %s"
 msgstr "%d / %d：%s"
 
-#: src/windows/main_window.vala:3077
+#: src/windows/main_window.vala:3028
 #, c-format
 msgid "Imported %d app(s)"
 msgstr "已导入 %d 个应用"
 
-#: src/windows/main_window.vala:3080
+#: src/windows/main_window.vala:3031
 #, c-format
 msgid "Skipped %d incompatible architecture app(s)"
 msgstr "已跳过 %d 个架构不兼容的应用"
 
-#: src/windows/main_window.vala:3083
+#: src/windows/main_window.vala:3034
 #, c-format
 msgid "%d app(s) failed to import"
 msgstr "%d 个应用导入失败"
 
-#: src/windows/main_window.vala:3086
+#: src/windows/main_window.vala:3037
 #, c-format
 msgid "Cancelled — %d app(s) not imported"
 msgstr "已取消 — %d 个应用未导入"
@@ -3242,102 +3254,64 @@ msgstr "SHA256 已验证"
 msgid "From AppHub"
 msgstr "来自 AppHub"
 
-#. (itstool) path: component/id
-#: data/com.github.AppManager.metainfo.xml:3
-msgid "com.github.AppManager"
-msgstr "com.github.AppManager"
+#~ msgid "com.github.AppManager"
+#~ msgstr "com.github.AppManager"
 
-#. (itstool) path: developer/name
-#. (itstool) path: component/developer_name
-#: data/com.github.AppManager.metainfo.xml:6
-#: data/com.github.AppManager.metainfo.xml:8
-msgid "Arnis Kemlers"
-msgstr "Arnis Kemlers"
+#~ msgid "Arnis Kemlers"
+#~ msgstr "Arnis Kemlers"
 
-#. (itstool) path: component/summary
-#: data/com.github.AppManager.metainfo.xml:9
-msgid "Drag-and-drop AppImage installer and management application"
-msgstr "拖放式 AppImage 安装和管理应用"
+#~ msgid "Drag-and-drop AppImage installer and management application"
+#~ msgstr "拖放式 AppImage 安装和管理应用"
 
-#. (itstool) path: component/metadata_license
-#: data/com.github.AppManager.metainfo.xml:10
-msgid "CC0-1.0"
-msgstr "CC0-1.0"
+#~ msgid "CC0-1.0"
+#~ msgstr "CC0-1.0"
 
-#. (itstool) path: component/project_license
-#: data/com.github.AppManager.metainfo.xml:11
-msgid "GPL-3.0-or-later"
-msgstr "GPL-3.0-or-later"
+#~ msgid "GPL-3.0-or-later"
+#~ msgstr "GPL-3.0-or-later"
 
-#. (itstool) path: custom/value
-#: data/com.github.AppManager.metainfo.xml:15
-msgid "© 2026 Arnis Kemlers"
-msgstr "© 2026 Arnis Kemlers"
+#~ msgid "© 2026 Arnis Kemlers"
+#~ msgstr "© 2026 Arnis Kemlers"
 
-#. (itstool) path: bundle/name
-#: data/com.github.AppManager.metainfo.xml:20
-msgid "squashfs-tools (unsquashfs)"
-msgstr "squashfs-tools (unsquashfs)"
+#~ msgid "squashfs-tools (unsquashfs)"
+#~ msgstr "squashfs-tools (unsquashfs)"
 
-#. (itstool) path: bundle/copyright
-#: data/com.github.AppManager.metainfo.xml:21
-msgid "© Phillip Lougher"
-msgstr "© Phillip Lougher"
+#~ msgid "© Phillip Lougher"
+#~ msgstr "© Phillip Lougher"
 
-#. (itstool) path: bundle/license
-#: data/com.github.AppManager.metainfo.xml:22
-msgid "GPL-2.0-or-later"
-msgstr "GPL-2.0-or-later"
+#~ msgid "GPL-2.0-or-later"
+#~ msgstr "GPL-2.0-or-later"
 
-#. (itstool) path: bundle/name
-#: data/com.github.AppManager.metainfo.xml:25
-msgid "DwarFS"
-msgstr "DwarFS"
+#~ msgid "DwarFS"
+#~ msgstr "DwarFS"
 
-#. (itstool) path: bundle/copyright
-#: data/com.github.AppManager.metainfo.xml:26
-msgid "© Marcus Holland-Moritz"
-msgstr "© Marcus Holland-Moritz"
+#~ msgid "© Marcus Holland-Moritz"
+#~ msgstr "© Marcus Holland-Moritz"
 
-#. (itstool) path: bundle/license
-#: data/com.github.AppManager.metainfo.xml:27
-msgid "GPL-3.0"
-msgstr "GPL-3.0"
+#~ msgid "GPL-3.0"
+#~ msgstr "GPL-3.0"
 
-#. (itstool) path: description/p
-#: data/com.github.AppManager.metainfo.xml:35
-msgid ""
-"AppManager lets you install or uninstall AppImages with a familiar drag-and-"
-"drop workflow inspired by macOS. It handles desktop integration, icon "
-"extraction, executable bits, and app updates."
-msgstr ""
-"AppManager 允许您使用受 macOS 启发的熟悉的拖放工作流程来安装或卸载 "
-"AppImages。它处理桌面集成、图标提取、可执行位和应用更新。"
+#~ msgid ""
+#~ "AppManager lets you install or uninstall AppImages with a familiar drag-"
+#~ "and-drop workflow inspired by macOS. It handles desktop integration, icon "
+#~ "extraction, executable bits, and app updates."
+#~ msgstr ""
+#~ "AppManager 允许您使用受 macOS 启发的熟悉的拖放工作流程来安装或卸载 "
+#~ "AppImages。它处理桌面集成、图标提取、可执行位和应用更新。"
 
-#. (itstool) path: component/launchable
-#: data/com.github.AppManager.metainfo.xml:37
-msgid "com.github.AppManager.desktop"
-msgstr "com.github.AppManager.desktop"
+#~ msgid "com.github.AppManager.desktop"
+#~ msgstr "com.github.AppManager.desktop"
 
-#. (itstool) path: component/url
-#: data/com.github.AppManager.metainfo.xml:38
-msgid "https://github.com/kem-a/AppManager"
-msgstr "https://github.com/kem-a/AppManager"
+#~ msgid "https://github.com/kem-a/AppManager"
+#~ msgstr "https://github.com/kem-a/AppManager"
 
-#. (itstool) path: component/url
-#: data/com.github.AppManager.metainfo.xml:39
-msgid "https://github.com/kem-a/AppManager/issues"
-msgstr "https://github.com/kem-a/AppManager/issues"
+#~ msgid "https://github.com/kem-a/AppManager/issues"
+#~ msgstr "https://github.com/kem-a/AppManager/issues"
 
-#. (itstool) path: component/url
-#: data/com.github.AppManager.metainfo.xml:40
-msgid "https://github.com/kem-a/AppManager/graphs/contributors"
-msgstr "https://github.com/kem-a/AppManager/graphs/contributors"
+#~ msgid "https://github.com/kem-a/AppManager/graphs/contributors"
+#~ msgstr "https://github.com/kem-a/AppManager/graphs/contributors"
 
-#. (itstool) path: provides/binary
-#: data/com.github.AppManager.metainfo.xml:42
-msgid "app-manager"
-msgstr "app-manager"
+#~ msgid "app-manager"
+#~ msgstr "app-manager"
 
 #, c-format
 #~ msgid "Open %s?"

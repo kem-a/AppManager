@@ -2,10 +2,9 @@
 <component type="desktop-application">
   <id>com.github.AppManager</id>
   <name>AppManager</name>
-  <developer id="com.github.AppManager">
+  <developer id="com.github.kem-a">
     <name>Arnis Kemlers</name>
   </developer>
-  <developer_name>Arnis Kemlers</developer_name>
   <summary>Drag-and-drop AppImage installer and management application</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
@@ -15,22 +14,6 @@
     <value key="Copyright">© 2026 Arnis Kemlers</value>
   </custom>
 
-  <!-- Bundled third-party components -->
-  <bundle type="legal">
-    <name>squashfs-tools (unsquashfs)</name>
-    <copyright>© Phillip Lougher</copyright>
-    <license>GPL-2.0-or-later</license>
-  </bundle>
-  <bundle type="legal">
-    <name>DwarFS</name>
-    <copyright>© Marcus Holland-Moritz</copyright>
-    <license>GPL-3.0</license>
-  </bundle>
-  <bundle type="legal" xmlns:its="http://www.w3.org/2005/11/its" its:translate="no">
-    <name>zsync-rs</name>
-    <copyright>© Rabindra Dhakal</copyright>
-    <license>MIT</license>
-  </bundle>
   <description>
     <p>AppManager lets you install or uninstall AppImages with a familiar drag-and-drop workflow inspired by macOS. It handles desktop integration, icon extraction, executable bits, and app updates.</p>
   </description>
@@ -42,9 +25,346 @@
     <binary>app-manager</binary>
   </provides>
   <releases>
-    <release version="3.3.0" date="2026-02-21">
+    <release version="3.8.0" date="2026-09-02">
+      <description>
+        <ul>
+          <li>Add <code>Ctrl+Shift+U</code> shortcut to update apps by @ArqamQazi</li>
+          <li>Stop leaking stale release tags to manual and zsync upgrades, and resolve pinned zsync tags directly. Fixes #166</li>
+          <li>Skip sub-desktop entries that duplicate the root entry by content signature. Fixes #172</li>
+          <li>Create portable home folder for standalone runs</li>
+          <li>Make missing FUSE warning banner dismissiable</li>
+          <li>Resolve relative CLI paths in remote invocations and never overwrite foreign bin symlinks. Fixes #175</li>
+          <li>Use appimg install protocol by @xlc-dev</li>
+          <li>Add support for one-click web installs via appmgr:// links</li>
+          <li>Skip runtime helper binaries when installing multi-desktop AppImages. Fixes #156</li>
+          <li>Simplify empty-state hints and remove import buttons. Fixes #154 confusion</li>
+          <li>Keep UI responsive while stopping background daemon during migration</li>
+          <li>Migrate extra desktop files and bin symlinks for multi-component AppImages</li>
+          <li>Update AppHub link by @xlc-dev</li>
+        </ul>
+        <p>Translations</p>
+        <ul>
+          <li>French translation by @denisrennes</li>
+          <li>Update Spanish translation by @haggen88</li>
+        </ul>
+      </description>
     </release>
-    <release version="3.2.1" date="2025-12-24">
+    <release version="3.7.3" date="2026-07-22">
+      <description>
+        <ul>
+          <li>Updated translation files and add new strings</li>
+          <li>Add translation management script and update documentation</li>
+          <li>Add context menu, icon selection, and exec-bit management to DropWindow</li>
+          <li>Add SquashFS stat reading and new window source to build</li>
+          <li>Relax AppImage header validation for static-pie runtimes. Fixes #151</li>
+          <li>Capture SHA-1 baseline for extracted installs and handle zsync updates for directories. Fixes #144</li>
+          <li>Update Spanish translation by @haggen88</li>
+          <li>Add double-click launch/open and click-to-select in AppImage Installer by @donnybeelo</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.7.2" date="2026-07-12">
+      <description>
+        <ul>
+          <li>Implement secure storage for GitHub token using tiered approach with encryption. Support for Gnome keyring and Kwallet</li>
+          <li>Bump DwarFS version to 0.15.5</li>
+          <li>Improve background update checks with network availability and resume handling. Fixes #141</li>
+          <li>Enhance portable directory neutralization logic for HOME and XDG_CONFIG_HOME. Relates to #140</li>
+          <li>Resolve self-install infinite loop caused by portable .home/.config for AppManager. Fixes #140</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.7.1" date="2026-07-02">
+      <description>
+        <ul>
+          <li>Add GitHub pre-release channel support for zsync updates by overriding bundled update URL. Enable toggle in UI</li>
+          <li>Fix crash when editing app version by @zachmt</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.7.0" date="2026-06-12">
+      <description>
+        <ul>
+          <li>Improve history application for secondary app copies in Installer</li>
+          <li>Handle expected FileError.NOENT when reading hooks in TlsSession</li>
+          <li>Update rewrite_desktop method signature to include effective_name parameter. Fixes branch merge bug</li>
+          <li>Multiple app profiling by @kem-a. Finally support for multiple same app install side-by-side. Fixes #120</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.6.5" date="2026-06-11">
+      <description>
+        <ul>
+          <li>Fix multiple desktop entry custom argument handling. Removes duplicate default parameters</li>
+          <li>Unsquashfs version bump to 4.7.5</li>
+          <li>Implemenet multi-component AppImage support by refining command-line argument handling and desktop entry updates for secondary .desktop files</li>
+          <li>Fix multi-desktop file extraction logic for sharun based AppImages</li>
+          <li>Upstream special character bug fix #130</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.6.4" date="2026-05-30">
+      <description>
+        <ul>
+          <li>Hotfix hook file references for TLS symlink management from previous commit a5c919e error</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.6.3" date="2026-05-30">
+      <description>
+        <ul>
+          <li>Add app list sorting options and update UI components for sorting functionality. Fixes #121</li>
+          <li>Implement support for multi-component AppImages by extracting and managing additional desktop entries, icons, and symlinks during installation and uninstallation. Fixes #106</li>
+          <li>Refactor background daemon termination to use SIGTERM for graceful shutdown, with fallback to SIGKILL if necessary. Improve signal handling for clean exit on stop requests. Fixes #114</li>
+          <li>Implement TLS session management for AppManager to handle symlink creation and cleanup, ensuring proper operation in multi-user account Linux systems. Fixes "Unacceptable TLS certificate" error</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.6.2" date="2026-05-09">
+      <description>
+        <ul>
+          <li>Import from folder allows to import from install location. Fixes #113</li>
+          <li>Track and update all Exec lines (actions) in .desktop file with custom arguments and env variables. Fixes #110</li>
+          <li>Handle unset DBUS_SESSION_BUS_ADDRESS for minimal desktop environments to prevent GLib.Application registration failures. Fixes #111</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.6.1" date="2026-04-29">
+      <description>
+        <ul>
+          <li>Add <code>custom_no_display</code> and <code>custom_add_to_path</code> properties to InstallationRecord. Fixes #107</li>
+          <li>Prevent installation from the applications directory</li>
+          <li>Enhance uninstall functionality with option to preserve user data. Solves #102</li>
+        </ul>
+        <p>Translations</p>
+        <ul>
+          <li>Update Polish translation: improve phrasing and fill missing strings by @Emkamil</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.6.0" date="2026-04-23">
+      <description>
+        <p>Hi guys. This is a feature rich update. Enjoy! Hopefully it won't introduce too many bugs.</p>
+        <p>New Features</p>
+        <ul>
+          <li>Refactor detailed window with separate pages for advanced settings and update details. Creates a cleaner details window look and anticipates next big feature implementation</li>
+          <li>Add option to disable individual app automatic updates</li>
+          <li>Add Nix package and flake integration by @finettt</li>
+          <li>Add support for portable .home and .config folders in AppManager. Solves #94</li>
+          <li>Add update and update-all CLI commands to manage installed AppImages. Solves #98</li>
+          <li>Add filename sanitization option to preserve .AppImage extension and replace spaces with underscores. Solves #95</li>
+        </ul>
+        <p>Bug fixes</p>
+        <ul>
+          <li>Improve Import wizard. Fix bug where it would import everything from folder without any guards creating duplicates and wrong ARCH files</li>
+          <li>Remove obsolete FUSE detection logic and update dependencies. Use <code>gmodule</code> instead</li>
+        </ul>
+        <p>Translations</p>
+        <ul>
+          <li>Update Spanish translation by @haggen88</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.5.2" date="2026-04-19">
+      <description>
+        <p>NOTE !</p>
+        <p>The previous updates (v3.5.0 and v3.5.1) introduced an issue #91 in the zsync update flow, resulting in a "file name too long" error. Unfortunately, this also affects the AppManager self-update functionality. To update AppManager, please download and install this version manually</p>
+        <ul>
+          <li>Enhance version handling by sanitizing unparseable values and improve zsync URL resolution logic. Fixes #92</li>
+          <li>Refactor zsync handling to improve URL resolution and output filename generation, again. Fixes #91</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.5.1" date="2026-04-18">
+      <description>
+        <ul>
+          <li>Fix donation QR code not rendering on newer GNOME shell</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.5.0" date="2026-04-18">
+      <description>
+        <ul>
+          <li>Feature. Add AppImages import wizard from folder by @kem-a</li>
+          <li>Feature. Add custom values management for installed applications with separate storage in custom.json to simplify import/export</li>
+          <li>Improvement. Add resolved_url to ZsyncFileInfo and handle HTTP redirects in zsync update</li>
+          <li>Improvement. Implement update logging functionality with log rotation and append method</li>
+          <li>Bug fix. zsync version normalization for accurate update checks and improve SHA-1 comparison logic. SHA1 before version checks now. Version checks are any diff</li>
+          <li>Bug fix. Add fullscreen menu section and update label dynamically</li>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.4.4" date="2026-04-09">
+      <description>
+        <ul>
+          <li>Enhance uninstall action with localization support and update desktop file handling</li>
+          <li>Update DwarFS tools version to 0.15.3 in build scripts</li>
+          <li>Fix bug #87 where app update failed if appimage folder is located outisde of <code>$HOME</code>, like <code>/opt</code>. Also changed default app removal behavior to 'Delete Permanently' if apps are not installed in user home</li>
+          <li>Fix bug with reload registry in background update check that caused false positive notifications. Also, possibly fixes #86</li>
+        </ul>
+        <p>Translations</p>
+        <ul>
+          <li>Add Irish (ga) translation by @aindriu80</li>
+          <li>Add Irish translations for GenericName, Comment, and Keywords in app-manager.desktop.in</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.4.3" date="2026-03-13">
+      <description>
+        <ul>
+          <li>Improve metainfo extraction logic for better app description and version handling.</li>
+          <li>Add GTK and GLIB locales to the package. Relates to #76</li>
+          <li>Cleanup locale directory after quick-sharun debloating: remove broken symlinks, purge unwanted language dirs, and restore libadwaita translations. Fixes #76</li>
+          <li>Improve zsync update logic: both app version and SHA-1 comparison should differ to trigger update. Fixes anylinux auto generated false positive updates</li>
+        </ul>
+        <p>Translations</p>
+        <ul>
+          <li>French Translation by @denisrennes</li>
+          <li>Fix Ukrainian tranlation by @Damglador</li>
+          <li>Korean translation update by @uiovasot</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.4.2" date="2026-03-03">
+      <description>
+        <ul>
+          <li>Implement Undo 'Move to Trash' functionality by @kem-a</li>
+          <li>Details window UI refactor by @kem-a. Reduced wasted vertical spacing. Added app description and open button.</li>
+          <li>Refactor notification handling in background update service: unify update and failure notifications</li>
+          <li>Change that extracted apps can be only permanently deleted</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.4.1" date="2026-03-01">
+      <description>
+        <ul>
+          <li>Refine asset ranking logic to include wrong-arch assets only as a last resort</li>
+          <li>Add pre-flight validation for AppImage during reinstallation to prevent overwriting with corrupted packages</li>
+          <li>Enhance update handling: add failure message support and add identity verification for AppImages. Partial workarround to support mono GitHub releases and prevent app overwrite with wrong update link. Fixes #60 and #73</li>
+          <li>Fix bug where selinux prevents installing app. Add '-no-xattrs' option to unsquashfs command for extraction.</li>
+        </ul>
+        <p>Translations</p>
+        <ul>
+          <li>fr.po 2026-02-28 by @denisrennes</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.4.0" date="2026-02-28">
+      <description>
+        <ul>
+          <li>Add Shift+click functionality to launch applications in grid view. Add option to launch apps from detailed window. Fixes #19</li>
+          <li>Add GitHub update channel filter with opt-in UI toggle for pre-releases. Fixes #22</li>
+          <li>Add support permanent deletion option and update UI accordingly. Fixes #52</li>
+          <li>Add additional metainfo patterns for desktop entry extraction</li>
+          <li>Update make-anyimage.sh to include gvfs and set ANYLINUX_LIB variable; refactor DropWindow to always query custom-icon metadata</li>
+          <li>Force single AppManager instance</li>
+        </ul>
+        <p>Translations</p>
+        <ul>
+          <li>Small fix so that the word “Contributors” can be by @denisrennes</li>
+          <li>French translation : po/fr.po by @denisrennes</li>
+          <li>Refactored language files. Added four new: Arabic, Greek, Korean, Polish and Ukraine</li>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.3.0" date="2026-02-22">
+      <description>
+        <ul>
+          <li>Zsync update improvement by @kem-a</li>
+          <li>Add AppImage format detection and extraction improvements by @kem-a. Dropped <code>7z</code> in favor of <code>unsquashfs</code></li>
+          <li>Improve i18n initialization by refining locale fallback logic and updating environment variables</li>
+          <li>Enhance drag-and-drop functionality with visual feedback. Solves #42</li>
+          <li>Fix zsync update handling to carry over fields from old records. Get app version from zsync url/tag</li>
+          <li>Fix zsync update handling with SHA-1 checksum support</li>
+          <li>Fix cleanup logic in Installer to prevent app deletion on failure. Fixes #48</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.2.1" date="2026-02-16">
+      <description>
+        <ul>
+          <li>Remove unused bundle directory constants and streamline executable resolution logic by using builtin env variable. Relates to #41</li>
+          <li>Fix bug custom folder name not updated in drop window</li>
+          <li>Improve 7z executable resolution logic. Fixes #41</li>
+          <li>Fix bug where default install directory is created even when user have set custom location. Fixes #36</li>
+          <li>Update MIME type to identify with vnd.appimage. Fixes #35</li>
+        </ul>
+        <p>Translations</p>
+        <ul>
+          <li>l10n: Add Vietnamese (vi) translation by @hthienloc</li>
+          <li>Edit Brazilian Portuguese (pt_BR) translation by @pedvieira</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.2.0" date="2026-02-13">
+      <description>
+        <ul>
+          <li>Applist grid view by @kem-a</li>
+          <li>Use XDG_BIN_HOME instead ~/.local/bin by @kem-a. Implements #18</li>
+          <li>Bugfix unwanted app uninstall by @kem-a</li>
+          <li>Add GitHub token support for API authentication and rate limit increase. Implements #31</li>
+          <li>Enhance DirectoryMonitor to handle false uninstalls for portable apps. Fixes issue #25</li>
+          <li>Implement texture caching for app icons to improve loading performance</li>
+          <li>Refactor DwarFS tools integration: remove <code>dwarfsck</code> dependency</li>
+          <li>Silence notifications when background auto update is on</li>
+        </ul>
+        <p>Translations</p>
+        <ul>
+          <li>Add multilingual support for AppManager desktop entry</li>
+          <li>Added Dutch translations by @thomasboom</li>
+          <li>Kazakh translation added by @crayxt</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.1.1" date="2026-02-08">
+      <description>
+        <ul>
+          <li>Anylinux sharun packaging by @kem-a. Fixes #13 #9 #10 #11. Now you can run this app on your bookworm</li>
+          <li>Cookie for nondrager club by @kem-a. Omg, no more drag-n-drop to install an app :)</li>
+          <li>Fix bug with simple install flow where apps failed to install</li>
+          <li>Enhance zsync2 installation script to include missing shared libraries for dependencies</li>
+          <li>Fix zsync2 update flow. Fixes "zsync failed: This doesn't look like a squashfs image" error</li>
+          <li>Update 7z binary path in AppImage build script and remove symlink creation</li>
+          <li>Fix FUSE detection paths in Ubuntu. Bundle network libs in AppImage package</li>
+          <li>Add translation to spanish by @PiterWeb</li>
+        </ul>
+        <p>Special thanks to package forge and anylinux team ♥️</p>
+        <p>I would like to give special thanks to the AppImage AnyLinux gurus who have worked hard to push the AppImage format to the next level, enabling it to run on basically any Linux system and helping to bring Linux application distro fragmentation close to zero. Special shout-out to @fiftydinar, @Samueru-sama, @ivan-hc, @QaidVoid and others. Now this app can run on linux distros as old as when dinosaurs walked earth.</p>
+      </description>
+    </release>
+    <release version="3.0.1" date="2026-02-06">
+      <description>
+        <ul>
+          <li>Bundle libgee and libsoup libraries. Fixes #9</li>
+          <li>Change lock directory path to use user runtime directory instead of <code>/tmp</code></li>
+          <li>Refactor command syntax to use subcommand style for install/uninstall operations. Fixes #6</li>
+          <li>Remove redundant file filter by extension when installing on main window dropping. Fixes #7</li>
+        </ul>
+      </description>
+    </release>
+    <release version="3.0.0" date="2026-02-05">
+      <description>
+        <p>Going mainstream</p>
+        <ul>
+          <li>Updated translations</li>
+          <li>Update version to 3.0.0 in meson.build and enhance README with minimum requirements and supported distributions</li>
+          <li>Update autostart file after migration to reflect new executable path and respawn background daemon</li>
+          <li>Fix bugs AGAIN in migration process by updating method signatures and adding daemon management to prevent interference during directory changes</li>
+          <li>Fix bugged migration handling by preventing false uninstallation triggers during directory monitoring and simplifying migration process management</li>
+          <li>Fix bug in uninstall logic to support self-installation of AppManager by adjusting executable path handling</li>
+          <li>Refactor icon installation logic to handle AppManager self-installation and adjust icon path accordingly</li>
+          <li>Implement mass install/uninstall script for app-manager with user prompts and error handling</li>
+          <li>Move AppManager SVG icon to hicolor/scalable/apps directory and update references</li>
+          <li>Fix main icon installation and uninstallation to AppManager</li>
+          <li>Update SVG icon: Enhance structure and add metadata for improved compatibility</li>
+          <li>Enhance PreferencesDialog UI: Add apply button and focus management for install directory</li>
+          <li>Add symbolic icon installation and uninstallation for AppManager</li>
+          <li>Add custom installation directory support and path migration service</li>
+        </ul>
+      </description>
     </release>
   </releases>
+  <content_rating type="oars-1.1" />
 </component>

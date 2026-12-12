@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: app-manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 23:15+0200\n"
+"POT-Creation-Date: 2026-12-13 01:24+0200\n"
 "PO-Revision-Date: 2026-02-26 10:50+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -39,12 +39,12 @@ msgid "Install"
 msgstr "설치"
 
 #: src/application.vala:645 src/application.vala:950 src/application.vala:1002
-#: src/application.vala:1481 src/windows/details_window.vala:2122
-#: src/windows/details_window.vala:2361 src/windows/details_window.vala:2383
-#: src/windows/details_window.vala:3011 src/windows/details_window.vala:3091
-#: src/windows/details_window.vala:3120 src/windows/drop_window.vala:447
+#: src/application.vala:1481 src/windows/details_window.vala:2212
+#: src/windows/details_window.vala:2451 src/windows/details_window.vala:2473
+#: src/windows/details_window.vala:3107 src/windows/details_window.vala:3187
+#: src/windows/details_window.vala:3216 src/windows/drop_window.vala:447
 #: src/windows/drop_window.vala:599 src/windows/drop_window.vala:1425
-#: src/windows/main_window.vala:2926 src/windows/main_window.vala:2975
+#: src/windows/main_window.vala:2877 src/windows/main_window.vala:2926
 #: src/windows/preferences_window.vala:827
 msgid "Cancel"
 msgstr "취소"
@@ -64,7 +64,7 @@ msgid "Downloading %s"
 msgstr "%s 다운로드 중"
 
 #: src/application.vala:686 src/windows/drop_window.vala:140
-#: src/windows/main_window.vala:2986
+#: src/windows/main_window.vala:2937
 msgid "Starting…"
 msgstr "시작 중…"
 
@@ -74,10 +74,10 @@ msgstr "다운로드 실패"
 
 #: src/application.vala:738 src/application.vala:759 src/application.vala:865
 #: src/application.vala:869 src/application.vala:1497 src/application.vala:1635
-#: src/application.vala:1647 src/windows/details_window.vala:1881
-#: src/windows/details_window.vala:1931 src/windows/dialog_window.vala:166
+#: src/application.vala:1647 src/windows/details_window.vala:1969
+#: src/windows/details_window.vala:2019 src/windows/dialog_window.vala:166
 #: src/windows/drop_window.vala:253 src/windows/drop_window.vala:263
-#: src/windows/main_window.vala:2907 src/windows/preferences_window.vala:933
+#: src/windows/main_window.vala:2858 src/windows/preferences_window.vala:933
 msgid "Close"
 msgstr "닫기"
 
@@ -166,7 +166,7 @@ msgstr "설치됨: %s | 수신: %s"
 msgid "Keep Both"
 msgstr "둘 다 유지"
 
-#: src/application.vala:1003 src/windows/details_window.vala:2124
+#: src/application.vala:1003 src/windows/details_window.vala:2214
 #: src/windows/drop_window.vala:600
 msgid "Replace"
 msgstr "바꾸기"
@@ -189,7 +189,7 @@ msgstr "알 수 없는 버전"
 msgid "Version %s"
 msgstr "버전 %s"
 
-#: src/application.vala:1119 src/windows/details_window.vala:467
+#: src/application.vala:1119 src/windows/details_window.vala:499
 #: src/windows/drop_window.vala:722 src/windows/drop_window.vala:859
 msgid "Open"
 msgstr "열기"
@@ -202,8 +202,8 @@ msgstr "완료"
 msgid "Installation Failed"
 msgstr "설치 실패"
 
-#: src/application.vala:1147 src/windows/drop_window.vala:759
-#: src/windows/main_window.vala:1420
+#: src/application.vala:1147 src/windows/details_window.vala:1584
+#: src/windows/drop_window.vala:759 src/windows/main_window.vala:1420
 msgid "Dismiss"
 msgstr "닫기"
 
@@ -230,7 +230,7 @@ msgstr "무시"
 
 #: src/application.vala:1266 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:377 src/windows/details_window.vala:3053
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:3149
 msgid "Move to Trash"
 msgstr "휴지통으로 이동"
 
@@ -255,7 +255,7 @@ msgstr ""
 
 #: src/application.vala:1482 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:3012 src/windows/details_window.vala:3047
+#: src/windows/details_window.vala:3108 src/windows/details_window.vala:3143
 msgid "Delete Permanently"
 msgstr "영구 삭제"
 
@@ -1098,7 +1098,7 @@ msgid "File"
 msgstr "파일"
 
 #: src/windows/app_image_info_window.vala:85
-#: src/windows/details_window.vala:1496 src/windows/details_window.vala:2295
+#: src/windows/details_window.vala:1528 src/windows/details_window.vala:2385
 msgid "Location"
 msgstr "위치"
 
@@ -1145,7 +1145,7 @@ msgid "Update Type"
 msgstr "업데이트 유형"
 
 #: src/windows/app_image_info_window.vala:125
-#: src/windows/details_window.vala:1020
+#: src/windows/details_window.vala:1052
 msgid "Update Link"
 msgstr "업데이트 링크"
 
@@ -1161,113 +1161,117 @@ msgstr "사용할 수 없음"
 msgid "Filesystem"
 msgstr "파일 시스템"
 
-#: src/windows/details_window.vala:247
+#: src/windows/details_window.vala:248
 #, c-format
 msgid "%s is not in $PATH, so the terminal command will not work"
 msgstr "%s이(가) $PATH에 없으므로 터미널 명령이 작동하지 않습니다"
 
-#: src/windows/details_window.vala:252
+#: src/windows/details_window.vala:253
 msgid "FUSE is missing, this app cannot run"
 msgstr "FUSE가 없어 이 앱을 실행할 수 없습니다"
 
-#: src/windows/details_window.vala:253 src/windows/main_window.vala:1418
+#: src/windows/details_window.vala:254 src/windows/main_window.vala:1418
 #: src/windows/preferences_window.vala:509
 msgid "Learn more"
 msgstr "자세히 알아보기"
 
-#: src/windows/details_window.vala:316
+#: src/windows/details_window.vala:318
 #, c-format
 msgid "By %s"
 msgstr "%s 제작"
 
-#: src/windows/details_window.vala:374 src/windows/drop_window.vala:860
-msgid "Get Info"
-msgstr "정보 보기"
-
-#: src/windows/details_window.vala:378
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:402
 msgid "Delete Permanently…"
 msgstr "영구 삭제…"
 
-#: src/windows/details_window.vala:387
+#: src/windows/details_window.vala:398 src/windows/main_window.vala:2297
+msgid "Check for Updates"
+msgstr "업데이트 확인"
+
+#: src/windows/details_window.vala:399 src/windows/drop_window.vala:860
+msgid "Get Info"
+msgstr "정보 보기"
+
+#: src/windows/details_window.vala:411
 msgid "App Menu"
 msgstr "앱 메뉴"
 
-#: src/windows/details_window.vala:431 src/windows/details_window.vala:610
-#: src/windows/details_window.vala:1166 src/windows/details_window.vala:1301
+#: src/windows/details_window.vala:463 src/windows/details_window.vala:642
+#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1333
 #: src/windows/drop_window.vala:986
 msgid "AppHub"
 msgstr "AppHub"
 
-#: src/windows/details_window.vala:468
+#: src/windows/details_window.vala:500
 msgid "Update"
 msgstr "업데이트"
 
-#: src/windows/details_window.vala:469 src/windows/details_window.vala:2849
+#: src/windows/details_window.vala:501 src/windows/details_window.vala:2945
 msgid "Clear"
 msgstr "지우기"
 
-#: src/windows/details_window.vala:625 src/windows/drop_window.vala:864
+#: src/windows/details_window.vala:657 src/windows/drop_window.vala:864
 msgid "Show in Files"
 msgstr "파일 관리자에서 보기"
 
-#: src/windows/details_window.vala:627 src/windows/details_window.vala:1161
+#: src/windows/details_window.vala:659 src/windows/details_window.vala:1193
 msgid "Portable"
 msgstr "포터블"
 
-#: src/windows/details_window.vala:627 src/windows/main_window.vala:582
+#: src/windows/details_window.vala:659 src/windows/main_window.vala:582
 msgid "Extracted"
 msgstr "추출됨"
 
-#: src/windows/details_window.vala:644
+#: src/windows/details_window.vala:676
 msgid "App Version"
 msgstr "버전"
 
-#: src/windows/details_window.vala:657
+#: src/windows/details_window.vala:689
 msgid "Terminal"
 msgstr "터미널"
 
-#: src/windows/details_window.vala:665
+#: src/windows/details_window.vala:697
 msgid "This app supports efficient delta updates"
 msgstr "이 앱은 효율적인 델타 업데이트를 지원합니다."
 
-#: src/windows/details_window.vala:671
+#: src/windows/details_window.vala:703
 msgid "Hidden"
 msgstr "숨김"
 
-#: src/windows/details_window.vala:679
+#: src/windows/details_window.vala:711
 msgid "Web"
 msgstr "웹"
 
-#: src/windows/details_window.vala:708
+#: src/windows/details_window.vala:740
 msgid "Command Line Arguments"
 msgstr "명령줄 인수"
 
-#: src/windows/details_window.vala:748 src/windows/details_window.vala:828
+#: src/windows/details_window.vala:780 src/windows/details_window.vala:860
 msgid "App Updates"
 msgstr "앱 업데이트"
 
-#: src/windows/details_window.vala:749
+#: src/windows/details_window.vala:781
 msgid "Edit app update details"
 msgstr "앱 업데이트 세부 정보 편집"
 
-#: src/windows/details_window.vala:752 src/windows/details_window.vala:817
-#: src/windows/details_window.vala:2277
+#: src/windows/details_window.vala:784 src/windows/details_window.vala:849
+#: src/windows/details_window.vala:2367
 msgid "On"
 msgstr "켬"
 
-#: src/windows/details_window.vala:752 src/windows/details_window.vala:817
-#: src/windows/details_window.vala:1161 src/windows/details_window.vala:1240
-#: src/windows/details_window.vala:1299 src/windows/details_window.vala:2278
+#: src/windows/details_window.vala:784 src/windows/details_window.vala:849
+#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1272
+#: src/windows/details_window.vala:1331 src/windows/details_window.vala:2368
 msgid "Off"
 msgstr "끔"
 
-#: src/windows/details_window.vala:769
+#: src/windows/details_window.vala:801
 #: src/windows/apphub_submission_page.vala:36
 #: src/windows/apphub_submission_page.vala:390
 msgid "Submit to AppHub"
 msgstr "AppHub에 제출"
 
-#: src/windows/details_window.vala:795
+#: src/windows/details_window.vala:827
 msgid ""
 "Update info lets AppManager fetch new builds for you. Paste the download "
 "link and AppManager will do the rest."
@@ -1275,7 +1279,7 @@ msgstr ""
 "업데이트 정보를 통해 AppManager가 새 빌드를 가져올 수 있습니다. 다운로드 링크"
 "를 붙여넣으면 AppManager가 나머지 작업을 수행합니다."
 
-#: src/windows/details_window.vala:796
+#: src/windows/details_window.vala:828
 msgid ""
 "Currently GitHub and GitLab URL formats are fully supported. Direct download "
 "links also work if the server provides Last-Modified or Content-Length "
@@ -1284,37 +1288,37 @@ msgstr ""
 "현재 GitHub 및 GitLab URL 형식이 완벽하게 지원됩니다. 서버가 Last-Modified 또"
 "는 Content-Length 헤더를 제공하는 경우 직접 다운로드 링크도 작동합니다."
 
-#: src/windows/details_window.vala:798
+#: src/windows/details_window.vala:830
 msgid "Update Links"
 msgstr "업데이트 링크"
 
-#: src/windows/details_window.vala:805
+#: src/windows/details_window.vala:837
 msgid "Enable App Updates"
 msgstr "앱 업데이트 사용"
 
-#: src/windows/details_window.vala:834
+#: src/windows/details_window.vala:866
 msgid "Update Details"
 msgstr "업데이트 세부 정보"
 
-#: src/windows/details_window.vala:844
+#: src/windows/details_window.vala:876
 msgid "Pre-Release Updates"
 msgstr "프리릴리스 업데이트"
 
-#: src/windows/details_window.vala:845
+#: src/windows/details_window.vala:877
 msgid "Include pre-release versions when checking for updates"
 msgstr "업데이트 확인 시 프리릴리스 버전 포함"
 
-#: src/windows/details_window.vala:866
+#: src/windows/details_window.vala:898
 msgid "Update link is managed by the embedded zsync update mechanism"
 msgstr "업데이트 링크는 내장된 zsync 업데이트 메커니즘에 의해 관리됩니다"
 
-#: src/windows/details_window.vala:871
+#: src/windows/details_window.vala:903
 #: src/windows/apphub_submission_page.vala:56
 #, c-format
 msgid "Optional tag glob, for example %s"
 msgstr "태그 glob(선택 사항), 예: %s"
 
-#: src/windows/details_window.vala:872
+#: src/windows/details_window.vala:904
 #: src/windows/apphub_submission_page.vala:57
 msgid ""
 "Optional release tag pattern that picks one channel when a repository "
@@ -1322,91 +1326,91 @@ msgid ""
 msgstr ""
 "저장소가 여러 채널을 게시할 때 하나를 고르는 릴리스 태그 패턴(선택 사항)"
 
-#: src/windows/details_window.vala:874
+#: src/windows/details_window.vala:906
 #, c-format
 msgid "Optional glob, for example %s"
 msgstr "glob(선택 사항), 예: %s"
 
-#: src/windows/details_window.vala:875
+#: src/windows/details_window.vala:907
 msgid ""
 "Optional filename pattern that picks one AppImage when a release has several"
 msgstr ""
 "릴리스에 AppImage가 여러 개 있을 때 하나를 고르는 파일 이름 패턴(선택 사항)"
 
-#: src/windows/details_window.vala:996
+#: src/windows/details_window.vala:1028
 msgid "Enter valid update link below"
 msgstr "아래에 올바른 업데이트 링크를 입력하세요"
 
-#: src/windows/details_window.vala:1095
+#: src/windows/details_window.vala:1127
 msgid "Web Page"
 msgstr "웹페이지"
 
-#: src/windows/details_window.vala:1132
+#: src/windows/details_window.vala:1164
 msgid "Open Web Page"
 msgstr "웹페이지 열기"
 
-#: src/windows/details_window.vala:1164 src/windows/details_window.vala:1299
+#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1331
 msgid "Standard"
 msgstr "표준"
 
-#: src/windows/details_window.vala:1165 src/windows/details_window.vala:1299
+#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1331
 msgid "Strict"
 msgstr "엄격"
 
-#: src/windows/details_window.vala:1167 src/windows/details_window.vala:1307
+#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1339
 #: src/windows/apphub_submission_page.vala:65
 msgid "Flathub"
 msgstr "Flathub"
 
-#: src/windows/details_window.vala:1168 src/windows/details_window.vala:1299
+#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1331
 msgid "Custom"
 msgstr "사용자 지정"
 
-#: src/windows/details_window.vala:1179
+#: src/windows/details_window.vala:1211
 msgid "Flathub Permissions Available"
 msgstr "Flathub 권한 사용 가능"
 
-#: src/windows/details_window.vala:1188 src/windows/details_window.vala:2048
+#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2138
 #: src/windows/preferences_window.vala:365
 #: src/windows/preferences_window.vala:487
 msgid "Privacy & Security"
 msgstr "개인 정보 및 보안"
 
-#: src/windows/details_window.vala:1189
+#: src/windows/details_window.vala:1221
 msgid "Run this app isolated from the rest of your files"
 msgstr "이 앱을 다른 파일과 격리하여 실행"
 
-#: src/windows/details_window.vala:1223
+#: src/windows/details_window.vala:1255
 msgid "Wayland"
 msgstr "Wayland"
 
-#: src/windows/details_window.vala:1223
+#: src/windows/details_window.vala:1255
 msgid "Wayland or X11"
 msgstr "Wayland 또는 X11"
 
-#: src/windows/details_window.vala:1223
+#: src/windows/details_window.vala:1255
 msgid "Legacy"
 msgstr "레거시"
 
-#: src/windows/details_window.vala:1223
+#: src/windows/details_window.vala:1255
 msgid "X11"
 msgstr "X11"
 
-#: src/windows/details_window.vala:1223
+#: src/windows/details_window.vala:1255
 msgid "None"
 msgstr "없음"
 
-#: src/windows/details_window.vala:1228
+#: src/windows/details_window.vala:1260
 msgid "Wayland only. In an X11 session the app does not start."
 msgstr "Wayland만 사용합니다. X11 세션에서는 앱이 시작되지 않습니다."
 
-#: src/windows/details_window.vala:1229
+#: src/windows/details_window.vala:1261
 msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
 msgstr ""
 "Wayland 세션에서는 Wayland, X11 세션에서는 X11을 사용합니다. 둘을 함께 사용하"
 "지 않습니다."
 
-#: src/windows/details_window.vala:1230
+#: src/windows/details_window.vala:1262
 msgid ""
 "Both Wayland and X11. The app chooses, and X11 lets it read and control "
 "other X11 windows."
@@ -1414,51 +1418,51 @@ msgstr ""
 "Wayland와 X11을 모두 사용합니다. 앱이 선택하며, X11을 사용하면 다른 X11 창을 "
 "읽고 제어할 수 있습니다."
 
-#: src/windows/details_window.vala:1231
+#: src/windows/details_window.vala:1263
 msgid "X11 only. The app can read and control other X11 windows."
 msgstr "X11만 사용합니다. 앱이 다른 X11 창을 읽고 제어할 수 있습니다."
 
-#: src/windows/details_window.vala:1232
+#: src/windows/details_window.vala:1264
 msgid "No display. For command-line and background apps."
 msgstr "디스플레이 없음. 명령줄 및 백그라운드 앱용입니다."
 
-#: src/windows/details_window.vala:1240 src/windows/details_window.vala:1640
-#: src/windows/details_window.vala:1743 src/windows/details_window.vala:2305
+#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
+#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
 #: src/windows/preferences_window.vala:603
 msgid "Read-only"
 msgstr "읽기 전용"
 
-#: src/windows/details_window.vala:1240 src/windows/details_window.vala:1640
-#: src/windows/details_window.vala:1743 src/windows/details_window.vala:2305
+#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
+#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
 #: src/windows/preferences_window.vala:603
 msgid "Read and write"
 msgstr "읽기 및 쓰기"
 
-#: src/windows/details_window.vala:1270
+#: src/windows/details_window.vala:1302
 msgid "Sandboxing is not available for this app"
 msgstr "이 앱에서는 샌드박스를 사용할 수 없습니다"
 
-#: src/windows/details_window.vala:1272
+#: src/windows/details_window.vala:1304
 msgid "Only apps installed in portable mode can be sandboxed"
 msgstr "포터블 모드로 설치한 앱에만 샌드박스를 적용할 수 있습니다"
 
-#: src/windows/details_window.vala:1273
+#: src/windows/details_window.vala:1305
 msgid "AppManager cannot sandbox itself"
 msgstr "AppManager 자체에는 샌드박스를 적용할 수 없습니다"
 
-#: src/windows/details_window.vala:1275
+#: src/windows/details_window.vala:1307
 msgid "Sandboxing requires bubblewrap"
 msgstr "샌드박스를 사용하려면 bubblewrap이 필요합니다"
 
-#: src/windows/details_window.vala:1276 src/windows/preferences_window.vala:437
+#: src/windows/details_window.vala:1308 src/windows/preferences_window.vala:437
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this"
 msgstr "이 기능을 사용하려면 bubblewrap 및 xdg-dbus-proxy 패키지를 설치하세요"
 
-#: src/windows/details_window.vala:1284
+#: src/windows/details_window.vala:1316
 msgid "Sandbox"
 msgstr "샌드박스"
 
-#: src/windows/details_window.vala:1285
+#: src/windows/details_window.vala:1317
 msgid ""
 "A sandboxed app gets its own home folder and cannot read the rest of yours. "
 "Standard keeps the network and sound working; Strict takes both away. Apps "
@@ -1469,7 +1473,7 @@ msgstr ""
 "다. 표준은 네트워크와 소리를 유지하고, 엄격은 둘 다 차단합니다. 허용하지 않"
 "은 기능이 필요한 앱은 시작되지 않거나 알림 없이 오작동할 수 있습니다."
 
-#: src/windows/details_window.vala:1288
+#: src/windows/details_window.vala:1320
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox’s home folder."
@@ -1477,19 +1481,19 @@ msgstr ""
 "포터블 .home 및 .config 폴더는 샌드박스가 꺼져 있을 때만 사용할 수 있습니다. "
 "샌드박스를 켜면 폴더의 내용이 샌드박스의 홈 폴더로 이동합니다."
 
-#: src/windows/details_window.vala:1296
+#: src/windows/details_window.vala:1328
 msgid "Profile"
 msgstr "프로필"
 
-#: src/windows/details_window.vala:1378
+#: src/windows/details_window.vala:1410
 msgid "AppHub Sandbox Template"
 msgstr "AppHub 샌드박스 템플릿"
 
-#: src/windows/details_window.vala:1389 src/windows/preferences_window.vala:390
+#: src/windows/details_window.vala:1421 src/windows/preferences_window.vala:390
 msgid "Portable Folders"
 msgstr "포터블 폴더"
 
-#: src/windows/details_window.vala:1390
+#: src/windows/details_window.vala:1422
 msgid ""
 "The AppImage runtime redirects the app’s home and config into folders next "
 "to the AppImage, so its data travels with the file. A sandboxed app never "
@@ -1499,47 +1503,47 @@ msgstr ""
 "가 파일과 함께 이동합니다. 샌드박스된 앱은 이 런타임을 실행하지 않으므로 이 "
 "기능과 샌드박스 중 하나만 사용할 수 있습니다."
 
-#: src/windows/details_window.vala:1393
+#: src/windows/details_window.vala:1425
 msgid "Portable .home Folder"
 msgstr "포터블 .home 폴더"
 
-#: src/windows/details_window.vala:1394
+#: src/windows/details_window.vala:1426
 msgid "Store the app’s home directory in a .home folder next to the AppImage"
 msgstr "앱의 홈 디렉터리를 AppImage 옆의 .home 폴더에 저장"
 
-#: src/windows/details_window.vala:1399
+#: src/windows/details_window.vala:1431
 msgid "Portable .config Folder"
 msgstr "포터블 .config 폴더"
 
-#: src/windows/details_window.vala:1400
+#: src/windows/details_window.vala:1432
 msgid "Store the app’s config in a .config folder next to the AppImage"
 msgstr "앱의 설정을 AppImage 옆의 .config 폴더에 저장"
 
-#: src/windows/details_window.vala:1406
+#: src/windows/details_window.vala:1438
 msgid "Access"
 msgstr "액세스"
 
-#: src/windows/details_window.vala:1410 src/windows/details_window.vala:2279
+#: src/windows/details_window.vala:1442 src/windows/details_window.vala:2369
 msgid "Network"
 msgstr "네트워크"
 
-#: src/windows/details_window.vala:1414 src/windows/details_window.vala:2279
+#: src/windows/details_window.vala:1446 src/windows/details_window.vala:2369
 msgid "Sound"
 msgstr "소리"
 
-#: src/windows/details_window.vala:1415
+#: src/windows/details_window.vala:1447
 msgid "Includes microphone: playback and recording share one connection"
 msgstr "마이크 포함: 재생과 녹음이 하나의 연결을 공유합니다"
 
-#: src/windows/details_window.vala:1421 src/windows/details_window.vala:2291
+#: src/windows/details_window.vala:1453 src/windows/details_window.vala:2381
 msgid "Display"
 msgstr "디스플레이"
 
-#: src/windows/details_window.vala:1434 src/windows/details_window.vala:2279
+#: src/windows/details_window.vala:1466 src/windows/details_window.vala:2369
 msgid "Full Session Bus"
 msgstr "전체 세션 버스"
 
-#: src/windows/details_window.vala:1435
+#: src/windows/details_window.vala:1467
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
@@ -1547,15 +1551,15 @@ msgstr ""
 "데스크톱 서비스에 필터 없이 액세스합니다. 샌드박스가 약해지므로 신뢰하는 앱에"
 "만 허용하세요."
 
-#: src/windows/details_window.vala:1443 src/windows/details_window.vala:1604
+#: src/windows/details_window.vala:1475 src/windows/details_window.vala:1663
 msgid "Devices"
 msgstr "장치"
 
-#: src/windows/details_window.vala:1446 src/windows/details_window.vala:2280
+#: src/windows/details_window.vala:1478 src/windows/details_window.vala:2370
 msgid "Hardware Acceleration"
 msgstr "하드웨어 가속"
 
-#: src/windows/details_window.vala:1447
+#: src/windows/details_window.vala:1479
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
@@ -1563,52 +1567,52 @@ msgstr ""
 "그래픽 카드에 액세스합니다. 이 권한이 없으면 대부분의 앱이 소프트웨어 렌더링"
 "으로 대체됩니다."
 
-#: src/windows/details_window.vala:1453 src/windows/details_window.vala:2280
+#: src/windows/details_window.vala:1485 src/windows/details_window.vala:2370
 msgid "Camera"
 msgstr "카메라"
 
-#: src/windows/details_window.vala:1454
+#: src/windows/details_window.vala:1486
 msgid "Direct device access"
 msgstr "장치에 직접 액세스합니다"
 
-#: src/windows/details_window.vala:1460 src/windows/details_window.vala:2280
+#: src/windows/details_window.vala:1492 src/windows/details_window.vala:2370
 msgid "Game Controllers"
 msgstr "게임 컨트롤러"
 
-#: src/windows/details_window.vala:1461
+#: src/windows/details_window.vala:1493
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a gamepad"
 msgstr "키보드와 마우스도 노출되므로 게임패드가 필요한 앱에만 허용하세요"
 
-#: src/windows/details_window.vala:1467 src/windows/details_window.vala:2280
+#: src/windows/details_window.vala:1499 src/windows/details_window.vala:2370
 msgid "Security Keys"
 msgstr "보안 키"
 
-#: src/windows/details_window.vala:1468
+#: src/windows/details_window.vala:1500
 msgid "FIDO2 and U2F keys. Plug the key in before starting the app."
 msgstr "FIDO2 및 U2F 키입니다. 애플리케이션을 시작하기 전에 키를 연결하세요."
 
-#: src/windows/details_window.vala:1474 src/windows/details_window.vala:2296
+#: src/windows/details_window.vala:1506 src/windows/details_window.vala:2386
 msgid "Bluetooth"
 msgstr "블루투스"
 
-#: src/windows/details_window.vala:1481
+#: src/windows/details_window.vala:1513
 msgid "Services"
 msgstr "서비스"
 
-#: src/windows/details_window.vala:1484 src/windows/details_window.vala:2295
+#: src/windows/details_window.vala:1516 src/windows/details_window.vala:2385
 msgid "Notifications"
 msgstr "알림"
 
-#: src/windows/details_window.vala:1490 src/windows/details_window.vala:2295
+#: src/windows/details_window.vala:1522 src/windows/details_window.vala:2385
 msgid "Accessibility"
 msgstr "접근성"
 
-#: src/windows/details_window.vala:1490
+#: src/windows/details_window.vala:1522
 msgid "Connect to the desktop accessibility service through a filtered bus"
 msgstr "필터링된 버스를 통해 데스크톱 접근성 서비스에 연결합니다"
 
-#: src/windows/details_window.vala:1496
+#: src/windows/details_window.vala:1528
 msgid ""
 "Reaches the system location service. AppManager alone enforces this: it does "
 "not appear in your desktop’s location settings."
@@ -1616,19 +1620,19 @@ msgstr ""
 "시스템 위치 서비스에 연결합니다. 이 설정은 AppManager만 적용하며 데스크톱의 "
 "위치 설정에는 표시되지 않습니다."
 
-#: src/windows/details_window.vala:1502 src/windows/details_window.vala:2295
+#: src/windows/details_window.vala:1534 src/windows/details_window.vala:2385
 msgid "Network Information"
 msgstr "네트워크 정보"
 
-#: src/windows/details_window.vala:1502
+#: src/windows/details_window.vala:1534
 msgid "Read network status and interface information from NetworkManager"
 msgstr "NetworkManager에서 네트워크 상태와 인터페이스 정보를 읽습니다"
 
-#: src/windows/details_window.vala:1508 src/windows/details_window.vala:2296
+#: src/windows/details_window.vala:1540 src/windows/details_window.vala:2386
 msgid "Online Accounts"
 msgstr "온라인 계정"
 
-#: src/windows/details_window.vala:1508
+#: src/windows/details_window.vala:1540
 msgid ""
 "Use GNOME Online Accounts and Evolution Data Server to read and change mail, "
 "calendar and contact data. The app can reach every configured account, so "
@@ -1638,11 +1642,11 @@ msgstr ""
 "이터를 읽고 변경합니다. 앱이 설정된 모든 계정에 액세스할 수 있으므로 신뢰하"
 "는 앱에만 허용하세요."
 
-#: src/windows/details_window.vala:1514 src/windows/details_window.vala:2296
+#: src/windows/details_window.vala:1546 src/windows/details_window.vala:2386
 msgid "Keyring"
 msgstr "키링"
 
-#: src/windows/details_window.vala:1514
+#: src/windows/details_window.vala:1546
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
@@ -1650,11 +1654,11 @@ msgstr ""
 "GNOME 키링 또는 KWallet에 로그인 정보를 저장합니다. 앱이 그곳에 저장된 모든 "
 "암호도 읽을 수 있으므로 신뢰하는 앱에만 허용하세요."
 
-#: src/windows/details_window.vala:1520 src/windows/details_window.vala:2296
+#: src/windows/details_window.vala:1552 src/windows/details_window.vala:2386
 msgid "System Authentication"
 msgstr "시스템 인증"
 
-#: src/windows/details_window.vala:1520
+#: src/windows/details_window.vala:1552
 msgid ""
 "Unlock with your system password or fingerprint. The app can also see your "
 "other processes and read their command lines and environment, so grant it "
@@ -1663,11 +1667,11 @@ msgstr ""
 "시스템 암호나 지문으로 잠금을 해제합니다. 앱이 다른 프로세스를 보고 그 명령줄"
 "과 환경도 읽을 수 있으므로 신뢰하는 앱에만 허용하세요."
 
-#: src/windows/details_window.vala:1526 src/windows/details_window.vala:2296
+#: src/windows/details_window.vala:1558 src/windows/details_window.vala:2386
 msgid "Screenshots"
 msgstr "스크린샷"
 
-#: src/windows/details_window.vala:1526
+#: src/windows/details_window.vala:1558
 msgid ""
 "Take screenshots with the desktop’s screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
@@ -1675,11 +1679,11 @@ msgstr ""
 "데스크톱의 스크린샷 도구로 스크린샷을 찍습니다. 스크린샷은 사진 폴더에 저장되"
 "므로 앱에 해당 폴더도 허용해야 합니다."
 
-#: src/windows/details_window.vala:1534 src/windows/details_window.vala:1597
+#: src/windows/details_window.vala:1566 src/windows/details_window.vala:1656
 msgid "Folders"
 msgstr "폴더"
 
-#: src/windows/details_window.vala:1535
+#: src/windows/details_window.vala:1567
 msgid ""
 "Folders shared with the app. Choose read-only or read and write access. "
 "Other folders stay hidden, including anything you pick in a file dialog "
@@ -1688,39 +1692,43 @@ msgstr ""
 "앱과 공유하는 폴더입니다. 읽기 전용 또는 읽기 및 쓰기 권한을 선택하세요. 앱 "
 "안의 파일 대화 상자에서 선택한 항목을 포함하여 다른 폴더는 계속 숨겨집니다."
 
-#: src/windows/details_window.vala:1541 src/windows/preferences_window.vala:477
+#: src/windows/details_window.vala:1573 src/windows/preferences_window.vala:477
 msgid "Add Folder…"
 msgstr "폴더 추가…"
 
-#: src/windows/details_window.vala:1546 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1579
+msgid "Home"
+msgstr ""
+
+#: src/windows/details_window.vala:1604 src/windows/details_window.vala:2394
 msgid "Downloads"
 msgstr "다운로드"
 
-#: src/windows/details_window.vala:1549 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1607 src/windows/details_window.vala:2394
 msgid "Documents"
 msgstr "문서"
 
-#: src/windows/details_window.vala:1552 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1610 src/windows/details_window.vala:2394
 msgid "Desktop"
 msgstr "바탕 화면"
 
-#: src/windows/details_window.vala:1555 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1613 src/windows/details_window.vala:2394
 msgid "Pictures"
 msgstr "사진"
 
-#: src/windows/details_window.vala:1558 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2394
 msgid "Videos"
 msgstr "비디오"
 
-#: src/windows/details_window.vala:1561 src/windows/details_window.vala:2304
+#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2394
 msgid "Music"
 msgstr "음악"
 
-#: src/windows/details_window.vala:1568
+#: src/windows/details_window.vala:1626
 msgid "Additional Imported Permissions"
 msgstr "가져온 추가 권한"
 
-#: src/windows/details_window.vala:1569
+#: src/windows/details_window.vala:1627
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
@@ -1728,91 +1736,99 @@ msgstr ""
 "AppHub 템플릿에서 정의한 액세스입니다. 표준 또는 엄격을 선택하면 이 권한이 대"
 "체됩니다."
 
-#: src/windows/details_window.vala:1577
+#: src/windows/details_window.vala:1635
 msgid "Session bus"
 msgstr "세션 버스"
 
-#: src/windows/details_window.vala:1584
+#: src/windows/details_window.vala:1642
 msgid "System bus"
 msgstr "시스템 버스"
 
-#: src/windows/details_window.vala:1590 src/windows/details_window.vala:2279
+#: src/windows/details_window.vala:1648 src/windows/details_window.vala:2369
 msgid "Full System Bus"
 msgstr "전체 시스템 버스"
 
-#: src/windows/details_window.vala:1610
+#: src/windows/details_window.vala:1669
 msgid "Host Process Access"
 msgstr "호스트 프로세스 액세스"
 
-#: src/windows/details_window.vala:1610 src/windows/details_window.vala:1611
+#: src/windows/details_window.vala:1669 src/windows/details_window.vala:1670
 msgid "Host IPC Access"
 msgstr "호스트 IPC 액세스"
 
-#: src/windows/details_window.vala:1619
+#: src/windows/details_window.vala:1678
 msgid "Media controls"
 msgstr "미디어 제어"
 
-#: src/windows/details_window.vala:1632
+#: src/windows/details_window.vala:1691
 msgid "Global Sandbox"
 msgstr "전역 샌드박스"
 
-#: src/windows/details_window.vala:1633
+#: src/windows/details_window.vala:1692
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
 msgstr ""
 "샌드박스된 모든 앱에 허용된 폴더입니다. AppManager 환경설정에서 변경하세요."
 
-#: src/windows/details_window.vala:1762 src/windows/preferences_window.vala:609
+#: src/windows/details_window.vala:1772
+msgid "This app can read and change your whole home folder"
+msgstr ""
+
+#: src/windows/details_window.vala:1773
+msgid "This app can read your whole home folder"
+msgstr ""
+
+#: src/windows/details_window.vala:1839 src/windows/preferences_window.vala:609
 msgid "Remove Folder"
 msgstr "폴더 제거"
 
-#: src/windows/details_window.vala:1880
+#: src/windows/details_window.vala:1968
 msgid "Unable to Restore the AppHub Profile"
 msgstr "AppHub 프로필을 복원할 수 없습니다"
 
-#: src/windows/details_window.vala:1930
+#: src/windows/details_window.vala:2018
 msgid "Unable to Check Flathub"
 msgstr "Flathub를 확인할 수 없습니다"
 
-#: src/windows/details_window.vala:1937
+#: src/windows/details_window.vala:2025
 msgid "This app was not found on Flathub"
 msgstr "Flathub에서 이 앱을 찾을 수 없습니다"
 
-#: src/windows/details_window.vala:1980
+#: src/windows/details_window.vala:2068
 msgid ".home"
 msgstr ".home"
 
-#: src/windows/details_window.vala:1997
+#: src/windows/details_window.vala:2085
 msgid ".config"
 msgstr ".config"
 
-#: src/windows/details_window.vala:2024 src/windows/preferences_window.vala:665
+#: src/windows/details_window.vala:2113 src/windows/preferences_window.vala:665
 msgid "Select Folder to Share"
 msgstr "공유할 폴더 선택"
 
-#: src/windows/details_window.vala:2053 src/windows/details_window.vala:2096
+#: src/windows/details_window.vala:2143 src/windows/details_window.vala:2186
 msgid "Advanced Settings"
 msgstr "고급 설정"
 
-#: src/windows/details_window.vala:2054
+#: src/windows/details_window.vala:2144
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
 msgstr "앱 아이콘, Startup WM Class, 키워드, $PATH 또는 환경 변수 변경"
 
-#: src/windows/details_window.vala:2071
+#: src/windows/details_window.vala:2161
 msgid "App Settings"
 msgstr "앱 설정"
 
-#: src/windows/details_window.vala:2084
+#: src/windows/details_window.vala:2174
 msgid "Extract AppImage…"
 msgstr "AppImage 추출…"
 
-#: src/windows/details_window.vala:2119
+#: src/windows/details_window.vala:2209
 msgid "This App Already Has Sandbox Data"
 msgstr "이 앱에 이미 샌드박스 데이터가 있습니다"
 
-#: src/windows/details_window.vala:2120
+#: src/windows/details_window.vala:2210
 msgid ""
 "Its portable folders and its sandboxed home both hold data. Merge keeps what "
 "is already in the sandbox and moves the rest in. Replace discards the "
@@ -1822,15 +1838,15 @@ msgstr ""
 "는 데이터를 유지하고 나머지를 옮겨 옵니다. 바꾸기는 샌드박스 데이터를 버리고 "
 "대신 포터블 폴더를 사용합니다."
 
-#: src/windows/details_window.vala:2123
+#: src/windows/details_window.vala:2213
 msgid "Merge"
 msgstr "병합"
 
-#: src/windows/details_window.vala:2142
+#: src/windows/details_window.vala:2232
 msgid "Verification"
 msgstr "검증"
 
-#: src/windows/details_window.vala:2143
+#: src/windows/details_window.vala:2233
 msgid ""
 "Enter the SHA256 checksum the developer publishes to confirm this AppImage "
 "is the exact file they released. A match adds a golden checkmark to the app "
@@ -1840,36 +1856,36 @@ msgstr ""
 "과 정확히 같은지 확인하세요. 일치하면 파일이 업데이트되거나 교체될 때까지 앱 "
 "아이콘에 금색 체크 표시가 추가됩니다."
 
-#: src/windows/details_window.vala:2145
+#: src/windows/details_window.vala:2235
 msgid "SHA256 Checksum"
 msgstr "SHA256 체크섬"
 
-#: src/windows/details_window.vala:2162 src/windows/drop_window.vala:1438
+#: src/windows/details_window.vala:2252 src/windows/drop_window.vala:1438
 msgid "Verify"
 msgstr "검증"
 
-#: src/windows/details_window.vala:2197 src/windows/drop_window.vala:272
+#: src/windows/details_window.vala:2287 src/windows/drop_window.vala:272
 #: src/windows/drop_window.vala:1432
 msgid "SHA256 hash does not match. Verification failed."
 msgstr "SHA256 해시가 일치하지 않습니다. 무결성 검사에 실패했습니다."
 
-#: src/windows/details_window.vala:2329
+#: src/windows/details_window.vala:2419
 msgid "Changes"
 msgstr "변경 사항"
 
-#: src/windows/details_window.vala:2329
+#: src/windows/details_window.vala:2419
 msgid "The current settings already match"
 msgstr "현재 설정이 이미 일치합니다"
 
-#: src/windows/details_window.vala:2335
+#: src/windows/details_window.vala:2425
 msgid "Not Applied"
 msgstr "적용되지 않음"
 
-#: src/windows/details_window.vala:2357
+#: src/windows/details_window.vala:2447
 msgid "Flathub Permissions"
 msgstr "Flathub 권한"
 
-#: src/windows/details_window.vala:2358
+#: src/windows/details_window.vala:2448
 #, c-format
 msgid ""
 "Flathub lists these permissions for %s. AppManager cannot confirm that this "
@@ -1882,16 +1898,16 @@ msgstr ""
 "은 샌드박스가 제공하지 않는 데스크톱 포털을 통해 파일을 열기 때문에 파일 액세"
 "스를 조정해야 할 수 있습니다."
 
-#: src/windows/details_window.vala:2362
+#: src/windows/details_window.vala:2452
 msgid "Apply"
 msgstr "적용"
 
-#: src/windows/details_window.vala:2380
+#: src/windows/details_window.vala:2470
 #, c-format
 msgid "Remove Portable %s Folder?"
 msgstr "포터블 %s 폴더를 제거하시겠습니까?"
 
-#: src/windows/details_window.vala:2381
+#: src/windows/details_window.vala:2471
 #, c-format
 msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
@@ -1899,151 +1915,151 @@ msgid ""
 msgstr ""
 "이 AppImage 옆의 %s 폴더가 안에 있는 모든 데이터와 함께 영구적으로 제거됩니다"
 
-#: src/windows/details_window.vala:2384
+#: src/windows/details_window.vala:2474
 msgid "Remove Data"
 msgstr "데이터 제거"
 
-#: src/windows/details_window.vala:2402
+#: src/windows/details_window.vala:2492
 msgid "Environment Variables"
 msgstr "환경 변수"
 
-#: src/windows/details_window.vala:2403
+#: src/windows/details_window.vala:2493
 msgid "Set custom environment variables for this app"
 msgstr "이 앱의 맞춤 환경 변수 설정"
 
-#: src/windows/details_window.vala:2466
+#: src/windows/details_window.vala:2556
 msgid "NAME"
 msgstr "이름"
 
-#: src/windows/details_window.vala:2482
+#: src/windows/details_window.vala:2572
 msgid "value"
 msgstr "값"
 
-#: src/windows/details_window.vala:2495
+#: src/windows/details_window.vala:2585
 msgid "Remove Variable"
 msgstr "변수 제거"
 
-#: src/windows/details_window.vala:2512
+#: src/windows/details_window.vala:2602
 msgid "Add Environment Variable"
 msgstr "환경 변수 추가"
 
-#: src/windows/details_window.vala:2611
+#: src/windows/details_window.vala:2701
 msgid "App Name"
 msgstr "앱 이름"
 
-#: src/windows/details_window.vala:2626
+#: src/windows/details_window.vala:2716
 msgid "Keywords"
 msgstr "키워드"
 
-#: src/windows/details_window.vala:2643 src/windows/main_window.vala:687
+#: src/windows/details_window.vala:2733 src/windows/main_window.vala:687
 msgid "Categories"
 msgstr "카테고리"
 
-#: src/windows/details_window.vala:2654
+#: src/windows/details_window.vala:2744
 msgid "Icon Name"
 msgstr "아이콘 이름"
 
-#: src/windows/details_window.vala:2665
+#: src/windows/details_window.vala:2755
 msgid "Startup WM Class"
 msgstr "Startup WM Class"
 
-#: src/windows/details_window.vala:2676
+#: src/windows/details_window.vala:2766
 msgid "Hide from App Drawer"
 msgstr "앱 서랍에서 숨기기"
 
-#: src/windows/details_window.vala:2677
+#: src/windows/details_window.vala:2767
 msgid "Don’t show in application menu"
 msgstr "애플리케이션 메뉴에 표시하지 않음"
 
-#: src/windows/details_window.vala:2692
+#: src/windows/details_window.vala:2782
 msgid "Add to $PATH"
 msgstr "$PATH에 추가"
 
-#: src/windows/details_window.vala:2693
+#: src/windows/details_window.vala:2783
 #, c-format
 msgid "Create a launcher in %s so you can run it from the terminal"
 msgstr "터미널에서 실행할 수 있도록 %s에 실행 프로그램을 만듭니다."
 
-#: src/windows/details_window.vala:2745
+#: src/windows/details_window.vala:2835
 #, c-format
 msgid "Not added to $PATH: “%s” already exists in %s"
 msgstr "$PATH에 추가되지 않음: '%s'이(가) 이미 %s에 있습니다"
 
-#: src/windows/details_window.vala:2767
+#: src/windows/details_window.vala:2857
 msgid "Submit this app for inclusion in the AppHub catalog"
 msgstr "이 앱을 AppHub 카탈로그에 포함하도록 제출"
 
-#: src/windows/details_window.vala:2768
+#: src/windows/details_window.vala:2858
 msgid "View the existing AppHub listing or submission"
 msgstr "기존 AppHub 등록 항목 또는 제출 항목 보기"
 
-#: src/windows/details_window.vala:2783
+#: src/windows/details_window.vala:2873
 msgid "Restore Default"
 msgstr "기본값 복원"
 
-#: src/windows/details_window.vala:2827
+#: src/windows/details_window.vala:2917
 msgid "Installation cannot be cancelled"
 msgstr "설치는 취소할 수 없습니다"
 
-#: src/windows/details_window.vala:2827 src/windows/main_window.vala:1841
+#: src/windows/details_window.vala:2917 src/windows/main_window.vala:1841
 msgid "Cancel Update"
 msgstr "업데이트 취소"
 
-#: src/windows/details_window.vala:2849 src/windows/preferences_window.vala:325
+#: src/windows/details_window.vala:2945 src/windows/preferences_window.vala:325
 msgid "Test"
 msgstr "테스트"
 
-#: src/windows/details_window.vala:2850
+#: src/windows/details_window.vala:2946
 msgid "Update Available"
 msgstr "업데이트 가능"
 
-#: src/windows/details_window.vala:2850
+#: src/windows/details_window.vala:2946
 msgid "Manual Update Link"
 msgstr "수동 업데이트 링크"
 
-#: src/windows/details_window.vala:3007 src/windows/details_window.vala:3048
+#: src/windows/details_window.vala:3103 src/windows/details_window.vala:3144
 #, c-format
 msgid "<b>%s</b> will be permanently deleted. This action cannot be undone."
 msgstr "<b>%s</b>이(가) 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다."
 
-#: src/windows/details_window.vala:3008 src/windows/details_window.vala:3046
+#: src/windows/details_window.vala:3104 src/windows/details_window.vala:3142
 msgid "Delete Permanently?"
 msgstr "영구 삭제하시겠습니까?"
 
-#: src/windows/details_window.vala:3049
+#: src/windows/details_window.vala:3145
 msgid "Delete All Data"
 msgstr "모든 데이터 삭제"
 
-#: src/windows/details_window.vala:3050
+#: src/windows/details_window.vala:3146
 msgid "Permanently erase user data to save space"
 msgstr "사용자 데이터를 영구적으로 지워 공간 확보"
 
-#: src/windows/details_window.vala:3052
+#: src/windows/details_window.vala:3148
 msgid "Move to Trash?"
 msgstr "휴지통으로 이동하시겠습니까?"
 
-#: src/windows/details_window.vala:3054
+#: src/windows/details_window.vala:3150
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash"
 msgstr "<b>%s</b>이(가) 휴지통으로 이동됩니다"
 
-#: src/windows/details_window.vala:3055
+#: src/windows/details_window.vala:3151
 msgid "Trash All Data"
 msgstr "모든 데이터를 휴지통으로 이동"
 
-#: src/windows/details_window.vala:3056
+#: src/windows/details_window.vala:3152
 msgid "Move user data to Trash along with the app"
 msgstr "앱과 함께 사용자 데이터를 휴지통으로 이동"
 
-#: src/windows/details_window.vala:3072
+#: src/windows/details_window.vala:3168
 msgid "Keep User Data"
 msgstr "사용자 데이터 유지"
 
-#: src/windows/details_window.vala:3073
+#: src/windows/details_window.vala:3169
 msgid "Allow restoring personal settings &amp; content"
 msgstr "개인 설정 &amp; 콘텐츠 복원 허용"
 
-#: src/windows/details_window.vala:3110
+#: src/windows/details_window.vala:3206
 msgid ""
 "Extracting will unpack the application so it opens faster, but it will "
 "consume more disk space. This action cannot be reversed automatically."
@@ -2051,7 +2067,7 @@ msgstr ""
 "추출하면 애플리케이션의 압축이 풀려 더 빨리 열리지만 더 많은 디스크 공간을 소"
 "비하게 됩니다. 이 작업은 자동으로 되돌릴 수 없습니다."
 
-#: src/windows/details_window.vala:3113
+#: src/windows/details_window.vala:3209
 msgid ""
 "Only portable apps can be sandboxed. The extracted app runs without the "
 "sandbox, with full access to files and devices."
@@ -2059,7 +2075,7 @@ msgstr ""
 "포터블 앱에만 샌드박스를 적용할 수 있습니다. 추출된 앱은 샌드박스 없이 실행되"
 "며 파일과 장치에 대한 전체 액세스 권한을 가집니다."
 
-#: src/windows/details_window.vala:3117
+#: src/windows/details_window.vala:3213
 msgid ""
 "The app’s portable and sandbox folders stay where they are, but the "
 "extracted app does not use them."
@@ -2067,11 +2083,11 @@ msgstr ""
 "앱의 포터블 폴더와 샌드박스 폴더는 그대로 남지만, 추출된 앱은 이 폴더를 사용"
 "하지 않습니다."
 
-#: src/windows/details_window.vala:3119
+#: src/windows/details_window.vala:3215
 msgid "Extract Application?"
 msgstr "애플리케이션을 추출하시겠습니까?"
 
-#: src/windows/details_window.vala:3122
+#: src/windows/details_window.vala:3218
 msgid "Extract"
 msgstr "추출"
 
@@ -2616,8 +2632,8 @@ msgid "Zoom In"
 msgstr "확대"
 
 #: src/windows/main_window.vala:1781 src/windows/main_window.vala:1878
-#: src/windows/main_window.vala:1923 src/windows/main_window.vala:3121
-#: src/windows/main_window.vala:3144
+#: src/windows/main_window.vala:1923 src/windows/main_window.vala:3072
+#: src/windows/main_window.vala:3095
 msgid "Updates already running"
 msgstr "업데이트가 이미 실행 중입니다"
 
@@ -2666,10 +2682,6 @@ msgstr "앱 업데이트"
 #: src/windows/main_window.vala:2294
 msgid "Updating Apps"
 msgstr "앱 업데이트 중"
-
-#: src/windows/main_window.vala:2297
-msgid "Check for Updates"
-msgstr "업데이트 확인"
 
 #: src/windows/main_window.vala:2358
 msgid "No installed apps to update"
@@ -2743,89 +2755,89 @@ msgstr "전체 화면 전환"
 msgid "Credits"
 msgstr "크레딧"
 
-#: src/windows/main_window.vala:2863
+#: src/windows/main_window.vala:2814
 msgid "AppImages"
 msgstr "AppImage 파일"
 
-#: src/windows/main_window.vala:2872
+#: src/windows/main_window.vala:2823
 msgid "Install AppImage"
 msgstr "AppImage 설치"
 
-#: src/windows/main_window.vala:2891
+#: src/windows/main_window.vala:2842
 msgid "Select Folder with AppImages"
 msgstr "AppImages가 있는 폴더 선택"
 
-#: src/windows/main_window.vala:2905
+#: src/windows/main_window.vala:2856
 msgid "Cannot Import from This Location"
 msgstr "이 위치에서 가져올 수 없음"
 
-#: src/windows/main_window.vala:2906
+#: src/windows/main_window.vala:2857
 #, c-format
 msgid ""
 "This folder is inside the install folder (%s). Select a different folder to "
 "import from."
 msgstr "이 폴더는 설치 폴더(%s) 안에 있습니다. 가져올 다른 폴더를 선택하세요."
 
-#: src/windows/main_window.vala:2917
+#: src/windows/main_window.vala:2868
 msgid "Import AppImages"
 msgstr "AppImages 가져오기"
 
-#: src/windows/main_window.vala:2918
+#: src/windows/main_window.vala:2869
 #, c-format
 msgid "Install AppImages found in %s"
 msgstr "%s에서 찾은 AppImages 설치"
 
-#: src/windows/main_window.vala:2920
+#: src/windows/main_window.vala:2871
 msgid "Move AppImages"
 msgstr "AppImages 이동"
 
-#: src/windows/main_window.vala:2927
+#: src/windows/main_window.vala:2878
 msgid "Import"
 msgstr "가져오기"
 
-#: src/windows/main_window.vala:2957
+#: src/windows/main_window.vala:2908
 #, c-format
 msgid "Failed to read folder: %s"
 msgstr "폴더를 읽을 수 없습니다: %s"
 
-#: src/windows/main_window.vala:2962
+#: src/windows/main_window.vala:2913
 msgid "No AppImage files found in folder"
 msgstr "폴더에서 AppImage 파일을 찾을 수 없습니다"
 
-#: src/windows/main_window.vala:2973
+#: src/windows/main_window.vala:2924
 msgid "Importing AppImages…"
 msgstr "AppImages 가져오는 중…"
 
-#: src/windows/main_window.vala:2974
+#: src/windows/main_window.vala:2925
 #, c-format
 msgid "Installing %d AppImage(s)…"
 msgstr "%d개의 AppImage 설치 중…"
 
-#: src/windows/main_window.vala:2996
+#: src/windows/main_window.vala:2947
 msgid "Cancelling…"
 msgstr "취소하는 중…"
 
-#: src/windows/main_window.vala:3013
+#: src/windows/main_window.vala:2964
 #, c-format
 msgid "%d of %d: %s"
 msgstr "%d / %d: %s"
 
-#: src/windows/main_window.vala:3077
+#: src/windows/main_window.vala:3028
 #, c-format
 msgid "Imported %d app(s)"
 msgstr "%d개 앱을 가져왔습니다"
 
-#: src/windows/main_window.vala:3080
+#: src/windows/main_window.vala:3031
 #, c-format
 msgid "Skipped %d incompatible architecture app(s)"
 msgstr "아키텍처가 호환되지 않는 앱 %d개를 건너뛰었습니다"
 
-#: src/windows/main_window.vala:3083
+#: src/windows/main_window.vala:3034
 #, c-format
 msgid "%d app(s) failed to import"
 msgstr "%d개 앱을 가져오지 못했습니다"
 
-#: src/windows/main_window.vala:3086
+#: src/windows/main_window.vala:3037
 #, c-format
 msgid "Cancelled — %d app(s) not imported"
 msgstr "취소됨 — %d개 앱을 가져오지 않았습니다"
@@ -3318,103 +3330,65 @@ msgstr "SHA256 검증됨"
 msgid "From AppHub"
 msgstr "AppHub에서 받음"
 
-#. (itstool) path: component/id
-#: data/com.github.AppManager.metainfo.xml:3
-msgid "com.github.AppManager"
-msgstr "com.github.AppManager"
+#~ msgid "com.github.AppManager"
+#~ msgstr "com.github.AppManager"
 
-#. (itstool) path: developer/name
-#. (itstool) path: component/developer_name
-#: data/com.github.AppManager.metainfo.xml:6
-#: data/com.github.AppManager.metainfo.xml:8
-msgid "Arnis Kemlers"
-msgstr "Arnis Kemlers"
+#~ msgid "Arnis Kemlers"
+#~ msgstr "Arnis Kemlers"
 
-#. (itstool) path: component/summary
-#: data/com.github.AppManager.metainfo.xml:9
-msgid "Drag-and-drop AppImage installer and management application"
-msgstr "드래그 앤 드롭 AppImage 설치 및 관리 애플리케이션"
+#~ msgid "Drag-and-drop AppImage installer and management application"
+#~ msgstr "드래그 앤 드롭 AppImage 설치 및 관리 애플리케이션"
 
-#. (itstool) path: component/metadata_license
-#: data/com.github.AppManager.metainfo.xml:10
-msgid "CC0-1.0"
-msgstr "CC0-1.0"
+#~ msgid "CC0-1.0"
+#~ msgstr "CC0-1.0"
 
-#. (itstool) path: component/project_license
-#: data/com.github.AppManager.metainfo.xml:11
-msgid "GPL-3.0-or-later"
-msgstr "GPL-3.0-or-later"
+#~ msgid "GPL-3.0-or-later"
+#~ msgstr "GPL-3.0-or-later"
 
-#. (itstool) path: custom/value
-#: data/com.github.AppManager.metainfo.xml:15
-msgid "© 2026 Arnis Kemlers"
-msgstr "© 2026 Arnis Kemlers"
+#~ msgid "© 2026 Arnis Kemlers"
+#~ msgstr "© 2026 Arnis Kemlers"
 
-#. (itstool) path: bundle/name
-#: data/com.github.AppManager.metainfo.xml:20
-msgid "squashfs-tools (unsquashfs)"
-msgstr "squashfs-tools (unsquashfs)"
+#~ msgid "squashfs-tools (unsquashfs)"
+#~ msgstr "squashfs-tools (unsquashfs)"
 
-#. (itstool) path: bundle/copyright
-#: data/com.github.AppManager.metainfo.xml:21
-msgid "© Phillip Lougher"
-msgstr "© Phillip Lougher"
+#~ msgid "© Phillip Lougher"
+#~ msgstr "© Phillip Lougher"
 
-#. (itstool) path: bundle/license
-#: data/com.github.AppManager.metainfo.xml:22
-msgid "GPL-2.0-or-later"
-msgstr "GPL-2.0-or-later"
+#~ msgid "GPL-2.0-or-later"
+#~ msgstr "GPL-2.0-or-later"
 
-#. (itstool) path: bundle/name
-#: data/com.github.AppManager.metainfo.xml:25
-msgid "DwarFS"
-msgstr "DwarFS"
+#~ msgid "DwarFS"
+#~ msgstr "DwarFS"
 
-#. (itstool) path: bundle/copyright
-#: data/com.github.AppManager.metainfo.xml:26
-msgid "© Marcus Holland-Moritz"
-msgstr "© Marcus Holland-Moritz"
+#~ msgid "© Marcus Holland-Moritz"
+#~ msgstr "© Marcus Holland-Moritz"
 
-#. (itstool) path: bundle/license
-#: data/com.github.AppManager.metainfo.xml:27
-msgid "GPL-3.0"
-msgstr "GPL-3.0"
+#~ msgid "GPL-3.0"
+#~ msgstr "GPL-3.0"
 
-#. (itstool) path: description/p
-#: data/com.github.AppManager.metainfo.xml:35
-msgid ""
-"AppManager lets you install or uninstall AppImages with a familiar drag-and-"
-"drop workflow inspired by macOS. It handles desktop integration, icon "
-"extraction, executable bits, and app updates."
-msgstr ""
-"AppManager를 사용하면 macOS에서 영감을 받은 친숙한 드래그 앤 드롭 작업 흐름"
-"을 통해 AppImage를 설치하거나 제거할 수 있습니다. 데스크톱 통합, 아이콘 추"
-"출, 실행 가능 비트 및 앱 업데이트를 처리합니다."
+#~ msgid ""
+#~ "AppManager lets you install or uninstall AppImages with a familiar drag-"
+#~ "and-drop workflow inspired by macOS. It handles desktop integration, icon "
+#~ "extraction, executable bits, and app updates."
+#~ msgstr ""
+#~ "AppManager를 사용하면 macOS에서 영감을 받은 친숙한 드래그 앤 드롭 작업 흐"
+#~ "름을 통해 AppImage를 설치하거나 제거할 수 있습니다. 데스크톱 통합, 아이콘 "
+#~ "추출, 실행 가능 비트 및 앱 업데이트를 처리합니다."
 
-#. (itstool) path: component/launchable
-#: data/com.github.AppManager.metainfo.xml:37
-msgid "com.github.AppManager.desktop"
-msgstr "com.github.AppManager.desktop"
+#~ msgid "com.github.AppManager.desktop"
+#~ msgstr "com.github.AppManager.desktop"
 
-#. (itstool) path: component/url
-#: data/com.github.AppManager.metainfo.xml:38
-msgid "https://github.com/kem-a/AppManager"
-msgstr "https://github.com/kem-a/AppManager"
+#~ msgid "https://github.com/kem-a/AppManager"
+#~ msgstr "https://github.com/kem-a/AppManager"
 
-#. (itstool) path: component/url
-#: data/com.github.AppManager.metainfo.xml:39
-msgid "https://github.com/kem-a/AppManager/issues"
-msgstr "https://github.com/kem-a/AppManager/issues"
+#~ msgid "https://github.com/kem-a/AppManager/issues"
+#~ msgstr "https://github.com/kem-a/AppManager/issues"
 
-#. (itstool) path: component/url
-#: data/com.github.AppManager.metainfo.xml:40
-msgid "https://github.com/kem-a/AppManager/graphs/contributors"
-msgstr "https://github.com/kem-a/AppManager/graphs/contributors"
+#~ msgid "https://github.com/kem-a/AppManager/graphs/contributors"
+#~ msgstr "https://github.com/kem-a/AppManager/graphs/contributors"
 
-#. (itstool) path: provides/binary
-#: data/com.github.AppManager.metainfo.xml:42
-msgid "app-manager"
-msgstr "app-manager"
+#~ msgid "app-manager"
+#~ msgstr "app-manager"
 
 #, c-format
 #~ msgid "Open %s?"
