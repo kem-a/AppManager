@@ -152,9 +152,11 @@ namespace AppManager.Core {
                 if (SubmissionJson.text(SubmissionJson.object(data), "id") != id
                     || SubmissionJson.text(SubmissionJson.object(data), "type") != "desktop-application")
                     throw new IOError.INVALID_DATA(_("Flathub did not return application metadata."));
+                AppHubMetainfo.check_categories(SubmissionJson.member(SubmissionJson.object(data), "categories"));
             } else if (type == "url") {
                 var xml = fetch(metadata.get_string_member("url"), cancel);
                 if (!identifies(xml, id)) throw new IOError.INVALID_DATA(_("The MetaInfo XML does not identify this application."));
+                AppHubMetainfo.check(xml);
                 // AppHub takes media from remote MetaInfo entries unless the manifest overrides them.
                 var media = metadata.has_member("media") ? metadata.get_object_member("media") : null;
                 if ((media == null || !media.has_member("icon"))
@@ -506,6 +508,7 @@ namespace AppManager.Core {
                 if (SubmissionJson.text(SubmissionJson.child(metadata, "developer"), "name") == ""
                     || SubmissionJson.array(SubmissionJson.member(metadata, "description")).get_length() == 0 || SubmissionJson.array(SubmissionJson.member(metadata, "categories")).get_length() == 0)
                     throw new IOError.INVALID_ARGUMENT(_("Manual metadata needs a developer, description, and categories."));
+                AppHubMetainfo.check_categories(SubmissionJson.member(metadata, "categories"));
                 https_url(SubmissionJson.text(metadata, "homepage"));
                 var media = SubmissionJson.child(source, "media");
                 https_url(SubmissionJson.text(media, "icon"));

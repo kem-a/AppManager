@@ -127,6 +127,7 @@ core_sources = files(
   'src/core/tls_session.vala',
   'src/core/token_store.vala',
   'src/core/github_client.vala',
+  'src/core/apphub_metainfo.vala',
   'src/core/apphub_submission.vala',
   'src/core/updater.vala',
   'src/core/update_log.vala',
