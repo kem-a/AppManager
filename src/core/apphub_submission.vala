@@ -903,7 +903,14 @@ namespace AppManager.Core {
                 var args = new Json.Object();
                 args.set_string_member("ref", "refs/heads/" + branch);
                 args.set_string_member("sha", base_sha);
-                github.require("POST", fork_path + "/git/refs", object_node(args), cancel);
+                var created = github.request("POST", fork_path + "/git/refs", object_node(args), cancel);
+                // An out-of-date fork made GitHub refuse the branch with 404 (2026-12-13).
+                if (created.status == 404) {
+                    var behind = SubmissionJson.object(github.require("GET", REPO + "/compare/main..." + Uri.escape_string(login + ":main", null, false), null, cancel));
+                    if (SubmissionJson.integer(behind, "behind_by") > 0)
+                        throw new IOError.FAILED(_("Sync your fork %s with xlc-dev/apphub on GitHub, then submit again.").printf(login + "/apphub"));
+                }
+                if (created.status < 200 || created.status >= 300) GitHubClient.fail_status(created.status);
             } else {
                 if (existing.status != 200) GitHubClient.fail_status(existing.status);
                 // Never overwrite a user's branch or generate a PR containing unrelated changes.
