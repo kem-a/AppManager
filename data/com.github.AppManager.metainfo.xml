@@ -18,8 +18,20 @@
     <p>AppManager lets you install or uninstall AppImages with a familiar drag-and-drop workflow inspired by macOS. It handles desktop integration, icon extraction, executable bits, and app updates.</p>
   </description>
   <launchable type="desktop-id">com.github.AppManager.desktop</launchable>
+  <icon type="remote" width="256" height="256">https://raw.githubusercontent.com/kem-a/AppManager/main/data/icons/hicolor/256x256/apps/com.github.AppManager.png</icon>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>AppImage</keyword>
+    <keyword>Install</keyword>
+    <keyword>Applications</keyword>
+    <keyword>Apps</keyword>
+  </keywords>
   <url type="homepage">https://github.com/kem-a/AppManager</url>
   <url type="bugtracker">https://github.com/kem-a/AppManager/issues</url>
+  <url type="faq">https://github.com/kem-a/AppManager/discussions/categories/q-a</url>
+  <url type="donation">https://github.com/sponsors/kem-a</url>
   <url type="contribute">https://github.com/kem-a/AppManager/graphs/contributors</url>
   <provides>
     <binary>app-manager</binary>
