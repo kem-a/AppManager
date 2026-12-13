@@ -1241,6 +1241,7 @@ namespace AppManager {
 
         // Most to least strict, then none.
         private const string[] SANDBOX_DISPLAY_ORDER = { "wayland", "wayland-or-x11", "legacy", "x11", "none" };
+        private const string[] BUS_RULE_ACCESS = { "see", "talk", "own" };
         private const int SANDBOX_DISPLAY_LEGACY = 2;
 
         private int sandbox_display_index(InstallationRecord r) {
@@ -1560,6 +1561,17 @@ namespace AppManager {
             service_rows.set("screenshots", screenshots_row);
             services_group.add(screenshots_row);
 
+            // Session bus names added by hand, laid out like the environment variables.
+            // The rows come from sync_bus_rows, assigned with the wiring below.
+            var bus_rows = new Gee.ArrayList<Adw.ActionRow>();
+            var bus_entries = new Gee.ArrayList<Gtk.Entry>();
+            var bus_access = new Gee.ArrayList<Gtk.DropDown>();
+            var add_bus_row = new Adw.ButtonRow();
+            add_bus_row.title = _("Add Session Bus Name");
+            add_bus_row.start_icon_name = "list-add-symbolic";
+            services_group.add(add_bus_row);
+            UpdateFunc sync_bus_rows = () => {};
+
             prefs_page.add(services_group);
 
             var folders_group = new Adw.PreferencesGroup();
@@ -1629,13 +1641,6 @@ namespace AppManager {
             UpdateFunc sync_imported_permissions = () => {
                 foreach (var row in imported_rows) imported_group.remove(row);
                 imported_rows.clear();
-                foreach (var rule in Core.SandboxConfig.additional_session_rules(record)) {
-                    var row = new Adw.ActionRow();
-                    row.title = rule;
-                    row.subtitle = _("Session bus");
-                    imported_group.add(row);
-                    imported_rows.add(row);
-                }
                 foreach (var rule in record.sandbox_system_rules ?? new string[0]) {
                     var row = new Adw.ActionRow();
                     row.title = rule;
@@ -1742,6 +1747,7 @@ namespace AppManager {
                 videos_row.selected      = Core.SandboxConfig.folder_access(record, "videos");
                 music_row.selected       = Core.SandboxConfig.folder_access(record, "music");
                 sync_imported_permissions();
+                sync_bus_rows();
                 suppress = false;
             };
 
@@ -1764,6 +1770,8 @@ namespace AppManager {
                 foreach (var service in service_rows.keys) {
                     service_rows.get(service).sensitive = !Core.SandboxConfig.service_has_full_bus(record, service);
                 }
+                foreach (var row in bus_rows) row.visible = !record.sandbox_allow_dbus;
+                add_bus_row.visible = !record.sandbox_allow_dbus;
                 folders_group.visible = show_permissions;
                 int home_access = Core.SandboxConfig.folder_access(record, "home");
                 // The title stays while the banner hides, so it never changes mid-animation.
@@ -1786,7 +1794,6 @@ namespace AppManager {
                     record.sandbox_share_processes || record.sandbox_share_ipc || record.sandbox_system_bus == "full"
                     || (record.sandbox_allow_media_controls && record.sandbox_media_names != null && record.sandbox_media_names.length > 0)
                     || other_imported
-                    || Core.SandboxConfig.additional_session_rules(record).length > 0
                     || (record.sandbox_system_rules != null && record.sandbox_system_rules.length > 0)
                     || (record.sandbox_extra_devices != null && record.sandbox_extra_devices.length > 0));
                 global_group.visible = show_permissions && global_dirs.length > 0;
@@ -1807,6 +1814,123 @@ namespace AppManager {
                     record.sandbox_profile = Core.SandboxConfig.detect_profile(record);
                 }
             };
+
+            // The valid, distinct rules in the bus rows, kept current while typing and
+            // saved on Enter or focus-leave. A half-typed name never reaches the
+            // manifest, where it would keep the app from starting.
+            var typed_bus_rules = new Gee.ArrayList<string>();
+            UpdateFunc collect_bus_rules = () => {
+                // Text can be null during teardown: keep the last good list.
+                foreach (var entry in bus_entries) if (entry.text == null) return;
+                typed_bus_rules.clear();
+                var names = new Gee.HashSet<string>();
+                for (int i = 0; i < bus_entries.size; i++) {
+                    var name = bus_entries[i].text.strip();
+                    var rule = "%s:%s".printf(BUS_RULE_ACCESS[bus_access[i].selected], name);
+                    string? problem = null;
+                    if (name == "") {
+                        // Not typed yet: neither saved nor marked.
+                    } else if (!Core.SandboxManifest.valid_rule("talk:" + name)) {
+                        problem = _("Enter an exact bus name, such as org.example.Service");
+                    } else if (!Core.SandboxManifest.valid_rule(rule)) {
+                        problem = _("Apps cannot own this name");
+                    } else if (Core.SandboxConfig.session_rule_service(rule) != null
+                        || Core.SandboxConfig.session_rule_covered(record, rule)) {
+                        problem = _("Covered by a switch or granted automatically");
+                    } else if (!names.add(name)) {
+                        problem = _("This name is already listed");
+                    } else {
+                        typed_bus_rules.add(rule);
+                    }
+                    if (problem != null) bus_entries[i].add_css_class("error");
+                    else bus_entries[i].remove_css_class("error");
+                    bus_entries[i].tooltip_text = problem;
+                }
+            };
+
+            UpdateFunc save_bus_rules = () => {
+                if (suppress) return;
+                var saved = string.joinv("\n", Core.SandboxConfig.additional_session_rules(record));
+                if (saved == string.joinv("\n", typed_bus_rules.to_array())) return;
+                Core.SandboxConfig.set_additional_session_rules(record, typed_bus_rules.to_array());
+                relabel_profile();
+                sync_profile_row();
+                commit(true);
+            };
+
+            StringUpdateFunc add_bus_rule_row = (rule) => {
+                var row = new Adw.ActionRow();
+                row.set_activatable(false);
+                row.visible = !record.sandbox_allow_dbus;
+                var content_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
+                content_box.set_margin_top(8);
+                content_box.set_margin_bottom(8);
+                content_box.set_margin_start(12);
+                content_box.set_margin_end(12);
+                content_box.set_hexpand(true);
+
+                var name_entry = new Gtk.Entry();
+                name_entry.set_placeholder_text("org.example.Service");
+                name_entry.set_hexpand(true);
+                name_entry.set_max_length(255);
+                int colon = rule.index_of_char(':');
+                name_entry.text = colon > 0 ? rule.substring(colon + 1) : "";
+                content_box.append(name_entry);
+
+                var access_dropdown = new Gtk.DropDown.from_strings({ _("See"), _("Talk"), _("Own") });
+                access_dropdown.valign = Gtk.Align.CENTER;
+                access_dropdown.tooltip_text = _("See finds the name, Talk also sends it messages, Own also lets the app take the name");
+                access_dropdown.selected = rule.has_prefix("see:") ? 0 : rule.has_prefix("own:") ? 2 : 1;
+                content_box.append(access_dropdown);
+
+                var delete_button = new Gtk.Button.from_icon_name("user-trash-symbolic");
+                delete_button.add_css_class("flat");
+                delete_button.valign = Gtk.Align.CENTER;
+                delete_button.tooltip_text = _("Remove Bus Name");
+                content_box.append(delete_button);
+                row.set_child(content_box);
+
+                name_entry.changed.connect(() => { collect_bus_rules(); });
+                var name_focus = new Gtk.EventControllerFocus();
+                name_focus.leave.connect(() => { save_bus_rules(); });
+                name_entry.add_controller(name_focus);
+                name_entry.activate.connect(() => { save_bus_rules(); });
+                access_dropdown.notify["selected"].connect(() => {
+                    collect_bus_rules();
+                    save_bus_rules();
+                });
+                delete_button.clicked.connect(() => {
+                    int index = bus_rows.index_of(row);
+                    bus_rows.remove_at(index);
+                    bus_entries.remove_at(index);
+                    bus_access.remove_at(index);
+                    services_group.remove(row);
+                    collect_bus_rules();
+                    save_bus_rules();
+                });
+
+                // Re-append the add row so it stays last.
+                services_group.remove(add_bus_row);
+                services_group.add(row);
+                services_group.add(add_bus_row);
+                bus_rows.add(row);
+                bus_entries.add(name_entry);
+                bus_access.add(access_dropdown);
+            };
+
+            sync_bus_rows = () => {
+                foreach (var row in bus_rows) services_group.remove(row);
+                bus_rows.clear();
+                bus_entries.clear();
+                bus_access.clear();
+                foreach (var rule in Core.SandboxConfig.additional_session_rules(record)) add_bus_rule_row(rule);
+                collect_bus_rules();
+            };
+            sync_bus_rows();
+            add_bus_row.activated.connect(() => {
+                add_bus_rule_row("");
+                bus_entries[bus_entries.size - 1].grab_focus();
+            });
 
             // Extra-folder rows are added and removed one at a time rather than rebuilt
             // wholesale: a rebuild would have to be callable from the row handlers it
@@ -2135,7 +2259,10 @@ namespace AppManager {
             toolbar.add_top_bar(home_banner);
             toolbar.set_content(prefs_page);
 
-            return new Adw.NavigationPage(toolbar, _("Privacy & Security"));
+            var nav_page = new Adw.NavigationPage(toolbar, _("Privacy & Security"));
+            // Ends a bus name edit too, which saves on focus-leave.
+            drop_focus_on_empty_click(nav_page);
+            return nav_page;
         }
 
         private Adw.ActionRow build_advanced_action_row() {

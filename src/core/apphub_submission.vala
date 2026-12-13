@@ -698,7 +698,7 @@ namespace AppManager.Core {
         /**
          * Builds the AppHub sandbox v1 policy from the app's effective AppManager
          * permissions. AppHub v1 has no category for some grants (accessibility,
-         * dynamic tray names, security keys, custom folders); those are skipped and
+         * dynamic tray names, security keys); those are skipped and
          * returned in `notes` so the reviewer sees what still needs attention.
          */
         public static string sandbox_policy_json(InstallationRecord record, out string[] notes) {
@@ -735,6 +735,24 @@ namespace AppManager.Core {
                 var rule = new Json.Object();
                 rule.set_string_member("location", text);
                 rule.set_string_member("access", writable ? "read-write" : "read-only");
+                filesystem.add_object_element(rule);
+            }
+            // Custom folders as paths, home-relative with "~/" so the template carries
+            // no user name. Not in AppHub's v1 schema yet.
+            // Stored paths are resolved, so a home reached through a link is checked resolved too.
+            var homes = new string[] { SandboxConfig.canonicalize(Environment.get_home_dir()), Environment.get_home_dir() };
+            foreach (var entry in record.sandbox_extra_dirs ?? new string[0]) {
+                var path = SandboxConfig.strip_access_suffix(entry);
+                var location = path;
+                foreach (var home in homes) {
+                    if (location != path) break;
+                    if (path == home) location = "home";
+                    else if (path.has_prefix(home + "/")) location = "~" + path.substring(home.length);
+                }
+                if (!locations.add(location)) continue;
+                var rule = new Json.Object();
+                rule.set_string_member("location", location);
+                rule.set_string_member("access", entry.strip().has_suffix(":rw") ? "read-write" : "read-only");
                 filesystem.add_object_element(rule);
             }
             policy.set_array_member("filesystem", filesystem);
@@ -795,8 +813,6 @@ namespace AppManager.Core {
                 warnings.add(_("Sandboxing is currently off for this app; these values come from its saved permissions."));
             if (record.sandbox_allow_security_keys)
                 warnings.add(_("Security keys (FIDO2) have no AppHub sandbox v1 category."));
-            if ((record.sandbox_extra_dirs ?? new string[0]).length > 0)
-                warnings.add(_("Custom folder grants are not part of AppHub sandbox v1."));
 
             notes = warnings.to_array();
             // Use the same Prettier-compatible layout as the committed manifest.

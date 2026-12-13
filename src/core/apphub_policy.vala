@@ -134,13 +134,17 @@ namespace AppManager.Core {
             choice(p, "display", { "none", "wayland", "x11", "wayland-or-x11" });
             choice(p, "processes", { "isolated", "full" });
             bool_value(p, "ipc");
-            var fs = array_value(p, "filesystem", 11);
+            var fs = array_value(p, "filesystem", 50);
             var seen = new HashSet<string>();
             foreach (var entry in fs.get_elements()) {
                 if (entry.get_node_type() != Json.NodeType.OBJECT) fail("invalid filesystem rule");
                 var rule = entry.get_object();
                 keys(rule, { "location", "access" });
-                var location = choice(rule, "location", { "home", "desktop", "documents", "downloads", "music", "pictures", "public-share", "templates", "videos", "removable-media" });
+                // Submissions may carry the custom folders the export writes. Installs
+                // refuse them until AppHub's schema and AppManager's import support them.
+                var location = !installing && custom_location(string_value(rule, "location"))
+                    ? string_value(rule, "location")
+                    : choice(rule, "location", { "home", "desktop", "documents", "downloads", "music", "pictures", "public-share", "templates", "videos", "removable-media" });
                 choice(rule, "access", { "read-only", "read-write" });
                 if (!seen.add(location)) fail("duplicate filesystem location: " + location);
             }
@@ -156,6 +160,16 @@ namespace AppManager.Core {
             }
             validate_bus(object_value(p, "sessionBus"));
             validate_bus(object_value(p, "systemBus"));
+        }
+
+        // An absolute or "~/" path without empty, "." or ".." segments.
+        private static bool custom_location(string location) {
+            var path = location.has_prefix("~/") ? location.substring(1) : location;
+            if (!path.has_prefix("/") || path.length > 4096) return false;
+            foreach (var segment in path.substring(1).split("/")) {
+                if (segment == "" || segment == "." || segment == "..") return false;
+            }
+            return true;
         }
 
         private static void validate_bus(Json.Object bus) throws Error {

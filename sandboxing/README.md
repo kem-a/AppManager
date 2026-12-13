@@ -8,8 +8,9 @@ reduces what an app can reach, but does not guarantee that an app is trustworthy
 
 Open an app's details, then **Privacy & Security**, and choose a profile:
 
-- **Standard** allows network, sound, legacy X11, notifications and the Downloads
-  folder. Other personal folders stay hidden until you grant them.
+- **Standard** allows network, sound, notifications and the Downloads folder, and
+  shows the app on Wayland, or on X11 in an X11 session. Other personal folders
+  stay hidden until you grant them.
 - **Strict** disables those permissions. It still keeps hardware acceleration,
   media controls, tray integration and accessibility, as Standard does.
 - **Custom** appears when your changes no longer match a preset or saved AppHub
@@ -36,8 +37,17 @@ access to Home covers all other folders, so their rows are cleared and hidden, a
 lets the app change files that run outside the sandbox. Grant it only to apps you
 trust.
 The Display selector lets you choose Wayland, X11, prefer Wayland with an X11
-fallback, or neither. A small shield beside an app's icon indicates sandboxing is
-enabled.
+fallback, or neither. **Legacy** shares both and lets the app choose; apps set to
+Standard by an older AppManager keep it. A small shield beside an app's icon
+indicates sandboxing is enabled.
+
+To let an app reach a desktop service no switch covers, use **Add Session Bus
+Name** at the bottom of **Services** and type the service's exact bus name, such
+as `org.gnome.Shell`. **See** lets the app find the name, **Talk** also lets it
+send messages there, and **Own** also lets it take the name. A name a switch
+already covers, a wildcard or a repeated name is marked and not saved. Talk gives
+access to everything the service offers, so add only services the app needs.
+Choosing Standard or Strict removes these names.
 
 To enable sandboxing for new non-store apps or grant a folder to all sandboxed
 apps, open **Preferences → Security & Privacy**. Global folder grants and folders
@@ -134,6 +144,8 @@ installs** are supported; extracted apps cannot currently be sandboxed.
 - **Display isolation varies.** X11 permits clients to observe other clients'
   input and windows. Prefer Wayland when the app supports it; additional Wayland
   isolation depends on your compositor.
+- **Standard needs a display.** A terminal app on Standard does not start over SSH
+  or on a text console. Set its Display to **Legacy** to run it there.
 - **Security keys must be plugged in first.** The **Security keys** switch shares
   FIDO2 and U2F keys only, not other USB or input devices. Keys are shared when
   the app starts, so plug the key in before starting the app.

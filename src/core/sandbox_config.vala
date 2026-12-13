@@ -76,6 +76,9 @@ namespace AppManager.Core {
             record.sandbox_session_rules = null;
             record.sandbox_system_rules = null;
             record.sandbox_extra_devices = null;
+            // One display per session: in a Wayland session no XWayland socket, through
+            // which an app could read and control other X11 windows.
+            if (open) record.sandbox_display = "wayland-or-x11";
         }
 
         /**
@@ -184,7 +187,8 @@ namespace AppManager.Core {
                 && !r.sandbox_allow_videos
                 && !r.sandbox_allow_music
                 && !r.sandbox_share_processes && !r.sandbox_share_ipc
-                && r.sandbox_display == null && r.sandbox_session_bus == null && r.sandbox_system_bus == null
+                && r.sandbox_display == (open ? "wayland-or-x11" : null)
+                && r.sandbox_session_bus == null && r.sandbox_system_bus == null
                 && (r.sandbox_read_only_dirs == null || r.sandbox_read_only_dirs.length == 0)
                 && (r.sandbox_other_dirs == null || r.sandbox_other_dirs.length == 0)
                 && (r.sandbox_session_rules == null || r.sandbox_session_rules.length == 0)
@@ -321,13 +325,8 @@ namespace AppManager.Core {
         public static bool adopt_imported_rules(InstallationRecord r) {
             var services = new Gee.HashSet<string>();
             foreach (var rule in r.sandbox_session_rules ?? new string[0]) {
-                if (!rule.has_prefix("talk:")) continue;
-                var name = rule.substring(5);
-                if (name == "org.freedesktop.Notifications") services.add("notifications");
-                else if (name == "org.kde.StatusNotifierWatcher") services.add("system-tray");
-                else if (name in SandboxDbusProxy.KEYRING_NAMES) services.add("keyring");
-                else if (name == "org.gnome.OnlineAccounts"
-                    || name.has_prefix(SandboxDbusProxy.EVOLUTION_DATASERVER_NAMESPACE + ".")) services.add("online-accounts");
+                var service = session_rule_service(rule);
+                if (service != null) services.add(service);
             }
             foreach (var rule in r.sandbox_system_rules ?? new string[0]) {
                 switch (rule.has_prefix("talk:") ? rule.substring(5) : "") {
@@ -343,28 +342,58 @@ namespace AppManager.Core {
             return services.size > 0;
         }
 
+        /** The service whose switch a session "talk:" rule stands for, or null. */
+        public static string? session_rule_service(string rule) {
+            if (!rule.has_prefix("talk:")) return null;
+            var name = rule.substring(5);
+            if (name == "org.freedesktop.Notifications") return "notifications";
+            if (name == "org.kde.StatusNotifierWatcher") return "system-tray";
+            if (name in SandboxDbusProxy.KEYRING_NAMES) return "keyring";
+            if (name == "org.gnome.OnlineAccounts"
+                || name.has_prefix(SandboxDbusProxy.EVOLUTION_DATASERVER_NAMESPACE + ".")) return "online-accounts";
+            return null;
+        }
+
         /**
-         * Imported session rules worth listing as additional access. A legacy v1
-         * template spells the desktop baseline out as exact rules; those that the
-         * Notifications switch or the automatic tray, MPRIS and app identity grants
-         * already give are left out. Display only: the runtime grant is the same
-         * either way, since any session rule brings the automatic identity along.
+         * Replaces the rules additional_session_rules lists. The stored rules it hides
+         * (switch, media player and own-name grants) stay as they are.
+         */
+        public static void set_additional_session_rules(InstallationRecord r, string[] rules) {
+            var shown = additional_session_rules(r);
+            var kept = new Gee.ArrayList<string>();
+            foreach (var rule in r.sandbox_session_rules ?? new string[0]) {
+                if (!(rule in shown)) kept.add(rule);
+            }
+            foreach (var rule in rules) {
+                if (!kept.contains(rule)) kept.add(rule);
+            }
+            r.sandbox_session_rules = kept.size > 0 ? kept.to_array() : null;
+        }
+
+        /**
+         * Session rules worth listing as additional access, the ones the details page
+         * edits. A legacy v1 template spells the desktop baseline out as exact rules;
+         * those that the Notifications switch or the automatic tray, MPRIS and app
+         * identity grants already give are left out. Leaving them out changes no
+         * runtime grant, since any session rule brings the automatic identity along.
          */
         public static string[] additional_session_rules(InstallationRecord r) {
             var list = new Gee.ArrayList<string>();
-            var media_names = SandboxIdentity.media_names_for(r);
-            var own_names = SandboxIdentity.own_names_for(r);
             foreach (var rule in r.sandbox_session_rules ?? new string[0]) {
-                int colon = rule.index_of_char(':');
-                var name = rule.substring(colon + 1);
-                bool talk = rule.has_prefix("see:") || rule.has_prefix("talk:");
-                if (talk && name == "org.freedesktop.Notifications" && service_enabled(r, "notifications")) continue;
-                if (talk && name == "org.kde.StatusNotifierWatcher" && r.sandbox_allow_tray) continue;
-                if (r.sandbox_allow_media_controls && name in media_names) continue;
-                if (rule.has_prefix("own:") && (name in own_names || name == r.apphub_id)) continue;
-                list.add(rule);
+                if (!session_rule_covered(r, rule)) list.add(rule);
             }
             return list.to_array();
+        }
+
+        /** Whether a switch or an automatic grant already gives what a session rule asks. */
+        public static bool session_rule_covered(InstallationRecord r, string rule) {
+            int colon = rule.index_of_char(':');
+            var name = rule.substring(colon + 1);
+            bool talk = rule.has_prefix("see:") || rule.has_prefix("talk:");
+            if (talk && name == "org.freedesktop.Notifications" && service_enabled(r, "notifications")) return true;
+            if (talk && name == "org.kde.StatusNotifierWatcher" && r.sandbox_allow_tray) return true;
+            if (r.sandbox_allow_media_controls && name in SandboxIdentity.media_names_for(r)) return true;
+            return rule.has_prefix("own:") && (name in SandboxIdentity.own_names_for(r) || name == r.apphub_id);
         }
 
         public static void set_service_access(InstallationRecord r, string service, bool allowed) {

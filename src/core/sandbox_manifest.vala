@@ -369,14 +369,19 @@ namespace AppManager.Core {
 
         private static bool valid_rules(string[] rules) {
             foreach (var rule in rules) {
-                int colon = rule.index_of_char(':');
-                if (colon <= 0) return false;
-                var access = rule.substring(0, colon);
-                var name = rule.substring(colon + 1);
-                if (!(access in new string[] { "see", "talk", "own" }) || !DBus.is_name(name) || name.has_prefix(":")) return false;
-                if (access == "own" && !SandboxIdentity.is_ownable_bus_name(name)) return false;
+                if (!valid_rule(rule)) return false;
             }
             return true;
+        }
+
+        /** An exact "see|talk|own:name" bus rule, the form a manifest accepts. */
+        public static bool valid_rule(string rule) {
+            int colon = rule.index_of_char(':');
+            if (colon <= 0) return false;
+            var access = rule.substring(0, colon);
+            var name = rule.substring(colon + 1);
+            if (!(access in new string[] { "see", "talk", "own" }) || !DBus.is_name(name) || name.has_prefix(":")) return false;
+            return access != "own" || SandboxIdentity.is_ownable_bus_name(name);
         }
 
         /**
