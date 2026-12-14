@@ -1011,6 +1011,10 @@ namespace AppManager {
             if (!visible) {
                 return;
             }
+            // The catalog ID the install will record as apphub_id.
+            if (download_policy != null) {
+                app_id = download_policy.app_id;
+            }
             // A download sits in a temp dir, so show where it came from instead.
             var location = download_policy != null ? _("AppHub") : (download_url ?? Path.get_dirname(appimage_path));
             var info_window = new AppImageInfoWindow(app_ref, this, appimage_path, location, compute_origin(),

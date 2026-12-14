@@ -474,6 +474,9 @@ namespace AppManager {
                         image.icon_name, null, 96, image.scale_factor, Gtk.TextDirection.NONE, 0);
                 }
             }
+            // Catalog IDs first, as the AppHub submission page orders them: Pinta's file
+            // only names Pinta.desktop.
+            app_id = record.apphub_id ?? record.flathub_id ?? app_id;
             new AppImageInfoWindow((Application) window.application, window, path, Path.get_dirname(path),
                 origin, record.name, record.version, app_id, metadata, icon).present();
         }
