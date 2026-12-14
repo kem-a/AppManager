@@ -15,6 +15,17 @@ namespace AppManager {
         private Gtk.TextView media_editor;
         private Gtk.TextView policy_editor;
         private Gtk.TextView assets_editor;
+        private Gtk.TextView changes_view;
+        private Adw.PreferencesGroup listing_group;
+        private Adw.PreferencesGroup assets_group;
+        private Adw.PreferencesGroup changes_group;
+        private Adw.ActionRow source_row;
+        private Adw.ButtonRow listing_link;
+        private Gtk.Widget[] submission_widgets;
+        // This app's listing or own open submission, loaded for an update.
+        private AppHubMatch? listing;
+        // Installed from AppHub: the page only updates its listing.
+        private bool apphub_record;
         private Gtk.Button action;
         private Gtk.Label action_label;
         private Adw.Spinner spinner;
@@ -35,8 +46,9 @@ namespace AppManager {
         public AppHubSubmissionPage(InstallationRecord record, AppHubMatch? existing = null) {
             Object(title: _("Submit to AppHub"));
             update_url = record.get_effective_update_link() ?? "";
+            apphub_record = record.apphub_id != null;
             // A Flathub listing needs neither a MetaInfo URL nor an icon; an existing one needs no form.
-            discovered = record.flathub_id != null || existing != null;
+            discovered = record.flathub_id != null || existing != null || apphub_record;
             var desktop = Path.get_basename(record.desktop_file ?? "");
             desktop_id = desktop.has_suffix(".desktop") ? desktop.substring(0, desktop.length - 8) : null;
             icon_name = record.original_icon_name;
@@ -45,11 +57,12 @@ namespace AppManager {
             toolbar.add_top_bar(new Adw.HeaderBar());
             var page = new Adw.PreferencesPage();
             var group = new Adw.PreferencesGroup();
+            listing_group = group;
             group.title = _("Application Listing");
             group.description = _("AppHub reviews one listing per AppStream ID. Submitting creates a public manifest and pull request in your GitHub account.");
-            id_row = entry(_("AppStream ID"), record.flathub_id ?? record.appstream_id ?? "");
+            id_row = entry(_("AppStream ID"), record.apphub_id ?? record.flathub_id ?? record.appstream_id ?? "");
             slug_row = entry(_("Listing Slug"), make_slug(record.original_name ?? record.name));
-            var source_row = new Adw.ActionRow();
+            source_row = new Adw.ActionRow();
             source_row.title = _("Update Source");
             source_row.subtitle = Markup.escape_text(update_url);
             group.add(source_row);
@@ -74,6 +87,12 @@ namespace AppManager {
             evidence_row = entry(_("Upstream Evidence HTTPS URL"), "");
             evidence_row.visible = false;
             group.add(evidence_row);
+            listing_link = new Adw.ButtonRow();
+            listing_link.title = _("View Listing on GitHub");
+            listing_link.end_icon_name = "external-link-symbolic";
+            listing_link.visible = false;
+            listing_link.activated.connect(() => { if (listing != null) UiUtils.open_url(listing.url); });
+            group.add(listing_link);
             page.add(group);
 
             var manual_group = new Adw.PreferencesGroup();
@@ -106,12 +125,21 @@ namespace AppManager {
                 policy_group.add(notes_row);
             }
             page.add(policy_group);
-            var assets_group = new Adw.PreferencesGroup();
+            assets_group = new Adw.PreferencesGroup();
             assets_group.title = _("Architecture Filename Patterns (Optional JSON)");
             assets_group.description = _("Leave {} for automatic detection. For ambiguous filenames, use architecture keys and filename patterns ending in .AppImage.");
             assets_editor = editor(assets_prefill(record.update_asset_pattern));
             assets_group.add(scroll_editor(assets_editor, 80));
             page.add(assets_group);
+
+            changes_group = new Adw.PreferencesGroup();
+            changes_group.title = _("Changes to the Listing");
+            changes_group.description = _("Lines this update removes (-) and adds (+). Submit only what you mean to change.");
+            changes_view = editor("");
+            changes_view.editable = false;
+            changes_group.add(scroll_editor(changes_view, 120));
+            changes_group.visible = false;
+            page.add(changes_group);
 
             var guide_group = new Adw.PreferencesGroup();
             var guide = new Adw.ButtonRow();
@@ -154,6 +182,8 @@ namespace AppManager {
             page.add(footer);
             toolbar.content = page;
             child = toolbar;
+            submission_widgets = { metadata_kind, metadata_row, upstream_row, evidence_row, manual_group, media_group };
+            if (apphub_record) update_layout();
 
             id_row.notify["text"].connect(reset_review);
             slug_row.notify["text"].connect(reset_review);
@@ -258,7 +288,10 @@ namespace AppManager {
             } else if (destination != null) {
                 action.tooltip_text = _("Open the existing AppHub listing or submission in your browser");
             } else if (reviewed != null) {
-                action.tooltip_text = _("Submit this manifest for AppHub maintainer review");
+                action.tooltip_text = listing != null ? _("Propose these changes for AppHub maintainer review")
+                    : _("Submit this manifest for AppHub maintainer review");
+            } else if (apphub_record || listing != null) {
+                action.tooltip_text = _("Compare this app’s sandbox permissions with its AppHub listing");
             } else {
                 action.tooltip_text = _("Review the listing information, then check for existing listings and submissions");
             }
@@ -316,10 +349,58 @@ namespace AppManager {
         private void reset_review() {
             reviewed = null;
             destination = null;
+            changes_group.visible = false;
             if (!busy) {
-                action_label.label = _("Check Submission");
+                action_label.label = apphub_record || listing != null ? _("Check Changes") : _("Check Submission");
                 update_action_tooltip();
             }
+        }
+
+        // Updates keep the listed metadata, origin and source; the listing's own rows appear once it is loaded.
+        private void update_layout() {
+            title = _("Update AppHub Listing");
+            listing_group.description = _("Changes go to AppHub maintainers as a pull request from your GitHub account. Metadata, origin and release source stay as listed.");
+            foreach (var widget in submission_widgets) widget.visible = false;
+            foreach (var widget in new Gtk.Widget[] { source_row, slug_row, tags_row, assets_group, listing_link }) widget.visible = listing != null;
+            id_row.editable = false;
+            slug_row.editable = false;
+            if (!busy) action_label.label = _("Check Changes");
+        }
+
+        /** Switches to updating `found`; its listed fields are filled again only when the listing changed. */
+        internal void enter_update_mode(AppHubMatch found) throws Error {
+            bool changed = listing == null || listing.path != found.path || listing.head_repo != found.head_repo
+                || GitHubClient.json(listing.manifest) != GitHubClient.json(found.manifest);
+            listing = found;
+            update_layout();
+            var obj = SubmissionJson.object(found.manifest);
+            var source = SubmissionJson.child(obj, "releaseSource");
+            tags_row.visible = SubmissionJson.text(source, "type") != "feed";
+            if (!changed) return;
+            source_row.subtitle = Markup.escape_text(AppHubSubmission.source_url(obj));
+            var file = Path.get_basename(found.path);
+            slug_row.text = file.substring(0, file.length - ".json".length);
+            tags_row.text = source.get_string_member_with_default("tags", "");
+            assets_editor.buffer.text = obj.has_member("assets") ? GitHubClient.pretty_json(obj.get_member("assets")) : "{}";
+        }
+
+        /** Builds the updated manifest and shows what it changes, without a network request. */
+        internal void review_changes() {
+            Json.Node manifest;
+            try {
+                manifest = AppHubSubmission.update_manifest(listing.manifest, policy_editor.buffer.text,
+                    assets_editor.buffer.text, tags_row.visible ? tags_row.text : null);
+            } catch (Error e) { show_toast(e.message); return; }
+            var diff = AppHubSubmission.changes(listing.manifest, manifest);
+            changes_view.buffer.text = diff;
+            changes_group.visible = diff != "";
+            if (diff == "") {
+                show_toast(_("No changes to submit"));
+                return;
+            }
+            reviewed = manifest;
+            action_label.label = _("Submit Changes");
+            update_action_tooltip();
         }
 
         private Json.Node prepare() throws Error {
@@ -339,9 +420,14 @@ namespace AppManager {
                 yield discover();
                 if (cancel.is_cancelled()) { check_access(); return; }
             }
-            Json.Node manifest;
-            try { manifest = submit ? reviewed.copy() : prepare(); }
-            catch (Error e) { show_toast(e.message); return; }
+            // An update check only loads the listing; its manifest is built from the editors afterwards.
+            bool updating = apphub_record || listing != null;
+            Json.Node? manifest = null;
+            try {
+                if (submit) manifest = reviewed.copy();
+                else if (!updating) manifest = prepare();
+            } catch (Error e) { show_toast(e.message); return; }
+            var id = id_row.text.strip();
             var token = TokenStore.get_apphub_request_token();
             if (token == null || !TokenStore.apphub_enabled() || !GitHubAuth.get_apphub().ready) { check_access(); return; }
             var slug = slug_row.text;
@@ -350,18 +436,20 @@ namespace AppManager {
             freeze_inputs(true);
             spinner.visible = true;
             AppHubMatch? found = null;
+            string? login = null;
             string? failure = null;
             bool authentication_failed = false;
             SourceFunc callback = run.callback;
             if (service == null) service = new AppHubSubmission(new GitHubClient(token, null, "apphub-token-enabled"));
             new Thread<void>("apphub-submit", () => {
                 try {
-                    GitHubClient.authenticate(new GitHubClient(token, null, "apphub-token-enabled").request("GET", "/user", null, cancel), true);
-                    if (submit) found = service.submit(slug, manifest, cancel);
+                    login = GitHubClient.authenticate(new GitHubClient(token, null, "apphub-token-enabled").request("GET", "/user", null, cancel), true);
+                    if (submit) found = listing != null ? service.submit_update(listing, manifest, cancel) : service.submit(slug, manifest, cancel);
                     else {
-                        var source = AppHubSource.parse(update_url);
-                        found = service.check(AppHubSubmission.manifest_id(manifest.get_object()), source, cancel);
-                        if (found == null) service.validate_sources(manifest, cancel);
+                        // An AppHub install takes the listed source; the local update link may differ or be absent.
+                        AppHubSource? source = apphub_record ? null : AppHubSource.parse(update_url);
+                        found = service.check(updating ? id : AppHubSubmission.manifest_id(manifest.get_object()), source, cancel);
+                        if (found == null && !updating) service.validate_sources(manifest, cancel);
                     }
                 } catch (IOError.PERMISSION_DENIED e) { failure = e.message; authentication_failed = true; }
                 catch (Error e) { failure = e.message; }
@@ -375,16 +463,23 @@ namespace AppManager {
             action.sensitive = true;
             if (failure != null) {
                 if (authentication_failed) GitHubAuth.get_apphub().invalidate();
-                reviewed = null;
-                action_label.label = _("Check Submission");
-                update_action_tooltip();
+                reset_review();
                 show_toast(failure);
+            } else if (!submit && found != null && login != null && found.editable_by(login)) {
+                // Explain the switch once; an AppHub install expects its listing.
+                if (listing == null && !apphub_record) show_toast(found.message);
+                try { enter_update_mode(found); }
+                catch (Error e) { show_toast(e.message); return; }
+                review_changes();
             } else if (found != null) {
                 destination = found.url;
                 action_label.label = _("View on GitHub");
                 update_action_tooltip();
-                matched(found);
+                // Only a dead end is remembered: after a submit, the next visit checks again and can update it.
+                if (!submit) matched(found);
                 show_toast(found.message);
+            } else if (updating) {
+                show_toast(_("No existing listing or open submission found"));
             } else {
                 reviewed = manifest;
                 action_label.label = _("Submit to AppHub");

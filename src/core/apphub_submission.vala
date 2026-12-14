@@ -59,7 +59,18 @@ namespace AppManager.Core {
     public class AppHubMatch : Object {
         public string url;
         public string message;
+        // This app's manifest from the same release source: the file and its content.
+        public string? path;
+        public Json.Node? manifest;
+        // The open pull request that holds it; null for a listing on main.
+        public string? head_repo;
+        public string? head_branch;
         public AppHubMatch(string url, string message) { this.url = url; this.message = message; }
+
+        /** Any listing on main, or the contributor's own open pull request. */
+        public bool editable_by(string login) {
+            return path != null && (head_repo == null || head_repo.split("/")[0].down() == login.down());
+        }
     }
 
     /** Submission fields found in the release repository; null when nothing fit. */
@@ -573,6 +584,13 @@ namespace AppManager.Core {
             return kind + ":" + (kind == "github" ? repository.down() : repository);
         }
 
+        public static string source_url(Json.Object manifest) throws Error {
+            var src = SubmissionJson.child(manifest, "releaseSource");
+            var kind = SubmissionJson.text(src, "type");
+            if (kind == "feed") return SubmissionJson.text(src, "url");
+            return "https://" + (kind == "github" ? "github.com/" : kind == "gitlab" ? "gitlab.com/" : "codeberg.org/") + SubmissionJson.text(src, "repository");
+        }
+
         private Json.Node blob(string repo, string sha, Cancellable? cancel) throws Error {
             if (!Regex.match_simple("^[0-9a-f]{40,64}$", sha)) throw new IOError.INVALID_DATA(_("Invalid GitHub blob identity."));
             var obj = SubmissionJson.object(github.require("GET", repo + "/git/blobs/" + sha, null, cancel));
@@ -590,16 +608,23 @@ namespace AppManager.Core {
             return node;
         }
 
-        public static AppHubMatch? match_manifest(Json.Node node, string id, AppHubSource source, string url) throws Error {
+        /** A null `source` (an app installed from AppHub) accepts the listed one. */
+        public static AppHubMatch? match_manifest(Json.Node node, string id, AppHubSource? source, string url, string path) throws Error {
             var manifest = SubmissionJson.object(node);
             if (manifest_id(manifest) != id) return null;
-            if (source_key(manifest) != source.key)
+            if (source != null && source_key(manifest) != source.key)
                 return new AppHubMatch(url, _("This app is already listed or proposed from another release source. Changing the source requires AppHub maintainer review."));
-            return new AppHubMatch(url, _("This app already has an AppHub listing or submission."));
+            var match = new AppHubMatch(url, _("This app already has an AppHub listing or submission."));
+            match.path = path;
+            match.manifest = node;
+            return match;
         }
 
-        /** Complete, paginated remote checks; any incomplete response fails closed. */
-        public AppHubMatch? check(string id, AppHubSource source, Cancellable? cancel = null) throws Error {
+        /**
+         * Complete, paginated remote checks; any incomplete response fails closed.
+         * An open pull request wins over the listing on main: it holds the newer state.
+         */
+        public AppHubMatch? check(string id, AppHubSource? source, Cancellable? cancel = null) throws Error {
             source_warning = null;
             var branch = SubmissionJson.object(github.require("GET", REPO + "/branches/main", null, cancel));
             var tree_sha = SubmissionJson.text(SubmissionJson.child(SubmissionJson.child(SubmissionJson.child(branch, "commit"), "commit"), "tree"), "sha");
@@ -617,10 +642,11 @@ namespace AppManager.Core {
                 manifests = fresh;
                 cached_tree = tree_sha;
             }
+            AppHubMatch? listed = null;
             foreach (var entry in manifests.entries) {
-                var found = match_manifest(entry.value, id, source, "https://github.com/xlc-dev/apphub/blob/main/" + entry.key);
-                if (found != null) return found;
-                if (source_key(SubmissionJson.object(entry.value)) == source.key)
+                listed = match_manifest(entry.value, id, source, "https://github.com/xlc-dev/apphub/blob/main/" + entry.key, entry.key);
+                if (listed != null) break;
+                if (source != null && source_key(SubmissionJson.object(entry.value)) == source.key)
                     source_warning = _("This release repository is already used by another AppStream ID. Submit only if it genuinely publishes a separate application.");
             }
             for (int page = 1; page <= 20; page++) {
@@ -642,9 +668,13 @@ namespace AppManager.Core {
                             var path = SubmissionJson.text(file, "filename");
                             if (path.has_prefix("apps/") && path.has_suffix(".json") && SubmissionJson.text(file, "status") != "removed") {
                                 var proposed = blob(head_repo, SubmissionJson.text(file, "sha"), cancel);
-                                var found = match_manifest(proposed, id, source, SubmissionJson.text(pr, "html_url"));
-                                if (found != null) return found;
-                                if (source_key(SubmissionJson.object(proposed)) == source.key)
+                                var found = match_manifest(proposed, id, source, SubmissionJson.text(pr, "html_url"), path);
+                                if (found != null) {
+                                    found.head_repo = head_repo_name;
+                                    found.head_branch = SubmissionJson.text(head, "ref");
+                                    return found;
+                                }
+                                if (source != null && source_key(SubmissionJson.object(proposed)) == source.key)
                                     source_warning = _("Another submission uses this repository for a different AppStream ID. Confirm that your listing is a separate application.");
                             }
                         }
@@ -652,7 +682,7 @@ namespace AppManager.Core {
                         if (files_page == 30) throw new IOError.FAILED(_("AppHub duplicate check is incomplete. Please retry later."));
                     }
                 }
-                if (pulls.get_length() < 100) return null;
+                if (pulls.get_length() < 100) return listed;
             }
             throw new IOError.FAILED(_("AppHub duplicate check is incomplete. Please retry later."));
         }
@@ -840,15 +870,64 @@ namespace AppManager.Core {
             origin.set_string_member("type", "third-party");
             obj.set_object_member("origin", origin);
             obj.set_member("releaseSource", source.to_json());
-            // Catalog submissions currently use sandbox v1, not AppManager's extended policy.
+            obj.set_member("sandbox", sandbox_policy(sandbox_json));
+            return object_node(obj);
+        }
+
+        // Catalog submissions currently use sandbox v1, not AppManager's extended policy.
+        private static Json.Node sandbox_policy(string sandbox_json) throws Error {
             var parser = new Json.Parser();
             parser.load_from_data(sandbox_json);
             var policy = parser.get_root();
             if (policy == null || policy.get_node_type() != Json.NodeType.OBJECT || policy.get_object().has_member("version"))
                 throw new IOError.INVALID_ARGUMENT(_("Use an AppHub sandbox v1 policy."));
             AppHubPolicy.validate_listing(policy);
-            obj.set_member("sandbox", policy.copy());
-            return object_node(obj);
+            return policy.copy();
+        }
+
+        /**
+         * The listed manifest with a new sandbox policy, architecture patterns and tag glob.
+         * Metadata, origin, release source, addedAt and submittedBy stay as listed.
+         */
+        public static Json.Node update_manifest(Json.Node listed, string sandbox_json, string assets_json, string? tags) throws Error {
+            // Json.Node.copy() shares objects; edits must not reach the listing.
+            var manifest = parse_json(GitHubClient.json(listed));
+            var obj = SubmissionJson.object(manifest);
+            var policy = sandbox_policy(sandbox_json).get_object();
+            // Keep the listed member order (the template puts display before audio), so the diff shows only real changes.
+            var ordered = new Json.Object();
+            foreach (var key in SubmissionJson.child(obj, "sandbox").get_members()) {
+                if (policy.has_member(key)) ordered.set_member(key, policy.dup_member(key));
+            }
+            foreach (var key in policy.get_members()) {
+                if (!ordered.has_member(key)) ordered.set_member(key, policy.dup_member(key));
+            }
+            obj.set_object_member("sandbox", ordered);
+            // Cleared fields must go; complete_manifest adds only what is set.
+            obj.remove_member("assets");
+            SubmissionJson.child(obj, "releaseSource").remove_member("tags");
+            complete_manifest(manifest, null, null, assets_json, null, tags);
+            return manifest;
+        }
+
+        /** Lines removed from ("- ") and added to ("+ ") the listed manifest; empty when nothing changed. */
+        public static string changes(Json.Node listed, Json.Node updated) {
+            var before = GitHubClient.pretty_json(listed).split("\n");
+            var after = GitHubClient.pretty_json(updated).split("\n");
+            // Longest common subsequence of lines, filled from the end.
+            var common = new int[before.length + 1, after.length + 1];
+            for (int i = before.length - 1; i >= 0; i--) {
+                for (int j = after.length - 1; j >= 0; j--)
+                    common[i, j] = before[i] == after[j] ? common[i + 1, j + 1] + 1 : int.max(common[i + 1, j], common[i, j + 1]);
+            }
+            var text = new StringBuilder();
+            int i = 0, j = 0;
+            while (i < before.length || j < after.length) {
+                if (i < before.length && j < after.length && before[i] == after[j]) { i++; j++; }
+                else if (i < before.length && (j == after.length || common[i + 1, j] >= common[i, j + 1])) text.append("- " + before[i++].strip() + "\n");
+                else text.append("+ " + after[j++].strip() + "\n");
+            }
+            return text.str;
         }
 
         /** Stable branch name recovers interrupted submissions without local history. */
@@ -861,10 +940,7 @@ namespace AppManager.Core {
                 throw new IOError.INVALID_ARGUMENT(_("Use a lowercase listing slug with hyphens."));
             var login = GitHubClient.authenticate(github.request("GET", "/user", null, cancel), true);
             var id = manifest_id(manifest.get_object());
-            var src = manifest.get_object().get_object_member("releaseSource");
-            var kind = src.get_string_member("type");
-            var source = AppHubSource.parse(kind == "feed" ? src.get_string_member("url") :
-                "https://" + (kind == "github" ? "github.com/" : kind == "gitlab" ? "gitlab.com/" : "codeberg.org/") + src.get_string_member("repository"));
+            var source = AppHubSource.parse(source_url(manifest.get_object()));
             var found = check(id, source, cancel);
             if (found != null) return found;
             // The committed file is the pretty form; enforce the catalog limit on
@@ -874,6 +950,116 @@ namespace AppManager.Core {
             validate_sources(manifest, cancel);
             var path = "apps/" + slug + ".json";
             if (manifests.has_key(path)) throw new IOError.EXISTS(_("That listing slug is already in use. Choose another."));
+            var fork_path = prepare_fork(login, cancel);
+            var branch = branch_for(id);
+            prepare_branch(fork_path, login, branch, path, "added", cancel);
+            // A closed PR on our deterministic branch must be reviewed, not silently duplicated.
+            var previous = previous_pull(login, branch, cancel);
+            if (previous != null) return previous;
+            var file_path = fork_path + "/contents/" + path;
+            var current = github.request("GET", file_path + "?ref=" + Uri.escape_string(branch, null, false), null, cancel);
+            var args = new Json.Object();
+            if (current.status == 200) {
+                var current_obj = SubmissionJson.object(current.body);
+                var parser = new Json.Parser();
+                var bytes = Base64.decode(SubmissionJson.text(current_obj, "content"));
+                parser.load_from_data((string) bytes, bytes.length);
+                if (manifest_id(SubmissionJson.object(parser.get_root())) != id)
+                    throw new IOError.EXISTS(_("The submission branch belongs to another app."));
+                // Reuse the reviewed remote manifest after a lost PUT response. Do not
+                // create another commit or overwrite edits made in the browser.
+                var previous_manifest = parser.get_root().copy();
+                previous_manifest.get_object().set_string_member("addedAt", manifest.get_object().get_string_member("addedAt"));
+                if (GitHubClient.json(previous_manifest) != GitHubClient.json(manifest))
+                    throw new IOError.EXISTS(_("A different manifest already exists on the submission branch. Review it on GitHub before retrying."));
+            } else if (current.status != 404) GitHubClient.fail_status(current.status);
+            args.set_string_member("message", "Add " + id);
+            args.set_string_member("branch", branch);
+            args.set_string_member("content", Base64.encode(manifest_json.data));
+            if (current.status == 404) github.require("PUT", file_path, object_node(args), cancel);
+            found = check(id, source, cancel);
+            if (found != null) return found;
+            return open_pull("Add " + id, login + ":" + branch, "Application listing submitted with AppManager.\n\nAppStream ID: `" + id + "`\nRelease source: `" + source.key + "`\n\nPlease review the metadata source, declared origin, and requested sandbox permissions.\n", _("AppHub submission created."), cancel);
+        }
+
+        /**
+         * Proposes `manifest` in place of `listing`, a match check() returned for this app.
+         * A listing on main gets a pull request from the contributor's fork, their own
+         * open pull request a commit on its branch. Nothing is written before the listing
+         * is checked again and the sources validate.
+         */
+        public AppHubMatch submit_update(AppHubMatch listing, Json.Node manifest, Cancellable? cancel = null) throws Error {
+            var login = GitHubClient.authenticate(github.request("GET", "/user", null, cancel), true);
+            var id = manifest_id(manifest.get_object());
+            var current = check(id, AppHubSource.parse(source_url(manifest.get_object())), cancel);
+            if (current == null || current.path != listing.path)
+                throw new IOError.FAILED(_("The AppHub listing changed since your check. Check again."));
+            if (!current.editable_by(login)) return current;
+            // A lost response left this change in place already, possibly in a new pull request.
+            if (GitHubClient.json(current.manifest) == GitHubClient.json(manifest))
+                return new AppHubMatch(current.url, _("AppHub submission updated."));
+            if (current.head_repo != listing.head_repo || GitHubClient.json(current.manifest) != GitHubClient.json(listing.manifest))
+                throw new IOError.FAILED(_("The AppHub listing changed since your check. Check again."));
+            var manifest_json = GitHubClient.pretty_json(manifest) + "\n";
+            if (manifest_json.length > 65536) throw new IOError.INVALID_ARGUMENT(_("The application manifest exceeds AppHub’s 64 KiB limit."));
+            validate_sources(manifest, cancel);
+            if (current.head_repo != null) {
+                put_manifest("/repos/" + current.head_repo, current.head_branch, current.path, "Update " + id, manifest_json, current.manifest, cancel);
+                return new AppHubMatch(current.url, _("AppHub submission updated."));
+            }
+            var fork_path = prepare_fork(login, cancel);
+            // Named after the change, so a retry finds its branch and a closed proposal is not repeated.
+            var branch = "appmanager/update-" + Checksum.compute_for_string(ChecksumType.SHA256, id + "\n" + manifest_json).substring(0, 24);
+            prepare_branch(fork_path, login, branch, current.path, "modified", cancel);
+            var previous = previous_pull(login, branch, cancel);
+            if (previous != null) return previous;
+            put_manifest(fork_path, branch, current.path, "Update " + id, manifest_json, current.manifest, cancel);
+            return open_pull("Update " + id, login + ":" + branch, "Listing update proposed with AppManager.\n\nAppStream ID: `" + id + "`\nRelease source: `" + source_key(manifest.get_object()) + "`\n\nPlease review the changed sandbox permissions and release settings.\n", _("AppHub update created."), cancel);
+        }
+
+        /**
+         * Commits `manifest_json` to `path` on `branch`, unless the branch holds it already.
+         * Otherwise the branch must hold `listed`: edits made in the browser are never overwritten.
+         */
+        private void put_manifest(string repo, string branch, string path, string message, string manifest_json,
+                                  Json.Node listed, Cancellable? cancel) throws Error {
+            var file_path = repo + "/contents/" + path;
+            var file = SubmissionJson.object(github.require("GET", file_path + "?ref=" + Uri.escape_string(branch, null, false), null, cancel));
+            var bytes = Base64.decode(SubmissionJson.text(file, "content"));
+            var parser = new Json.Parser();
+            parser.load_from_data((string) bytes, bytes.length);
+            var content = GitHubClient.json(parser.get_root());
+            var wanted = new Json.Parser();
+            wanted.load_from_data(manifest_json);
+            if (content == GitHubClient.json(wanted.get_root())) return;
+            if (content != GitHubClient.json(listed))
+                throw new IOError.EXISTS(_("A different manifest already exists on the submission branch. Review it on GitHub before retrying."));
+            var args = new Json.Object();
+            args.set_string_member("message", message);
+            args.set_string_member("branch", branch);
+            args.set_string_member("content", Base64.encode(manifest_json.data));
+            args.set_string_member("sha", SubmissionJson.text(file, "sha"));
+            github.require("PUT", file_path, object_node(args), cancel);
+        }
+
+        private AppHubMatch? previous_pull(string login, string branch, Cancellable? cancel) throws Error {
+            var previous = SubmissionJson.array(github.require("GET", REPO + "/pulls?state=all&head=" + Uri.escape_string(login + ":" + branch, null, false) + "&per_page=100", null, cancel));
+            if (previous.get_length() == 0) return null;
+            return new AppHubMatch(SubmissionJson.text(SubmissionJson.object(previous.get_element(0)), "html_url"), _("A previous submission exists. Review its outcome on GitHub."));
+        }
+
+        private AppHubMatch open_pull(string title, string head, string body, string message, Cancellable? cancel) throws Error {
+            var args = new Json.Object();
+            args.set_string_member("title", title);
+            args.set_string_member("head", head);
+            args.set_string_member("base", "main");
+            args.set_string_member("body", body);
+            var pr = SubmissionJson.object(github.require("POST", REPO + "/pulls", object_node(args), cancel));
+            return new AppHubMatch(SubmissionJson.text(pr, "html_url"), message);
+        }
+
+        /** The contributor's fork of AppHub, created when missing. */
+        private string prepare_fork(string login, Cancellable? cancel) throws Error {
             var fork_path = "/repos/" + login + "/apphub";
             if (fork_path == REPO) throw new IOError.NOT_SUPPORTED(_("Use a contributor account with its own AppHub fork."));
             var fork = github.request("GET", fork_path, null, cancel);
@@ -898,7 +1084,11 @@ namespace AppManager.Core {
                 Thread.usleep(1000000);
             }
             if (!available) throw new IOError.TIMED_OUT(_("GitHub is still preparing your fork. Please retry shortly."));
-            var branch = branch_for(id);
+            return fork_path;
+        }
+
+        /** `branch` on the fork, from AppHub's main, holding at most one commit that changes only `path`. */
+        private void prepare_branch(string fork_path, string login, string branch, string path, string status, Cancellable? cancel) throws Error {
             var branch_ref = fork_path + "/git/ref/heads/" + branch;
             var existing = github.request("GET", branch_ref, null, cancel);
             if (existing.status == 404) {
@@ -922,43 +1112,10 @@ namespace AppManager.Core {
                     throw new IOError.EXISTS(_("The submission branch has additional commits. Review it on GitHub before retrying."));
                 foreach (var node in SubmissionJson.array(SubmissionJson.member(diff, "files")).get_elements()) {
                     var file = SubmissionJson.object(node);
-                    if (SubmissionJson.text(file, "filename") != path || SubmissionJson.text(file, "status") != "added")
+                    if (SubmissionJson.text(file, "filename") != path || SubmissionJson.text(file, "status") != status)
                         throw new IOError.EXISTS(_("The submission branch contains other changes. Review it on GitHub before retrying."));
                 }
             }
-            // A closed PR on our deterministic branch must be reviewed, not silently duplicated.
-            var previous = SubmissionJson.array(github.require("GET", REPO + "/pulls?state=all&head=" + Uri.escape_string(login + ":" + branch, null, false) + "&per_page=100", null, cancel));
-            if (previous.get_length() > 0) return new AppHubMatch(SubmissionJson.text(SubmissionJson.object(previous.get_element(0)), "html_url"), _("A previous submission exists. Review its outcome on GitHub."));
-            var file_path = fork_path + "/contents/" + path;
-            var current = github.request("GET", file_path + "?ref=" + Uri.escape_string(branch, null, false), null, cancel);
-            var args = new Json.Object();
-            if (current.status == 200) {
-                var current_obj = SubmissionJson.object(current.body);
-                var parser = new Json.Parser();
-                var bytes = Base64.decode(SubmissionJson.text(current_obj, "content"));
-                parser.load_from_data((string) bytes, bytes.length);
-                if (manifest_id(SubmissionJson.object(parser.get_root())) != id)
-                    throw new IOError.EXISTS(_("The submission branch belongs to another app."));
-                // Reuse the reviewed remote manifest after a lost PUT response. Do not
-                // create another commit or overwrite edits made in the browser.
-                var previous_manifest = parser.get_root().copy();
-                previous_manifest.get_object().set_string_member("addedAt", manifest.get_object().get_string_member("addedAt"));
-                if (GitHubClient.json(previous_manifest) != GitHubClient.json(manifest))
-                    throw new IOError.EXISTS(_("A different manifest already exists on the submission branch. Review it on GitHub before retrying."));
-            } else if (current.status != 404) GitHubClient.fail_status(current.status);
-            args.set_string_member("message", "Add " + id);
-            args.set_string_member("branch", branch);
-            args.set_string_member("content", Base64.encode(manifest_json.data));
-            if (current.status == 404) github.require("PUT", file_path, object_node(args), cancel);
-            found = check(id, source, cancel);
-            if (found != null) return found;
-            args = new Json.Object();
-            args.set_string_member("title", "Add " + id);
-            args.set_string_member("head", login + ":" + branch);
-            args.set_string_member("base", "main");
-            args.set_string_member("body", "Application listing submitted with AppManager.\n\nAppStream ID: `" + id + "`\nRelease source: `" + source.key + "`\n\nPlease review the metadata source, declared origin, and requested sandbox permissions.\n");
-            var pr = SubmissionJson.object(github.require("POST", REPO + "/pulls", object_node(args), cancel));
-            return new AppHubMatch(SubmissionJson.text(pr, "html_url"), _("AppHub submission created."));
         }
     }
 }

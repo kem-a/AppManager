@@ -798,7 +798,6 @@ namespace AppManager {
 
         private Adw.ActionRow build_apphub_submission_row() {
             var row = new Adw.ActionRow();
-            row.title = _("Submit to AppHub");
             row.add_prefix(new Gtk.Image.from_icon_name("document-send-symbolic"));
             row.add_suffix(new Gtk.Image.from_icon_name("go-next-symbolic"));
             row.activatable = true;
@@ -2981,16 +2980,17 @@ namespace AppManager {
         private void refresh_apphub_action() {
             if (apphub_submission_row == null) return;
             if (apphub_checked_source != record.get_effective_update_link()) apphub_match = null;
-            apphub_submission_row.subtitle = apphub_match == null ? _("Submit this app for inclusion in the AppHub catalog")
-                : _("View the existing AppHub listing or submission");
+            // Downloaded from AppHub (catalog-verified appimg:// install): already listed, so the row updates the listing.
+            bool listed = record.apphub_id != null;
+            apphub_submission_row.title = listed ? _("Update AppHub Listing") : _("Submit to AppHub");
+            apphub_submission_row.subtitle = apphub_match != null ? _("View the existing AppHub listing or submission")
+                : listed ? _("Propose changes to this app’s AppHub listing") : _("Submit this app for inclusion in the AppHub catalog");
             bool supported = false;
             try {
                 AppHubSource.parse(record.get_effective_update_link());
                 supported = true;
             } catch (Error e) { }
-            // Downloaded from AppHub (catalog-verified appimg:// install): already listed.
-            apphub_submission_row.visible = TokenStore.apphub_enabled() && GitHubAuth.get_apphub().ready && supported
-                && record.apphub_id == null;
+            apphub_submission_row.visible = TokenStore.apphub_enabled() && GitHubAuth.get_apphub().ready && (supported || listed);
         }
 
         private Gtk.Button create_restore_button(bool visible) {
