@@ -25,6 +25,7 @@ namespace AppManager {
         // Temp dirs holding appimg:// downloads, removed on shutdown
         private HashSet<string> appimg_download_dirs = new HashSet<string>();
         private HashMap<string, AppHubPolicy> appimg_policies = new HashMap<string, AppHubPolicy>();
+        private HashMap<string, string> appimg_policy_errors = new HashMap<string, string>();
         private static bool opt_version = false;
         private static bool opt_help = false;
         private static bool opt_background_update = false;
@@ -723,8 +724,9 @@ Examples:
                 }
             } else {
                 if (link.sandbox_policy != null) appimg_policies.set(downloaded_path, link.sandbox_policy);
+                if (link.policy_error != null) appimg_policy_errors.set(downloaded_path, link.policy_error);
                 if (window != null) {
-                    window.download_completed(downloaded_path, link.url, link.sandbox_policy);
+                    window.download_completed(downloaded_path, link.url, link.sandbox_policy, link.policy_error);
                 } else {
                     show_quick_install_dialog(downloaded_path, dialog);
                 }
@@ -1047,9 +1049,12 @@ Examples:
             Error? error = null;
             bool upgraded = (existing != null);
             var download_policy = appimg_policies.get(appimage_path);
+            var policy_error = appimg_policy_errors.get(appimage_path);
 
             new Thread<void>("appmgr-quick-install", () => {
                 try {
+                    // A failed AppHub check is reported here, not at download.
+                    if (policy_error != null) throw new AppHubPolicyError.UNAVAILABLE(policy_error);
                     if (existing != null) {
                         record = installer.upgrade(staged_path, existing, download_policy);
                     } else {

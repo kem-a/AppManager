@@ -124,7 +124,15 @@ namespace AppManager.Core {
                 int access = SandboxConfig.folder_access(record, location);
                 if (access > 0) dirs.add(location + (access == 1 ? ":ro" : ""));
             }
-            foreach (var entry in record.sandbox_other_dirs ?? new string[0]) dirs.add(entry);
+            // A template's folder paths ("~/…" or absolute) are bound like custom folders.
+            var template_paths = new Gee.ArrayList<string>();
+            foreach (var entry in record.sandbox_other_dirs ?? new string[0]) {
+                // Custom folders are "path" (read-only) or "path:rw".
+                var token = entry.has_suffix(":ro") ? entry.substring(0, entry.length - 3) : entry;
+                if (token.has_prefix("~/")) template_paths.add(Environment.get_home_dir() + token.substring(1));
+                else if (token.has_prefix("/")) template_paths.add(token);
+                else dirs.add(entry);
+            }
             m.xdg_dirs = dirs.to_array();
 
             // The app's own folders first, then the ones granted to every sandboxed
@@ -132,6 +140,20 @@ namespace AppManager.Core {
             var requested = new Gee.ArrayList<string>();
             foreach (var entry in record.sandbox_extra_dirs ?? new string[0]) {
                 requested.add(entry);
+            }
+            // A template never reaches AppManager's own folders: an app could rewrite its own
+            // sandbox there. Parents of them are fine, the bwrap step hides them inside.
+            var own = new string[] {
+                SandboxConfig.canonicalize(Path.get_dirname(record.installed_path ?? "/")),
+                SandboxConfig.canonicalize(Path.build_filename(Environment.get_user_data_dir(), DATA_DIRNAME)),
+                SandboxConfig.canonicalize(Path.build_filename(Environment.get_user_cache_dir(), DATA_DIRNAME))
+            };
+            foreach (var entry in template_paths) {
+                var path = SandboxConfig.canonicalize(SandboxConfig.strip_access_suffix(entry));
+                bool inside = false;
+                foreach (var dir in own) inside = inside || path == dir || path.has_prefix(dir + "/");
+                if (inside) warning("Sandbox: template folder %s is inside AppManager's own folders, not granted", path);
+                else requested.add(entry);
             }
             foreach (var entry in SandboxConfig.global_extra_dirs()) {
                 requested.add(entry);
@@ -154,6 +176,8 @@ namespace AppManager.Core {
                 }
                 extras.add(writable ? "%s:rw".printf(path) : path);
             }
+            // Parents first, so a folder inside a granted one keeps its own access (more specific wins).
+            extras.sort((a, b) => a.split("/").length - b.split("/").length);
             m.extra_dirs = extras.to_array();
 
             var env_list = new Gee.ArrayList<string>();

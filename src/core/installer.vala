@@ -393,8 +393,12 @@ namespace AppManager.Core {
             bool preserve_permissions = old_record.apphub_policy_customized
                 || (old_record.apphub_id == null && old_record.sandbox_profile != null);
             if (!preserve_permissions && !old_record.is_self_app()) {
-                if (resolved_policy != null) validate_policy_install(mode);
-                else if (old_record.apphub_policy != null && old_record.apphub_id != null) {
+                if (resolved_policy != null) {
+                    // Refused before the uninstall, so the installed version stays. An app that
+                    // already runs unsandboxed just stays so.
+                    if (resolved_policy.sandbox_error == null) validate_policy_install(mode);
+                    else if (old_record.sandbox_enabled()) throw new AppHubPolicyError.UNSUPPORTED(resolved_policy.sandbox_error);
+                } else if (old_record.apphub_policy != null && old_record.apphub_id != null) {
                     AppHubPolicy.parse(old_record.apphub_id, old_record.apphub_policy);
                     validate_policy_install(mode);
                 }
@@ -520,7 +524,8 @@ namespace AppManager.Core {
             // after the app name is resolved from the .desktop file
             if (policy != null) {
                 record.apphub_id = policy.app_id;
-                record.apphub_policy = policy.json;
+                // An unusable template never replaces the one stored.
+                if (policy.json != null) record.apphub_policy = policy.json;
                 record.apphub_developer = policy.developer;
                 record.apphub_developer_url = policy.developer_url;
                 record.apphub_page_url = policy.page_url;
@@ -544,7 +549,7 @@ namespace AppManager.Core {
 
             try {
                 if (mode == InstallMode.PORTABLE) {
-                    install_portable(metadata, record, is_upgrade, sandbox);
+                    install_portable(metadata, record, is_upgrade, sandbox, policy != null ? policy.sandbox_error : null);
                     // For fresh installs, apply the global portable-mode defaults (home/config independently).
                     // Upgrades inherit existing portable folders (they stayed in place during reinstall).
                     // A sandboxed app never runs the runtime that reads them.
@@ -634,10 +639,11 @@ namespace AppManager.Core {
             registry.update_file_metadata(record.id, path, record.source_checksum, old_fingerprint, fingerprint, version);
         }
 
-        private void install_portable(AppImageMetadata metadata, InstallationRecord record, bool is_upgrade, SandboxChoice sandbox) throws Error {
+        private void install_portable(AppImageMetadata metadata, InstallationRecord record, bool is_upgrade, SandboxChoice sandbox,
+                                      string? sandbox_error) throws Error {
             progress("Preparing Applications folder…");
             record.installed_path = metadata.path;
-            finalize_desktop_and_icon(record, metadata, metadata.path, metadata.path, is_upgrade, null, sandbox);
+            finalize_desktop_and_icon(record, metadata, metadata.path, metadata.path, is_upgrade, null, sandbox, sandbox_error);
         }
 
         private void install_extracted(AppImageMetadata metadata, InstallationRecord record, bool is_upgrade) throws Error {
@@ -935,7 +941,7 @@ namespace AppManager.Core {
         }
 
         private void finalize_desktop_and_icon(InstallationRecord record, AppImageMetadata metadata, string exec_target, string appimage_for_assets, bool is_upgrade, string? app_run_path,
-                                               SandboxChoice sandbox = SandboxChoice.DEFAULT) throws Error {
+                                               SandboxChoice sandbox = SandboxChoice.DEFAULT, string? sandbox_error = null) throws Error {
             string exec_path = exec_target.dup();
             string assets_path = appimage_for_assets.dup();
             string? resolved_entry_exec = null;
@@ -1158,6 +1164,11 @@ namespace AppManager.Core {
                         validate_policy_install(record.mode);
                         AppHubPolicy.parse(record.apphub_id, record.apphub_policy).apply(record);
                     }
+                } else if (!is_upgrade && sandbox_error != null && !record.is_self_app()) {
+                    // The listing's sandbox cannot be applied: install only with the sandbox off.
+                    if (sandbox != SandboxChoice.OFF) throw new AppHubPolicyError.UNSUPPORTED(sandbox_error);
+                    // Own permissions from now on, so updates do not refuse it either.
+                    record.apphub_policy_customized = true;
                 }
 
                 // Fresh-install default: opt in to the Standard profile when the user asked

@@ -761,10 +761,9 @@ namespace AppManager.Core {
                 var writable = text.has_suffix(":rw");
                 if (!writable && text.has_suffix(":ro")) text = text.substring(0, text.length - 3);
                 else if (writable) text = text.substring(0, text.length - 3);
-                if (!(text in new string[] { "home", "public-share", "templates", "removable-media" }) || !locations.add(text)) {
-                    if (text.has_prefix("/")) warnings.add(_("Custom folder: %s").printf(text));
-                    continue;
-                }
+                // A template's folder paths go back as they were listed.
+                bool path = text.has_prefix("~/") || text.has_prefix("/");
+                if (!(path || text in new string[] { "home", "public-share", "templates", "removable-media" }) || !locations.add(text)) continue;
                 var rule = new Json.Object();
                 rule.set_string_member("location", text);
                 rule.set_string_member("access", writable ? "read-write" : "read-only");

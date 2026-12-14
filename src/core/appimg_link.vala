@@ -42,6 +42,8 @@ namespace AppManager.Core {
         public int64 total_bytes = -1;
         public bool checking_policy = false;
         public AppHubPolicy? sandbox_policy { get; private set; }
+        // A failed AppHub check, reported when installing so the download stays.
+        public string? policy_error { get; private set; }
         public string? apphub_id { get; private set; }
 
         private AppimgLink() {
@@ -144,6 +146,7 @@ namespace AppManager.Core {
             received_bytes = 0;
             total_bytes = size;
             sandbox_policy = null;
+            policy_error = null;
             checking_policy = false;
 
             var session = new Soup.Session();
@@ -194,9 +197,15 @@ namespace AppManager.Core {
                     // Store links currently carry no origin. The official catalog's
                     // exact URL + digest is the provenance check, not the asset host.
                     checking_policy = true;
-                    sandbox_policy = AppHubPolicy.resolve(url, checksum.get_string(), apphub_id, cancellable);
-                    if (apphub_id != null && sandbox_policy == null) {
-                        throw new AppHubPolicyError.ARTIFACT_MISMATCH(_("The AppHub sandbox policy could not be matched to this download."));
+                    try {
+                        sandbox_policy = AppHubPolicy.resolve(url, checksum.get_string(), apphub_id, cancellable);
+                        if (apphub_id != null && sandbox_policy == null) {
+                            throw new AppHubPolicyError.ARTIFACT_MISMATCH(_("The AppHub sandbox policy could not be matched to this download."));
+                        }
+                    } catch (IOError.CANCELLED e) {
+                        throw e;
+                    } catch (Error e) {
+                        policy_error = e.message;
                     }
                     checking_policy = false;
                 });

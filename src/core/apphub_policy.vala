@@ -15,7 +15,9 @@ namespace AppManager.Core {
         public const string API_BASE = "https://xlc-dev.github.io/apphub/api/v1/";
         public const string SITE_URL = "https://xlc-dev.github.io/apphub/";
         public string app_id { get; private set; }
-        public string json { get; private set; }
+        // Null when the sandbox cannot be applied; sandbox_error then says why.
+        public string? json { get; private set; }
+        public string? sandbox_error { get; private set; }
         public string? sha256 { get; private set; }
         // Catalog URL of the matched artifact, the update link when the package has none.
         public string? download_url { get; private set; }
@@ -33,6 +35,12 @@ namespace AppManager.Core {
             var generator = new Json.Generator();
             generator.set_root(node);
             this.json = generator.to_data(null);
+        }
+
+        // A catalog match whose sandbox AppManager cannot apply: it installs only unsandboxed.
+        private AppHubPolicy.unusable(string app_id, string error) {
+            this.app_id = app_id;
+            this.sandbox_error = error;
         }
 
         private static void fail(string detail) throws AppHubPolicyError {
@@ -140,11 +148,9 @@ namespace AppManager.Core {
                 if (entry.get_node_type() != Json.NodeType.OBJECT) fail("invalid filesystem rule");
                 var rule = entry.get_object();
                 keys(rule, { "location", "access" });
-                // Submissions may carry the custom folders the export writes. Installs
-                // refuse them until AppHub's schema and AppManager's import support them.
-                var location = !installing && custom_location(string_value(rule, "location"))
-                    ? string_value(rule, "location")
-                    : choice(rule, "location", { "home", "desktop", "documents", "downloads", "music", "pictures", "public-share", "templates", "videos", "removable-media" });
+                // A named folder, or a folder path ("~/…" or absolute) as in AppHub's sandbox v1.
+                var location = string_value(rule, "location");
+                if (!custom_location(location)) choice(rule, "location", { "home", "desktop", "documents", "downloads", "music", "pictures", "public-share", "templates", "videos", "removable-media" });
                 choice(rule, "access", { "read-only", "read-write" });
                 if (!seen.add(location)) fail("duplicate filesystem location: " + location);
             }
@@ -162,10 +168,14 @@ namespace AppManager.Core {
             validate_bus(object_value(p, "systemBus"));
         }
 
-        // An absolute or "~/" path without empty, "." or ".." segments.
+        // An absolute or "~/" path without empty, "." or ".." segments or control characters.
         private static bool custom_location(string location) {
             var path = location.has_prefix("~/") ? location.substring(1) : location;
-            if (!path.has_prefix("/") || path.length > 4096) return false;
+            // At least one segment: "/" or "~/" alone would grant everything.
+            if (!path.has_prefix("/") || path.length < 2 || path.length > 4096) return false;
+            for (int i = 0; i < path.length; i++) {
+                if ((uchar) path[i] < 0x20 || (uchar) path[i] == 0x7f) return false;
+            }
             foreach (var segment in path.substring(1).split("/")) {
                 if (segment == "" || segment == "." || segment == "..") return false;
             }
@@ -316,7 +326,15 @@ namespace AppManager.Core {
                     throw new AppHubPolicyError.UNAVAILABLE(_("This AppHub artifact is not available for installation."));
                 }
                 object_value(app, "sandbox");
-                var result = new AppHubPolicy(string_value(app, "id"), app.get_member("sandbox"));
+                var id = string_value(app, "id");
+                if (!valid_id(id)) fail("invalid application ID");
+                AppHubPolicy result;
+                try {
+                    result = new AppHubPolicy(id, app.get_member("sandbox"));
+                } catch (AppHubPolicyError e) {
+                    // The catalog still lists this file: keep its identity, refuse only a sandboxed install.
+                    result = new AppHubPolicy.unusable(id, e.message);
+                }
                 result.sha256 = sha256;
                 result.download_url = string_value(artifact, "url");
                 read_developer(app, result);

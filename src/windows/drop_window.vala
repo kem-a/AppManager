@@ -60,6 +60,8 @@ namespace AppManager {
         // Pending appimg:// download: progress on the icon, nothing installable yet.
         private bool downloading = false;
         private AppHubPolicy? download_policy;
+        // A failed AppHub check: no install from this download.
+        private string? policy_error;
         private string? download_url = null;
         private Gtk.ProgressBar? download_progress = null;
         
@@ -159,9 +161,10 @@ namespace AppManager {
          * link's own sha256 comes from whoever wrote the link, so it only
          * guards the download.
          */
-        public void download_completed(string path, string url, AppHubPolicy? policy = null) {
+        public void download_completed(string path, string url, AppHubPolicy? policy = null, string? policy_error = null) {
             downloading = false;
             download_policy = policy;
+            this.policy_error = policy_error;
             download_url = url;
             appimage_path = path;
             clear_download_progress();
@@ -628,6 +631,17 @@ namespace AppManager {
 
         private void run_installation(InstallMode mode, InstallationRecord? existing_target, InstallIntent intent) {
             if (installing) {
+                return;
+            }
+            // Reported at install, not at download, so the window keeps the app and its icon.
+            if (policy_error != null) {
+                handle_install_failure(policy_error);
+                return;
+            }
+            if (existing_target == null && download_policy != null && download_policy.sandbox_error != null
+                && sandbox_action.get_state().get_boolean()) {
+                handle_install_failure("%s\n\n%s".printf(download_policy.sandbox_error,
+                    _("Turn off Sandboxed in the app’s menu to install it without a sandbox.")));
                 return;
             }
             installing = true;
