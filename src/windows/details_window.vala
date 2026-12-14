@@ -2157,6 +2157,36 @@ namespace AppManager {
                 });
             };
 
+            // A sandbox in use keeps its settings until the changes are accepted. With
+            // the sandbox off nothing is in effect, and the stored defaults differ from
+            // Standard in Display, so every first switch would ask. Off and Custom
+            // change no setting.
+            StringUpdateFunc choose_profile = (picked) => {
+                if (!record.sandbox_enabled()
+                    || picked == Core.SANDBOX_PROFILE_OFF || picked == Core.SANDBOX_PROFILE_CUSTOM) {
+                    switch_profile(picked);
+                    return;
+                }
+                var preview = InstallationRecord.from_json(record.to_json().get_object());
+                if (picked == Core.SANDBOX_PROFILE_APPHUB) {
+                    try {
+                        Core.SandboxConfig.restore_apphub_profile(preview);
+                    } catch (Error e) {
+                        // switch_profile reports the error.
+                        switch_profile(picked);
+                        return;
+                    }
+                } else {
+                    Core.SandboxConfig.apply_preset(preview, picked);
+                }
+                var label = ((Gtk.StringList) profile_row.model).get_string(profile_row.selected);
+                present_profile_changes(preview, {}, _("Switch to the %s Profile?").printf(label), null, false, () => {
+                    switch_profile(picked);
+                }, () => {
+                    sync_profile_row();
+                });
+            };
+
             profile_row.notify["selected"].connect(() => {
                 if (suppress) {
                     return;
@@ -2169,7 +2199,7 @@ namespace AppManager {
                 if (picked == Core.SANDBOX_PROFILE_FLATHUB) {
                     choose_flathub();
                 } else {
-                    switch_profile(picked);
+                    choose_profile(picked);
                 }
             });
 
@@ -2322,6 +2352,7 @@ namespace AppManager {
         private delegate void CommitFunc(bool permission_edit);
         private delegate void StringUpdateFunc(string value);
         private delegate void ChangeRowFunc(string title, string before, string after);
+        private delegate void TokensFunc(string[] before, string[] after);
         private delegate Adw.ActionRow EnvRowFunc(string? name, string? value, Adw.ButtonRow add_row);
 
         /**
@@ -2475,7 +2506,20 @@ namespace AppManager {
         private void present_flathub_suggestion(Core.FlathubPermissions flathub, owned UpdateFunc on_apply, owned UpdateFunc on_cancel) {
             var preview = InstallationRecord.from_json(record.to_json().get_object());
             var skipped = flathub.apply(preview);
+            // Asked even with nothing to change: applying still switches the profile
+            // to Flathub, so the page shows where these settings come from.
+            present_profile_changes(preview, skipped, _("Flathub Permissions"),
+                _("Flathub lists these permissions for %s. AppManager cannot confirm that this AppImage is the same app, so review them before applying. Flatpak apps also open files through a desktop portal the sandbox does not provide, so file access may need adjusting.").printf(flathub.app_id),
+                true, (owned) on_apply, (owned) on_cancel);
+        }
 
+        /**
+         * Lists how the page's settings would change to match preview, and applies
+         * them only on request. With nothing to change it applies at once unless
+         * always_ask.
+         */
+        private void present_profile_changes(InstallationRecord preview, string[] skipped, string heading, string? body,
+                bool always_ask, owned UpdateFunc on_apply, owned UpdateFunc on_cancel) {
             var changes = new Gtk.ListBox();
             changes.add_css_class("boxed-list");
             changes.selection_mode = Gtk.SelectionMode.NONE;
@@ -2493,13 +2537,16 @@ namespace AppManager {
             var on = _("On");
             var off = _("Off");
             string[] switch_labels = { _("Network"), _("Sound"), _("Full Session Bus"), _("Full System Bus"),
-                _("Hardware Acceleration"), _("Camera"), _("Game Controllers"), _("Security Keys") };
+                _("Hardware Acceleration"), _("Camera"), _("Game Controllers"), _("Security Keys"),
+                _("Host Process Access"), _("Host IPC Access") };
             bool[] before = { record.sandbox_allow_network, record.sandbox_allow_audio, record.sandbox_allow_dbus,
                 record.sandbox_system_bus == "full", record.sandbox_allow_gpu, record.sandbox_allow_camera,
-                record.sandbox_allow_input, record.sandbox_allow_security_keys };
+                record.sandbox_allow_input, record.sandbox_allow_security_keys,
+                record.sandbox_share_processes, record.sandbox_share_ipc };
             bool[] after = { preview.sandbox_allow_network, preview.sandbox_allow_audio, preview.sandbox_allow_dbus,
                 preview.sandbox_system_bus == "full", preview.sandbox_allow_gpu, preview.sandbox_allow_camera,
-                preview.sandbox_allow_input, preview.sandbox_allow_security_keys };
+                preview.sandbox_allow_input, preview.sandbox_allow_security_keys,
+                preview.sandbox_share_processes, preview.sandbox_share_ipc };
             for (int i = 0; i < switch_labels.length; i++) {
                 add_change(switch_labels[i], before[i] ? on : off, after[i] ? on : off);
             }
@@ -2516,8 +2563,8 @@ namespace AppManager {
                     Core.SandboxConfig.service_enabled(preview, services[i]) ? on : off);
             }
 
-            string[] folders = { "downloads", "documents", "desktop", "pictures", "videos", "music" };
-            string[] folder_labels = { _("Downloads"), _("Documents"), _("Desktop"), _("Pictures"), _("Videos"), _("Music") };
+            string[] folders = { "home", "downloads", "documents", "desktop", "pictures", "videos", "music" };
+            string[] folder_labels = { _("Home"), _("Downloads"), _("Documents"), _("Desktop"), _("Pictures"), _("Videos"), _("Music") };
             string[] access = { off, _("Read-only"), _("Read and write") };
             for (int i = 0; i < folders.length; i++) {
                 add_change(folder_labels[i],
@@ -2525,20 +2572,24 @@ namespace AppManager {
                     access[Core.SandboxConfig.folder_access(preview, folders[i])]);
             }
 
-            // Imported grants have no switch of their own, so they go by manifest token.
-            var tokens_before = new Gee.HashSet<string>();
-            var tokens_after = new Gee.HashSet<string>();
-            foreach (var token in record.sandbox_other_dirs ?? new string[0]) tokens_before.add(token);
-            foreach (var token in record.sandbox_extra_devices ?? new string[0]) tokens_before.add(token);
-            foreach (var token in record.sandbox_media_names ?? new string[0]) tokens_before.add(token);
-            foreach (var token in preview.sandbox_other_dirs ?? new string[0]) tokens_after.add(token);
-            foreach (var token in preview.sandbox_extra_devices ?? new string[0]) tokens_after.add(token);
-            foreach (var token in preview.sandbox_media_names ?? new string[0]) tokens_after.add(token);
-            var all_tokens = new Gee.TreeSet<string>();
-            all_tokens.add_all(tokens_before);
-            all_tokens.add_all(tokens_after);
-            foreach (var token in all_tokens) {
-                add_change(token, token in tokens_before ? on : off, token in tokens_after ? on : off);
+            // Imported grants and bus names have no switch of their own, so they go by
+            // manifest token or bus rule, each kind compared on its own.
+            TokensFunc add_token_changes = (tokens_before, tokens_after) => {
+                var all_tokens = new Gee.TreeSet<string>();
+                foreach (var token in tokens_before) all_tokens.add(token);
+                foreach (var token in tokens_after) all_tokens.add(token);
+                foreach (var token in all_tokens) {
+                    add_change(token, token in tokens_before ? on : off, token in tokens_after ? on : off);
+                }
+            };
+            add_token_changes(grant_tokens(record), grant_tokens(preview));
+            add_token_changes(Core.SandboxConfig.additional_session_rules(record),
+                Core.SandboxConfig.additional_session_rules(preview));
+            add_token_changes(record.sandbox_system_rules ?? new string[0], preview.sandbox_system_rules ?? new string[0]);
+
+            if (count == 0 && !always_ask) {
+                on_apply();
+                return;
             }
 
             var box = new Gtk.Box(Gtk.Orientation.VERTICAL, 12);
@@ -2569,15 +2620,10 @@ namespace AppManager {
             scroller.max_content_height = 360;
             scroller.child = box;
 
-            var dialog = new Adw.AlertDialog(
-                _("Flathub Permissions"),
-                _("Flathub lists these permissions for %s. AppManager cannot confirm that this AppImage is the same app, so review them before applying. Flatpak apps also open files through a desktop portal the sandbox does not provide, so file access may need adjusting.").printf(flathub.app_id)
-            );
+            var dialog = new Adw.AlertDialog(heading, body);
             dialog.extra_child = scroller;
             dialog.add_response("cancel", _("Cancel"));
             dialog.add_response("apply", _("Apply"));
-            // Enabled even with nothing to change: applying still switches the profile
-            // to Flathub, so the page shows where these settings come from.
             dialog.set_response_appearance("apply", Adw.ResponseAppearance.SUGGESTED);
             dialog.set_close_response("cancel");
             dialog.set_default_response("cancel");
@@ -2589,6 +2635,17 @@ namespace AppManager {
                 }
             });
             KwinFrames.present_dialog(dialog, this);
+        }
+
+        /** Folder, device and media player tokens; home access has its own row. */
+        private static string[] grant_tokens(InstallationRecord r) {
+            string[] tokens = {};
+            foreach (var token in r.sandbox_other_dirs ?? new string[0]) {
+                if (!token.has_prefix("home:")) tokens += token;
+            }
+            foreach (var token in r.sandbox_extra_devices ?? new string[0]) tokens += token;
+            foreach (var token in r.sandbox_media_names ?? new string[0]) tokens += token;
+            return tokens;
         }
 
         private void present_portable_folder_disable_confirm(Adw.SwitchRow row, string folder_label, PortableHasFunc has_folder, PortableRemoveFunc remove_folder) {
