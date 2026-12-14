@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: app-manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 01:24+0200\n"
+"POT-Creation-Date: 2026-12-14 09:45+0300\n"
 "PO-Revision-Date: 2026-10-29 14:30-0300\n"
 "Last-Translator: zover\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -35,10 +35,10 @@ msgid "Install"
 msgstr "Instalar"
 
 #: src/application.vala:645 src/application.vala:950 src/application.vala:1002
-#: src/application.vala:1481 src/windows/details_window.vala:2212
-#: src/windows/details_window.vala:2451 src/windows/details_window.vala:2473
-#: src/windows/details_window.vala:3107 src/windows/details_window.vala:3187
-#: src/windows/details_window.vala:3216 src/windows/drop_window.vala:447
+#: src/application.vala:1481 src/windows/details_window.vala:2339
+#: src/windows/details_window.vala:2578 src/windows/details_window.vala:2600
+#: src/windows/details_window.vala:3234 src/windows/details_window.vala:3314
+#: src/windows/details_window.vala:3343 src/windows/drop_window.vala:447
 #: src/windows/drop_window.vala:599 src/windows/drop_window.vala:1425
 #: src/windows/main_window.vala:2877 src/windows/main_window.vala:2926
 #: src/windows/preferences_window.vala:827
@@ -70,8 +70,8 @@ msgstr "Falha no download"
 
 #: src/application.vala:738 src/application.vala:759 src/application.vala:865
 #: src/application.vala:869 src/application.vala:1497 src/application.vala:1635
-#: src/application.vala:1647 src/windows/details_window.vala:1969
-#: src/windows/details_window.vala:2019 src/windows/dialog_window.vala:166
+#: src/application.vala:1647 src/windows/details_window.vala:2093
+#: src/windows/details_window.vala:2143 src/windows/dialog_window.vala:166
 #: src/windows/drop_window.vala:253 src/windows/drop_window.vala:263
 #: src/windows/main_window.vala:2858 src/windows/preferences_window.vala:933
 msgid "Close"
@@ -162,7 +162,7 @@ msgstr "Instalado: %s | Recebido: %s"
 msgid "Keep Both"
 msgstr "Manter ambos"
 
-#: src/application.vala:1003 src/windows/details_window.vala:2214
+#: src/application.vala:1003 src/windows/details_window.vala:2341
 #: src/windows/drop_window.vala:600
 msgid "Replace"
 msgstr "Substituir"
@@ -198,7 +198,7 @@ msgstr "Concluído"
 msgid "Installation Failed"
 msgstr "Falha na instalação"
 
-#: src/application.vala:1147 src/windows/details_window.vala:1584
+#: src/application.vala:1147 src/windows/details_window.vala:1596
 #: src/windows/drop_window.vala:759 src/windows/main_window.vala:1420
 msgid "Dismiss"
 msgstr "Dispensar"
@@ -227,7 +227,7 @@ msgstr "Ignorar"
 
 #: src/application.vala:1266 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:368 src/windows/details_window.vala:3149
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:3276
 msgid "Move to Trash"
 msgstr "Mover para a lixeira"
 
@@ -252,7 +252,7 @@ msgstr ""
 
 #: src/application.vala:1482 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:3108 src/windows/details_window.vala:3143
+#: src/windows/details_window.vala:3235 src/windows/details_window.vala:3270
 msgid "Delete Permanently"
 msgstr "Excluir permanentemente"
 
@@ -371,7 +371,7 @@ msgstr ""
 "O arquivo baixado não corresponde à soma de verificação do link de "
 "instalação."
 
-#: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:481
+#: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:495
 #: src/core/installer.vala:391 src/core/installer.vala:453
 msgid "The AppHub sandbox policy could not be matched to this download."
 msgstr ""
@@ -382,7 +382,7 @@ msgstr ""
 msgid "Invalid AppHub sandbox policy: %s"
 msgstr "Política de sandbox do AppHub inválida: %s"
 
-#: src/core/apphub_policy.vala:155
+#: src/core/apphub_policy.vala:159
 msgid ""
 "AppHub policy requires FUSE access inside the sandbox, which is not "
 "supported."
@@ -390,11 +390,11 @@ msgstr ""
 "A política do AppHub exige acesso ao FUSE dentro do sandbox, o que não é "
 "suportado."
 
-#: src/core/apphub_policy.vala:292 src/core/apphub_policy.vala:302
+#: src/core/apphub_policy.vala:306 src/core/apphub_policy.vala:316
 msgid "This AppHub artifact is not available for installation."
 msgstr "Este artefato do AppHub não está disponível para instalação."
 
-#: src/core/apphub_policy.vala:348
+#: src/core/apphub_policy.vala:362
 msgid "Unable to retrieve the AppHub sandbox policy."
 msgstr "Não foi possível obter a política de sandbox do AppHub."
 
@@ -646,14 +646,14 @@ msgstr ""
 msgid "Custom folder: %s"
 msgstr "Pasta personalizada: %s"
 
-#: src/core/apphub_submission.vala:767
+#: src/core/apphub_submission.vala:785
 msgid ""
 "Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
 msgstr ""
 "Itens da bandeja registram nomes de barramento dinâmicos que o sandbox v1 do "
 "AppHub não consegue expressar."
 
-#: src/core/apphub_submission.vala:774
+#: src/core/apphub_submission.vala:792
 msgid ""
 "Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
 "express."
@@ -661,7 +661,7 @@ msgstr ""
 "A acessibilidade (AT-SPI) usa um barramento separado que o sandbox v1 do "
 "AppHub não consegue expressar."
 
-#: src/core/apphub_submission.vala:795
+#: src/core/apphub_submission.vala:813
 msgid ""
 "Sandboxing is currently off for this app; these values come from its saved "
 "permissions."
@@ -669,54 +669,49 @@ msgstr ""
 "O sandbox está desativado para este aplicativo no momento; estes valores vêm "
 "das permissões salvas dele."
 
-#: src/core/apphub_submission.vala:797
+#: src/core/apphub_submission.vala:815
 msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
 msgstr ""
 "As chaves de segurança (FIDO2) não têm categoria no sandbox v1 do AppHub."
 
-#: src/core/apphub_submission.vala:799
-msgid "Custom folder grants are not part of AppHub sandbox v1."
-msgstr ""
-"Concessões de pastas personalizadas não fazem parte do sandbox v1 do AppHub."
-
-#: src/core/apphub_submission.vala:807
+#: src/core/apphub_submission.vala:823
 msgid "Enter a valid AppStream ID."
 msgstr "Insira um ID do AppStream válido."
 
-#: src/core/apphub_submission.vala:815
+#: src/core/apphub_submission.vala:831
 msgid "The MetaInfo URL must use public HTTPS."
 msgstr "A URL do MetaInfo deve usar HTTPS público."
 
-#: src/core/apphub_submission.vala:829
+#: src/core/apphub_submission.vala:845
 msgid "Use an AppHub sandbox v1 policy."
 msgstr "Use uma política de sandbox v1 do AppHub."
 
-#: src/core/apphub_submission.vala:842
+#: src/core/apphub_submission.vala:858
 #: src/windows/apphub_submission_page.vala:328
 msgid "Use a lowercase listing slug with hyphens."
 msgstr "Use um slug de listagem em minúsculas com hifens."
 
-#: src/core/apphub_submission.vala:854
+#: src/core/apphub_submission.vala:870
 msgid "The application manifest exceeds AppHub’s 64 KiB limit."
 msgstr "O manifesto do aplicativo excede o limite de 64 KiB do AppHub."
 
-#: src/core/apphub_submission.vala:857
+#: src/core/apphub_submission.vala:873
 msgid "That listing slug is already in use. Choose another."
 msgstr "Esse slug de listagem já está em uso. Escolha outro."
 
-#: src/core/apphub_submission.vala:859
+#: src/core/apphub_submission.vala:875
 msgid "Use a contributor account with its own AppHub fork."
 msgstr "Use uma conta de colaborador com seu próprio fork do AppHub."
 
-#: src/core/apphub_submission.vala:873
+#: src/core/apphub_submission.vala:889
 msgid "Your apphub repository is not a fork of xlc-dev/apphub."
 msgstr "Seu repositório apphub não é um fork de xlc-dev/apphub."
 
-#: src/core/apphub_submission.vala:881
+#: src/core/apphub_submission.vala:897
 msgid "GitHub is still preparing your fork. Please retry shortly."
 msgstr "O GitHub ainda está preparando seu fork. Tente novamente em instantes."
 
-#: src/core/apphub_submission.vala:896
+#: src/core/apphub_submission.vala:912
 msgid ""
 "The submission branch has additional commits. Review it on GitHub before "
 "retrying."
@@ -724,7 +719,7 @@ msgstr ""
 "O branch de envio tem commits adicionais. Revise-o no GitHub antes de tentar "
 "novamente."
 
-#: src/core/apphub_submission.vala:900
+#: src/core/apphub_submission.vala:916
 msgid ""
 "The submission branch contains other changes. Review it on GitHub before "
 "retrying."
@@ -732,15 +727,15 @@ msgstr ""
 "O branch de envio contém outras alterações. Revise-o no GitHub antes de "
 "tentar novamente."
 
-#: src/core/apphub_submission.vala:905
+#: src/core/apphub_submission.vala:921
 msgid "A previous submission exists. Review its outcome on GitHub."
 msgstr "Já existe um envio anterior. Verifique o resultado dele no GitHub."
 
-#: src/core/apphub_submission.vala:915
+#: src/core/apphub_submission.vala:931
 msgid "The submission branch belongs to another app."
 msgstr "O branch de envio pertence a outro aplicativo."
 
-#: src/core/apphub_submission.vala:921
+#: src/core/apphub_submission.vala:937
 msgid ""
 "A different manifest already exists on the submission branch. Review it on "
 "GitHub before retrying."
@@ -748,7 +743,7 @@ msgstr ""
 "Já existe um manifesto diferente no branch de envio. Revise-o no GitHub "
 "antes de tentar novamente."
 
-#: src/core/apphub_submission.vala:935
+#: src/core/apphub_submission.vala:951
 msgid "AppHub submission created."
 msgstr "Envio ao AppHub criado."
 
@@ -1118,7 +1113,7 @@ msgid "File"
 msgstr "Arquivo"
 
 #: src/windows/app_image_info_window.vala:85
-#: src/windows/details_window.vala:1528 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1529 src/windows/details_window.vala:2512
 msgid "Location"
 msgstr "Localização"
 
@@ -1217,7 +1212,7 @@ msgid "App Menu"
 msgstr "Menu do aplicativo"
 
 #: src/windows/details_window.vala:463 src/windows/details_window.vala:642
-#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1333
+#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1334
 #: src/windows/drop_window.vala:986
 msgid "AppHub"
 msgstr "AppHub"
@@ -1226,7 +1221,7 @@ msgstr "AppHub"
 msgid "Update"
 msgstr "Atualizar"
 
-#: src/windows/details_window.vala:501 src/windows/details_window.vala:2945
+#: src/windows/details_window.vala:501 src/windows/details_window.vala:3072
 msgid "Clear"
 msgstr "Limpar"
 
@@ -1275,13 +1270,13 @@ msgid "Edit app update details"
 msgstr "Editar detalhes de atualização do aplicativo"
 
 #: src/windows/details_window.vala:784 src/windows/details_window.vala:849
-#: src/windows/details_window.vala:2367
+#: src/windows/details_window.vala:2494
 msgid "On"
 msgstr "Ativado"
 
 #: src/windows/details_window.vala:784 src/windows/details_window.vala:849
-#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1272
-#: src/windows/details_window.vala:1331 src/windows/details_window.vala:2368
+#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1273
+#: src/windows/details_window.vala:1332 src/windows/details_window.vala:2495
 msgid "Off"
 msgstr "Desativado"
 
@@ -1372,20 +1367,20 @@ msgstr "Página web"
 msgid "Open Web Page"
 msgstr "Abrir página web"
 
-#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1332
 msgid "Standard"
 msgstr "Padrão"
 
-#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1332
 msgid "Strict"
 msgstr "Estrito"
 
-#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1339
+#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1340
 #: src/windows/apphub_submission_page.vala:65
 msgid "Flathub"
 msgstr "Flathub"
 
-#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1332
 msgid "Custom"
 msgstr "Personalizado"
 
@@ -1393,7 +1388,7 @@ msgstr "Personalizado"
 msgid "Flathub Permissions Available"
 msgstr "Permissões do Flathub disponíveis"
 
-#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2138
+#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2262
 #: src/windows/preferences_window.vala:365
 #: src/windows/preferences_window.vala:487
 msgid "Privacy & Security"
@@ -1403,35 +1398,35 @@ msgstr "Privacidade e segurança"
 msgid "Run this app isolated from the rest of your files"
 msgstr "Executar este aplicativo isolado do restante dos seus arquivos"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Wayland"
 msgstr "Wayland"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Wayland or X11"
 msgstr "Wayland ou X11"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Legacy"
 msgstr "Legado"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "X11"
 msgstr "X11"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "None"
 msgstr "Nenhum"
 
-#: src/windows/details_window.vala:1260
+#: src/windows/details_window.vala:1261
 msgid "Wayland only. In an X11 session the app does not start."
 msgstr "Somente Wayland. Em uma sessão X11, o aplicativo não inicia."
 
-#: src/windows/details_window.vala:1261
+#: src/windows/details_window.vala:1262
 msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
 msgstr "Wayland em uma sessão Wayland, X11 em uma sessão X11. Nunca os dois."
 
-#: src/windows/details_window.vala:1262
+#: src/windows/details_window.vala:1263
 msgid ""
 "Both Wayland and X11. The app chooses, and X11 lets it read and control "
 "other X11 windows."
@@ -1439,51 +1434,51 @@ msgstr ""
 "Tanto Wayland quanto X11. O aplicativo escolhe, e o X11 permite que ele veja "
 "e controle outras janelas X11."
 
-#: src/windows/details_window.vala:1263
+#: src/windows/details_window.vala:1264
 msgid "X11 only. The app can read and control other X11 windows."
 msgstr "Somente X11. O aplicativo pode ver e controlar outras janelas X11."
 
-#: src/windows/details_window.vala:1264
+#: src/windows/details_window.vala:1265
 msgid "No display. For command-line and background apps."
 msgstr "Sem exibição. Para aplicativos de linha de comando e em segundo plano."
 
-#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
-#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
+#: src/windows/details_window.vala:1273 src/windows/details_window.vala:1704
+#: src/windows/details_window.vala:1944 src/windows/details_window.vala:2522
 #: src/windows/preferences_window.vala:603
 msgid "Read-only"
 msgstr "Somente leitura"
 
-#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
-#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
+#: src/windows/details_window.vala:1273 src/windows/details_window.vala:1704
+#: src/windows/details_window.vala:1944 src/windows/details_window.vala:2522
 #: src/windows/preferences_window.vala:603
 msgid "Read and write"
 msgstr "Leitura e escrita"
 
-#: src/windows/details_window.vala:1302
+#: src/windows/details_window.vala:1303
 msgid "Sandboxing is not available for this app"
 msgstr "O sandbox não está disponível para este aplicativo"
 
-#: src/windows/details_window.vala:1304
+#: src/windows/details_window.vala:1305
 msgid "Only apps installed in portable mode can be sandboxed"
 msgstr "Somente aplicativos instalados no modo portátil podem usar sandbox"
 
-#: src/windows/details_window.vala:1305
+#: src/windows/details_window.vala:1306
 msgid "AppManager cannot sandbox itself"
 msgstr "O AppManager não pode colocar a si mesmo em sandbox"
 
-#: src/windows/details_window.vala:1307
+#: src/windows/details_window.vala:1308
 msgid "Sandboxing requires bubblewrap"
 msgstr "O sandbox requer o bubblewrap"
 
-#: src/windows/details_window.vala:1308 src/windows/preferences_window.vala:437
+#: src/windows/details_window.vala:1309 src/windows/preferences_window.vala:437
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this"
 msgstr "Instale os pacotes bubblewrap e xdg-dbus-proxy para usar este recurso"
 
-#: src/windows/details_window.vala:1316
+#: src/windows/details_window.vala:1317
 msgid "Sandbox"
 msgstr "Sandbox"
 
-#: src/windows/details_window.vala:1317
+#: src/windows/details_window.vala:1318
 msgid ""
 "A sandboxed app gets its own home folder and cannot read the rest of yours. "
 "Standard keeps the network and sound working; Strict takes both away. Apps "
@@ -1495,7 +1490,7 @@ msgstr ""
 "remove ambos. Aplicativos que precisem de algo que você não concedeu podem "
 "falhar ao iniciar ou se comportar de forma incorreta sem avisar."
 
-#: src/windows/details_window.vala:1320
+#: src/windows/details_window.vala:1321
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox’s home folder."
@@ -1504,19 +1499,19 @@ msgstr ""
 "estiver desativado. Ativá-lo move o conteúdo delas para a pasta home do "
 "sandbox."
 
-#: src/windows/details_window.vala:1328
+#: src/windows/details_window.vala:1329
 msgid "Profile"
 msgstr "Perfil"
 
-#: src/windows/details_window.vala:1410
+#: src/windows/details_window.vala:1411
 msgid "AppHub Sandbox Template"
 msgstr "Modelo de sandbox do AppHub"
 
-#: src/windows/details_window.vala:1421 src/windows/preferences_window.vala:390
+#: src/windows/details_window.vala:1422 src/windows/preferences_window.vala:390
 msgid "Portable Folders"
 msgstr "Pastas portáteis"
 
-#: src/windows/details_window.vala:1422
+#: src/windows/details_window.vala:1423
 msgid ""
 "The AppImage runtime redirects the app’s home and config into folders next "
 "to the AppImage, so its data travels with the file. A sandboxed app never "
@@ -1527,52 +1522,52 @@ msgstr ""
 "aplicativo em sandbox nunca executa esse runtime, portanto esta opção e o "
 "sandbox são alternativas."
 
-#: src/windows/details_window.vala:1425
+#: src/windows/details_window.vala:1426
 msgid "Portable .home Folder"
 msgstr "Pasta .home portátil"
 
-#: src/windows/details_window.vala:1426
+#: src/windows/details_window.vala:1427
 msgid "Store the app’s home directory in a .home folder next to the AppImage"
 msgstr ""
 "Armazena o diretório home do aplicativo em uma pasta .home no mesmo "
 "diretório do AppImage"
 
-#: src/windows/details_window.vala:1431
+#: src/windows/details_window.vala:1432
 msgid "Portable .config Folder"
 msgstr "Pasta .config portátil"
 
-#: src/windows/details_window.vala:1432
+#: src/windows/details_window.vala:1433
 msgid "Store the app’s config in a .config folder next to the AppImage"
 msgstr ""
 "Armazena a configuração do aplicativo em uma pasta .config no mesmo "
 "diretório do AppImage"
 
-#: src/windows/details_window.vala:1438
+#: src/windows/details_window.vala:1439
 msgid "Access"
 msgstr "Acesso"
 
-#: src/windows/details_window.vala:1442 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1443 src/windows/details_window.vala:2496
 msgid "Network"
 msgstr "Rede"
 
-#: src/windows/details_window.vala:1446 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1447 src/windows/details_window.vala:2496
 msgid "Sound"
 msgstr "Som"
 
-#: src/windows/details_window.vala:1447
+#: src/windows/details_window.vala:1448
 msgid "Includes microphone: playback and recording share one connection"
 msgstr ""
 "Inclui o microfone: reprodução e gravação compartilham uma única conexão"
 
-#: src/windows/details_window.vala:1453 src/windows/details_window.vala:2381
+#: src/windows/details_window.vala:1454 src/windows/details_window.vala:2508
 msgid "Display"
 msgstr "Exibição"
 
-#: src/windows/details_window.vala:1466 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1467 src/windows/details_window.vala:2496
 msgid "Full Session Bus"
 msgstr "Barramento de sessão completo"
 
-#: src/windows/details_window.vala:1467
+#: src/windows/details_window.vala:1468
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
@@ -1580,15 +1575,15 @@ msgstr ""
 "Acesso sem filtro aos serviços da área de trabalho. Enfraquece o sandbox, "
 "portanto conceda essa permissão apenas a aplicativos de confiança."
 
-#: src/windows/details_window.vala:1475 src/windows/details_window.vala:1663
+#: src/windows/details_window.vala:1476 src/windows/details_window.vala:1668
 msgid "Devices"
 msgstr "Dispositivos"
 
-#: src/windows/details_window.vala:1478 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1479 src/windows/details_window.vala:2497
 msgid "Hardware Acceleration"
 msgstr "Aceleração de hardware"
 
-#: src/windows/details_window.vala:1479
+#: src/windows/details_window.vala:1480
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
@@ -1596,56 +1591,56 @@ msgstr ""
 "Acesso à placa de vídeo. Sem ele, a maioria dos aplicativos recorre à "
 "renderização por software."
 
-#: src/windows/details_window.vala:1485 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1486 src/windows/details_window.vala:2497
 msgid "Camera"
 msgstr "Câmera"
 
-#: src/windows/details_window.vala:1486
+#: src/windows/details_window.vala:1487
 msgid "Direct device access"
 msgstr "Acesso direto ao dispositivo"
 
-#: src/windows/details_window.vala:1492 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1493 src/windows/details_window.vala:2497
 msgid "Game Controllers"
 msgstr "Controles de jogo"
 
-#: src/windows/details_window.vala:1493
+#: src/windows/details_window.vala:1494
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a gamepad"
 msgstr ""
 "Também expõe teclados e mouses, portanto conceda essa permissão apenas a "
 "aplicativos que precisem de um controle de jogo"
 
-#: src/windows/details_window.vala:1499 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1500 src/windows/details_window.vala:2497
 msgid "Security Keys"
 msgstr "Chaves de segurança"
 
-#: src/windows/details_window.vala:1500
+#: src/windows/details_window.vala:1501
 msgid "FIDO2 and U2F keys. Plug the key in before starting the app."
 msgstr "Chaves FIDO2 e U2F. Conecte a chave antes de iniciar o aplicativo."
 
-#: src/windows/details_window.vala:1506 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1507 src/windows/details_window.vala:2513
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: src/windows/details_window.vala:1513
+#: src/windows/details_window.vala:1514
 msgid "Services"
 msgstr "Serviços"
 
-#: src/windows/details_window.vala:1516 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1517 src/windows/details_window.vala:2512
 msgid "Notifications"
 msgstr "Notificações"
 
-#: src/windows/details_window.vala:1522 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1523 src/windows/details_window.vala:2512
 msgid "Accessibility"
 msgstr "Acessibilidade"
 
-#: src/windows/details_window.vala:1522
+#: src/windows/details_window.vala:1523
 msgid "Connect to the desktop accessibility service through a filtered bus"
 msgstr ""
 "Conecta ao serviço de acessibilidade da área de trabalho por meio de um "
 "barramento filtrado"
 
-#: src/windows/details_window.vala:1528
+#: src/windows/details_window.vala:1529
 msgid ""
 "Reaches the system location service. AppManager alone enforces this: it does "
 "not appear in your desktop’s location settings."
@@ -1654,20 +1649,20 @@ msgstr ""
 "restrição - ela não aparece nas configurações de localização da sua área de "
 "trabalho."
 
-#: src/windows/details_window.vala:1534 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1535 src/windows/details_window.vala:2512
 msgid "Network Information"
 msgstr "Informações de rede"
 
-#: src/windows/details_window.vala:1534
+#: src/windows/details_window.vala:1535
 msgid "Read network status and interface information from NetworkManager"
 msgstr ""
 "Lê o status da rede e informações das interfaces a partir do NetworkManager"
 
-#: src/windows/details_window.vala:1540 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1541 src/windows/details_window.vala:2513
 msgid "Online Accounts"
 msgstr "Contas online"
 
-#: src/windows/details_window.vala:1540
+#: src/windows/details_window.vala:1541
 msgid ""
 "Use GNOME Online Accounts and Evolution Data Server to read and change mail, "
 "calendar and contact data. The app can reach every configured account, so "
@@ -1678,11 +1673,11 @@ msgstr ""
 "contas configuradas, portanto conceda essa permissão apenas a aplicativos de "
 "confiança."
 
-#: src/windows/details_window.vala:1546 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1547 src/windows/details_window.vala:2513
 msgid "Keyring"
 msgstr "Chaveiro"
 
-#: src/windows/details_window.vala:1546
+#: src/windows/details_window.vala:1547
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
@@ -1691,11 +1686,11 @@ msgstr ""
 "pode ler todas as senhas armazenadas ali, portanto conceda essa permissão "
 "apenas a aplicativos de confiança."
 
-#: src/windows/details_window.vala:1552 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1553 src/windows/details_window.vala:2513
 msgid "System Authentication"
 msgstr "Autenticação do sistema"
 
-#: src/windows/details_window.vala:1552
+#: src/windows/details_window.vala:1553
 msgid ""
 "Unlock with your system password or fingerprint. The app can also see your "
 "other processes and read their command lines and environment, so grant it "
@@ -1705,11 +1700,11 @@ msgstr ""
 "também pode ver seus outros processos e ler suas linhas de comando e "
 "ambiente, portanto conceda essa permissão apenas a aplicativos de confiança."
 
-#: src/windows/details_window.vala:1558 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1559 src/windows/details_window.vala:2513
 msgid "Screenshots"
 msgstr "Capturas de tela"
 
-#: src/windows/details_window.vala:1558
+#: src/windows/details_window.vala:1559
 msgid ""
 "Take screenshots with the desktop’s screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
@@ -1717,11 +1712,15 @@ msgstr ""
 "Tire capturas de tela com a ferramenta de captura da área de trabalho. Elas "
 "são salvas em Imagens, então o aplicativo também precisa dessa pasta."
 
-#: src/windows/details_window.vala:1566 src/windows/details_window.vala:1656
+#: src/windows/details_window.vala:1570
+msgid "Add Session Bus Name"
+msgstr ""
+
+#: src/windows/details_window.vala:1578 src/windows/details_window.vala:1661
 msgid "Folders"
 msgstr "Pastas"
 
-#: src/windows/details_window.vala:1567
+#: src/windows/details_window.vala:1579
 msgid ""
 "Folders shared with the app. Choose read-only or read and write access. "
 "Other folders stay hidden, including anything you pick in a file dialog "
@@ -1731,43 +1730,43 @@ msgstr ""
 "leitura e escrita. As demais pastas permanecem ocultas, inclusive qualquer "
 "uma escolhida em uma caixa de diálogo de arquivos dentro do aplicativo."
 
-#: src/windows/details_window.vala:1573 src/windows/preferences_window.vala:477
+#: src/windows/details_window.vala:1585 src/windows/preferences_window.vala:477
 msgid "Add Folder…"
 msgstr "Adicionar pasta…"
 
-#: src/windows/details_window.vala:1579
+#: src/windows/details_window.vala:1591
 msgid "Home"
 msgstr ""
 
-#: src/windows/details_window.vala:1604 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2521
 msgid "Downloads"
 msgstr "Downloads"
 
-#: src/windows/details_window.vala:1607 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2521
 msgid "Documents"
 msgstr "Documentos"
 
-#: src/windows/details_window.vala:1610 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1622 src/windows/details_window.vala:2521
 msgid "Desktop"
 msgstr "Área de trabalho"
 
-#: src/windows/details_window.vala:1613 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1625 src/windows/details_window.vala:2521
 msgid "Pictures"
 msgstr "Imagens"
 
-#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1628 src/windows/details_window.vala:2521
 msgid "Videos"
 msgstr "Vídeos"
 
-#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1631 src/windows/details_window.vala:2521
 msgid "Music"
 msgstr "Música"
 
-#: src/windows/details_window.vala:1626
+#: src/windows/details_window.vala:1638
 msgid "Additional Imported Permissions"
 msgstr "Permissões importadas adicionais"
 
-#: src/windows/details_window.vala:1627
+#: src/windows/details_window.vala:1639
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
@@ -1775,35 +1774,31 @@ msgstr ""
 "Acesso definido pelo modelo do AppHub. Escolher Padrão ou Estrito substitui "
 "estas permissões."
 
-#: src/windows/details_window.vala:1635
-msgid "Session bus"
-msgstr "Barramento de sessão"
-
-#: src/windows/details_window.vala:1642
+#: src/windows/details_window.vala:1647
 msgid "System bus"
 msgstr "Barramento do sistema"
 
-#: src/windows/details_window.vala:1648 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1653 src/windows/details_window.vala:2496
 msgid "Full System Bus"
 msgstr "Barramento do sistema completo"
 
-#: src/windows/details_window.vala:1669
+#: src/windows/details_window.vala:1674
 msgid "Host Process Access"
 msgstr "Acesso aos processos do host"
 
-#: src/windows/details_window.vala:1669 src/windows/details_window.vala:1670
+#: src/windows/details_window.vala:1674 src/windows/details_window.vala:1675
 msgid "Host IPC Access"
 msgstr "Acesso ao IPC do host"
 
-#: src/windows/details_window.vala:1678
+#: src/windows/details_window.vala:1683
 msgid "Media controls"
 msgstr "Controles de mídia"
 
-#: src/windows/details_window.vala:1691
+#: src/windows/details_window.vala:1696
 msgid "Global Sandbox"
 msgstr "Sandbox global"
 
-#: src/windows/details_window.vala:1692
+#: src/windows/details_window.vala:1697
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
@@ -1811,66 +1806,104 @@ msgstr ""
 "Pastas concedidas a todos os aplicativos em sandbox. Altere-as nas "
 "preferências do AppManager."
 
-#: src/windows/details_window.vala:1772
+#: src/windows/details_window.vala:1780
 msgid "This app can read and change your whole home folder"
 msgstr ""
 
-#: src/windows/details_window.vala:1773
+#: src/windows/details_window.vala:1781
 msgid "This app can read your whole home folder"
 msgstr ""
 
-#: src/windows/details_window.vala:1839 src/windows/preferences_window.vala:609
+#: src/windows/details_window.vala:1834
+msgid "Enter an exact bus name, such as org.example.Service"
+msgstr ""
+
+#: src/windows/details_window.vala:1836
+msgid "Apps cannot own this name"
+msgstr ""
+
+#: src/windows/details_window.vala:1839
+msgid "Covered by a switch or granted automatically"
+msgstr ""
+
+#: src/windows/details_window.vala:1841
+msgid "This name is already listed"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "See"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "Talk"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "Own"
+msgstr ""
+
+#: src/windows/details_window.vala:1882
+msgid ""
+"See finds the name, Talk also sends it messages, Own also lets the app take "
+"the name"
+msgstr ""
+
+#: src/windows/details_window.vala:1889
+msgid "Remove Bus Name"
+msgstr ""
+
+#: src/windows/details_window.vala:1963 src/windows/preferences_window.vala:609
 msgid "Remove Folder"
 msgstr "Remover pasta"
 
-#: src/windows/details_window.vala:1968
+#: src/windows/details_window.vala:2092
 msgid "Unable to Restore the AppHub Profile"
 msgstr "Não foi possível restaurar o perfil do AppHub"
 
-#: src/windows/details_window.vala:2018
+#: src/windows/details_window.vala:2142
 msgid "Unable to Check Flathub"
 msgstr "Não foi possível verificar o Flathub"
 
-#: src/windows/details_window.vala:2025
+#: src/windows/details_window.vala:2149
 msgid "This app was not found on Flathub"
 msgstr "Este aplicativo não foi encontrado no Flathub"
 
-#: src/windows/details_window.vala:2068
+#: src/windows/details_window.vala:2192
 msgid ".home"
 msgstr ".home"
 
-#: src/windows/details_window.vala:2085
+#: src/windows/details_window.vala:2209
 msgid ".config"
 msgstr ".config"
 
-#: src/windows/details_window.vala:2113 src/windows/preferences_window.vala:665
+#: src/windows/details_window.vala:2237 src/windows/preferences_window.vala:665
 msgid "Select Folder to Share"
 msgstr "Selecionar pasta para compartilhar"
 
-#: src/windows/details_window.vala:2143 src/windows/details_window.vala:2186
+#: src/windows/details_window.vala:2270 src/windows/details_window.vala:2313
 msgid "Advanced Settings"
 msgstr "Configurações avançadas"
 
-#: src/windows/details_window.vala:2144
+#: src/windows/details_window.vala:2271
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
 msgstr ""
 "Alterar ícone do aplicativo, Startup WM Class, palavras-chave, $PATH ou "
 "variáveis de ambiente"
 
-#: src/windows/details_window.vala:2161
+#: src/windows/details_window.vala:2288
 msgid "App Settings"
 msgstr "Configurações do aplicativo"
 
-#: src/windows/details_window.vala:2174
+#: src/windows/details_window.vala:2301
 msgid "Extract AppImage…"
 msgstr "Extrair AppImage…"
 
-#: src/windows/details_window.vala:2209
+#: src/windows/details_window.vala:2336
 msgid "This App Already Has Sandbox Data"
 msgstr "Este aplicativo já possui dados de sandbox"
 
-#: src/windows/details_window.vala:2210
+#: src/windows/details_window.vala:2337
 msgid ""
 "Its portable folders and its sandboxed home both hold data. Merge keeps what "
 "is already in the sandbox and moves the rest in. Replace discards the "
@@ -1880,15 +1913,15 @@ msgstr ""
 "mantém o que já está no sandbox e move o restante para dentro dele. "
 "Substituir descarta os dados do sandbox e usa as pastas portáteis."
 
-#: src/windows/details_window.vala:2213
+#: src/windows/details_window.vala:2340
 msgid "Merge"
 msgstr "Mesclar"
 
-#: src/windows/details_window.vala:2232
+#: src/windows/details_window.vala:2359
 msgid "Verification"
 msgstr "Verificação"
 
-#: src/windows/details_window.vala:2233
+#: src/windows/details_window.vala:2360
 msgid ""
 "Enter the SHA256 checksum the developer publishes to confirm this AppImage "
 "is the exact file they released. A match adds a golden checkmark to the app "
@@ -1899,36 +1932,36 @@ msgstr ""
 "Uma correspondência adiciona uma marca de seleção dourada ao ícone do "
 "aplicativo até que o arquivo seja atualizado ou substituído."
 
-#: src/windows/details_window.vala:2235
+#: src/windows/details_window.vala:2362
 msgid "SHA256 Checksum"
 msgstr "Soma de verificação SHA256"
 
-#: src/windows/details_window.vala:2252 src/windows/drop_window.vala:1438
+#: src/windows/details_window.vala:2379 src/windows/drop_window.vala:1438
 msgid "Verify"
 msgstr "Verificar"
 
-#: src/windows/details_window.vala:2287 src/windows/drop_window.vala:272
+#: src/windows/details_window.vala:2414 src/windows/drop_window.vala:272
 #: src/windows/drop_window.vala:1432
 msgid "SHA256 hash does not match. Verification failed."
 msgstr "O hash SHA256 não corresponde. A verificação falhou."
 
-#: src/windows/details_window.vala:2419
+#: src/windows/details_window.vala:2546
 msgid "Changes"
 msgstr "Alterações"
 
-#: src/windows/details_window.vala:2419
+#: src/windows/details_window.vala:2546
 msgid "The current settings already match"
 msgstr "As configurações atuais já correspondem"
 
-#: src/windows/details_window.vala:2425
+#: src/windows/details_window.vala:2552
 msgid "Not Applied"
 msgstr "Não aplicadas"
 
-#: src/windows/details_window.vala:2447
+#: src/windows/details_window.vala:2574
 msgid "Flathub Permissions"
 msgstr "Permissões do Flathub"
 
-#: src/windows/details_window.vala:2448
+#: src/windows/details_window.vala:2575
 #, c-format
 msgid ""
 "Flathub lists these permissions for %s. AppManager cannot confirm that this "
@@ -1942,16 +1975,16 @@ msgstr ""
 "trabalho que o sandbox não fornece, então o acesso a arquivos pode precisar "
 "de ajustes."
 
-#: src/windows/details_window.vala:2452
+#: src/windows/details_window.vala:2579
 msgid "Apply"
 msgstr "Aplicar"
 
-#: src/windows/details_window.vala:2470
+#: src/windows/details_window.vala:2597
 #, c-format
 msgid "Remove Portable %s Folder?"
 msgstr "Remover a pasta portátil %s?"
 
-#: src/windows/details_window.vala:2471
+#: src/windows/details_window.vala:2598
 #, c-format
 msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
@@ -1960,152 +1993,152 @@ msgstr ""
 "A pasta %s no mesmo diretório deste AppImage será removida permanentemente, "
 "incluindo todos os dados contidos nela"
 
-#: src/windows/details_window.vala:2474
+#: src/windows/details_window.vala:2601
 msgid "Remove Data"
 msgstr "Remover dados"
 
-#: src/windows/details_window.vala:2492
+#: src/windows/details_window.vala:2619
 msgid "Environment Variables"
 msgstr "Variáveis de ambiente"
 
-#: src/windows/details_window.vala:2493
+#: src/windows/details_window.vala:2620
 msgid "Set custom environment variables for this app"
 msgstr "Define variáveis de ambiente personalizadas para este aplicativo"
 
-#: src/windows/details_window.vala:2556
+#: src/windows/details_window.vala:2683
 msgid "NAME"
 msgstr "NOME"
 
-#: src/windows/details_window.vala:2572
+#: src/windows/details_window.vala:2699
 msgid "value"
 msgstr "valor"
 
-#: src/windows/details_window.vala:2585
+#: src/windows/details_window.vala:2712
 msgid "Remove Variable"
 msgstr "Remover variável"
 
-#: src/windows/details_window.vala:2602
+#: src/windows/details_window.vala:2729
 msgid "Add Environment Variable"
 msgstr "Adicionar variável de ambiente"
 
-#: src/windows/details_window.vala:2701
+#: src/windows/details_window.vala:2828
 msgid "App Name"
 msgstr "Nome do aplicativo"
 
-#: src/windows/details_window.vala:2716
+#: src/windows/details_window.vala:2843
 msgid "Keywords"
 msgstr "Palavras-chave"
 
-#: src/windows/details_window.vala:2733 src/windows/main_window.vala:687
+#: src/windows/details_window.vala:2860 src/windows/main_window.vala:687
 msgid "Categories"
 msgstr "Categorias"
 
-#: src/windows/details_window.vala:2744
+#: src/windows/details_window.vala:2871
 msgid "Icon Name"
 msgstr "Nome do ícone"
 
-#: src/windows/details_window.vala:2755
+#: src/windows/details_window.vala:2882
 msgid "Startup WM Class"
 msgstr "Startup WM Class"
 
-#: src/windows/details_window.vala:2766
+#: src/windows/details_window.vala:2893
 msgid "Hide from App Drawer"
 msgstr "Ocultar da gaveta de aplicativos"
 
-#: src/windows/details_window.vala:2767
+#: src/windows/details_window.vala:2894
 msgid "Don’t show in application menu"
 msgstr "Não mostrar no menu de aplicativos"
 
-#: src/windows/details_window.vala:2782
+#: src/windows/details_window.vala:2909
 msgid "Add to $PATH"
 msgstr "Adicionar ao $PATH"
 
-#: src/windows/details_window.vala:2783
+#: src/windows/details_window.vala:2910
 #, c-format
 msgid "Create a launcher in %s so you can run it from the terminal"
 msgstr "Cria um lançador em %s para executá-lo pelo terminal"
 
-#: src/windows/details_window.vala:2835
+#: src/windows/details_window.vala:2962
 #, c-format
 msgid "Not added to $PATH: “%s” already exists in %s"
 msgstr "Não adicionado ao $PATH: '%s' já existe em %s"
 
-#: src/windows/details_window.vala:2857
+#: src/windows/details_window.vala:2984
 msgid "Submit this app for inclusion in the AppHub catalog"
 msgstr "Enviar este aplicativo para inclusão no catálogo do AppHub"
 
-#: src/windows/details_window.vala:2858
+#: src/windows/details_window.vala:2985
 msgid "View the existing AppHub listing or submission"
 msgstr "Ver a listagem ou o envio existente no AppHub"
 
-#: src/windows/details_window.vala:2873
+#: src/windows/details_window.vala:3000
 msgid "Restore Default"
 msgstr "Restaurar padrão"
 
-#: src/windows/details_window.vala:2917
+#: src/windows/details_window.vala:3044
 msgid "Installation cannot be cancelled"
 msgstr "A instalação não pode ser cancelada"
 
-#: src/windows/details_window.vala:2917 src/windows/main_window.vala:1841
+#: src/windows/details_window.vala:3044 src/windows/main_window.vala:1841
 msgid "Cancel Update"
 msgstr "Cancelar atualização"
 
-#: src/windows/details_window.vala:2945 src/windows/preferences_window.vala:325
+#: src/windows/details_window.vala:3072 src/windows/preferences_window.vala:325
 msgid "Test"
 msgstr "Testar"
 
-#: src/windows/details_window.vala:2946
+#: src/windows/details_window.vala:3073
 msgid "Update Available"
 msgstr "Atualização disponível"
 
-#: src/windows/details_window.vala:2946
+#: src/windows/details_window.vala:3073
 msgid "Manual Update Link"
 msgstr "Link de atualização manual"
 
-#: src/windows/details_window.vala:3103 src/windows/details_window.vala:3144
+#: src/windows/details_window.vala:3230 src/windows/details_window.vala:3271
 #, c-format
 msgid "<b>%s</b> will be permanently deleted. This action cannot be undone."
 msgstr ""
 "<b>%s</b> será excluído permanentemente. Esta ação não pode ser desfeita."
 
-#: src/windows/details_window.vala:3104 src/windows/details_window.vala:3142
+#: src/windows/details_window.vala:3231 src/windows/details_window.vala:3269
 msgid "Delete Permanently?"
 msgstr "Excluir permanentemente?"
 
-#: src/windows/details_window.vala:3145
+#: src/windows/details_window.vala:3272
 msgid "Delete All Data"
 msgstr "Excluir todos os dados"
 
-#: src/windows/details_window.vala:3146
+#: src/windows/details_window.vala:3273
 msgid "Permanently erase user data to save space"
 msgstr "Apagar permanentemente os dados do usuário para liberar espaço"
 
-#: src/windows/details_window.vala:3148
+#: src/windows/details_window.vala:3275
 msgid "Move to Trash?"
 msgstr "Mover para a lixeira?"
 
-#: src/windows/details_window.vala:3150
+#: src/windows/details_window.vala:3277
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash"
 msgstr "<b>%s</b> será movido para a lixeira"
 
-#: src/windows/details_window.vala:3151
+#: src/windows/details_window.vala:3278
 msgid "Trash All Data"
 msgstr "Mover todos os dados para a lixeira"
 
-#: src/windows/details_window.vala:3152
+#: src/windows/details_window.vala:3279
 msgid "Move user data to Trash along with the app"
 msgstr "Mover os dados do usuário para a lixeira junto com o aplicativo"
 
-#: src/windows/details_window.vala:3168
+#: src/windows/details_window.vala:3295
 msgid "Keep User Data"
 msgstr "Manter dados do usuário"
 
-#: src/windows/details_window.vala:3169
+#: src/windows/details_window.vala:3296
 msgid "Allow restoring personal settings &amp; content"
 msgstr "Permitir restaurar configurações e conteúdo pessoais"
 
-#: src/windows/details_window.vala:3206
+#: src/windows/details_window.vala:3333
 msgid ""
 "Extracting will unpack the application so it opens faster, but it will "
 "consume more disk space. This action cannot be reversed automatically."
@@ -2114,7 +2147,7 @@ msgstr ""
 "consumirá mais espaço em disco. Esta ação não pode ser revertida "
 "automaticamente."
 
-#: src/windows/details_window.vala:3209
+#: src/windows/details_window.vala:3336
 msgid ""
 "Only portable apps can be sandboxed. The extracted app runs without the "
 "sandbox, with full access to files and devices."
@@ -2122,7 +2155,7 @@ msgstr ""
 "Somente aplicativos portáteis podem usar sandbox. O aplicativo extraído é "
 "executado sem sandbox, com acesso total a arquivos e dispositivos."
 
-#: src/windows/details_window.vala:3213
+#: src/windows/details_window.vala:3340
 msgid ""
 "The app’s portable and sandbox folders stay where they are, but the "
 "extracted app does not use them."
@@ -2130,11 +2163,11 @@ msgstr ""
 "As pastas portáteis e de sandbox do aplicativo permanecem onde estão, mas o "
 "aplicativo extraído não as usa."
 
-#: src/windows/details_window.vala:3215
+#: src/windows/details_window.vala:3342
 msgid "Extract Application?"
 msgstr "Extrair aplicativo?"
 
-#: src/windows/details_window.vala:3218
+#: src/windows/details_window.vala:3345
 msgid "Extract"
 msgstr "Extrair"
 
@@ -3406,6 +3439,14 @@ msgstr "Verificado por SHA256"
 #: src/utils/ui_utils.vala:104
 msgid "From AppHub"
 msgstr "Do AppHub"
+
+#~ msgid "Custom folder grants are not part of AppHub sandbox v1."
+#~ msgstr ""
+#~ "Concessões de pastas personalizadas não fazem parte do sandbox v1 do "
+#~ "AppHub."
+
+#~ msgid "Session bus"
+#~ msgstr "Barramento de sessão"
 
 #~ msgid "com.github.AppManager"
 #~ msgstr "com.github.AppManager"

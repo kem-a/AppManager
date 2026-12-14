@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 01:24+0200\n"
+"POT-Creation-Date: 2026-12-14 09:45+0300\n"
 "PO-Revision-Date: 2026-02-12 07:21+0500\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
 "Language-Team: Kazakh <kk_KZ@googlegroups.com>\n"
@@ -40,10 +40,10 @@ msgid "Install"
 msgstr "Орнату"
 
 #: src/application.vala:645 src/application.vala:950 src/application.vala:1002
-#: src/application.vala:1481 src/windows/details_window.vala:2212
-#: src/windows/details_window.vala:2451 src/windows/details_window.vala:2473
-#: src/windows/details_window.vala:3107 src/windows/details_window.vala:3187
-#: src/windows/details_window.vala:3216 src/windows/drop_window.vala:447
+#: src/application.vala:1481 src/windows/details_window.vala:2339
+#: src/windows/details_window.vala:2578 src/windows/details_window.vala:2600
+#: src/windows/details_window.vala:3234 src/windows/details_window.vala:3314
+#: src/windows/details_window.vala:3343 src/windows/drop_window.vala:447
 #: src/windows/drop_window.vala:599 src/windows/drop_window.vala:1425
 #: src/windows/main_window.vala:2877 src/windows/main_window.vala:2926
 #: src/windows/preferences_window.vala:827
@@ -75,8 +75,8 @@ msgstr "Жүктеп алу сәтсіз аяқталды"
 
 #: src/application.vala:738 src/application.vala:759 src/application.vala:865
 #: src/application.vala:869 src/application.vala:1497 src/application.vala:1635
-#: src/application.vala:1647 src/windows/details_window.vala:1969
-#: src/windows/details_window.vala:2019 src/windows/dialog_window.vala:166
+#: src/application.vala:1647 src/windows/details_window.vala:2093
+#: src/windows/details_window.vala:2143 src/windows/dialog_window.vala:166
 #: src/windows/drop_window.vala:253 src/windows/drop_window.vala:263
 #: src/windows/main_window.vala:2858 src/windows/preferences_window.vala:933
 msgid "Close"
@@ -167,7 +167,7 @@ msgstr "Орнатылғаны: %s | Келіп жатқаны: %s"
 msgid "Keep Both"
 msgstr "Екеуін де сақтау"
 
-#: src/application.vala:1003 src/windows/details_window.vala:2214
+#: src/application.vala:1003 src/windows/details_window.vala:2341
 #: src/windows/drop_window.vala:600
 msgid "Replace"
 msgstr "Алмастыру"
@@ -203,7 +203,7 @@ msgstr "Дайын"
 msgid "Installation Failed"
 msgstr "Орнату сәтсіз аяқталды"
 
-#: src/application.vala:1147 src/windows/details_window.vala:1584
+#: src/application.vala:1147 src/windows/details_window.vala:1596
 #: src/windows/drop_window.vala:759 src/windows/main_window.vala:1420
 msgid "Dismiss"
 msgstr "Елемеу"
@@ -232,7 +232,7 @@ msgstr "Елемеу"
 
 #: src/application.vala:1266 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:368 src/windows/details_window.vala:3149
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:3276
 msgid "Move to Trash"
 msgstr "Қоқыс шелегіне жылжыту"
 
@@ -257,7 +257,7 @@ msgstr ""
 
 #: src/application.vala:1482 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:3108 src/windows/details_window.vala:3143
+#: src/windows/details_window.vala:3235 src/windows/details_window.vala:3270
 msgid "Delete Permanently"
 msgstr "Біржола жою"
 
@@ -374,7 +374,7 @@ msgstr "Жүктелген файл орнату сілтемесінде көр
 msgid "The downloaded file does not match the checksum in the install link."
 msgstr "Жүктелген файл орнату сілтемесіндегі бақылау сомасына сәйкес келмейді."
 
-#: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:481
+#: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:495
 #: src/core/installer.vala:391 src/core/installer.vala:453
 msgid "The AppHub sandbox policy could not be matched to this download."
 msgstr "AppHub оқшау орта саясатын бұл жүктемеге сәйкестендіру мүмкін болмады."
@@ -384,7 +384,7 @@ msgstr "AppHub оқшау орта саясатын бұл жүктемеге с
 msgid "Invalid AppHub sandbox policy: %s"
 msgstr "AppHub оқшау орта саясаты жарамсыз: %s"
 
-#: src/core/apphub_policy.vala:155
+#: src/core/apphub_policy.vala:159
 msgid ""
 "AppHub policy requires FUSE access inside the sandbox, which is not "
 "supported."
@@ -392,11 +392,11 @@ msgstr ""
 "AppHub саясаты оқшау орта ішінде FUSE үшін қол жеткізуді талап етеді, бұған "
 "қолдау жоқ."
 
-#: src/core/apphub_policy.vala:292 src/core/apphub_policy.vala:302
+#: src/core/apphub_policy.vala:306 src/core/apphub_policy.vala:316
 msgid "This AppHub artifact is not available for installation."
 msgstr "Бұл AppHub артефактын орнату мүмкін емес."
 
-#: src/core/apphub_policy.vala:348
+#: src/core/apphub_policy.vala:362
 msgid "Unable to retrieve the AppHub sandbox policy."
 msgstr "AppHub оқшау орта саясатын алу мүмкін емес."
 
@@ -641,14 +641,14 @@ msgstr ""
 msgid "Custom folder: %s"
 msgstr "Өзіндік бума: %s"
 
-#: src/core/apphub_submission.vala:767
+#: src/core/apphub_submission.vala:785
 msgid ""
 "Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
 msgstr ""
 "Жүйелік сөре элементтері AppHub оқшау орта v1 сипаттай алмайтын динамикалық "
 "шина аттарын тіркейді."
 
-#: src/core/apphub_submission.vala:774
+#: src/core/apphub_submission.vala:792
 msgid ""
 "Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
 "express."
@@ -656,7 +656,7 @@ msgstr ""
 "Арнайы мүмкіндіктер (AT-SPI) AppHub оқшау орта v1 сипаттай алмайтын бөлек "
 "шинаны қолданады."
 
-#: src/core/apphub_submission.vala:795
+#: src/core/apphub_submission.vala:813
 msgid ""
 "Sandboxing is currently off for this app; these values come from its saved "
 "permissions."
@@ -664,53 +664,48 @@ msgstr ""
 "Бұл қолданба үшін оқшаулау қазір сөндірулі; бұл мәндер оның сақталған "
 "рұқсаттарынан алынған."
 
-#: src/core/apphub_submission.vala:797
+#: src/core/apphub_submission.vala:815
 msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
 msgstr "Қауіпсіздік кілттері (FIDO2) үшін AppHub оқшау орта v1 санаты жоқ."
 
-#: src/core/apphub_submission.vala:799
-msgid "Custom folder grants are not part of AppHub sandbox v1."
-msgstr ""
-"Өзіндік бумаларға берілген рұқсаттар AppHub оқшау орта v1 құрамына кірмейді."
-
-#: src/core/apphub_submission.vala:807
+#: src/core/apphub_submission.vala:823
 msgid "Enter a valid AppStream ID."
 msgstr "Жарамды AppStream ID енгізіңіз."
 
-#: src/core/apphub_submission.vala:815
+#: src/core/apphub_submission.vala:831
 msgid "The MetaInfo URL must use public HTTPS."
 msgstr "MetaInfo URL адресі ашық HTTPS қолдануы тиіс."
 
-#: src/core/apphub_submission.vala:829
+#: src/core/apphub_submission.vala:845
 msgid "Use an AppHub sandbox v1 policy."
 msgstr "AppHub оқшау орта v1 саясатын қолданыңыз."
 
-#: src/core/apphub_submission.vala:842
+#: src/core/apphub_submission.vala:858
 #: src/windows/apphub_submission_page.vala:328
 msgid "Use a lowercase listing slug with hyphens."
 msgstr "Жазбаның slug атауы үшін кіші әріптер мен сызықшаларды қолданыңыз."
 
-#: src/core/apphub_submission.vala:854
+#: src/core/apphub_submission.vala:870
 msgid "The application manifest exceeds AppHub’s 64 KiB limit."
 msgstr "Қолданба манифесті AppHub белгілеген 64 KiB шегінен асады."
 
-#: src/core/apphub_submission.vala:857
+#: src/core/apphub_submission.vala:873
 msgid "That listing slug is already in use. Choose another."
 msgstr "Бұл жазбаның slug атауы қолданыста. Басқасын таңдаңыз."
 
-#: src/core/apphub_submission.vala:859
+#: src/core/apphub_submission.vala:875
 msgid "Use a contributor account with its own AppHub fork."
 msgstr "Өз AppHub форкы бар үлес қосушы тіркелгісін қолданыңыз."
 
-#: src/core/apphub_submission.vala:873
+#: src/core/apphub_submission.vala:889
 msgid "Your apphub repository is not a fork of xlc-dev/apphub."
 msgstr "Сіздің apphub репозиторийіңіз xlc-dev/apphub форкы емес."
 
-#: src/core/apphub_submission.vala:881
+#: src/core/apphub_submission.vala:897
 msgid "GitHub is still preparing your fork. Please retry shortly."
 msgstr "GitHub форкыңызды әлі дайындап жатыр. Сәлден кейін қайталап көріңіз."
 
-#: src/core/apphub_submission.vala:896
+#: src/core/apphub_submission.vala:912
 msgid ""
 "The submission branch has additional commits. Review it on GitHub before "
 "retrying."
@@ -718,7 +713,7 @@ msgstr ""
 "Ұсыныс тармағында қосымша коммиттер бар. Қайталамас бұрын оны GitHub-та "
 "қарап шығыңыз."
 
-#: src/core/apphub_submission.vala:900
+#: src/core/apphub_submission.vala:916
 msgid ""
 "The submission branch contains other changes. Review it on GitHub before "
 "retrying."
@@ -726,15 +721,15 @@ msgstr ""
 "Ұсыныс тармағында басқа өзгерістер бар. Қайталамас бұрын оны GitHub-та қарап "
 "шығыңыз."
 
-#: src/core/apphub_submission.vala:905
+#: src/core/apphub_submission.vala:921
 msgid "A previous submission exists. Review its outcome on GitHub."
 msgstr "Алдыңғы ұсыныс бар. Оның нәтижесін GitHub-та қарап шығыңыз."
 
-#: src/core/apphub_submission.vala:915
+#: src/core/apphub_submission.vala:931
 msgid "The submission branch belongs to another app."
 msgstr "Ұсыныс тармағы басқа қолданбаға тиесілі."
 
-#: src/core/apphub_submission.vala:921
+#: src/core/apphub_submission.vala:937
 msgid ""
 "A different manifest already exists on the submission branch. Review it on "
 "GitHub before retrying."
@@ -742,7 +737,7 @@ msgstr ""
 "Ұсыныс тармағында басқа манифест бар. Қайталамас бұрын оны GitHub-та қарап "
 "шығыңыз."
 
-#: src/core/apphub_submission.vala:935
+#: src/core/apphub_submission.vala:951
 msgid "AppHub submission created."
 msgstr "AppHub ұсынысы жасалды."
 
@@ -1112,7 +1107,7 @@ msgid "File"
 msgstr "Файл"
 
 #: src/windows/app_image_info_window.vala:85
-#: src/windows/details_window.vala:1528 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1529 src/windows/details_window.vala:2512
 msgid "Location"
 msgstr "Орналасу"
 
@@ -1212,7 +1207,7 @@ msgid "App Menu"
 msgstr "Қолданба мәзірі"
 
 #: src/windows/details_window.vala:463 src/windows/details_window.vala:642
-#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1333
+#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1334
 #: src/windows/drop_window.vala:986
 msgid "AppHub"
 msgstr "AppHub"
@@ -1221,7 +1216,7 @@ msgstr "AppHub"
 msgid "Update"
 msgstr "Жаңарту"
 
-#: src/windows/details_window.vala:501 src/windows/details_window.vala:2945
+#: src/windows/details_window.vala:501 src/windows/details_window.vala:3072
 msgid "Clear"
 msgstr "Тазарту"
 
@@ -1270,13 +1265,13 @@ msgid "Edit app update details"
 msgstr "Қолданба жаңарту мәліметтерін өңдеу"
 
 #: src/windows/details_window.vala:784 src/windows/details_window.vala:849
-#: src/windows/details_window.vala:2367
+#: src/windows/details_window.vala:2494
 msgid "On"
 msgstr "Қосулы"
 
 #: src/windows/details_window.vala:784 src/windows/details_window.vala:849
-#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1272
-#: src/windows/details_window.vala:1331 src/windows/details_window.vala:2368
+#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1273
+#: src/windows/details_window.vala:1332 src/windows/details_window.vala:2495
 msgid "Off"
 msgstr "Сөндірулі"
 
@@ -1368,20 +1363,20 @@ msgstr "Веб парақ"
 msgid "Open Web Page"
 msgstr "Веб парақты ашу"
 
-#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1332
 msgid "Standard"
 msgstr "Стандартты"
 
-#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1332
 msgid "Strict"
 msgstr "Қатаң"
 
-#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1339
+#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1340
 #: src/windows/apphub_submission_page.vala:65
 msgid "Flathub"
 msgstr "Flathub"
 
-#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1332
 msgid "Custom"
 msgstr "Таңдауыңызша"
 
@@ -1389,7 +1384,7 @@ msgstr "Таңдауыңызша"
 msgid "Flathub Permissions Available"
 msgstr "Flathub рұқсаттары қолжетімді"
 
-#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2138
+#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2262
 #: src/windows/preferences_window.vala:365
 #: src/windows/preferences_window.vala:487
 msgid "Privacy & Security"
@@ -1399,36 +1394,36 @@ msgstr "Жекелік және қауіпсіздік"
 msgid "Run this app isolated from the rest of your files"
 msgstr "Бұл қолданбаны қалған файлдарыңыздан оқшау іске қосу"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Wayland"
 msgstr "Wayland"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Wayland or X11"
 msgstr "Wayland немесе X11"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Legacy"
 msgstr "Ескі режим"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "X11"
 msgstr "X11"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "None"
 msgstr "Жоқ"
 
-#: src/windows/details_window.vala:1260
+#: src/windows/details_window.vala:1261
 msgid "Wayland only. In an X11 session the app does not start."
 msgstr "Тек Wayland. X11 сеансында қолданба іске қосылмайды."
 
-#: src/windows/details_window.vala:1261
+#: src/windows/details_window.vala:1262
 msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
 msgstr ""
 "Wayland сеансында Wayland, X11 сеансында X11. Ешқашан екеуі бірге емес."
 
-#: src/windows/details_window.vala:1262
+#: src/windows/details_window.vala:1263
 msgid ""
 "Both Wayland and X11. The app chooses, and X11 lets it read and control "
 "other X11 windows."
@@ -1436,51 +1431,51 @@ msgstr ""
 "Wayland және X11 екеуі де. Қолданба өзі таңдайды, ал X11 оған басқа X11 "
 "терезелерін оқуға және басқаруға мүмкіндік береді."
 
-#: src/windows/details_window.vala:1263
+#: src/windows/details_window.vala:1264
 msgid "X11 only. The app can read and control other X11 windows."
 msgstr "Тек X11. Қолданба басқа X11 терезелерін оқи және басқара алады."
 
-#: src/windows/details_window.vala:1264
+#: src/windows/details_window.vala:1265
 msgid "No display. For command-line and background apps."
 msgstr "Дисплей жоқ. Командалық жол және фондық қолданбалар үшін."
 
-#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
-#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
+#: src/windows/details_window.vala:1273 src/windows/details_window.vala:1704
+#: src/windows/details_window.vala:1944 src/windows/details_window.vala:2522
 #: src/windows/preferences_window.vala:603
 msgid "Read-only"
 msgstr "Тек оқу"
 
-#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
-#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
+#: src/windows/details_window.vala:1273 src/windows/details_window.vala:1704
+#: src/windows/details_window.vala:1944 src/windows/details_window.vala:2522
 #: src/windows/preferences_window.vala:603
 msgid "Read and write"
 msgstr "Оқу және жазу"
 
-#: src/windows/details_window.vala:1302
+#: src/windows/details_window.vala:1303
 msgid "Sandboxing is not available for this app"
 msgstr "Бұл қолданба үшін оқшаулау қолжетімсіз"
 
-#: src/windows/details_window.vala:1304
+#: src/windows/details_window.vala:1305
 msgid "Only apps installed in portable mode can be sandboxed"
 msgstr "Тек портативті режимде орнатылған қолданбаларды оқшаулауға болады"
 
-#: src/windows/details_window.vala:1305
+#: src/windows/details_window.vala:1306
 msgid "AppManager cannot sandbox itself"
 msgstr "AppManager өзін оқшаулай алмайды"
 
-#: src/windows/details_window.vala:1307
+#: src/windows/details_window.vala:1308
 msgid "Sandboxing requires bubblewrap"
 msgstr "Оқшаулау үшін bubblewrap қажет"
 
-#: src/windows/details_window.vala:1308 src/windows/preferences_window.vala:437
+#: src/windows/details_window.vala:1309 src/windows/preferences_window.vala:437
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this"
 msgstr "Мұны қолдану үшін bubblewrap және xdg-dbus-proxy дестелерін орнатыңыз"
 
-#: src/windows/details_window.vala:1316
+#: src/windows/details_window.vala:1317
 msgid "Sandbox"
 msgstr "Оқшау орта"
 
-#: src/windows/details_window.vala:1317
+#: src/windows/details_window.vala:1318
 msgid ""
 "A sandboxed app gets its own home folder and cannot read the rest of yours. "
 "Standard keeps the network and sound working; Strict takes both away. Apps "
@@ -1492,7 +1487,7 @@ msgstr ""
 "«Қатаң» екеуін де алып тастайды. Сіз рұқсат бермеген нәрсені қажет ететін "
 "қолданбалар іске қосылмауы немесе үнсіз қате жұмыс істеуі мүмкін."
 
-#: src/windows/details_window.vala:1320
+#: src/windows/details_window.vala:1321
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox’s home folder."
@@ -1500,19 +1495,19 @@ msgstr ""
 "Портативті .home және .config бумалары тек оқшау орта сөндірулі кезде ғана "
 "қолжетімді. Оны қосу олардың мазмұнын оқшау ортаның үй бумасына жылжытады."
 
-#: src/windows/details_window.vala:1328
+#: src/windows/details_window.vala:1329
 msgid "Profile"
 msgstr "Профиль"
 
-#: src/windows/details_window.vala:1410
+#: src/windows/details_window.vala:1411
 msgid "AppHub Sandbox Template"
 msgstr "AppHub оқшау орта шаблоны"
 
-#: src/windows/details_window.vala:1421 src/windows/preferences_window.vala:390
+#: src/windows/details_window.vala:1422 src/windows/preferences_window.vala:390
 msgid "Portable Folders"
 msgstr "Портативті бумалар"
 
-#: src/windows/details_window.vala:1422
+#: src/windows/details_window.vala:1423
 msgid ""
 "The AppImage runtime redirects the app’s home and config into folders next "
 "to the AppImage, so its data travels with the file. A sandboxed app never "
@@ -1523,47 +1518,47 @@ msgstr ""
 "жүреді. Оқшауланған қолданба бұл орындау ортасын ешқашан іске қоспайды, "
 "сондықтан бұл мүмкіндік пен оқшау орта бір-біріне балама."
 
-#: src/windows/details_window.vala:1425
+#: src/windows/details_window.vala:1426
 msgid "Portable .home Folder"
 msgstr "Портативті .home бумасы"
 
-#: src/windows/details_window.vala:1426
+#: src/windows/details_window.vala:1427
 msgid "Store the app’s home directory in a .home folder next to the AppImage"
 msgstr "Қолданбаның үй бумасын AppImage жанындағы .home бумасында сақтау"
 
-#: src/windows/details_window.vala:1431
+#: src/windows/details_window.vala:1432
 msgid "Portable .config Folder"
 msgstr "Портативті .config бумасы"
 
-#: src/windows/details_window.vala:1432
+#: src/windows/details_window.vala:1433
 msgid "Store the app’s config in a .config folder next to the AppImage"
 msgstr "Қолданба баптауларын AppImage жанындағы .config бумасында сақтау"
 
-#: src/windows/details_window.vala:1438
+#: src/windows/details_window.vala:1439
 msgid "Access"
 msgstr "Қол жеткізу"
 
-#: src/windows/details_window.vala:1442 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1443 src/windows/details_window.vala:2496
 msgid "Network"
 msgstr "Желі"
 
-#: src/windows/details_window.vala:1446 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1447 src/windows/details_window.vala:2496
 msgid "Sound"
 msgstr "Дыбыс"
 
-#: src/windows/details_window.vala:1447
+#: src/windows/details_window.vala:1448
 msgid "Includes microphone: playback and recording share one connection"
 msgstr "Микрофонды қамтиды: ойнату мен жазу бір байланысты ортақ қолданады"
 
-#: src/windows/details_window.vala:1453 src/windows/details_window.vala:2381
+#: src/windows/details_window.vala:1454 src/windows/details_window.vala:2508
 msgid "Display"
 msgstr "Дисплей"
 
-#: src/windows/details_window.vala:1466 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1467 src/windows/details_window.vala:2496
 msgid "Full Session Bus"
 msgstr "Толық сеанс шинасы"
 
-#: src/windows/details_window.vala:1467
+#: src/windows/details_window.vala:1468
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
@@ -1571,15 +1566,15 @@ msgstr ""
 "Жұмыс үстелі қызметтеріне сүзгісіз қол жеткізу. Оқшау ортаны әлсіретеді, "
 "сондықтан оны тек өзіңіз сенетін қолданбаларға беріңіз."
 
-#: src/windows/details_window.vala:1475 src/windows/details_window.vala:1663
+#: src/windows/details_window.vala:1476 src/windows/details_window.vala:1668
 msgid "Devices"
 msgstr "Құрылғылар"
 
-#: src/windows/details_window.vala:1478 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1479 src/windows/details_window.vala:2497
 msgid "Hardware Acceleration"
 msgstr "Аппараттық үдету"
 
-#: src/windows/details_window.vala:1479
+#: src/windows/details_window.vala:1480
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
@@ -1587,55 +1582,55 @@ msgstr ""
 "Графикалық картаға қол жеткізу. Онсыз көптеген қолданбалар бағдарламалық "
 "рендерингке ауысады."
 
-#: src/windows/details_window.vala:1485 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1486 src/windows/details_window.vala:2497
 msgid "Camera"
 msgstr "Камера"
 
-#: src/windows/details_window.vala:1486
+#: src/windows/details_window.vala:1487
 msgid "Direct device access"
 msgstr "Құрылғыға тікелей қол жеткізу"
 
-#: src/windows/details_window.vala:1492 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1493 src/windows/details_window.vala:2497
 msgid "Game Controllers"
 msgstr "Ойын контроллерлері"
 
-#: src/windows/details_window.vala:1493
+#: src/windows/details_window.vala:1494
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a gamepad"
 msgstr ""
 "Пернетақталар мен тышқандарды да қолжетімді етеді, сондықтан оны тек геймпад "
 "қажет ететін қолданбаларға беріңіз"
 
-#: src/windows/details_window.vala:1499 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1500 src/windows/details_window.vala:2497
 msgid "Security Keys"
 msgstr "Қауіпсіздік кілттері"
 
-#: src/windows/details_window.vala:1500
+#: src/windows/details_window.vala:1501
 msgid "FIDO2 and U2F keys. Plug the key in before starting the app."
 msgstr "FIDO2 және U2F кілттері. Қолданбаны іске қоспас бұрын кілтті қосыңыз."
 
-#: src/windows/details_window.vala:1506 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1507 src/windows/details_window.vala:2513
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: src/windows/details_window.vala:1513
+#: src/windows/details_window.vala:1514
 msgid "Services"
 msgstr "Қызметтер"
 
-#: src/windows/details_window.vala:1516 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1517 src/windows/details_window.vala:2512
 msgid "Notifications"
 msgstr "Хабарламалар"
 
-#: src/windows/details_window.vala:1522 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1523 src/windows/details_window.vala:2512
 msgid "Accessibility"
 msgstr "Арнайы мүмкіндіктер"
 
-#: src/windows/details_window.vala:1522
+#: src/windows/details_window.vala:1523
 msgid "Connect to the desktop accessibility service through a filtered bus"
 msgstr ""
 "Жұмыс үстелінің арнайы мүмкіндіктер қызметіне сүзгіленген шина арқылы қосылу"
 
-#: src/windows/details_window.vala:1528
+#: src/windows/details_window.vala:1529
 msgid ""
 "Reaches the system location service. AppManager alone enforces this: it does "
 "not appear in your desktop’s location settings."
@@ -1643,19 +1638,19 @@ msgstr ""
 "Жүйелік орналасу қызметіне қол жеткізеді. Мұны тек AppManager бақылайды - ол "
 "жұмыс үстеліңіздің орналасу баптауларында көрсетілмейді."
 
-#: src/windows/details_window.vala:1534 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1535 src/windows/details_window.vala:2512
 msgid "Network Information"
 msgstr "Желі ақпараты"
 
-#: src/windows/details_window.vala:1534
+#: src/windows/details_window.vala:1535
 msgid "Read network status and interface information from NetworkManager"
 msgstr "NetworkManager арқылы желі күйі мен интерфейстер туралы ақпаратты оқу"
 
-#: src/windows/details_window.vala:1540 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1541 src/windows/details_window.vala:2513
 msgid "Online Accounts"
 msgstr "Желілік тіркелгілер"
 
-#: src/windows/details_window.vala:1540
+#: src/windows/details_window.vala:1541
 msgid ""
 "Use GNOME Online Accounts and Evolution Data Server to read and change mail, "
 "calendar and contact data. The app can reach every configured account, so "
@@ -1666,11 +1661,11 @@ msgstr ""
 "тіркелгілерге қол жеткізе алады, сондықтан оны тек өзіңіз сенетін "
 "қолданбаларға беріңіз."
 
-#: src/windows/details_window.vala:1546 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1547 src/windows/details_window.vala:2513
 msgid "Keyring"
 msgstr "Кілттер бауы"
 
-#: src/windows/details_window.vala:1546
+#: src/windows/details_window.vala:1547
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
@@ -1679,11 +1674,11 @@ msgstr ""
 "сақталған барлық парольдерді де оқи алады, сондықтан оны тек өзіңіз сенетін "
 "қолданбаларға беріңіз."
 
-#: src/windows/details_window.vala:1552 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1553 src/windows/details_window.vala:2513
 msgid "System Authentication"
 msgstr "Жүйелік аутентификация"
 
-#: src/windows/details_window.vala:1552
+#: src/windows/details_window.vala:1553
 msgid ""
 "Unlock with your system password or fingerprint. The app can also see your "
 "other processes and read their command lines and environment, so grant it "
@@ -1693,11 +1688,11 @@ msgstr ""
 "қатар басқа процестеріңізді көріп, олардың командалық жолдары мен ортасын "
 "оқи алады, сондықтан оны тек өзіңіз сенетін қолданбаларға беріңіз."
 
-#: src/windows/details_window.vala:1558 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1559 src/windows/details_window.vala:2513
 msgid "Screenshots"
 msgstr "Скриншоттар"
 
-#: src/windows/details_window.vala:1558
+#: src/windows/details_window.vala:1559
 msgid ""
 "Take screenshots with the desktop’s screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
@@ -1705,11 +1700,15 @@ msgstr ""
 "Жұмыс үстелінің скриншот құралымен скриншоттар түсіру. Олар «Суреттер» "
 "бумасына сақталады, сондықтан қолданбаға сол бума да қажет."
 
-#: src/windows/details_window.vala:1566 src/windows/details_window.vala:1656
+#: src/windows/details_window.vala:1570
+msgid "Add Session Bus Name"
+msgstr ""
+
+#: src/windows/details_window.vala:1578 src/windows/details_window.vala:1661
 msgid "Folders"
 msgstr "Бумалар"
 
-#: src/windows/details_window.vala:1567
+#: src/windows/details_window.vala:1579
 msgid ""
 "Folders shared with the app. Choose read-only or read and write access. "
 "Other folders stay hidden, including anything you pick in a file dialog "
@@ -1719,43 +1718,43 @@ msgstr ""
 "және жазу. Басқа бумалар жасырын қалады, соның ішінде қолданба ішіндегі файл "
 "сұхбатында таңдаған кез келген нәрсе де."
 
-#: src/windows/details_window.vala:1573 src/windows/preferences_window.vala:477
+#: src/windows/details_window.vala:1585 src/windows/preferences_window.vala:477
 msgid "Add Folder…"
 msgstr "Буманы қосу…"
 
-#: src/windows/details_window.vala:1579
+#: src/windows/details_window.vala:1591
 msgid "Home"
 msgstr ""
 
-#: src/windows/details_window.vala:1604 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2521
 msgid "Downloads"
 msgstr "Жүктемелер"
 
-#: src/windows/details_window.vala:1607 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2521
 msgid "Documents"
 msgstr "Құжаттар"
 
-#: src/windows/details_window.vala:1610 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1622 src/windows/details_window.vala:2521
 msgid "Desktop"
 msgstr "Жұмыс үстелі"
 
-#: src/windows/details_window.vala:1613 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1625 src/windows/details_window.vala:2521
 msgid "Pictures"
 msgstr "Суреттер"
 
-#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1628 src/windows/details_window.vala:2521
 msgid "Videos"
 msgstr "Видео"
 
-#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1631 src/windows/details_window.vala:2521
 msgid "Music"
 msgstr "Музыка"
 
-#: src/windows/details_window.vala:1626
+#: src/windows/details_window.vala:1638
 msgid "Additional Imported Permissions"
 msgstr "Қосымша импортталған рұқсаттар"
 
-#: src/windows/details_window.vala:1627
+#: src/windows/details_window.vala:1639
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
@@ -1763,35 +1762,31 @@ msgstr ""
 "AppHub шаблонында анықталған қол жеткізу. «Стандартты» немесе «Қатаң» таңдау "
 "бұл рұқсаттарды алмастырады."
 
-#: src/windows/details_window.vala:1635
-msgid "Session bus"
-msgstr "Сеанс шинасы"
-
-#: src/windows/details_window.vala:1642
+#: src/windows/details_window.vala:1647
 msgid "System bus"
 msgstr "Жүйелік шина"
 
-#: src/windows/details_window.vala:1648 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1653 src/windows/details_window.vala:2496
 msgid "Full System Bus"
 msgstr "Толық жүйелік шина"
 
-#: src/windows/details_window.vala:1669
+#: src/windows/details_window.vala:1674
 msgid "Host Process Access"
 msgstr "Хост процестеріне қол жеткізу"
 
-#: src/windows/details_window.vala:1669 src/windows/details_window.vala:1670
+#: src/windows/details_window.vala:1674 src/windows/details_window.vala:1675
 msgid "Host IPC Access"
 msgstr "Хост IPC механизміне қол жеткізу"
 
-#: src/windows/details_window.vala:1678
+#: src/windows/details_window.vala:1683
 msgid "Media controls"
 msgstr "Медиа басқару элементтері"
 
-#: src/windows/details_window.vala:1691
+#: src/windows/details_window.vala:1696
 msgid "Global Sandbox"
 msgstr "Жалпы оқшау орта"
 
-#: src/windows/details_window.vala:1692
+#: src/windows/details_window.vala:1697
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
@@ -1799,66 +1794,104 @@ msgstr ""
 "Әрбір оқшауланған қолданбаға берілген бумалар. Оларды AppManager "
 "баптауларында өзгертіңіз."
 
-#: src/windows/details_window.vala:1772
+#: src/windows/details_window.vala:1780
 msgid "This app can read and change your whole home folder"
 msgstr ""
 
-#: src/windows/details_window.vala:1773
+#: src/windows/details_window.vala:1781
 msgid "This app can read your whole home folder"
 msgstr ""
 
-#: src/windows/details_window.vala:1839 src/windows/preferences_window.vala:609
+#: src/windows/details_window.vala:1834
+msgid "Enter an exact bus name, such as org.example.Service"
+msgstr ""
+
+#: src/windows/details_window.vala:1836
+msgid "Apps cannot own this name"
+msgstr ""
+
+#: src/windows/details_window.vala:1839
+msgid "Covered by a switch or granted automatically"
+msgstr ""
+
+#: src/windows/details_window.vala:1841
+msgid "This name is already listed"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "See"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "Talk"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "Own"
+msgstr ""
+
+#: src/windows/details_window.vala:1882
+msgid ""
+"See finds the name, Talk also sends it messages, Own also lets the app take "
+"the name"
+msgstr ""
+
+#: src/windows/details_window.vala:1889
+msgid "Remove Bus Name"
+msgstr ""
+
+#: src/windows/details_window.vala:1963 src/windows/preferences_window.vala:609
 msgid "Remove Folder"
 msgstr "Буманы өшіру"
 
-#: src/windows/details_window.vala:1968
+#: src/windows/details_window.vala:2092
 msgid "Unable to Restore the AppHub Profile"
 msgstr "AppHub профилін қалпына келтіру мүмкін емес"
 
-#: src/windows/details_window.vala:2018
+#: src/windows/details_window.vala:2142
 msgid "Unable to Check Flathub"
 msgstr "Flathub тексеру мүмкін емес"
 
-#: src/windows/details_window.vala:2025
+#: src/windows/details_window.vala:2149
 msgid "This app was not found on Flathub"
 msgstr "Бұл қолданба Flathub ішінде табылмады"
 
-#: src/windows/details_window.vala:2068
+#: src/windows/details_window.vala:2192
 msgid ".home"
 msgstr ".home"
 
-#: src/windows/details_window.vala:2085
+#: src/windows/details_window.vala:2209
 msgid ".config"
 msgstr ".config"
 
-#: src/windows/details_window.vala:2113 src/windows/preferences_window.vala:665
+#: src/windows/details_window.vala:2237 src/windows/preferences_window.vala:665
 msgid "Select Folder to Share"
 msgstr "Ортақ қолданатын буманы таңдау"
 
-#: src/windows/details_window.vala:2143 src/windows/details_window.vala:2186
+#: src/windows/details_window.vala:2270 src/windows/details_window.vala:2313
 msgid "Advanced Settings"
 msgstr "Кеңейтілген баптаулар"
 
-#: src/windows/details_window.vala:2144
+#: src/windows/details_window.vala:2271
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
 msgstr ""
 "Қолданба таңбашасын, іске қосу WM класын, кілт сөздерді, $PATH немесе орта "
 "айнымалыларын өзгерту"
 
-#: src/windows/details_window.vala:2161
+#: src/windows/details_window.vala:2288
 msgid "App Settings"
 msgstr "Қолданба баптаулары"
 
-#: src/windows/details_window.vala:2174
+#: src/windows/details_window.vala:2301
 msgid "Extract AppImage…"
 msgstr "AppImage тарқату…"
 
-#: src/windows/details_window.vala:2209
+#: src/windows/details_window.vala:2336
 msgid "This App Already Has Sandbox Data"
 msgstr "Бұл қолданбаның оқшау орта деректері бар"
 
-#: src/windows/details_window.vala:2210
+#: src/windows/details_window.vala:2337
 msgid ""
 "Its portable folders and its sandboxed home both hold data. Merge keeps what "
 "is already in the sandbox and moves the rest in. Replace discards the "
@@ -1869,15 +1902,15 @@ msgstr ""
 "«Алмастыру» оқшауланған деректерді тастап, оның орнына портативті бумаларды "
 "қолданады."
 
-#: src/windows/details_window.vala:2213
+#: src/windows/details_window.vala:2340
 msgid "Merge"
 msgstr "Біріктіру"
 
-#: src/windows/details_window.vala:2232
+#: src/windows/details_window.vala:2359
 msgid "Verification"
 msgstr "Растау"
 
-#: src/windows/details_window.vala:2233
+#: src/windows/details_window.vala:2360
 msgid ""
 "Enter the SHA256 checksum the developer publishes to confirm this AppImage "
 "is the exact file they released. A match adds a golden checkmark to the app "
@@ -1888,36 +1921,36 @@ msgstr ""
 "жаңартылғанша немесе алмастырылғанша қолданба таңбашасына алтын құсбелгі "
 "қосылады."
 
-#: src/windows/details_window.vala:2235
+#: src/windows/details_window.vala:2362
 msgid "SHA256 Checksum"
 msgstr "SHA256 бақылау сомасы"
 
-#: src/windows/details_window.vala:2252 src/windows/drop_window.vala:1438
+#: src/windows/details_window.vala:2379 src/windows/drop_window.vala:1438
 msgid "Verify"
 msgstr "Растау"
 
-#: src/windows/details_window.vala:2287 src/windows/drop_window.vala:272
+#: src/windows/details_window.vala:2414 src/windows/drop_window.vala:272
 #: src/windows/drop_window.vala:1432
 msgid "SHA256 hash does not match. Verification failed."
 msgstr "SHA256 хеші сәйкес келмейді. Растау сәтсіз аяқталды."
 
-#: src/windows/details_window.vala:2419
+#: src/windows/details_window.vala:2546
 msgid "Changes"
 msgstr "Өзгерістер"
 
-#: src/windows/details_window.vala:2419
+#: src/windows/details_window.vala:2546
 msgid "The current settings already match"
 msgstr "Ағымдағы баптаулар сәйкес келіп тұр"
 
-#: src/windows/details_window.vala:2425
+#: src/windows/details_window.vala:2552
 msgid "Not Applied"
 msgstr "Қолданылмайтындар"
 
-#: src/windows/details_window.vala:2447
+#: src/windows/details_window.vala:2574
 msgid "Flathub Permissions"
 msgstr "Flathub рұқсаттары"
 
-#: src/windows/details_window.vala:2448
+#: src/windows/details_window.vala:2575
 #, c-format
 msgid ""
 "Flathub lists these permissions for %s. AppManager cannot confirm that this "
@@ -1931,16 +1964,16 @@ msgstr ""
 "жұмыс үстелі порталы арқылы ашады, сондықтан файлдарға қол жеткізуді түзету "
 "қажет болуы мүмкін."
 
-#: src/windows/details_window.vala:2452
+#: src/windows/details_window.vala:2579
 msgid "Apply"
 msgstr "Қолдану"
 
-#: src/windows/details_window.vala:2470
+#: src/windows/details_window.vala:2597
 #, c-format
 msgid "Remove Portable %s Folder?"
 msgstr "Портативті %s бумасын өшіру керек пе?"
 
-#: src/windows/details_window.vala:2471
+#: src/windows/details_window.vala:2598
 #, c-format
 msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
@@ -1949,151 +1982,151 @@ msgstr ""
 "Бұл AppImage жанындағы %s бумасы ішіндегі барлық деректерімен бірге біржола "
 "өшіріледі"
 
-#: src/windows/details_window.vala:2474
+#: src/windows/details_window.vala:2601
 msgid "Remove Data"
 msgstr "Деректерді өшіру"
 
-#: src/windows/details_window.vala:2492
+#: src/windows/details_window.vala:2619
 msgid "Environment Variables"
 msgstr "Орта айнымалылары"
 
-#: src/windows/details_window.vala:2493
+#: src/windows/details_window.vala:2620
 msgid "Set custom environment variables for this app"
 msgstr "Бұл қолданба үшін таңдауыңызша орта айнымалыларын орнатыңыз"
 
-#: src/windows/details_window.vala:2556
+#: src/windows/details_window.vala:2683
 msgid "NAME"
 msgstr "АТАУЫ"
 
-#: src/windows/details_window.vala:2572
+#: src/windows/details_window.vala:2699
 msgid "value"
 msgstr "мәні"
 
-#: src/windows/details_window.vala:2585
+#: src/windows/details_window.vala:2712
 msgid "Remove Variable"
 msgstr "Айнымалыны өшіру"
 
-#: src/windows/details_window.vala:2602
+#: src/windows/details_window.vala:2729
 msgid "Add Environment Variable"
 msgstr "Орта айнымалысын қосу"
 
-#: src/windows/details_window.vala:2701
+#: src/windows/details_window.vala:2828
 msgid "App Name"
 msgstr "Қолданба аты"
 
-#: src/windows/details_window.vala:2716
+#: src/windows/details_window.vala:2843
 msgid "Keywords"
 msgstr "Кілт сөздер"
 
-#: src/windows/details_window.vala:2733 src/windows/main_window.vala:687
+#: src/windows/details_window.vala:2860 src/windows/main_window.vala:687
 msgid "Categories"
 msgstr "Санаттар"
 
-#: src/windows/details_window.vala:2744
+#: src/windows/details_window.vala:2871
 msgid "Icon Name"
 msgstr "Таңбаша аты"
 
-#: src/windows/details_window.vala:2755
+#: src/windows/details_window.vala:2882
 msgid "Startup WM Class"
 msgstr "Іске қосу WM класы"
 
-#: src/windows/details_window.vala:2766
+#: src/windows/details_window.vala:2893
 msgid "Hide from App Drawer"
 msgstr "Қолданбалар мәзірінен жасыру"
 
-#: src/windows/details_window.vala:2767
+#: src/windows/details_window.vala:2894
 msgid "Don’t show in application menu"
 msgstr "Қолданбалар мәзірінде көрсетпеу"
 
-#: src/windows/details_window.vala:2782
+#: src/windows/details_window.vala:2909
 msgid "Add to $PATH"
 msgstr "$PATH ішіне қосу"
 
-#: src/windows/details_window.vala:2783
+#: src/windows/details_window.vala:2910
 #, c-format
 msgid "Create a launcher in %s so you can run it from the terminal"
 msgstr "Оны терминалдан іске қосу үшін %s ішінде жөнелткішті жасау"
 
-#: src/windows/details_window.vala:2835
+#: src/windows/details_window.vala:2962
 #, c-format
 msgid "Not added to $PATH: “%s” already exists in %s"
 msgstr "$PATH ішіне қосылмады: «%s» %s ішінде бар"
 
-#: src/windows/details_window.vala:2857
+#: src/windows/details_window.vala:2984
 msgid "Submit this app for inclusion in the AppHub catalog"
 msgstr "Бұл қолданбаны AppHub каталогына қосу үшін ұсыну"
 
-#: src/windows/details_window.vala:2858
+#: src/windows/details_window.vala:2985
 msgid "View the existing AppHub listing or submission"
 msgstr "Бар AppHub жазбасын немесе ұсынысын қарау"
 
-#: src/windows/details_window.vala:2873
+#: src/windows/details_window.vala:3000
 msgid "Restore Default"
 msgstr "Бастапқысын қалпына келтіру"
 
-#: src/windows/details_window.vala:2917
+#: src/windows/details_window.vala:3044
 msgid "Installation cannot be cancelled"
 msgstr "Орнатудан бас тарту мүмкін емес"
 
-#: src/windows/details_window.vala:2917 src/windows/main_window.vala:1841
+#: src/windows/details_window.vala:3044 src/windows/main_window.vala:1841
 msgid "Cancel Update"
 msgstr "Жаңартудан бас тарту"
 
-#: src/windows/details_window.vala:2945 src/windows/preferences_window.vala:325
+#: src/windows/details_window.vala:3072 src/windows/preferences_window.vala:325
 msgid "Test"
 msgstr "Тексеру"
 
-#: src/windows/details_window.vala:2946
+#: src/windows/details_window.vala:3073
 msgid "Update Available"
 msgstr "Жаңарту бар"
 
-#: src/windows/details_window.vala:2946
+#: src/windows/details_window.vala:3073
 msgid "Manual Update Link"
 msgstr "Қолмен берілген жаңарту сілтемесі"
 
-#: src/windows/details_window.vala:3103 src/windows/details_window.vala:3144
+#: src/windows/details_window.vala:3230 src/windows/details_window.vala:3271
 #, c-format
 msgid "<b>%s</b> will be permanently deleted. This action cannot be undone."
 msgstr "<b>%s</b> біржола жойылады. Бұл әрекетті болдырмау мүмкін емес."
 
-#: src/windows/details_window.vala:3104 src/windows/details_window.vala:3142
+#: src/windows/details_window.vala:3231 src/windows/details_window.vala:3269
 msgid "Delete Permanently?"
 msgstr "Біржола жоюға бола ма?"
 
-#: src/windows/details_window.vala:3145
+#: src/windows/details_window.vala:3272
 msgid "Delete All Data"
 msgstr "Барлық деректерді жою"
 
-#: src/windows/details_window.vala:3146
+#: src/windows/details_window.vala:3273
 msgid "Permanently erase user data to save space"
 msgstr "Орын үнемдеу үшін пайдаланушы деректерін біржола жою"
 
-#: src/windows/details_window.vala:3148
+#: src/windows/details_window.vala:3275
 msgid "Move to Trash?"
 msgstr "Қоқыс шелегіне жылжыту керек пе?"
 
-#: src/windows/details_window.vala:3150
+#: src/windows/details_window.vala:3277
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash"
 msgstr "<b>%s</b> қоқыс шелегіне жылжытылады"
 
-#: src/windows/details_window.vala:3151
+#: src/windows/details_window.vala:3278
 msgid "Trash All Data"
 msgstr "Барлық деректерді қоқыс шелегіне жылжыту"
 
-#: src/windows/details_window.vala:3152
+#: src/windows/details_window.vala:3279
 msgid "Move user data to Trash along with the app"
 msgstr "Пайдаланушы деректерін қолданбамен бірге қоқыс шелегіне жылжыту"
 
-#: src/windows/details_window.vala:3168
+#: src/windows/details_window.vala:3295
 msgid "Keep User Data"
 msgstr "Пайдаланушы деректерін сақтау"
 
-#: src/windows/details_window.vala:3169
+#: src/windows/details_window.vala:3296
 msgid "Allow restoring personal settings &amp; content"
 msgstr "Жеке баптаулар &amp; мазмұнды қалпына келтіруге мүмкіндік беру"
 
-#: src/windows/details_window.vala:3206
+#: src/windows/details_window.vala:3333
 msgid ""
 "Extracting will unpack the application so it opens faster, but it will "
 "consume more disk space. This action cannot be reversed automatically."
@@ -2101,7 +2134,7 @@ msgstr ""
 "Тарқату қолданбаны жылдам ашылатындай етеді, бірақ ол дискіде көбірек орын "
 "алады. Бұл әрекетті автоматты түрде кері қайтару мүмкін емес."
 
-#: src/windows/details_window.vala:3209
+#: src/windows/details_window.vala:3336
 msgid ""
 "Only portable apps can be sandboxed. The extracted app runs without the "
 "sandbox, with full access to files and devices."
@@ -2109,7 +2142,7 @@ msgstr ""
 "Тек портативті қолданбаларды оқшаулауға болады. Тарқатылған қолданба оқшау "
 "ортасыз, файлдар мен құрылғыларға толық қол жеткізумен жұмыс істейді."
 
-#: src/windows/details_window.vala:3213
+#: src/windows/details_window.vala:3340
 msgid ""
 "The app’s portable and sandbox folders stay where they are, but the "
 "extracted app does not use them."
@@ -2117,11 +2150,11 @@ msgstr ""
 "Қолданбаның портативті және оқшау орта бумалары орнында қалады, бірақ "
 "тарқатылған қолданба оларды қолданбайды."
 
-#: src/windows/details_window.vala:3215
+#: src/windows/details_window.vala:3342
 msgid "Extract Application?"
 msgstr "Қолданбаны тарқату керек пе?"
 
-#: src/windows/details_window.vala:3218
+#: src/windows/details_window.vala:3345
 msgid "Extract"
 msgstr "Тарқату"
 
@@ -3390,6 +3423,14 @@ msgstr "SHA256 арқылы расталған"
 #: src/utils/ui_utils.vala:104
 msgid "From AppHub"
 msgstr "AppHub каталогынан"
+
+#~ msgid "Custom folder grants are not part of AppHub sandbox v1."
+#~ msgstr ""
+#~ "Өзіндік бумаларға берілген рұқсаттар AppHub оқшау орта v1 құрамына "
+#~ "кірмейді."
+
+#~ msgid "Session bus"
+#~ msgstr "Сеанс шинасы"
 
 #~ msgid "com.github.AppManager"
 #~ msgstr "com.github.AppManager"

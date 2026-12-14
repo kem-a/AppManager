@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: app-manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 01:24+0200\n"
+"POT-Creation-Date: 2026-12-14 09:45+0300\n"
 "PO-Revision-Date: 2026-10-13 12:53+0300\n"
 "Last-Translator: Димко <Dymkovych@proton.me>\n"
 "Language-Team: Ukrainian\n"
@@ -41,10 +41,10 @@ msgid "Install"
 msgstr "Встановити"
 
 #: src/application.vala:645 src/application.vala:950 src/application.vala:1002
-#: src/application.vala:1481 src/windows/details_window.vala:2212
-#: src/windows/details_window.vala:2451 src/windows/details_window.vala:2473
-#: src/windows/details_window.vala:3107 src/windows/details_window.vala:3187
-#: src/windows/details_window.vala:3216 src/windows/drop_window.vala:447
+#: src/application.vala:1481 src/windows/details_window.vala:2339
+#: src/windows/details_window.vala:2578 src/windows/details_window.vala:2600
+#: src/windows/details_window.vala:3234 src/windows/details_window.vala:3314
+#: src/windows/details_window.vala:3343 src/windows/drop_window.vala:447
 #: src/windows/drop_window.vala:599 src/windows/drop_window.vala:1425
 #: src/windows/main_window.vala:2877 src/windows/main_window.vala:2926
 #: src/windows/preferences_window.vala:827
@@ -76,8 +76,8 @@ msgstr "Не вдалося завантажити"
 
 #: src/application.vala:738 src/application.vala:759 src/application.vala:865
 #: src/application.vala:869 src/application.vala:1497 src/application.vala:1635
-#: src/application.vala:1647 src/windows/details_window.vala:1969
-#: src/windows/details_window.vala:2019 src/windows/dialog_window.vala:166
+#: src/application.vala:1647 src/windows/details_window.vala:2093
+#: src/windows/details_window.vala:2143 src/windows/dialog_window.vala:166
 #: src/windows/drop_window.vala:253 src/windows/drop_window.vala:263
 #: src/windows/main_window.vala:2858 src/windows/preferences_window.vala:933
 msgid "Close"
@@ -168,7 +168,7 @@ msgstr "Встановлено: %s | Отримано: %s"
 msgid "Keep Both"
 msgstr "Залишити обидва"
 
-#: src/application.vala:1003 src/windows/details_window.vala:2214
+#: src/application.vala:1003 src/windows/details_window.vala:2341
 #: src/windows/drop_window.vala:600
 msgid "Replace"
 msgstr "Замінити"
@@ -204,7 +204,7 @@ msgstr "Готово"
 msgid "Installation Failed"
 msgstr "Помилка встановлення"
 
-#: src/application.vala:1147 src/windows/details_window.vala:1584
+#: src/application.vala:1147 src/windows/details_window.vala:1596
 #: src/windows/drop_window.vala:759 src/windows/main_window.vala:1420
 msgid "Dismiss"
 msgstr "Закрити"
@@ -232,7 +232,7 @@ msgstr "Ігнорувати"
 
 #: src/application.vala:1266 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:368 src/windows/details_window.vala:3149
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:3276
 msgid "Move to Trash"
 msgstr "Перемістити до кошика"
 
@@ -257,7 +257,7 @@ msgstr ""
 
 #: src/application.vala:1482 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:3108 src/windows/details_window.vala:3143
+#: src/windows/details_window.vala:3235 src/windows/details_window.vala:3270
 msgid "Delete Permanently"
 msgstr "Видалити остаточно"
 
@@ -378,7 +378,7 @@ msgstr ""
 "Завантажений файл не відповідає контрольній сумі в посиланні для "
 "встановлення."
 
-#: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:481
+#: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:495
 #: src/core/installer.vala:391 src/core/installer.vala:453
 msgid "The AppHub sandbox policy could not be matched to this download."
 msgstr "Не вдалося зіставити політику ізоляції AppHub із цим завантаженням."
@@ -388,7 +388,7 @@ msgstr "Не вдалося зіставити політику ізоляції
 msgid "Invalid AppHub sandbox policy: %s"
 msgstr "Неправильна політика ізоляції AppHub: %s"
 
-#: src/core/apphub_policy.vala:155
+#: src/core/apphub_policy.vala:159
 msgid ""
 "AppHub policy requires FUSE access inside the sandbox, which is not "
 "supported."
@@ -396,11 +396,11 @@ msgstr ""
 "Політика AppHub вимагає доступу до FUSE в ізольованому середовищі, що не "
 "підтримується."
 
-#: src/core/apphub_policy.vala:292 src/core/apphub_policy.vala:302
+#: src/core/apphub_policy.vala:306 src/core/apphub_policy.vala:316
 msgid "This AppHub artifact is not available for installation."
 msgstr "Цей артефакт AppHub недоступний для встановлення."
 
-#: src/core/apphub_policy.vala:348
+#: src/core/apphub_policy.vala:362
 msgid "Unable to retrieve the AppHub sandbox policy."
 msgstr "Не вдалося отримати політику ізоляції AppHub."
 
@@ -645,14 +645,14 @@ msgstr ""
 msgid "Custom folder: %s"
 msgstr "Власна тека: %s"
 
-#: src/core/apphub_submission.vala:767
+#: src/core/apphub_submission.vala:785
 msgid ""
 "Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
 msgstr ""
 "Елементи системного лотка реєструють динамічні назви на шині, які неможливо "
 "описати в ізоляції AppHub v1."
 
-#: src/core/apphub_submission.vala:774
+#: src/core/apphub_submission.vala:792
 msgid ""
 "Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
 "express."
@@ -660,7 +660,7 @@ msgstr ""
 "Доступність (AT-SPI) використовує окрему шину, яку неможливо описати в "
 "ізоляції AppHub v1."
 
-#: src/core/apphub_submission.vala:795
+#: src/core/apphub_submission.vala:813
 msgid ""
 "Sandboxing is currently off for this app; these values come from its saved "
 "permissions."
@@ -668,52 +668,48 @@ msgstr ""
 "Ізоляцію для цієї програми зараз вимкнено; ці значення взято з її збережених "
 "дозволів."
 
-#: src/core/apphub_submission.vala:797
+#: src/core/apphub_submission.vala:815
 msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
 msgstr "Для ключів безпеки (FIDO2) немає категорії в ізоляції AppHub v1."
 
-#: src/core/apphub_submission.vala:799
-msgid "Custom folder grants are not part of AppHub sandbox v1."
-msgstr "Доступ до власних тек не передбачено в ізоляції AppHub v1."
-
-#: src/core/apphub_submission.vala:807
+#: src/core/apphub_submission.vala:823
 msgid "Enter a valid AppStream ID."
 msgstr "Уведіть правильний ідентифікатор AppStream."
 
-#: src/core/apphub_submission.vala:815
+#: src/core/apphub_submission.vala:831
 msgid "The MetaInfo URL must use public HTTPS."
 msgstr "URL-адреса MetaInfo має використовувати публічний HTTPS."
 
-#: src/core/apphub_submission.vala:829
+#: src/core/apphub_submission.vala:845
 msgid "Use an AppHub sandbox v1 policy."
 msgstr "Використовуйте політику ізоляції AppHub v1."
 
-#: src/core/apphub_submission.vala:842
+#: src/core/apphub_submission.vala:858
 #: src/windows/apphub_submission_page.vala:328
 msgid "Use a lowercase listing slug with hyphens."
 msgstr "Використовуйте коротку назву запису малими літерами з дефісами."
 
-#: src/core/apphub_submission.vala:854
+#: src/core/apphub_submission.vala:870
 msgid "The application manifest exceeds AppHub’s 64 KiB limit."
 msgstr "Маніфест програми перевищує ліміт AppHub у 64 КіБ."
 
-#: src/core/apphub_submission.vala:857
+#: src/core/apphub_submission.vala:873
 msgid "That listing slug is already in use. Choose another."
 msgstr "Ця коротка назва запису вже використовується. Виберіть іншу."
 
-#: src/core/apphub_submission.vala:859
+#: src/core/apphub_submission.vala:875
 msgid "Use a contributor account with its own AppHub fork."
 msgstr "Використовуйте обліковий запис учасника з власним форком AppHub."
 
-#: src/core/apphub_submission.vala:873
+#: src/core/apphub_submission.vala:889
 msgid "Your apphub repository is not a fork of xlc-dev/apphub."
 msgstr "Ваш репозиторій apphub не є форком xlc-dev/apphub."
 
-#: src/core/apphub_submission.vala:881
+#: src/core/apphub_submission.vala:897
 msgid "GitHub is still preparing your fork. Please retry shortly."
 msgstr "GitHub ще готує ваш форк. Спробуйте трохи згодом."
 
-#: src/core/apphub_submission.vala:896
+#: src/core/apphub_submission.vala:912
 msgid ""
 "The submission branch has additional commits. Review it on GitHub before "
 "retrying."
@@ -721,7 +717,7 @@ msgstr ""
 "Гілка подання містить додаткові коміти. Перегляньте її на GitHub, перш ніж "
 "повторювати спробу."
 
-#: src/core/apphub_submission.vala:900
+#: src/core/apphub_submission.vala:916
 msgid ""
 "The submission branch contains other changes. Review it on GitHub before "
 "retrying."
@@ -729,15 +725,15 @@ msgstr ""
 "Гілка подання містить інші зміни. Перегляньте її на GitHub, перш ніж "
 "повторювати спробу."
 
-#: src/core/apphub_submission.vala:905
+#: src/core/apphub_submission.vala:921
 msgid "A previous submission exists. Review its outcome on GitHub."
 msgstr "Попереднє подання вже існує. Перегляньте його результат на GitHub."
 
-#: src/core/apphub_submission.vala:915
+#: src/core/apphub_submission.vala:931
 msgid "The submission branch belongs to another app."
 msgstr "Гілка подання належить іншій програмі."
 
-#: src/core/apphub_submission.vala:921
+#: src/core/apphub_submission.vala:937
 msgid ""
 "A different manifest already exists on the submission branch. Review it on "
 "GitHub before retrying."
@@ -745,7 +741,7 @@ msgstr ""
 "У гілці подання вже є інший маніфест. Перегляньте його на GitHub, перш ніж "
 "повторювати спробу."
 
-#: src/core/apphub_submission.vala:935
+#: src/core/apphub_submission.vala:951
 msgid "AppHub submission created."
 msgstr "Подання до AppHub створено."
 
@@ -1115,7 +1111,7 @@ msgid "File"
 msgstr "Файл"
 
 #: src/windows/app_image_info_window.vala:85
-#: src/windows/details_window.vala:1528 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1529 src/windows/details_window.vala:2512
 msgid "Location"
 msgstr "Розташування"
 
@@ -1214,7 +1210,7 @@ msgid "App Menu"
 msgstr "Меню програми"
 
 #: src/windows/details_window.vala:463 src/windows/details_window.vala:642
-#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1333
+#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1334
 #: src/windows/drop_window.vala:986
 msgid "AppHub"
 msgstr "AppHub"
@@ -1223,7 +1219,7 @@ msgstr "AppHub"
 msgid "Update"
 msgstr "Оновити"
 
-#: src/windows/details_window.vala:501 src/windows/details_window.vala:2945
+#: src/windows/details_window.vala:501 src/windows/details_window.vala:3072
 msgid "Clear"
 msgstr "Очистити"
 
@@ -1272,13 +1268,13 @@ msgid "Edit app update details"
 msgstr "Параметри оновлення"
 
 #: src/windows/details_window.vala:784 src/windows/details_window.vala:849
-#: src/windows/details_window.vala:2367
+#: src/windows/details_window.vala:2494
 msgid "On"
 msgstr "Увімкнено"
 
 #: src/windows/details_window.vala:784 src/windows/details_window.vala:849
-#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1272
-#: src/windows/details_window.vala:1331 src/windows/details_window.vala:2368
+#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1273
+#: src/windows/details_window.vala:1332 src/windows/details_window.vala:2495
 msgid "Off"
 msgstr "Вимкнено"
 
@@ -1369,20 +1365,20 @@ msgstr "Вебсторінка"
 msgid "Open Web Page"
 msgstr "Відкрити вебсторінку"
 
-#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1332
 msgid "Standard"
 msgstr "Стандартний"
 
-#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1332
 msgid "Strict"
 msgstr "Суворий"
 
-#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1339
+#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1340
 #: src/windows/apphub_submission_page.vala:65
 msgid "Flathub"
 msgstr "Flathub"
 
-#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1332
 msgid "Custom"
 msgstr "Власний"
 
@@ -1390,7 +1386,7 @@ msgstr "Власний"
 msgid "Flathub Permissions Available"
 msgstr "Доступні дозволи Flathub"
 
-#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2138
+#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2262
 #: src/windows/preferences_window.vala:365
 #: src/windows/preferences_window.vala:487
 msgid "Privacy & Security"
@@ -1400,36 +1396,36 @@ msgstr "Конфіденційність і безпека"
 msgid "Run this app isolated from the rest of your files"
 msgstr "Запускати цю програму ізольовано від решти ваших файлів"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Wayland"
 msgstr "Wayland"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Wayland or X11"
 msgstr "Wayland або X11"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Legacy"
 msgstr "Застарілий"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "X11"
 msgstr "X11"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "None"
 msgstr "Жодного"
 
-#: src/windows/details_window.vala:1260
+#: src/windows/details_window.vala:1261
 msgid "Wayland only. In an X11 session the app does not start."
 msgstr "Лише Wayland. У сеансі X11 програма не запуститься."
 
-#: src/windows/details_window.vala:1261
+#: src/windows/details_window.vala:1262
 msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
 msgstr ""
 "Wayland у сеансі Wayland, X11 у сеансі X11. Ніколи не обидва одночасно."
 
-#: src/windows/details_window.vala:1262
+#: src/windows/details_window.vala:1263
 msgid ""
 "Both Wayland and X11. The app chooses, and X11 lets it read and control "
 "other X11 windows."
@@ -1437,52 +1433,52 @@ msgstr ""
 "І Wayland, і X11. Програма обирає сама, а X11 дозволяє їй бачити інші вікна "
 "X11 і керувати ними."
 
-#: src/windows/details_window.vala:1263
+#: src/windows/details_window.vala:1264
 msgid "X11 only. The app can read and control other X11 windows."
 msgstr "Лише X11. Програма може бачити інші вікна X11 і керувати ними."
 
-#: src/windows/details_window.vala:1264
+#: src/windows/details_window.vala:1265
 msgid "No display. For command-line and background apps."
 msgstr "Без екрана. Для програм командного рядка та фонових програм."
 
-#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
-#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
+#: src/windows/details_window.vala:1273 src/windows/details_window.vala:1704
+#: src/windows/details_window.vala:1944 src/windows/details_window.vala:2522
 #: src/windows/preferences_window.vala:603
 msgid "Read-only"
 msgstr "Лише для читання"
 
-#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
-#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
+#: src/windows/details_window.vala:1273 src/windows/details_window.vala:1704
+#: src/windows/details_window.vala:1944 src/windows/details_window.vala:2522
 #: src/windows/preferences_window.vala:603
 msgid "Read and write"
 msgstr "Читання та запис"
 
-#: src/windows/details_window.vala:1302
+#: src/windows/details_window.vala:1303
 msgid "Sandboxing is not available for this app"
 msgstr "Ізоляція недоступна для цієї програми"
 
-#: src/windows/details_window.vala:1304
+#: src/windows/details_window.vala:1305
 msgid "Only apps installed in portable mode can be sandboxed"
 msgstr "Ізолювати можна лише програми, встановлені в автономному режимі"
 
-#: src/windows/details_window.vala:1305
+#: src/windows/details_window.vala:1306
 msgid "AppManager cannot sandbox itself"
 msgstr "AppManager не може ізолювати сам себе"
 
-#: src/windows/details_window.vala:1307
+#: src/windows/details_window.vala:1308
 msgid "Sandboxing requires bubblewrap"
 msgstr "Для ізоляції потрібен bubblewrap"
 
-#: src/windows/details_window.vala:1308 src/windows/preferences_window.vala:437
+#: src/windows/details_window.vala:1309 src/windows/preferences_window.vala:437
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this"
 msgstr ""
 "Встановіть пакунки bubblewrap та xdg-dbus-proxy, щоб використовувати це"
 
-#: src/windows/details_window.vala:1316
+#: src/windows/details_window.vala:1317
 msgid "Sandbox"
 msgstr "Ізоляція"
 
-#: src/windows/details_window.vala:1317
+#: src/windows/details_window.vala:1318
 msgid ""
 "A sandboxed app gets its own home folder and cannot read the rest of yours. "
 "Standard keeps the network and sound working; Strict takes both away. Apps "
@@ -1494,7 +1490,7 @@ msgstr ""
 "вимикає і те, і інше. Програми, яким потрібен доступ, якого ви не надали, "
 "можуть не запуститися або працювати з помилками."
 
-#: src/windows/details_window.vala:1320
+#: src/windows/details_window.vala:1321
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox’s home folder."
@@ -1503,19 +1499,19 @@ msgstr ""
 "Її ввімкнення переміщує їхній вміст до домашньої теки ізольованого "
 "середовища."
 
-#: src/windows/details_window.vala:1328
+#: src/windows/details_window.vala:1329
 msgid "Profile"
 msgstr "Профіль"
 
-#: src/windows/details_window.vala:1410
+#: src/windows/details_window.vala:1411
 msgid "AppHub Sandbox Template"
 msgstr "Шаблон ізоляції AppHub"
 
-#: src/windows/details_window.vala:1421 src/windows/preferences_window.vala:390
+#: src/windows/details_window.vala:1422 src/windows/preferences_window.vala:390
 msgid "Portable Folders"
 msgstr "Автономні теки"
 
-#: src/windows/details_window.vala:1422
+#: src/windows/details_window.vala:1423
 msgid ""
 "The AppImage runtime redirects the app’s home and config into folders next "
 "to the AppImage, so its data travels with the file. A sandboxed app never "
@@ -1526,47 +1522,47 @@ msgstr ""
 "файлом. Ізольована програма ніколи не запускає це середовище виконання, тому "
 "це і є альтернативою ізоляції."
 
-#: src/windows/details_window.vala:1425
+#: src/windows/details_window.vala:1426
 msgid "Portable .home Folder"
 msgstr "Автономна тека .home"
 
-#: src/windows/details_window.vala:1426
+#: src/windows/details_window.vala:1427
 msgid "Store the app’s home directory in a .home folder next to the AppImage"
 msgstr "Зберігати домашню теку програми в теці .home поруч із AppImage"
 
-#: src/windows/details_window.vala:1431
+#: src/windows/details_window.vala:1432
 msgid "Portable .config Folder"
 msgstr "Автономна тека .config"
 
-#: src/windows/details_window.vala:1432
+#: src/windows/details_window.vala:1433
 msgid "Store the app’s config in a .config folder next to the AppImage"
 msgstr "Зберігати налаштування програми в теці .config поруч із AppImage"
 
-#: src/windows/details_window.vala:1438
+#: src/windows/details_window.vala:1439
 msgid "Access"
 msgstr "Доступ"
 
-#: src/windows/details_window.vala:1442 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1443 src/windows/details_window.vala:2496
 msgid "Network"
 msgstr "Мережа"
 
-#: src/windows/details_window.vala:1446 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1447 src/windows/details_window.vala:2496
 msgid "Sound"
 msgstr "Звук"
 
-#: src/windows/details_window.vala:1447
+#: src/windows/details_window.vala:1448
 msgid "Includes microphone: playback and recording share one connection"
 msgstr "Включає мікрофон: відтворення та запис мають одне з'єднання"
 
-#: src/windows/details_window.vala:1453 src/windows/details_window.vala:2381
+#: src/windows/details_window.vala:1454 src/windows/details_window.vala:2508
 msgid "Display"
 msgstr "Екран"
 
-#: src/windows/details_window.vala:1466 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1467 src/windows/details_window.vala:2496
 msgid "Full Session Bus"
 msgstr "Повна шина сеансу"
 
-#: src/windows/details_window.vala:1467
+#: src/windows/details_window.vala:1468
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
@@ -1574,15 +1570,15 @@ msgstr ""
 "Нефільтрований доступ до служб стільниці. Ослаблює ізоляцію, тому надавайте "
 "його лише програмам, яким довіряєте."
 
-#: src/windows/details_window.vala:1475 src/windows/details_window.vala:1663
+#: src/windows/details_window.vala:1476 src/windows/details_window.vala:1668
 msgid "Devices"
 msgstr "Пристрої"
 
-#: src/windows/details_window.vala:1478 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1479 src/windows/details_window.vala:2497
 msgid "Hardware Acceleration"
 msgstr "Апаратне прискорення"
 
-#: src/windows/details_window.vala:1479
+#: src/windows/details_window.vala:1480
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
@@ -1590,54 +1586,54 @@ msgstr ""
 "Доступ до ГП. Без нього більшість програм перемикаються на програмне "
 "відмальовування."
 
-#: src/windows/details_window.vala:1485 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1486 src/windows/details_window.vala:2497
 msgid "Camera"
 msgstr "Камера"
 
-#: src/windows/details_window.vala:1486
+#: src/windows/details_window.vala:1487
 msgid "Direct device access"
 msgstr "Прямий доступ до пристрою"
 
-#: src/windows/details_window.vala:1492 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1493 src/windows/details_window.vala:2497
 msgid "Game Controllers"
 msgstr "Ігрові контролери"
 
-#: src/windows/details_window.vala:1493
+#: src/windows/details_window.vala:1494
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a gamepad"
 msgstr ""
 "Також відкриває доступ до клавіатур і мишей, тому надавайте його лише "
 "програмам, яким потрібен геймпад"
 
-#: src/windows/details_window.vala:1499 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1500 src/windows/details_window.vala:2497
 msgid "Security Keys"
 msgstr "Ключі безпеки"
 
-#: src/windows/details_window.vala:1500
+#: src/windows/details_window.vala:1501
 msgid "FIDO2 and U2F keys. Plug the key in before starting the app."
 msgstr "Ключі FIDO2 та U2F. Під'єднайте ключ перед запуском програми."
 
-#: src/windows/details_window.vala:1506 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1507 src/windows/details_window.vala:2513
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: src/windows/details_window.vala:1513
+#: src/windows/details_window.vala:1514
 msgid "Services"
 msgstr "Служби"
 
-#: src/windows/details_window.vala:1516 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1517 src/windows/details_window.vala:2512
 msgid "Notifications"
 msgstr "Сповіщення"
 
-#: src/windows/details_window.vala:1522 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1523 src/windows/details_window.vala:2512
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: src/windows/details_window.vala:1522
+#: src/windows/details_window.vala:1523
 msgid "Connect to the desktop accessibility service through a filtered bus"
 msgstr "Підключення до служби Доступності стільниці через фільтровану шину"
 
-#: src/windows/details_window.vala:1528
+#: src/windows/details_window.vala:1529
 msgid ""
 "Reaches the system location service. AppManager alone enforces this: it does "
 "not appear in your desktop’s location settings."
@@ -1646,19 +1642,19 @@ msgstr ""
 "контролює лише AppManager: він не з'являється в налаштуваннях "
 "місцезнаходження вашої стільниці."
 
-#: src/windows/details_window.vala:1534 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1535 src/windows/details_window.vala:2512
 msgid "Network Information"
 msgstr "Інформація про мережу"
 
-#: src/windows/details_window.vala:1534
+#: src/windows/details_window.vala:1535
 msgid "Read network status and interface information from NetworkManager"
 msgstr "Читання стану мережі та інформації про інтерфейси з NetworkManager"
 
-#: src/windows/details_window.vala:1540 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1541 src/windows/details_window.vala:2513
 msgid "Online Accounts"
 msgstr "Облікові записи в інтернеті"
 
-#: src/windows/details_window.vala:1540
+#: src/windows/details_window.vala:1541
 msgid ""
 "Use GNOME Online Accounts and Evolution Data Server to read and change mail, "
 "calendar and contact data. The app can reach every configured account, so "
@@ -1669,11 +1665,11 @@ msgstr ""
 "налаштованого облікового запису, тому надавайте його лише програмам, яким "
 "довіряєте."
 
-#: src/windows/details_window.vala:1546 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1547 src/windows/details_window.vala:2513
 msgid "Keyring"
 msgstr "В'язка ключів"
 
-#: src/windows/details_window.vala:1546
+#: src/windows/details_window.vala:1547
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
@@ -1682,11 +1678,11 @@ msgstr ""
 "читати всі збережені там паролі, тому надавайте його лише програмам, яким "
 "довіряєте."
 
-#: src/windows/details_window.vala:1552 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1553 src/windows/details_window.vala:2513
 msgid "System Authentication"
 msgstr "Системна автентифікація"
 
-#: src/windows/details_window.vala:1552
+#: src/windows/details_window.vala:1553
 msgid ""
 "Unlock with your system password or fingerprint. The app can also see your "
 "other processes and read their command lines and environment, so grant it "
@@ -1696,11 +1692,11 @@ msgstr ""
 "бачити інші ваші процеси й читати їхні командні рядки та середовище, тому "
 "надавайте його лише програмам, яким довіряєте."
 
-#: src/windows/details_window.vala:1558 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1559 src/windows/details_window.vala:2513
 msgid "Screenshots"
 msgstr "Знімки екрана"
 
-#: src/windows/details_window.vala:1558
+#: src/windows/details_window.vala:1559
 msgid ""
 "Take screenshots with the desktop’s screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
@@ -1708,11 +1704,15 @@ msgstr ""
 "Створення знімків екрана інструментом стільниці. Вони зберігаються в теці "
 "«Картинки», тому програмі також потрібен доступ до неї."
 
-#: src/windows/details_window.vala:1566 src/windows/details_window.vala:1656
+#: src/windows/details_window.vala:1570
+msgid "Add Session Bus Name"
+msgstr ""
+
+#: src/windows/details_window.vala:1578 src/windows/details_window.vala:1661
 msgid "Folders"
 msgstr "Теки"
 
-#: src/windows/details_window.vala:1567
+#: src/windows/details_window.vala:1579
 msgid ""
 "Folders shared with the app. Choose read-only or read and write access. "
 "Other folders stay hidden, including anything you pick in a file dialog "
@@ -1722,43 +1722,43 @@ msgstr ""
 "читання та запису. Інші теки залишаться прихованими, включно з будь-чим, що "
 "ви виберете в діалоговому вікні файлів усередині програми."
 
-#: src/windows/details_window.vala:1573 src/windows/preferences_window.vala:477
+#: src/windows/details_window.vala:1585 src/windows/preferences_window.vala:477
 msgid "Add Folder…"
 msgstr "Додати теку…"
 
-#: src/windows/details_window.vala:1579
+#: src/windows/details_window.vala:1591
 msgid "Home"
 msgstr ""
 
-#: src/windows/details_window.vala:1604 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2521
 msgid "Downloads"
 msgstr "Завантаження"
 
-#: src/windows/details_window.vala:1607 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2521
 msgid "Documents"
 msgstr "Документи"
 
-#: src/windows/details_window.vala:1610 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1622 src/windows/details_window.vala:2521
 msgid "Desktop"
 msgstr "Стільниця"
 
-#: src/windows/details_window.vala:1613 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1625 src/windows/details_window.vala:2521
 msgid "Pictures"
 msgstr "Картинки"
 
-#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1628 src/windows/details_window.vala:2521
 msgid "Videos"
 msgstr "Відео"
 
-#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1631 src/windows/details_window.vala:2521
 msgid "Music"
 msgstr "Музика"
 
-#: src/windows/details_window.vala:1626
+#: src/windows/details_window.vala:1638
 msgid "Additional Imported Permissions"
 msgstr "Додаткові імпортовані дозволи"
 
-#: src/windows/details_window.vala:1627
+#: src/windows/details_window.vala:1639
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
@@ -1766,35 +1766,31 @@ msgstr ""
 "Доступ визначається шаблоном AppHub. Вибір «Стандартний» або «Суворий» "
 "замінює ці дозволи."
 
-#: src/windows/details_window.vala:1635
-msgid "Session bus"
-msgstr "Шина сеансу"
-
-#: src/windows/details_window.vala:1642
+#: src/windows/details_window.vala:1647
 msgid "System bus"
 msgstr "Системна шина"
 
-#: src/windows/details_window.vala:1648 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1653 src/windows/details_window.vala:2496
 msgid "Full System Bus"
 msgstr "Повна системна шина"
 
-#: src/windows/details_window.vala:1669
+#: src/windows/details_window.vala:1674
 msgid "Host Process Access"
 msgstr "Доступ до процесів хоста"
 
-#: src/windows/details_window.vala:1669 src/windows/details_window.vala:1670
+#: src/windows/details_window.vala:1674 src/windows/details_window.vala:1675
 msgid "Host IPC Access"
 msgstr "Доступ до IPC хоста"
 
-#: src/windows/details_window.vala:1678
+#: src/windows/details_window.vala:1683
 msgid "Media controls"
 msgstr "Панель відтворення"
 
-#: src/windows/details_window.vala:1691
+#: src/windows/details_window.vala:1696
 msgid "Global Sandbox"
 msgstr "Глобальна ізоляція"
 
-#: src/windows/details_window.vala:1692
+#: src/windows/details_window.vala:1697
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
@@ -1802,66 +1798,104 @@ msgstr ""
 "Теки, доступні кожній ізольованій програмі. Змініть їх у налаштуваннях "
 "AppManager."
 
-#: src/windows/details_window.vala:1772
+#: src/windows/details_window.vala:1780
 msgid "This app can read and change your whole home folder"
 msgstr ""
 
-#: src/windows/details_window.vala:1773
+#: src/windows/details_window.vala:1781
 msgid "This app can read your whole home folder"
 msgstr ""
 
-#: src/windows/details_window.vala:1839 src/windows/preferences_window.vala:609
+#: src/windows/details_window.vala:1834
+msgid "Enter an exact bus name, such as org.example.Service"
+msgstr ""
+
+#: src/windows/details_window.vala:1836
+msgid "Apps cannot own this name"
+msgstr ""
+
+#: src/windows/details_window.vala:1839
+msgid "Covered by a switch or granted automatically"
+msgstr ""
+
+#: src/windows/details_window.vala:1841
+msgid "This name is already listed"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "See"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "Talk"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "Own"
+msgstr ""
+
+#: src/windows/details_window.vala:1882
+msgid ""
+"See finds the name, Talk also sends it messages, Own also lets the app take "
+"the name"
+msgstr ""
+
+#: src/windows/details_window.vala:1889
+msgid "Remove Bus Name"
+msgstr ""
+
+#: src/windows/details_window.vala:1963 src/windows/preferences_window.vala:609
 msgid "Remove Folder"
 msgstr "Видалити теку"
 
-#: src/windows/details_window.vala:1968
+#: src/windows/details_window.vala:2092
 msgid "Unable to Restore the AppHub Profile"
 msgstr "Не вдалося відновити профіль AppHub"
 
-#: src/windows/details_window.vala:2018
+#: src/windows/details_window.vala:2142
 msgid "Unable to Check Flathub"
 msgstr "Не вдалося перевірити Flathub"
 
-#: src/windows/details_window.vala:2025
+#: src/windows/details_window.vala:2149
 msgid "This app was not found on Flathub"
 msgstr "Цю програму не знайдено на Flathub"
 
-#: src/windows/details_window.vala:2068
+#: src/windows/details_window.vala:2192
 msgid ".home"
 msgstr ".home"
 
-#: src/windows/details_window.vala:2085
+#: src/windows/details_window.vala:2209
 msgid ".config"
 msgstr ".config"
 
-#: src/windows/details_window.vala:2113 src/windows/preferences_window.vala:665
+#: src/windows/details_window.vala:2237 src/windows/preferences_window.vala:665
 msgid "Select Folder to Share"
 msgstr "Виберіть теку для спільного доступу"
 
-#: src/windows/details_window.vala:2143 src/windows/details_window.vala:2186
+#: src/windows/details_window.vala:2270 src/windows/details_window.vala:2313
 msgid "Advanced Settings"
 msgstr "Розширені налаштування"
 
-#: src/windows/details_window.vala:2144
+#: src/windows/details_window.vala:2271
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
 msgstr ""
 "Змінити піктограму програми, Startup WM Class, ключові слова, $PATH або "
 "змінні середовища"
 
-#: src/windows/details_window.vala:2161
+#: src/windows/details_window.vala:2288
 msgid "App Settings"
 msgstr "Налаштування"
 
-#: src/windows/details_window.vala:2174
+#: src/windows/details_window.vala:2301
 msgid "Extract AppImage…"
 msgstr "Розпакувати AppImage…"
 
-#: src/windows/details_window.vala:2209
+#: src/windows/details_window.vala:2336
 msgid "This App Already Has Sandbox Data"
 msgstr "Ця програма вже має дані ізольованого середовища"
 
-#: src/windows/details_window.vala:2210
+#: src/windows/details_window.vala:2337
 msgid ""
 "Its portable folders and its sandboxed home both hold data. Merge keeps what "
 "is already in the sandbox and moves the rest in. Replace discards the "
@@ -1872,15 +1906,15 @@ msgstr ""
 "переміщує туди решту. «Замінити» відкидає дані ізоляції і замість них "
 "використовує автономні теки."
 
-#: src/windows/details_window.vala:2213
+#: src/windows/details_window.vala:2340
 msgid "Merge"
 msgstr "Об'єднати"
 
-#: src/windows/details_window.vala:2232
+#: src/windows/details_window.vala:2359
 msgid "Verification"
 msgstr "Перевірка"
 
-#: src/windows/details_window.vala:2233
+#: src/windows/details_window.vala:2360
 msgid ""
 "Enter the SHA256 checksum the developer publishes to confirm this AppImage "
 "is the exact file they released. A match adds a golden checkmark to the app "
@@ -1891,36 +1925,36 @@ msgstr ""
 "піктограмі програми з'являється золота позначка, доки файл не буде оновлено "
 "або замінено."
 
-#: src/windows/details_window.vala:2235
+#: src/windows/details_window.vala:2362
 msgid "SHA256 Checksum"
 msgstr "Контрольна сума SHA256"
 
-#: src/windows/details_window.vala:2252 src/windows/drop_window.vala:1438
+#: src/windows/details_window.vala:2379 src/windows/drop_window.vala:1438
 msgid "Verify"
 msgstr "Перевірити"
 
-#: src/windows/details_window.vala:2287 src/windows/drop_window.vala:272
+#: src/windows/details_window.vala:2414 src/windows/drop_window.vala:272
 #: src/windows/drop_window.vala:1432
 msgid "SHA256 hash does not match. Verification failed."
 msgstr "Хеш SHA256 не збігається. Перевірку не пройдено."
 
-#: src/windows/details_window.vala:2419
+#: src/windows/details_window.vala:2546
 msgid "Changes"
 msgstr "Зміни"
 
-#: src/windows/details_window.vala:2419
+#: src/windows/details_window.vala:2546
 msgid "The current settings already match"
 msgstr "Поточні налаштування вже збігаються"
 
-#: src/windows/details_window.vala:2425
+#: src/windows/details_window.vala:2552
 msgid "Not Applied"
 msgstr "Не застосовано"
 
-#: src/windows/details_window.vala:2447
+#: src/windows/details_window.vala:2574
 msgid "Flathub Permissions"
 msgstr "Дозволи Flathub"
 
-#: src/windows/details_window.vala:2448
+#: src/windows/details_window.vala:2575
 #, c-format
 msgid ""
 "Flathub lists these permissions for %s. AppManager cannot confirm that this "
@@ -1933,16 +1967,16 @@ msgstr ""
 "Програми Flatpak також відкривають файли через портал стільниці, якого "
 "ізоляція не надає, тому доступ до файлів може потребувати коригування."
 
-#: src/windows/details_window.vala:2452
+#: src/windows/details_window.vala:2579
 msgid "Apply"
 msgstr "Застосувати"
 
-#: src/windows/details_window.vala:2470
+#: src/windows/details_window.vala:2597
 #, c-format
 msgid "Remove Portable %s Folder?"
 msgstr "Видалити автономну теку %s?"
 
-#: src/windows/details_window.vala:2471
+#: src/windows/details_window.vala:2598
 #, c-format
 msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
@@ -1950,151 +1984,151 @@ msgid ""
 msgstr ""
 "Теку %s поруч із цим AppImage буде видалено назавжди з усіма даними в ній"
 
-#: src/windows/details_window.vala:2474
+#: src/windows/details_window.vala:2601
 msgid "Remove Data"
 msgstr "Видалити дані"
 
-#: src/windows/details_window.vala:2492
+#: src/windows/details_window.vala:2619
 msgid "Environment Variables"
 msgstr "Змінні середовища"
 
-#: src/windows/details_window.vala:2493
+#: src/windows/details_window.vala:2620
 msgid "Set custom environment variables for this app"
 msgstr "Встановити власні змінні середовища для цієї програми"
 
-#: src/windows/details_window.vala:2556
+#: src/windows/details_window.vala:2683
 msgid "NAME"
 msgstr "НАЗВА"
 
-#: src/windows/details_window.vala:2572
+#: src/windows/details_window.vala:2699
 msgid "value"
 msgstr "значення"
 
-#: src/windows/details_window.vala:2585
+#: src/windows/details_window.vala:2712
 msgid "Remove Variable"
 msgstr "Видалити змінну"
 
-#: src/windows/details_window.vala:2602
+#: src/windows/details_window.vala:2729
 msgid "Add Environment Variable"
 msgstr "Додати змінну середовища"
 
-#: src/windows/details_window.vala:2701
+#: src/windows/details_window.vala:2828
 msgid "App Name"
 msgstr "Назва програми"
 
-#: src/windows/details_window.vala:2716
+#: src/windows/details_window.vala:2843
 msgid "Keywords"
 msgstr "Ключові слова"
 
-#: src/windows/details_window.vala:2733 src/windows/main_window.vala:687
+#: src/windows/details_window.vala:2860 src/windows/main_window.vala:687
 msgid "Categories"
 msgstr "Категорії"
 
-#: src/windows/details_window.vala:2744
+#: src/windows/details_window.vala:2871
 msgid "Icon Name"
 msgstr "Назва піктограми"
 
-#: src/windows/details_window.vala:2755
+#: src/windows/details_window.vala:2882
 msgid "Startup WM Class"
 msgstr "Startup WM Class"
 
-#: src/windows/details_window.vala:2766
+#: src/windows/details_window.vala:2893
 msgid "Hide from App Drawer"
 msgstr "Сховати з меню програм"
 
-#: src/windows/details_window.vala:2767
+#: src/windows/details_window.vala:2894
 msgid "Don’t show in application menu"
 msgstr "Не показувати в меню програм"
 
-#: src/windows/details_window.vala:2782
+#: src/windows/details_window.vala:2909
 msgid "Add to $PATH"
 msgstr "Додати до $PATH"
 
-#: src/windows/details_window.vala:2783
+#: src/windows/details_window.vala:2910
 #, c-format
 msgid "Create a launcher in %s so you can run it from the terminal"
 msgstr "Створити запускач у %s для запуску з термінала"
 
-#: src/windows/details_window.vala:2835
+#: src/windows/details_window.vala:2962
 #, c-format
 msgid "Not added to $PATH: “%s” already exists in %s"
 msgstr "Не додано до $PATH: «%s» вже існує в %s"
 
-#: src/windows/details_window.vala:2857
+#: src/windows/details_window.vala:2984
 msgid "Submit this app for inclusion in the AppHub catalog"
 msgstr "Подати цю програму для включення до каталогу AppHub"
 
-#: src/windows/details_window.vala:2858
+#: src/windows/details_window.vala:2985
 msgid "View the existing AppHub listing or submission"
 msgstr "Переглянути наявний запис або подання в AppHub"
 
-#: src/windows/details_window.vala:2873
+#: src/windows/details_window.vala:3000
 msgid "Restore Default"
 msgstr "Скинути"
 
-#: src/windows/details_window.vala:2917
+#: src/windows/details_window.vala:3044
 msgid "Installation cannot be cancelled"
 msgstr "Встановлення неможливо скасувати"
 
-#: src/windows/details_window.vala:2917 src/windows/main_window.vala:1841
+#: src/windows/details_window.vala:3044 src/windows/main_window.vala:1841
 msgid "Cancel Update"
 msgstr "Скасувати оновлення"
 
-#: src/windows/details_window.vala:2945 src/windows/preferences_window.vala:325
+#: src/windows/details_window.vala:3072 src/windows/preferences_window.vala:325
 msgid "Test"
 msgstr "Перевірити"
 
-#: src/windows/details_window.vala:2946
+#: src/windows/details_window.vala:3073
 msgid "Update Available"
 msgstr "Доступне оновлення"
 
-#: src/windows/details_window.vala:2946
+#: src/windows/details_window.vala:3073
 msgid "Manual Update Link"
 msgstr "Ручна перевірка посилання"
 
-#: src/windows/details_window.vala:3103 src/windows/details_window.vala:3144
+#: src/windows/details_window.vala:3230 src/windows/details_window.vala:3271
 #, c-format
 msgid "<b>%s</b> will be permanently deleted. This action cannot be undone."
 msgstr "<b>%s</b> буде остаточно видалено. Цю дію неможливо скасувати."
 
-#: src/windows/details_window.vala:3104 src/windows/details_window.vala:3142
+#: src/windows/details_window.vala:3231 src/windows/details_window.vala:3269
 msgid "Delete Permanently?"
 msgstr "Видалити остаточно?"
 
-#: src/windows/details_window.vala:3145
+#: src/windows/details_window.vala:3272
 msgid "Delete All Data"
 msgstr "Видалити всі дані"
 
-#: src/windows/details_window.vala:3146
+#: src/windows/details_window.vala:3273
 msgid "Permanently erase user data to save space"
 msgstr "Остаточно стерти дані користувача, щоб звільнити місце"
 
-#: src/windows/details_window.vala:3148
+#: src/windows/details_window.vala:3275
 msgid "Move to Trash?"
 msgstr "Перемістити до кошика?"
 
-#: src/windows/details_window.vala:3150
+#: src/windows/details_window.vala:3277
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash"
 msgstr "<b>%s</b> буде переміщено до кошика"
 
-#: src/windows/details_window.vala:3151
+#: src/windows/details_window.vala:3278
 msgid "Trash All Data"
 msgstr "Перемістити всі дані до кошика"
 
-#: src/windows/details_window.vala:3152
+#: src/windows/details_window.vala:3279
 msgid "Move user data to Trash along with the app"
 msgstr "Перемістити дані користувача до кошика разом із програмою"
 
-#: src/windows/details_window.vala:3168
+#: src/windows/details_window.vala:3295
 msgid "Keep User Data"
 msgstr "Зберегти дані користувача"
 
-#: src/windows/details_window.vala:3169
+#: src/windows/details_window.vala:3296
 msgid "Allow restoring personal settings &amp; content"
 msgstr "Дозволити відновлення особистих налаштувань і вмісту"
 
-#: src/windows/details_window.vala:3206
+#: src/windows/details_window.vala:3333
 msgid ""
 "Extracting will unpack the application so it opens faster, but it will "
 "consume more disk space. This action cannot be reversed automatically."
@@ -2102,7 +2136,7 @@ msgstr ""
 "Видобуття розпакує програму, щоб вона відкривалася швидше, але це займе "
 "більше місця на диску. Цю дію неможливо скасувати автоматично."
 
-#: src/windows/details_window.vala:3209
+#: src/windows/details_window.vala:3336
 msgid ""
 "Only portable apps can be sandboxed. The extracted app runs without the "
 "sandbox, with full access to files and devices."
@@ -2110,7 +2144,7 @@ msgstr ""
 "Ізолювати можна лише автономні програми. Видобута програма працює без "
 "ізоляції, з повним доступом до файлів і пристроїв."
 
-#: src/windows/details_window.vala:3213
+#: src/windows/details_window.vala:3340
 msgid ""
 "The app’s portable and sandbox folders stay where they are, but the "
 "extracted app does not use them."
@@ -2118,11 +2152,11 @@ msgstr ""
 "Автономні теки та тека ізоляції програми залишаються на місці, але видобута "
 "програма їх не використовує."
 
-#: src/windows/details_window.vala:3215
+#: src/windows/details_window.vala:3342
 msgid "Extract Application?"
 msgstr "Розпакувати програму?"
 
-#: src/windows/details_window.vala:3218
+#: src/windows/details_window.vala:3345
 msgid "Extract"
 msgstr "Розпакувати"
 
@@ -3387,6 +3421,12 @@ msgstr "SHA256 перевірено"
 #: src/utils/ui_utils.vala:104
 msgid "From AppHub"
 msgstr "З AppHub"
+
+#~ msgid "Custom folder grants are not part of AppHub sandbox v1."
+#~ msgstr "Доступ до власних тек не передбачено в ізоляції AppHub v1."
+
+#~ msgid "Session bus"
+#~ msgstr "Шина сеансу"
 
 #~ msgid "com.github.AppManager"
 #~ msgstr "com.github.AppManager"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: app-manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 01:24+0200\n"
+"POT-Creation-Date: 2026-12-14 09:45+0300\n"
 "PO-Revision-Date: 2026-02-14 18:04+0700\n"
 "Last-Translator: Loc Huynh <https://github.com/hthienloc>\n"
 "Language-Team: \n"
@@ -39,10 +39,10 @@ msgid "Install"
 msgstr "Cài đặt"
 
 #: src/application.vala:645 src/application.vala:950 src/application.vala:1002
-#: src/application.vala:1481 src/windows/details_window.vala:2212
-#: src/windows/details_window.vala:2451 src/windows/details_window.vala:2473
-#: src/windows/details_window.vala:3107 src/windows/details_window.vala:3187
-#: src/windows/details_window.vala:3216 src/windows/drop_window.vala:447
+#: src/application.vala:1481 src/windows/details_window.vala:2339
+#: src/windows/details_window.vala:2578 src/windows/details_window.vala:2600
+#: src/windows/details_window.vala:3234 src/windows/details_window.vala:3314
+#: src/windows/details_window.vala:3343 src/windows/drop_window.vala:447
 #: src/windows/drop_window.vala:599 src/windows/drop_window.vala:1425
 #: src/windows/main_window.vala:2877 src/windows/main_window.vala:2926
 #: src/windows/preferences_window.vala:827
@@ -74,8 +74,8 @@ msgstr "Tải xuống không thành công"
 
 #: src/application.vala:738 src/application.vala:759 src/application.vala:865
 #: src/application.vala:869 src/application.vala:1497 src/application.vala:1635
-#: src/application.vala:1647 src/windows/details_window.vala:1969
-#: src/windows/details_window.vala:2019 src/windows/dialog_window.vala:166
+#: src/application.vala:1647 src/windows/details_window.vala:2093
+#: src/windows/details_window.vala:2143 src/windows/dialog_window.vala:166
 #: src/windows/drop_window.vala:253 src/windows/drop_window.vala:263
 #: src/windows/main_window.vala:2858 src/windows/preferences_window.vala:933
 msgid "Close"
@@ -166,7 +166,7 @@ msgstr "Đã cài đặt: %s | Đang đến: %s"
 msgid "Keep Both"
 msgstr "Giữ cả hai"
 
-#: src/application.vala:1003 src/windows/details_window.vala:2214
+#: src/application.vala:1003 src/windows/details_window.vala:2341
 #: src/windows/drop_window.vala:600
 msgid "Replace"
 msgstr "Thay thế"
@@ -202,7 +202,7 @@ msgstr "Xong"
 msgid "Installation Failed"
 msgstr "Cài đặt không thành công"
 
-#: src/application.vala:1147 src/windows/details_window.vala:1584
+#: src/application.vala:1147 src/windows/details_window.vala:1596
 #: src/windows/drop_window.vala:759 src/windows/main_window.vala:1420
 msgid "Dismiss"
 msgstr "Loại bỏ"
@@ -231,7 +231,7 @@ msgstr "Bỏ qua"
 
 #: src/application.vala:1266 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:368 src/windows/details_window.vala:3149
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:3276
 msgid "Move to Trash"
 msgstr "Chuyển vào Thùng rác"
 
@@ -257,7 +257,7 @@ msgstr ""
 
 #: src/application.vala:1482 src/core/installer.vala:1625
 #: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:3108 src/windows/details_window.vala:3143
+#: src/windows/details_window.vala:3235 src/windows/details_window.vala:3270
 msgid "Delete Permanently"
 msgstr "Xóa vĩnh viễn"
 
@@ -372,7 +372,7 @@ msgstr "Tệp tải xuống nhỏ hơn kích thước mà liên kết cài đặ
 msgid "The downloaded file does not match the checksum in the install link."
 msgstr "Tệp đã tải xuống không khớp với tổng kiểm tra trong liên kết cài đặt."
 
-#: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:481
+#: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:495
 #: src/core/installer.vala:391 src/core/installer.vala:453
 msgid "The AppHub sandbox policy could not be matched to this download."
 msgstr "Không thể khớp chính sách hộp cát AppHub với bản tải xuống này."
@@ -382,7 +382,7 @@ msgstr "Không thể khớp chính sách hộp cát AppHub với bản tải xu�
 msgid "Invalid AppHub sandbox policy: %s"
 msgstr "Chính sách hộp cát AppHub không hợp lệ: %s"
 
-#: src/core/apphub_policy.vala:155
+#: src/core/apphub_policy.vala:159
 msgid ""
 "AppHub policy requires FUSE access inside the sandbox, which is not "
 "supported."
@@ -390,11 +390,11 @@ msgstr ""
 "Chính sách AppHub yêu cầu quyền truy cập FUSE bên trong hộp cát, điều này "
 "không được hỗ trợ."
 
-#: src/core/apphub_policy.vala:292 src/core/apphub_policy.vala:302
+#: src/core/apphub_policy.vala:306 src/core/apphub_policy.vala:316
 msgid "This AppHub artifact is not available for installation."
 msgstr "Tệp AppHub này hiện không có sẵn để cài đặt."
 
-#: src/core/apphub_policy.vala:348
+#: src/core/apphub_policy.vala:362
 msgid "Unable to retrieve the AppHub sandbox policy."
 msgstr "Không thể lấy chính sách hộp cát AppHub."
 
@@ -638,14 +638,14 @@ msgstr ""
 msgid "Custom folder: %s"
 msgstr "Thư mục tùy chỉnh: %s"
 
-#: src/core/apphub_submission.vala:767
+#: src/core/apphub_submission.vala:785
 msgid ""
 "Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
 msgstr ""
 "Các mục khay hệ thống đăng ký tên bus động mà hộp cát AppHub v1 không thể "
 "biểu diễn."
 
-#: src/core/apphub_submission.vala:774
+#: src/core/apphub_submission.vala:792
 msgid ""
 "Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
 "express."
@@ -653,7 +653,7 @@ msgstr ""
 "Trợ năng (AT-SPI) dùng một bus riêng mà hộp cát AppHub v1 không thể biểu "
 "diễn."
 
-#: src/core/apphub_submission.vala:795
+#: src/core/apphub_submission.vala:813
 msgid ""
 "Sandboxing is currently off for this app; these values come from its saved "
 "permissions."
@@ -661,53 +661,49 @@ msgstr ""
 "Hộp cát hiện đang tắt cho ứng dụng này; các giá trị này lấy từ quyền đã lưu "
 "của nó."
 
-#: src/core/apphub_submission.vala:797
+#: src/core/apphub_submission.vala:815
 msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
 msgstr ""
 "Khóa bảo mật (FIDO2) không có danh mục tương ứng trong hộp cát AppHub v1."
 
-#: src/core/apphub_submission.vala:799
-msgid "Custom folder grants are not part of AppHub sandbox v1."
-msgstr "Quyền truy cập thư mục tùy chỉnh không thuộc hộp cát AppHub v1."
-
-#: src/core/apphub_submission.vala:807
+#: src/core/apphub_submission.vala:823
 msgid "Enter a valid AppStream ID."
 msgstr "Hãy nhập ID AppStream hợp lệ."
 
-#: src/core/apphub_submission.vala:815
+#: src/core/apphub_submission.vala:831
 msgid "The MetaInfo URL must use public HTTPS."
 msgstr "URL MetaInfo phải dùng HTTPS công khai."
 
-#: src/core/apphub_submission.vala:829
+#: src/core/apphub_submission.vala:845
 msgid "Use an AppHub sandbox v1 policy."
 msgstr "Hãy dùng chính sách hộp cát AppHub v1."
 
-#: src/core/apphub_submission.vala:842
+#: src/core/apphub_submission.vala:858
 #: src/windows/apphub_submission_page.vala:328
 msgid "Use a lowercase listing slug with hyphens."
 msgstr "Hãy dùng slug của mục viết thường, nối bằng dấu gạch ngang."
 
-#: src/core/apphub_submission.vala:854
+#: src/core/apphub_submission.vala:870
 msgid "The application manifest exceeds AppHub’s 64 KiB limit."
 msgstr "Manifest ứng dụng vượt quá giới hạn 64 KiB của AppHub."
 
-#: src/core/apphub_submission.vala:857
+#: src/core/apphub_submission.vala:873
 msgid "That listing slug is already in use. Choose another."
 msgstr "Slug của mục này đã được sử dụng. Hãy chọn slug khác."
 
-#: src/core/apphub_submission.vala:859
+#: src/core/apphub_submission.vala:875
 msgid "Use a contributor account with its own AppHub fork."
 msgstr "Hãy dùng tài khoản người đóng góp có fork AppHub riêng."
 
-#: src/core/apphub_submission.vala:873
+#: src/core/apphub_submission.vala:889
 msgid "Your apphub repository is not a fork of xlc-dev/apphub."
 msgstr "Kho apphub của bạn không phải là fork của xlc-dev/apphub."
 
-#: src/core/apphub_submission.vala:881
+#: src/core/apphub_submission.vala:897
 msgid "GitHub is still preparing your fork. Please retry shortly."
 msgstr "GitHub vẫn đang chuẩn bị fork của bạn. Vui lòng thử lại sau ít phút."
 
-#: src/core/apphub_submission.vala:896
+#: src/core/apphub_submission.vala:912
 msgid ""
 "The submission branch has additional commits. Review it on GitHub before "
 "retrying."
@@ -715,7 +711,7 @@ msgstr ""
 "Nhánh gửi có thêm commit khác. Hãy xem lại nhánh trên GitHub trước khi thử "
 "lại."
 
-#: src/core/apphub_submission.vala:900
+#: src/core/apphub_submission.vala:916
 msgid ""
 "The submission branch contains other changes. Review it on GitHub before "
 "retrying."
@@ -723,15 +719,15 @@ msgstr ""
 "Nhánh gửi chứa các thay đổi khác. Hãy xem lại nhánh trên GitHub trước khi "
 "thử lại."
 
-#: src/core/apphub_submission.vala:905
+#: src/core/apphub_submission.vala:921
 msgid "A previous submission exists. Review its outcome on GitHub."
 msgstr "Đã có một bản gửi trước đó. Hãy xem kết quả của nó trên GitHub."
 
-#: src/core/apphub_submission.vala:915
+#: src/core/apphub_submission.vala:931
 msgid "The submission branch belongs to another app."
 msgstr "Nhánh gửi thuộc về một ứng dụng khác."
 
-#: src/core/apphub_submission.vala:921
+#: src/core/apphub_submission.vala:937
 msgid ""
 "A different manifest already exists on the submission branch. Review it on "
 "GitHub before retrying."
@@ -739,7 +735,7 @@ msgstr ""
 "Nhánh gửi đã có một manifest khác. Hãy xem lại nó trên GitHub trước khi thử "
 "lại."
 
-#: src/core/apphub_submission.vala:935
+#: src/core/apphub_submission.vala:951
 msgid "AppHub submission created."
 msgstr "Đã tạo bản gửi AppHub."
 
@@ -1108,7 +1104,7 @@ msgid "File"
 msgstr "Tệp"
 
 #: src/windows/app_image_info_window.vala:85
-#: src/windows/details_window.vala:1528 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1529 src/windows/details_window.vala:2512
 msgid "Location"
 msgstr "Vị trí"
 
@@ -1207,7 +1203,7 @@ msgid "App Menu"
 msgstr "Menu ứng dụng"
 
 #: src/windows/details_window.vala:463 src/windows/details_window.vala:642
-#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1333
+#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1334
 #: src/windows/drop_window.vala:986
 msgid "AppHub"
 msgstr "AppHub"
@@ -1216,7 +1212,7 @@ msgstr "AppHub"
 msgid "Update"
 msgstr "Cập nhật"
 
-#: src/windows/details_window.vala:501 src/windows/details_window.vala:2945
+#: src/windows/details_window.vala:501 src/windows/details_window.vala:3072
 msgid "Clear"
 msgstr "Bỏ qua"
 
@@ -1265,13 +1261,13 @@ msgid "Edit app update details"
 msgstr "Sửa chi tiết cập nhật ứng dụng"
 
 #: src/windows/details_window.vala:784 src/windows/details_window.vala:849
-#: src/windows/details_window.vala:2367
+#: src/windows/details_window.vala:2494
 msgid "On"
 msgstr "Bật"
 
 #: src/windows/details_window.vala:784 src/windows/details_window.vala:849
-#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1272
-#: src/windows/details_window.vala:1331 src/windows/details_window.vala:2368
+#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1273
+#: src/windows/details_window.vala:1332 src/windows/details_window.vala:2495
 msgid "Off"
 msgstr "Tắt"
 
@@ -1360,20 +1356,20 @@ msgstr "Trang web"
 msgid "Open Web Page"
 msgstr "Mở trang web"
 
-#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1332
 msgid "Standard"
 msgstr "Tiêu chuẩn"
 
-#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1332
 msgid "Strict"
 msgstr "Nghiêm ngặt"
 
-#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1339
+#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1340
 #: src/windows/apphub_submission_page.vala:65
 msgid "Flathub"
 msgstr "Flathub"
 
-#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1332
 msgid "Custom"
 msgstr "Tùy chỉnh"
 
@@ -1381,7 +1377,7 @@ msgstr "Tùy chỉnh"
 msgid "Flathub Permissions Available"
 msgstr "Có sẵn quyền từ Flathub"
 
-#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2138
+#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2262
 #: src/windows/preferences_window.vala:365
 #: src/windows/preferences_window.vala:487
 msgid "Privacy & Security"
@@ -1391,36 +1387,36 @@ msgstr "Quyền riêng tư & bảo mật"
 msgid "Run this app isolated from the rest of your files"
 msgstr "Chạy ứng dụng này tách biệt với các tệp còn lại của bạn"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Wayland"
 msgstr "Wayland"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Wayland or X11"
 msgstr "Wayland hoặc X11"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "Legacy"
 msgstr "Kiểu cũ"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "X11"
 msgstr "X11"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1256
 msgid "None"
 msgstr "Không có"
 
-#: src/windows/details_window.vala:1260
+#: src/windows/details_window.vala:1261
 msgid "Wayland only. In an X11 session the app does not start."
 msgstr "Chỉ Wayland. Trong phiên X11, ứng dụng sẽ không khởi động."
 
-#: src/windows/details_window.vala:1261
+#: src/windows/details_window.vala:1262
 msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
 msgstr ""
 "Wayland trong phiên Wayland, X11 trong phiên X11. Không bao giờ cả hai."
 
-#: src/windows/details_window.vala:1262
+#: src/windows/details_window.vala:1263
 msgid ""
 "Both Wayland and X11. The app chooses, and X11 lets it read and control "
 "other X11 windows."
@@ -1428,52 +1424,52 @@ msgstr ""
 "Cả Wayland và X11. Ứng dụng tự chọn, và X11 cho phép nó đọc và điều khiển "
 "các cửa sổ X11 khác."
 
-#: src/windows/details_window.vala:1263
+#: src/windows/details_window.vala:1264
 msgid "X11 only. The app can read and control other X11 windows."
 msgstr "Chỉ X11. Ứng dụng có thể đọc và điều khiển các cửa sổ X11 khác."
 
-#: src/windows/details_window.vala:1264
+#: src/windows/details_window.vala:1265
 msgid "No display. For command-line and background apps."
 msgstr "Không có hiển thị. Dành cho ứng dụng dòng lệnh và ứng dụng chạy nền."
 
-#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
-#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
+#: src/windows/details_window.vala:1273 src/windows/details_window.vala:1704
+#: src/windows/details_window.vala:1944 src/windows/details_window.vala:2522
 #: src/windows/preferences_window.vala:603
 msgid "Read-only"
 msgstr "Chỉ đọc"
 
-#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
-#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
+#: src/windows/details_window.vala:1273 src/windows/details_window.vala:1704
+#: src/windows/details_window.vala:1944 src/windows/details_window.vala:2522
 #: src/windows/preferences_window.vala:603
 msgid "Read and write"
 msgstr "Đọc và ghi"
 
-#: src/windows/details_window.vala:1302
+#: src/windows/details_window.vala:1303
 msgid "Sandboxing is not available for this app"
 msgstr "Không thể dùng hộp cát cho ứng dụng này"
 
-#: src/windows/details_window.vala:1304
+#: src/windows/details_window.vala:1305
 msgid "Only apps installed in portable mode can be sandboxed"
 msgstr ""
 "Chỉ các ứng dụng được cài đặt ở chế độ di động mới có thể chạy trong hộp cát"
 
-#: src/windows/details_window.vala:1305
+#: src/windows/details_window.vala:1306
 msgid "AppManager cannot sandbox itself"
 msgstr "AppManager không thể tự chạy chính nó trong hộp cát"
 
-#: src/windows/details_window.vala:1307
+#: src/windows/details_window.vala:1308
 msgid "Sandboxing requires bubblewrap"
 msgstr "Hộp cát cần có bubblewrap"
 
-#: src/windows/details_window.vala:1308 src/windows/preferences_window.vala:437
+#: src/windows/details_window.vala:1309 src/windows/preferences_window.vala:437
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this"
 msgstr "Hãy cài đặt các gói bubblewrap và xdg-dbus-proxy để dùng tính năng này"
 
-#: src/windows/details_window.vala:1316
+#: src/windows/details_window.vala:1317
 msgid "Sandbox"
 msgstr "Hộp cát"
 
-#: src/windows/details_window.vala:1317
+#: src/windows/details_window.vala:1318
 msgid ""
 "A sandboxed app gets its own home folder and cannot read the rest of yours. "
 "Standard keeps the network and sound working; Strict takes both away. Apps "
@@ -1485,7 +1481,7 @@ msgstr ""
 "hoạt động; Nghiêm ngặt tắt cả hai. Ứng dụng cần thứ gì đó bạn chưa cấp có "
 "thể không khởi động được hoặc âm thầm hoạt động sai."
 
-#: src/windows/details_window.vala:1320
+#: src/windows/details_window.vala:1321
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox’s home folder."
@@ -1493,19 +1489,19 @@ msgstr ""
 "Thư mục di động .home và .config chỉ khả dụng khi hộp cát đang tắt. Bật hộp "
 "cát sẽ chuyển nội dung của chúng vào thư mục riêng của hộp cát."
 
-#: src/windows/details_window.vala:1328
+#: src/windows/details_window.vala:1329
 msgid "Profile"
 msgstr "Hồ sơ"
 
-#: src/windows/details_window.vala:1410
+#: src/windows/details_window.vala:1411
 msgid "AppHub Sandbox Template"
 msgstr "Mẫu hộp cát AppHub"
 
-#: src/windows/details_window.vala:1421 src/windows/preferences_window.vala:390
+#: src/windows/details_window.vala:1422 src/windows/preferences_window.vala:390
 msgid "Portable Folders"
 msgstr "Thư mục di động"
 
-#: src/windows/details_window.vala:1422
+#: src/windows/details_window.vala:1423
 msgid ""
 "The AppImage runtime redirects the app’s home and config into folders next "
 "to the AppImage, so its data travels with the file. A sandboxed app never "
@@ -1516,47 +1512,47 @@ msgstr ""
 "trong hộp cát không bao giờ dùng môi trường chạy đó, vì vậy chỉ có thể chọn "
 "tính năng này hoặc hộp cát."
 
-#: src/windows/details_window.vala:1425
+#: src/windows/details_window.vala:1426
 msgid "Portable .home Folder"
 msgstr "Thư mục .home di động"
 
-#: src/windows/details_window.vala:1426
+#: src/windows/details_window.vala:1427
 msgid "Store the app’s home directory in a .home folder next to the AppImage"
 msgstr "Lưu thư mục riêng của ứng dụng trong thư mục .home bên cạnh AppImage"
 
-#: src/windows/details_window.vala:1431
+#: src/windows/details_window.vala:1432
 msgid "Portable .config Folder"
 msgstr "Thư mục .config di động"
 
-#: src/windows/details_window.vala:1432
+#: src/windows/details_window.vala:1433
 msgid "Store the app’s config in a .config folder next to the AppImage"
 msgstr "Lưu cấu hình của ứng dụng trong thư mục .config bên cạnh AppImage"
 
-#: src/windows/details_window.vala:1438
+#: src/windows/details_window.vala:1439
 msgid "Access"
 msgstr "Quyền truy cập"
 
-#: src/windows/details_window.vala:1442 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1443 src/windows/details_window.vala:2496
 msgid "Network"
 msgstr "Mạng"
 
-#: src/windows/details_window.vala:1446 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1447 src/windows/details_window.vala:2496
 msgid "Sound"
 msgstr "Âm thanh"
 
-#: src/windows/details_window.vala:1447
+#: src/windows/details_window.vala:1448
 msgid "Includes microphone: playback and recording share one connection"
 msgstr "Bao gồm micrô: phát và ghi âm dùng chung một kết nối"
 
-#: src/windows/details_window.vala:1453 src/windows/details_window.vala:2381
+#: src/windows/details_window.vala:1454 src/windows/details_window.vala:2508
 msgid "Display"
 msgstr "Hiển thị"
 
-#: src/windows/details_window.vala:1466 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1467 src/windows/details_window.vala:2496
 msgid "Full Session Bus"
 msgstr "Bus phiên đầy đủ"
 
-#: src/windows/details_window.vala:1467
+#: src/windows/details_window.vala:1468
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
@@ -1564,15 +1560,15 @@ msgstr ""
 "Truy cập không lọc vào các dịch vụ máy tính. Làm suy yếu hộp cát, vì vậy chỉ "
 "cấp cho ứng dụng bạn tin cậy."
 
-#: src/windows/details_window.vala:1475 src/windows/details_window.vala:1663
+#: src/windows/details_window.vala:1476 src/windows/details_window.vala:1668
 msgid "Devices"
 msgstr "Thiết bị"
 
-#: src/windows/details_window.vala:1478 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1479 src/windows/details_window.vala:2497
 msgid "Hardware Acceleration"
 msgstr "Tăng tốc phần cứng"
 
-#: src/windows/details_window.vala:1479
+#: src/windows/details_window.vala:1480
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
@@ -1580,54 +1576,54 @@ msgstr ""
 "Truy cập card đồ họa. Nếu không có, hầu hết ứng dụng sẽ chuyển sang kết xuất "
 "bằng phần mềm."
 
-#: src/windows/details_window.vala:1485 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1486 src/windows/details_window.vala:2497
 msgid "Camera"
 msgstr "Máy ảnh"
 
-#: src/windows/details_window.vala:1486
+#: src/windows/details_window.vala:1487
 msgid "Direct device access"
 msgstr "Truy cập trực tiếp vào thiết bị"
 
-#: src/windows/details_window.vala:1492 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1493 src/windows/details_window.vala:2497
 msgid "Game Controllers"
 msgstr "Tay cầm chơi game"
 
-#: src/windows/details_window.vala:1493
+#: src/windows/details_window.vala:1494
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a gamepad"
 msgstr ""
 "Cũng để lộ bàn phím và chuột, vì vậy chỉ cấp cho ứng dụng cần tay cầm chơi "
 "game"
 
-#: src/windows/details_window.vala:1499 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1500 src/windows/details_window.vala:2497
 msgid "Security Keys"
 msgstr "Khóa bảo mật"
 
-#: src/windows/details_window.vala:1500
+#: src/windows/details_window.vala:1501
 msgid "FIDO2 and U2F keys. Plug the key in before starting the app."
 msgstr "Khóa FIDO2 và U2F. Hãy cắm khóa trước khi khởi động ứng dụng."
 
-#: src/windows/details_window.vala:1506 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1507 src/windows/details_window.vala:2513
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: src/windows/details_window.vala:1513
+#: src/windows/details_window.vala:1514
 msgid "Services"
 msgstr "Dịch vụ"
 
-#: src/windows/details_window.vala:1516 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1517 src/windows/details_window.vala:2512
 msgid "Notifications"
 msgstr "Thông báo"
 
-#: src/windows/details_window.vala:1522 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1523 src/windows/details_window.vala:2512
 msgid "Accessibility"
 msgstr "Trợ năng"
 
-#: src/windows/details_window.vala:1522
+#: src/windows/details_window.vala:1523
 msgid "Connect to the desktop accessibility service through a filtered bus"
 msgstr "Kết nối với dịch vụ trợ năng của máy tính qua một bus có lọc"
 
-#: src/windows/details_window.vala:1528
+#: src/windows/details_window.vala:1529
 msgid ""
 "Reaches the system location service. AppManager alone enforces this: it does "
 "not appear in your desktop’s location settings."
@@ -1635,19 +1631,19 @@ msgstr ""
 "Truy cập dịch vụ vị trí của hệ thống. Chỉ AppManager kiểm soát quyền này - "
 "nó không xuất hiện trong cài đặt vị trí của môi trường máy tính."
 
-#: src/windows/details_window.vala:1534 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1535 src/windows/details_window.vala:2512
 msgid "Network Information"
 msgstr "Thông tin mạng"
 
-#: src/windows/details_window.vala:1534
+#: src/windows/details_window.vala:1535
 msgid "Read network status and interface information from NetworkManager"
 msgstr "Đọc trạng thái mạng và thông tin giao diện mạng từ NetworkManager"
 
-#: src/windows/details_window.vala:1540 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1541 src/windows/details_window.vala:2513
 msgid "Online Accounts"
 msgstr "Tài khoản trực tuyến"
 
-#: src/windows/details_window.vala:1540
+#: src/windows/details_window.vala:1541
 msgid ""
 "Use GNOME Online Accounts and Evolution Data Server to read and change mail, "
 "calendar and contact data. The app can reach every configured account, so "
@@ -1657,11 +1653,11 @@ msgstr ""
 "liệu thư, lịch và danh bạ. Ứng dụng có thể truy cập mọi tài khoản đã cấu "
 "hình, vì vậy chỉ cấp cho ứng dụng bạn tin cậy."
 
-#: src/windows/details_window.vala:1546 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1547 src/windows/details_window.vala:2513
 msgid "Keyring"
 msgstr "Chùm chìa khóa"
 
-#: src/windows/details_window.vala:1546
+#: src/windows/details_window.vala:1547
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
@@ -1669,11 +1665,11 @@ msgstr ""
 "Lưu thông tin đăng nhập trong GNOME Keyring hoặc KWallet. Ứng dụng cũng có "
 "thể đọc mọi mật khẩu được lưu ở đó, vì vậy chỉ cấp cho ứng dụng bạn tin cậy."
 
-#: src/windows/details_window.vala:1552 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1553 src/windows/details_window.vala:2513
 msgid "System Authentication"
 msgstr "Xác thực hệ thống"
 
-#: src/windows/details_window.vala:1552
+#: src/windows/details_window.vala:1553
 msgid ""
 "Unlock with your system password or fingerprint. The app can also see your "
 "other processes and read their command lines and environment, so grant it "
@@ -1683,11 +1679,11 @@ msgstr ""
 "tiến trình khác của bạn và đọc dòng lệnh cũng như biến môi trường của chúng, "
 "vì vậy chỉ cấp cho ứng dụng bạn tin cậy."
 
-#: src/windows/details_window.vala:1558 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1559 src/windows/details_window.vala:2513
 msgid "Screenshots"
 msgstr "Ảnh chụp màn hình"
 
-#: src/windows/details_window.vala:1558
+#: src/windows/details_window.vala:1559
 msgid ""
 "Take screenshots with the desktop’s screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
@@ -1695,11 +1691,15 @@ msgstr ""
 "Chụp màn hình bằng công cụ chụp màn hình của môi trường máy tính. Ảnh được "
 "lưu trong thư mục Ảnh, vì vậy ứng dụng cũng cần thư mục đó."
 
-#: src/windows/details_window.vala:1566 src/windows/details_window.vala:1656
+#: src/windows/details_window.vala:1570
+msgid "Add Session Bus Name"
+msgstr ""
+
+#: src/windows/details_window.vala:1578 src/windows/details_window.vala:1661
 msgid "Folders"
 msgstr "Thư mục"
 
-#: src/windows/details_window.vala:1567
+#: src/windows/details_window.vala:1579
 msgid ""
 "Folders shared with the app. Choose read-only or read and write access. "
 "Other folders stay hidden, including anything you pick in a file dialog "
@@ -1709,43 +1709,43 @@ msgstr ""
 "Các thư mục khác vẫn bị ẩn, kể cả những gì bạn chọn trong hộp thoại tệp bên "
 "trong ứng dụng."
 
-#: src/windows/details_window.vala:1573 src/windows/preferences_window.vala:477
+#: src/windows/details_window.vala:1585 src/windows/preferences_window.vala:477
 msgid "Add Folder…"
 msgstr "Thêm thư mục…"
 
-#: src/windows/details_window.vala:1579
+#: src/windows/details_window.vala:1591
 msgid "Home"
 msgstr ""
 
-#: src/windows/details_window.vala:1604 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2521
 msgid "Downloads"
 msgstr "Bản tải về"
 
-#: src/windows/details_window.vala:1607 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2521
 msgid "Documents"
 msgstr "Tài liệu"
 
-#: src/windows/details_window.vala:1610 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1622 src/windows/details_window.vala:2521
 msgid "Desktop"
 msgstr "Màn hình nền"
 
-#: src/windows/details_window.vala:1613 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1625 src/windows/details_window.vala:2521
 msgid "Pictures"
 msgstr "Ảnh"
 
-#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1628 src/windows/details_window.vala:2521
 msgid "Videos"
 msgstr "Ảnh động"
 
-#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1631 src/windows/details_window.vala:2521
 msgid "Music"
 msgstr "Nhạc"
 
-#: src/windows/details_window.vala:1626
+#: src/windows/details_window.vala:1638
 msgid "Additional Imported Permissions"
 msgstr "Quyền bổ sung đã nhập"
 
-#: src/windows/details_window.vala:1627
+#: src/windows/details_window.vala:1639
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
@@ -1753,35 +1753,31 @@ msgstr ""
 "Quyền truy cập do mẫu AppHub xác định. Chọn Tiêu chuẩn hoặc Nghiêm ngặt sẽ "
 "thay thế các quyền này."
 
-#: src/windows/details_window.vala:1635
-msgid "Session bus"
-msgstr "Bus phiên"
-
-#: src/windows/details_window.vala:1642
+#: src/windows/details_window.vala:1647
 msgid "System bus"
 msgstr "Bus hệ thống"
 
-#: src/windows/details_window.vala:1648 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1653 src/windows/details_window.vala:2496
 msgid "Full System Bus"
 msgstr "Bus hệ thống đầy đủ"
 
-#: src/windows/details_window.vala:1669
+#: src/windows/details_window.vala:1674
 msgid "Host Process Access"
 msgstr "Truy cập tiến trình của hệ thống chủ"
 
-#: src/windows/details_window.vala:1669 src/windows/details_window.vala:1670
+#: src/windows/details_window.vala:1674 src/windows/details_window.vala:1675
 msgid "Host IPC Access"
 msgstr "Truy cập IPC của hệ thống chủ"
 
-#: src/windows/details_window.vala:1678
+#: src/windows/details_window.vala:1683
 msgid "Media controls"
 msgstr "Điều khiển đa phương tiện"
 
-#: src/windows/details_window.vala:1691
+#: src/windows/details_window.vala:1696
 msgid "Global Sandbox"
 msgstr "Hộp cát chung"
 
-#: src/windows/details_window.vala:1692
+#: src/windows/details_window.vala:1697
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
@@ -1789,66 +1785,104 @@ msgstr ""
 "Các thư mục được cấp cho mọi ứng dụng chạy trong hộp cát. Thay đổi chúng "
 "trong Tùy chọn của AppManager."
 
-#: src/windows/details_window.vala:1772
+#: src/windows/details_window.vala:1780
 msgid "This app can read and change your whole home folder"
 msgstr ""
 
-#: src/windows/details_window.vala:1773
+#: src/windows/details_window.vala:1781
 msgid "This app can read your whole home folder"
 msgstr ""
 
-#: src/windows/details_window.vala:1839 src/windows/preferences_window.vala:609
+#: src/windows/details_window.vala:1834
+msgid "Enter an exact bus name, such as org.example.Service"
+msgstr ""
+
+#: src/windows/details_window.vala:1836
+msgid "Apps cannot own this name"
+msgstr ""
+
+#: src/windows/details_window.vala:1839
+msgid "Covered by a switch or granted automatically"
+msgstr ""
+
+#: src/windows/details_window.vala:1841
+msgid "This name is already listed"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "See"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "Talk"
+msgstr ""
+
+#: src/windows/details_window.vala:1880
+msgid "Own"
+msgstr ""
+
+#: src/windows/details_window.vala:1882
+msgid ""
+"See finds the name, Talk also sends it messages, Own also lets the app take "
+"the name"
+msgstr ""
+
+#: src/windows/details_window.vala:1889
+msgid "Remove Bus Name"
+msgstr ""
+
+#: src/windows/details_window.vala:1963 src/windows/preferences_window.vala:609
 msgid "Remove Folder"
 msgstr "Gỡ thư mục"
 
-#: src/windows/details_window.vala:1968
+#: src/windows/details_window.vala:2092
 msgid "Unable to Restore the AppHub Profile"
 msgstr "Không thể khôi phục hồ sơ AppHub"
 
-#: src/windows/details_window.vala:2018
+#: src/windows/details_window.vala:2142
 msgid "Unable to Check Flathub"
 msgstr "Không thể kiểm tra Flathub"
 
-#: src/windows/details_window.vala:2025
+#: src/windows/details_window.vala:2149
 msgid "This app was not found on Flathub"
 msgstr "Không tìm thấy ứng dụng này trên Flathub"
 
-#: src/windows/details_window.vala:2068
+#: src/windows/details_window.vala:2192
 msgid ".home"
 msgstr ".home"
 
-#: src/windows/details_window.vala:2085
+#: src/windows/details_window.vala:2209
 msgid ".config"
 msgstr ".config"
 
-#: src/windows/details_window.vala:2113 src/windows/preferences_window.vala:665
+#: src/windows/details_window.vala:2237 src/windows/preferences_window.vala:665
 msgid "Select Folder to Share"
 msgstr "Chọn thư mục để chia sẻ"
 
-#: src/windows/details_window.vala:2143 src/windows/details_window.vala:2186
+#: src/windows/details_window.vala:2270 src/windows/details_window.vala:2313
 msgid "Advanced Settings"
 msgstr "Cài đặt nâng cao"
 
-#: src/windows/details_window.vala:2144
+#: src/windows/details_window.vala:2271
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
 msgstr ""
 "Thay đổi biểu tượng ứng dụng, Lớp WM khởi động, Từ khóa, $PATH hoặc biến môi "
 "trường"
 
-#: src/windows/details_window.vala:2161
+#: src/windows/details_window.vala:2288
 msgid "App Settings"
 msgstr "Cài đặt ứng dụng"
 
-#: src/windows/details_window.vala:2174
+#: src/windows/details_window.vala:2301
 msgid "Extract AppImage…"
 msgstr "Trích xuất AppImage…"
 
-#: src/windows/details_window.vala:2209
+#: src/windows/details_window.vala:2336
 msgid "This App Already Has Sandbox Data"
 msgstr "Ứng dụng này đã có dữ liệu hộp cát"
 
-#: src/windows/details_window.vala:2210
+#: src/windows/details_window.vala:2337
 msgid ""
 "Its portable folders and its sandboxed home both hold data. Merge keeps what "
 "is already in the sandbox and moves the rest in. Replace discards the "
@@ -1859,15 +1893,15 @@ msgstr ""
 "Thay thế sẽ loại bỏ dữ liệu trong hộp cát và dùng thư mục di động thay vào "
 "đó."
 
-#: src/windows/details_window.vala:2213
+#: src/windows/details_window.vala:2340
 msgid "Merge"
 msgstr "Gộp"
 
-#: src/windows/details_window.vala:2232
+#: src/windows/details_window.vala:2359
 msgid "Verification"
 msgstr "Xác minh"
 
-#: src/windows/details_window.vala:2233
+#: src/windows/details_window.vala:2360
 msgid ""
 "Enter the SHA256 checksum the developer publishes to confirm this AppImage "
 "is the exact file they released. A match adds a golden checkmark to the app "
@@ -1877,36 +1911,36 @@ msgstr ""
 "đúng là tệp họ đã phát hành. Nếu khớp, biểu tượng ứng dụng sẽ có dấu tích "
 "vàng cho đến khi tệp được cập nhật hoặc thay thế."
 
-#: src/windows/details_window.vala:2235
+#: src/windows/details_window.vala:2362
 msgid "SHA256 Checksum"
 msgstr "Tổng kiểm tra SHA256"
 
-#: src/windows/details_window.vala:2252 src/windows/drop_window.vala:1438
+#: src/windows/details_window.vala:2379 src/windows/drop_window.vala:1438
 msgid "Verify"
 msgstr "Xác minh"
 
-#: src/windows/details_window.vala:2287 src/windows/drop_window.vala:272
+#: src/windows/details_window.vala:2414 src/windows/drop_window.vala:272
 #: src/windows/drop_window.vala:1432
 msgid "SHA256 hash does not match. Verification failed."
 msgstr "Hash SHA256 không khớp. Xác minh không thành công."
 
-#: src/windows/details_window.vala:2419
+#: src/windows/details_window.vala:2546
 msgid "Changes"
 msgstr "Thay đổi"
 
-#: src/windows/details_window.vala:2419
+#: src/windows/details_window.vala:2546
 msgid "The current settings already match"
 msgstr "Cài đặt hiện tại đã khớp"
 
-#: src/windows/details_window.vala:2425
+#: src/windows/details_window.vala:2552
 msgid "Not Applied"
 msgstr "Không được áp dụng"
 
-#: src/windows/details_window.vala:2447
+#: src/windows/details_window.vala:2574
 msgid "Flathub Permissions"
 msgstr "Quyền từ Flathub"
 
-#: src/windows/details_window.vala:2448
+#: src/windows/details_window.vala:2575
 #, c-format
 msgid ""
 "Flathub lists these permissions for %s. AppManager cannot confirm that this "
@@ -1919,16 +1953,16 @@ msgstr ""
 "Flatpak cũng mở tệp qua một cổng của môi trường máy tính mà hộp cát không "
 "cung cấp, nên có thể cần điều chỉnh quyền truy cập tệp."
 
-#: src/windows/details_window.vala:2452
+#: src/windows/details_window.vala:2579
 msgid "Apply"
 msgstr "Áp dụng"
 
-#: src/windows/details_window.vala:2470
+#: src/windows/details_window.vala:2597
 #, c-format
 msgid "Remove Portable %s Folder?"
 msgstr "Xóa thư mục di động %s?"
 
-#: src/windows/details_window.vala:2471
+#: src/windows/details_window.vala:2598
 #, c-format
 msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
@@ -1937,151 +1971,151 @@ msgstr ""
 "Thư mục %s bên cạnh AppImage này sẽ bị xóa vĩnh viễn, bao gồm mọi dữ liệu "
 "bên trong"
 
-#: src/windows/details_window.vala:2474
+#: src/windows/details_window.vala:2601
 msgid "Remove Data"
 msgstr "Xóa dữ liệu"
 
-#: src/windows/details_window.vala:2492
+#: src/windows/details_window.vala:2619
 msgid "Environment Variables"
 msgstr "Biến môi trường"
 
-#: src/windows/details_window.vala:2493
+#: src/windows/details_window.vala:2620
 msgid "Set custom environment variables for this app"
 msgstr "Đặt các biến môi trường tùy chỉnh cho ứng dụng này"
 
-#: src/windows/details_window.vala:2556
+#: src/windows/details_window.vala:2683
 msgid "NAME"
 msgstr "NAME"
 
-#: src/windows/details_window.vala:2572
+#: src/windows/details_window.vala:2699
 msgid "value"
 msgstr "giá trị"
 
-#: src/windows/details_window.vala:2585
+#: src/windows/details_window.vala:2712
 msgid "Remove Variable"
 msgstr "Xóa biến"
 
-#: src/windows/details_window.vala:2602
+#: src/windows/details_window.vala:2729
 msgid "Add Environment Variable"
 msgstr "Thêm biến môi trường"
 
-#: src/windows/details_window.vala:2701
+#: src/windows/details_window.vala:2828
 msgid "App Name"
 msgstr "Tên ứng dụng"
 
-#: src/windows/details_window.vala:2716
+#: src/windows/details_window.vala:2843
 msgid "Keywords"
 msgstr "Từ khóa"
 
-#: src/windows/details_window.vala:2733 src/windows/main_window.vala:687
+#: src/windows/details_window.vala:2860 src/windows/main_window.vala:687
 msgid "Categories"
 msgstr "Thể loại"
 
-#: src/windows/details_window.vala:2744
+#: src/windows/details_window.vala:2871
 msgid "Icon Name"
 msgstr "Tên biểu tượng"
 
-#: src/windows/details_window.vala:2755
+#: src/windows/details_window.vala:2882
 msgid "Startup WM Class"
 msgstr "Lớp WM khởi động"
 
-#: src/windows/details_window.vala:2766
+#: src/windows/details_window.vala:2893
 msgid "Hide from App Drawer"
 msgstr "Ẩn khỏi ngăn kéo ứng dụng"
 
-#: src/windows/details_window.vala:2767
+#: src/windows/details_window.vala:2894
 msgid "Don’t show in application menu"
 msgstr "Không hiển thị trong menu ứng dụng"
 
-#: src/windows/details_window.vala:2782
+#: src/windows/details_window.vala:2909
 msgid "Add to $PATH"
 msgstr "Thêm vào $PATH"
 
-#: src/windows/details_window.vala:2783
+#: src/windows/details_window.vala:2910
 #, c-format
 msgid "Create a launcher in %s so you can run it from the terminal"
 msgstr "Tạo launcher trong %s để bạn có thể chạy nó từ terminal"
 
-#: src/windows/details_window.vala:2835
+#: src/windows/details_window.vala:2962
 #, c-format
 msgid "Not added to $PATH: “%s” already exists in %s"
 msgstr "Chưa thêm vào $PATH: '%s' đã tồn tại trong %s"
 
-#: src/windows/details_window.vala:2857
+#: src/windows/details_window.vala:2984
 msgid "Submit this app for inclusion in the AppHub catalog"
 msgstr "Gửi ứng dụng này để đưa vào danh mục AppHub"
 
-#: src/windows/details_window.vala:2858
+#: src/windows/details_window.vala:2985
 msgid "View the existing AppHub listing or submission"
 msgstr "Xem mục hoặc bản gửi hiện có trên AppHub"
 
-#: src/windows/details_window.vala:2873
+#: src/windows/details_window.vala:3000
 msgid "Restore Default"
 msgstr "Khôi phục mặc định"
 
-#: src/windows/details_window.vala:2917
+#: src/windows/details_window.vala:3044
 msgid "Installation cannot be cancelled"
 msgstr "Không thể hủy quá trình cài đặt"
 
-#: src/windows/details_window.vala:2917 src/windows/main_window.vala:1841
+#: src/windows/details_window.vala:3044 src/windows/main_window.vala:1841
 msgid "Cancel Update"
 msgstr "Hủy cập nhật"
 
-#: src/windows/details_window.vala:2945 src/windows/preferences_window.vala:325
+#: src/windows/details_window.vala:3072 src/windows/preferences_window.vala:325
 msgid "Test"
 msgstr "Kiểm tra"
 
-#: src/windows/details_window.vala:2946
+#: src/windows/details_window.vala:3073
 msgid "Update Available"
 msgstr "Đã có bản cập nhật"
 
-#: src/windows/details_window.vala:2946
+#: src/windows/details_window.vala:3073
 msgid "Manual Update Link"
 msgstr "Liên kết cập nhật thủ công"
 
-#: src/windows/details_window.vala:3103 src/windows/details_window.vala:3144
+#: src/windows/details_window.vala:3230 src/windows/details_window.vala:3271
 #, c-format
 msgid "<b>%s</b> will be permanently deleted. This action cannot be undone."
 msgstr "<b>%s</b> sẽ bị xóa vĩnh viễn. Hành động này không thể hoàn tác."
 
-#: src/windows/details_window.vala:3104 src/windows/details_window.vala:3142
+#: src/windows/details_window.vala:3231 src/windows/details_window.vala:3269
 msgid "Delete Permanently?"
 msgstr "Xóa vĩnh viễn?"
 
-#: src/windows/details_window.vala:3145
+#: src/windows/details_window.vala:3272
 msgid "Delete All Data"
 msgstr "Xóa toàn bộ dữ liệu"
 
-#: src/windows/details_window.vala:3146
+#: src/windows/details_window.vala:3273
 msgid "Permanently erase user data to save space"
 msgstr "Xóa vĩnh viễn dữ liệu người dùng để tiết kiệm dung lượng"
 
-#: src/windows/details_window.vala:3148
+#: src/windows/details_window.vala:3275
 msgid "Move to Trash?"
 msgstr "Chuyển vào Thùng rác?"
 
-#: src/windows/details_window.vala:3150
+#: src/windows/details_window.vala:3277
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash"
 msgstr "<b>%s</b> sẽ được chuyển vào Thùng rác"
 
-#: src/windows/details_window.vala:3151
+#: src/windows/details_window.vala:3278
 msgid "Trash All Data"
 msgstr "Chuyển toàn bộ dữ liệu vào Thùng rác"
 
-#: src/windows/details_window.vala:3152
+#: src/windows/details_window.vala:3279
 msgid "Move user data to Trash along with the app"
 msgstr "Chuyển dữ liệu người dùng vào Thùng rác cùng với ứng dụng"
 
-#: src/windows/details_window.vala:3168
+#: src/windows/details_window.vala:3295
 msgid "Keep User Data"
 msgstr "Giữ dữ liệu người dùng"
 
-#: src/windows/details_window.vala:3169
+#: src/windows/details_window.vala:3296
 msgid "Allow restoring personal settings &amp; content"
 msgstr "Cho phép khôi phục cài đặt &amp; nội dung cá nhân"
 
-#: src/windows/details_window.vala:3206
+#: src/windows/details_window.vala:3333
 msgid ""
 "Extracting will unpack the application so it opens faster, but it will "
 "consume more disk space. This action cannot be reversed automatically."
@@ -2090,7 +2124,7 @@ msgstr ""
 "tốn nhiều dung lượng ổ đĩa hơn. Hành động này không thể tự động đảo ngược "
 "được."
 
-#: src/windows/details_window.vala:3209
+#: src/windows/details_window.vala:3336
 msgid ""
 "Only portable apps can be sandboxed. The extracted app runs without the "
 "sandbox, with full access to files and devices."
@@ -2098,7 +2132,7 @@ msgstr ""
 "Chỉ ứng dụng di động mới có thể chạy trong hộp cát. Ứng dụng đã trích xuất "
 "sẽ chạy không có hộp cát, với toàn quyền truy cập tệp và thiết bị."
 
-#: src/windows/details_window.vala:3213
+#: src/windows/details_window.vala:3340
 msgid ""
 "The app’s portable and sandbox folders stay where they are, but the "
 "extracted app does not use them."
@@ -2106,11 +2140,11 @@ msgstr ""
 "Các thư mục di động và thư mục hộp cát của ứng dụng vẫn ở nguyên chỗ cũ, "
 "nhưng ứng dụng đã trích xuất không dùng chúng."
 
-#: src/windows/details_window.vala:3215
+#: src/windows/details_window.vala:3342
 msgid "Extract Application?"
 msgstr "Trích xuất ứng dụng?"
 
-#: src/windows/details_window.vala:3218
+#: src/windows/details_window.vala:3345
 msgid "Extract"
 msgstr "Trích xuất"
 
@@ -3369,6 +3403,12 @@ msgstr "Đã xác minh SHA256"
 #: src/utils/ui_utils.vala:104
 msgid "From AppHub"
 msgstr "Từ AppHub"
+
+#~ msgid "Custom folder grants are not part of AppHub sandbox v1."
+#~ msgstr "Quyền truy cập thư mục tùy chỉnh không thuộc hộp cát AppHub v1."
+
+#~ msgid "Session bus"
+#~ msgstr "Bus phiên"
 
 #~ msgid "com.github.AppManager"
 #~ msgstr "com.github.AppManager"

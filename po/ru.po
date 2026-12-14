@@ -1,0 +1,3215 @@
+# Russian translations for app-manager package.
+# Copyright (C) 2026 THE app-manager'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the app-manager package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: app-manager 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 09:45+0300\n"
+"PO-Revision-Date: 2026-12-14 09:45+0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/application.vala:571
+msgid "Invalid Install Link"
+msgstr "Неверная ссылка установки"
+
+#: src/application.vala:579 src/application.vala:722
+msgid "Download Failed"
+msgstr "Ошибка загрузки"
+
+#: src/application.vala:634
+msgid "Downloading"
+msgstr "Загрузка"
+
+#: src/application.vala:641 src/application.vala:948
+msgid "Run"
+msgstr "Запуск"
+
+#: src/application.vala:643 src/application.vala:949
+#: src/windows/drop_window.vala:446 src/windows/drop_window.vala:856
+msgid "Install"
+msgstr "Установить"
+
+#: src/application.vala:645 src/application.vala:950 src/application.vala:1002
+#: src/application.vala:1481 src/windows/details_window.vala:2339
+#: src/windows/details_window.vala:2578 src/windows/details_window.vala:2600
+#: src/windows/details_window.vala:3234 src/windows/details_window.vala:3314
+#: src/windows/details_window.vala:3343 src/windows/drop_window.vala:447
+#: src/windows/drop_window.vala:599 src/windows/drop_window.vala:1425
+#: src/windows/main_window.vala:2877 src/windows/main_window.vala:2926
+#: src/windows/preferences_window.vala:827
+msgid "Cancel"
+msgstr "Отмена"
+
+#: src/application.vala:677
+msgid "Checking AppHub sandbox policy…"
+msgstr "Проверка политики песочницы AppHub…"
+
+#: src/application.vala:681
+#, c-format
+msgid "Downloading %s of %s"
+msgstr "Загрузка %s из %s"
+
+#: src/application.vala:684
+#, c-format
+msgid "Downloading %s"
+msgstr "Загрузка %s"
+
+#: src/application.vala:686 src/windows/drop_window.vala:140
+#: src/windows/main_window.vala:2937
+msgid "Starting…"
+msgstr "Запуск…"
+
+#: src/application.vala:719 src/windows/drop_window.vala:197
+msgid "Download failed"
+msgstr "Ошибка загрузки"
+
+#: src/application.vala:738 src/application.vala:759 src/application.vala:865
+#: src/application.vala:869 src/application.vala:1497 src/application.vala:1635
+#: src/application.vala:1647 src/windows/details_window.vala:2093
+#: src/windows/details_window.vala:2143 src/windows/dialog_window.vala:166
+#: src/windows/drop_window.vala:253 src/windows/drop_window.vala:263
+#: src/windows/main_window.vala:2858 src/windows/preferences_window.vala:933
+msgid "Close"
+msgstr "Закрыть"
+
+#: src/application.vala:757
+msgid "Cannot Install from This Location"
+msgstr "Нельзя установить из этого расположения"
+
+#: src/application.vala:758
+#, c-format
+msgid ""
+"This AppImage is already inside the install folder (%s). Move it elsewhere "
+"first to install it."
+msgstr "Этот файл AppImage уже находится в папке установки (%s). Сначала переместите его в другое место, чтобы установить."
+
+#: src/application.vala:795
+msgid "Cannot Read AppImage"
+msgstr "Не удалось прочитать AppImage"
+
+#: src/application.vala:801
+msgid "Incompatible AppImage"
+msgstr "Несовместимый AppImage"
+
+#: src/application.vala:802
+msgid ""
+"This AppImage is incompatible or corrupted. Missing required files "
+"(AppRun, .desktop, or icon)."
+msgstr "Этот файл AppImage несовместим или повреждён. Отсутствуют необходимые файлы (AppRun, .desktop или иконка)."
+
+#: src/application.vala:810 src/windows/drop_window.vala:524
+msgid "unknown"
+msgstr "неизвестно"
+
+#: src/application.vala:811
+msgid "Architecture Mismatch"
+msgstr "Несовпадение архитектуры"
+
+#: src/application.vala:812 src/windows/drop_window.vala:525
+#, c-format
+msgid "This app is built for %s and cannot run here"
+msgstr "Это приложение создано для %s и не может работать здесь"
+
+#: src/application.vala:925 src/windows/drop_window.vala:433
+#, c-format
+msgid "Install “%s”?"
+msgstr "Установить «%s»?"
+
+#: src/application.vala:941 src/windows/drop_window.vala:436
+#, c-format
+msgid "The source of %s cannot be verified"
+msgstr "Источник %s невозможно проверить"
+
+#: src/application.vala:945 src/windows/drop_window.vala:443
+msgid "Install the AppImage to add it to your applications"
+msgstr "Установите AppImage, чтобы добавить его в ваши приложения"
+
+#: src/application.vala:977 src/windows/drop_window.vala:581
+#, c-format
+msgid "Replace “%s”?"
+msgstr "Заменить «%s»?"
+
+#: src/application.vala:988 src/windows/drop_window.vala:585
+#, c-format
+msgid "An older version of “%s” is already installed"
+msgstr "Уже установлена более старая версия «%s»"
+
+#: src/application.vala:990 src/windows/drop_window.vala:587
+#, c-format
+msgid "A newer version of “%s” is already installed"
+msgstr "Уже установлена более новая версия «%s»"
+
+#: src/application.vala:992 src/windows/drop_window.vala:589
+#, c-format
+msgid "“%s” is already installed"
+msgstr "«%s» уже установлено"
+
+#: src/application.vala:995 src/windows/drop_window.vala:593
+#, c-format
+msgid "Installed: %s | Incoming: %s"
+msgstr "Установлено: %s | Входящее: %s"
+
+#: src/application.vala:1001 src/windows/drop_window.vala:598
+msgid "Keep Both"
+msgstr "Сохранить оба"
+
+#: src/application.vala:1003 src/windows/details_window.vala:2341
+#: src/windows/drop_window.vala:600
+msgid "Replace"
+msgstr "Заменить"
+
+#: src/application.vala:1098 src/windows/drop_window.vala:700
+msgid "Successfully Updated"
+msgstr "Успешно обновлено"
+
+#: src/application.vala:1098 src/windows/drop_window.vala:698
+msgid "Successfully Installed"
+msgstr "Успешно установлено"
+
+#: src/application.vala:1114 src/windows/drop_window.vala:717
+msgid "Unknown version"
+msgstr "Неизвестная версия"
+
+#: src/application.vala:1115 src/windows/app_image_info_window.vala:75
+#: src/windows/drop_window.vala:718
+#, c-format
+msgid "Version %s"
+msgstr "Версия %s"
+
+#: src/application.vala:1119 src/windows/details_window.vala:499
+#: src/windows/drop_window.vala:722 src/windows/drop_window.vala:859
+msgid "Open"
+msgstr "Открыть"
+
+#: src/application.vala:1120 src/windows/drop_window.vala:723
+msgid "Done"
+msgstr "Готово"
+
+#: src/application.vala:1145 src/windows/drop_window.vala:749
+msgid "Installation Failed"
+msgstr "Ошибка установки"
+
+#: src/application.vala:1147 src/windows/details_window.vala:1596
+#: src/windows/drop_window.vala:759 src/windows/main_window.vala:1420
+msgid "Dismiss"
+msgstr "Отклонить"
+
+#: src/application.vala:1262
+msgid "Leftover Portable Folder Found"
+msgstr "Обнаружена оставшаяся портативная папка"
+
+#: src/application.vala:1263
+#, c-format
+msgid ""
+"A leftover portable folder was found next to AppManager (%s). AppManager "
+"does not support portable mode for itself. The folder may contain apps "
+"installed while this bug was active. Move anything you need out of it (for "
+"example AppImages under its Applications subfolder), then delete it."
+msgstr "Рядом с AppManager обнаружена оставшаяся портативная папка (%s). AppManager не поддерживает портативный режим для самого себя. Папка может содержать приложения, установленные во время действия этого бага. Переместите оттуда нужное (например, AppImages из подпапки Applications), затем удалите папку."
+
+#: src/application.vala:1265
+msgid "Ignore"
+msgstr "Игнорировать"
+
+#: src/application.vala:1266 src/core/installer.vala:1625
+#: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:3276
+msgid "Move to Trash"
+msgstr "Переместить в корзину"
+
+#: src/application.vala:1414 src/application.vala:1553
+msgid "Restored"
+msgstr "Восстановлено"
+
+#: src/application.vala:1478
+msgid "Cannot Move to Trash"
+msgstr "Не удалось переместить в корзину"
+
+#: src/application.vala:1479
+#, c-format
+msgid ""
+"%s could not be moved to the Trash. Delete it permanently instead?\n"
+"\n"
+"This action cannot be undone."
+msgstr ""
+"Не удалось переместить %s в корзину. Удалить его безвозвратно вместо этого?\n"
+"\n"
+"Это действие нельзя отменить."
+
+#: src/application.vala:1482 src/core/installer.vala:1625
+#: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
+#: src/windows/details_window.vala:3235 src/windows/details_window.vala:3270
+msgid "Delete Permanently"
+msgstr "Удалить безвозвратно"
+
+#: src/application.vala:1494
+msgid "Uninstall Failed"
+msgstr "Ошибка удаления"
+
+#: src/application.vala:1495
+#, c-format
+msgid "%s could not be removed: %s"
+msgstr "Не удалось удалить %s: %s"
+
+#: src/application.vala:1503
+msgid "Deleted permanently"
+msgstr "Удалено безвозвратно"
+
+#: src/application.vala:1505 src/application.vala:1511
+#, c-format
+msgid "%s moved to Trash"
+msgstr "%s перемещён в корзину"
+
+#: src/application.vala:1506
+msgid "Undo"
+msgstr "Отменить"
+
+#: src/application.vala:1550
+msgid "Undo failed"
+msgstr "Не удалось отменить"
+
+#: src/application.vala:1573
+msgid "Extraction is only available for portable installations"
+msgstr "Распаковка доступна только для портативных установок"
+
+#: src/application.vala:1629
+msgid "Extracted for faster launch"
+msgstr "Распаковано для быстрого запуска"
+
+#: src/application.vala:1632
+msgid "Extraction Complete"
+msgstr "Распаковка завершена"
+
+#: src/application.vala:1633
+#, c-format
+msgid "%s was extracted and will open faster"
+msgstr "%s распаковано и теперь будет открываться быстрее"
+
+#: src/application.vala:1644
+msgid "Extraction Failed"
+msgstr "Ошибка распаковки"
+
+#: src/application.vala:1645
+#, c-format
+msgid "%s could not be extracted: %s"
+msgstr "Не удалось распаковать %s: %s"
+
+#: src/core/appimg_link.vala:58 src/core/appimg_link.vala:62
+msgid "This is not a valid install link."
+msgstr "Это недействительная ссылка установки."
+
+#: src/core/appimg_link.vala:73
+#, c-format
+msgid "Unsupported install link action “%s”."
+msgstr "Неподдерживаемое действие ссылки установки «%s»."
+
+#: src/core/appimg_link.vala:80
+msgid "The install link is malformed."
+msgstr "Некорректный формат ссылки установки."
+
+#: src/core/appimg_link.vala:85
+msgid "The install link carries no download URL."
+msgstr "Ссылка установки не содержит URL загрузки."
+
+#: src/core/appimg_link.vala:93
+msgid "The download URL in the install link is malformed."
+msgstr "URL загрузки в ссылке установки имеет некорректный формат."
+
+#: src/core/appimg_link.vala:97
+#, c-format
+msgid "Only https downloads are allowed, but this link points to %s."
+msgstr "Разрешены только загрузки по https, но эта ссылка указывает на %s."
+
+#: src/core/appimg_link.vala:101
+msgid "The download URL in the install link has no host."
+msgstr "URL загрузки в ссылке установки не содержит хоста."
+
+#: src/core/appimg_link.vala:112
+msgid "The install link carries an invalid AppHub application ID."
+msgstr "Ссылка установки содержит недействительный идентификатор приложения AppHub."
+
+#: src/core/appimg_link.vala:120
+msgid "The install link carries a malformed SHA-256 checksum."
+msgstr "Ссылка установки содержит некорректную контрольную сумму SHA-256."
+
+#: src/core/appimg_link.vala:129
+msgid "The install link carries a malformed size."
+msgstr "Ссылка установки содержит некорректный размер файла."
+
+#: src/core/appimg_link.vala:161
+#, c-format
+msgid "Download failed (HTTP %u)"
+msgstr "Ошибка загрузки (HTTP %u)"
+
+#: src/core/appimg_link.vala:178
+msgid "The download is larger than the install link declared."
+msgstr "Файл для загрузки больше, чем указано в ссылке установки."
+
+#: src/core/appimg_link.vala:188
+msgid "The download is smaller than the install link declared."
+msgstr "Файл для загрузки меньше, чем указано в ссылке установки."
+
+#: src/core/appimg_link.vala:192
+msgid "The downloaded file does not match the checksum in the install link."
+msgstr "Загруженный файл не совпадает с контрольной суммой из ссылки установки."
+
+#: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:495
+#: src/core/installer.vala:391 src/core/installer.vala:453
+msgid "The AppHub sandbox policy could not be matched to this download."
+msgstr "Политику песочницы AppHub не удалось сопоставить с этой загрузкой."
+
+#: src/core/apphub_policy.vala:39
+#, c-format
+msgid "Invalid AppHub sandbox policy: %s"
+msgstr "Недействительная политика песочницы AppHub: %s"
+
+#: src/core/apphub_policy.vala:159
+msgid ""
+"AppHub policy requires FUSE access inside the sandbox, which is not "
+"supported."
+msgstr "Политика AppHub требует доступа FUSE внутри песочницы, что не поддерживается."
+
+#: src/core/apphub_policy.vala:306 src/core/apphub_policy.vala:316
+msgid "This AppHub artifact is not available for installation."
+msgstr "Этот артефакт AppHub недоступен для установки."
+
+#: src/core/apphub_policy.vala:362
+msgid "Unable to retrieve the AppHub sandbox policy."
+msgstr "Не удалось получить политику песочницы AppHub."
+
+#: src/core/apphub_submission.vala:12
+msgid "A valid update URL is required."
+msgstr "Требуется действительный URL обновления."
+
+#: src/core/apphub_submission.vala:15
+msgid "The update URL must be a public HTTPS release source."
+msgstr "URL обновления должен быть публичным источником выпусков по HTTPS."
+
+#: src/core/apphub_submission.vala:24 src/core/apphub_submission.vala:30
+msgid "The update URL must identify a release repository."
+msgstr "URL обновления должен указывать на репозиторий выпусков."
+
+#: src/core/apphub_submission.vala:33
+msgid "Invalid GitLab repository path."
+msgstr "Некорректный путь к репозиторию GitLab."
+
+#: src/core/apphub_submission.vala:42
+msgid ""
+"AppHub needs GitHub, GitLab.com, Codeberg, or a public AppHub JSON release "
+"feed. A direct AppImage or zsync URL is not sufficient."
+msgstr "AppHub требует GitHub, GitLab.com, Codeberg или публичную JSON-ленту выпусков AppHub. Прямого URL на AppImage или zsync недостаточно."
+
+#: src/core/apphub_submission.vala:90
+msgid "Source and media URLs must use public HTTPS."
+msgstr "URL источника и медиафайлов должны использовать публичный HTTPS."
+
+#: src/core/apphub_submission.vala:107
+msgid "AppHub sources must be publicly accessible."
+msgstr "Источники AppHub должны быть общедоступными."
+
+#: src/core/apphub_submission.vala:117
+msgid "Invalid source redirect."
+msgstr "Недействительное перенаправление источника."
+
+#: src/core/apphub_submission.vala:122
+#, c-format
+msgid "Public source is unavailable (HTTP %u)."
+msgstr "Публичный источник недоступен (HTTP %u)."
+
+#: src/core/apphub_submission.vala:127
+msgid "Public source response is too large."
+msgstr "Ответ публичного источника слишком большой."
+
+#: src/core/apphub_submission.vala:136
+msgid "Too many source redirects."
+msgstr "Слишком много перенаправлений источника."
+
+#: src/core/apphub_submission.vala:154
+msgid "Flathub did not return application metadata."
+msgstr "Flathub не вернул метаданные приложения."
+
+#: src/core/apphub_submission.vala:157
+msgid "The MetaInfo XML does not identify this application."
+msgstr "XML-файл MetaInfo не идентифицирует это приложение."
+
+#: src/core/apphub_submission.vala:162
+msgid "The MetaInfo has no remote HTTPS icon. Add one under media overrides."
+msgstr "В MetaInfo нет удалённой иконки по HTTPS. Добавьте её в раздел переопределения медиа."
+
+#: src/core/apphub_submission.vala:165
+msgid ""
+"The MetaInfo has no remote HTTPS screenshots. Add them under media overrides."
+msgstr "В MetaInfo нет удалённых скриншотов по HTTPS. Добавьте их в раздел переопределения медиа."
+
+#: src/core/apphub_submission.vala:174
+msgid "AppHub cannot list a private release repository."
+msgstr "AppHub не может включать в список приватный репозиторий выпусков."
+
+#: src/core/apphub_submission.vala:191
+msgid "The source did not return a release list."
+msgstr "Источник не вернул список выпусков."
+
+#: src/core/apphub_submission.vala:195
+#, c-format
+msgid "No stable release has a tag matching %s."
+msgstr "Ни одна стабильная версия не имеет тега, соответствующего %s."
+
+#: src/core/apphub_submission.vala:196
+msgid "The release source has no stable release."
+msgstr "У источника выпусков нет стабильной версии."
+
+#: src/core/apphub_submission.vala:213 src/core/apphub_submission.vala:474
+#, c-format
+msgid ""
+"The latest stable release %s does not publish an AppImage. AppHub uses only "
+"the newest stable release of a source."
+msgstr "Последняя стабильная версия %s не содержит AppImage. AppHub использует только новейшую стабильную версию источника."
+
+#: src/core/apphub_submission.vala:325 src/core/apphub_submission.vala:574
+msgid "Invalid GitHub blob identity."
+msgstr "Некорректный идентификатор объекта GitHub."
+
+#: src/core/apphub_submission.vala:329 src/core/apphub_submission.vala:576
+msgid "Unexpected GitHub manifest encoding."
+msgstr "Неожиданная кодировка манифеста GitHub."
+
+#: src/core/apphub_submission.vala:468
+#, c-format
+msgid ""
+"The %s pattern %s matches %d files in the latest stable release %s. It must "
+"match exactly one."
+msgstr "Шаблон %s «%s» совпадает с %d файлами в последней стабильной версии %s. Он должен совпадать ровно с одним."
+
+#: src/core/apphub_submission.vala:469
+#, c-format
+msgid ""
+"The latest stable release %s has %d AppImages for %s: %s. Add an "
+"architecture filename pattern that selects one."
+msgstr "Последняя стабильная версия %s содержит %d AppImage для %s: %s. Добавьте шаблон имени файла по архитектуре для выбора одного."
+
+#: src/core/apphub_submission.vala:471
+#, c-format
+msgid "Two architecture patterns select %s."
+msgstr "Два шаблона по архитектуре выбирают %s."
+
+#: src/core/apphub_submission.vala:479
+msgid "Provide one to five public screenshots."
+msgstr "Предоставьте от одного до пяти публичных скриншотов."
+
+#: src/core/apphub_submission.vala:482
+msgid "Screenshot captions are required."
+msgstr "Подписи к скриншотам обязательны."
+
+#: src/core/apphub_submission.vala:492
+msgid "Release tags apply to GitHub, GitLab, and Codeberg sources only."
+msgstr "Теги выпусков применяются только к источникам GitHub, GitLab и Codeberg."
+
+#: src/core/apphub_submission.vala:493
+msgid "The release tag glob is longer than 200 characters."
+msgstr "Glob-шаблон тега выпуска длиннее 200 символов."
+
+#: src/core/apphub_submission.vala:500
+msgid "Manual metadata must use the same AppStream ID."
+msgstr "Ручные метаданные должны использовать тот же идентификатор AppStream."
+
+#: src/core/apphub_submission.vala:502
+#, c-format
+msgid "Unknown manual source field: %s"
+msgstr "Неизвестное поле ручного источника: %s"
+
+#: src/core/apphub_submission.vala:505
+#, c-format
+msgid "Manual metadata is missing: %s"
+msgstr "Отсутствуют ручные метаданные: %s"
+
+#: src/core/apphub_submission.vala:508
+msgid "Manual metadata needs a developer, description, and categories."
+msgstr "В ручных метаданных нужны разработчик, описание и категории."
+
+#: src/core/apphub_submission.vala:517
+msgid "Media overrides must be a JSON object."
+msgstr "Переопределение медиа должно быть объектом JSON."
+
+#: src/core/apphub_submission.vala:521
+msgid "Media overrides need a public MetaInfo URL."
+msgstr "Для переопределения медиа требуется публичный URL MetaInfo."
+
+#: src/core/apphub_submission.vala:523
+#, c-format
+msgid "Unknown media field: %s"
+msgstr "Неизвестное поле медиа: %s"
+
+#: src/core/apphub_submission.vala:546
+msgid "Architecture patterns must be a JSON object."
+msgstr "Шаблоны архитектуры должны быть объектом JSON."
+
+#: src/core/apphub_submission.vala:551
+msgid "Invalid architecture filename pattern."
+msgstr "Некорректный шаблон имени файла по архитектуре."
+
+#: src/core/apphub_submission.vala:578
+msgid "AppHub manifest is too large."
+msgstr "Манифест AppHub слишком большой."
+
+#: src/core/apphub_submission.vala:594
+msgid ""
+"This app is already listed or proposed from another release source. Changing "
+"the source requires AppHub maintainer review."
+msgstr "Это приложение уже включено в список или предложено из другого источника выпусков. Изменение источника требует проверки со стороны сопровождающих AppHub."
+
+#: src/core/apphub_submission.vala:595
+msgid "This app already has an AppHub listing or submission."
+msgstr "У этого приложения уже есть листинг или заявка в AppHub."
+
+#: src/core/apphub_submission.vala:605
+msgid "Incomplete GitHub tree response."
+msgstr "Неполный ответ GitHub tree."
+
+#: src/core/apphub_submission.vala:606 src/core/apphub_submission.vala:649
+#: src/core/apphub_submission.vala:654
+msgid "AppHub duplicate check is incomplete. Please retry later."
+msgstr "Проверка на дубликаты в AppHub выполнена не полностью. Повторите попытку позже."
+
+#: src/core/apphub_submission.vala:621
+msgid ""
+"This release repository is already used by another AppStream ID. Submit only "
+"if it genuinely publishes a separate application."
+msgstr "Этот репозиторий выпусков уже используется другим идентификатором AppStream. Отправляйте заявку только если он действительно публикует отдельное приложение."
+
+#: src/core/apphub_submission.vala:628
+msgid "Invalid pull request number."
+msgstr "Некорректный номер pull request."
+
+#: src/core/apphub_submission.vala:631
+msgid "An AppHub submission could not be checked. Please retry later."
+msgstr "Не удалось проверить заявку в AppHub. Повторите попытку позже."
+
+#: src/core/apphub_submission.vala:633
+msgid "Invalid pull request repository."
+msgstr "Некорректный репозиторий pull request."
+
+#: src/core/apphub_submission.vala:645
+msgid ""
+"Another submission uses this repository for a different AppStream ID. "
+"Confirm that your listing is a separate application."
+msgstr "Другая заявка использует этот репозиторий для другого идентификатора AppStream. Убедитесь, что ваш листинг — отдельное приложение."
+
+#: src/core/apphub_submission.vala:732
+#, c-format
+msgid "Custom folder: %s"
+msgstr "Пользовательская папка: %s"
+
+#: src/core/apphub_submission.vala:785
+msgid ""
+"Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
+msgstr "Элементы системного трея регистрируют динамические имена шин, которые не может выразить песочница AppHub v1."
+
+#: src/core/apphub_submission.vala:792
+msgid ""
+"Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
+"express."
+msgstr "Доступность (AT-SPI) использует отдельную шину, которую не может выразить песочница AppHub v1."
+
+#: src/core/apphub_submission.vala:813
+msgid ""
+"Sandboxing is currently off for this app; these values come from its saved "
+"permissions."
+msgstr "Песочница сейчас отключена для этого приложения; эти значения взяты из его сохранённых разрешений."
+
+#: src/core/apphub_submission.vala:815
+msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
+msgstr "Ключи безопасности (FIDO2) не имеют категории в песочнице AppHub v1."
+
+#: src/core/apphub_submission.vala:823
+msgid "Enter a valid AppStream ID."
+msgstr "Введите действительный идентификатор AppStream."
+
+#: src/core/apphub_submission.vala:831
+msgid "The MetaInfo URL must use public HTTPS."
+msgstr "URL MetaInfo должен использовать публичный HTTPS."
+
+#: src/core/apphub_submission.vala:845
+msgid "Use an AppHub sandbox v1 policy."
+msgstr "Используйте политику песочницы AppHub v1."
+
+#: src/core/apphub_submission.vala:858
+#: src/windows/apphub_submission_page.vala:328
+msgid "Use a lowercase listing slug with hyphens."
+msgstr "Используйте идентификатор листинга строчными буквами с дефисами."
+
+#: src/core/apphub_submission.vala:870
+msgid "The application manifest exceeds AppHub’s 64 KiB limit."
+msgstr "Манифест приложения превышает лимит AppHub в 64 КиБ."
+
+#: src/core/apphub_submission.vala:873
+msgid "That listing slug is already in use. Choose another."
+msgstr "Этот идентификатор листинга уже используется. Выберите другой."
+
+#: src/core/apphub_submission.vala:875
+msgid "Use a contributor account with its own AppHub fork."
+msgstr "Используйте аккаунт участника с собственным форком AppHub."
+
+#: src/core/apphub_submission.vala:889
+msgid "Your apphub repository is not a fork of xlc-dev/apphub."
+msgstr "Ваш репозиторий apphub не является форком xlc-dev/apphub."
+
+#: src/core/apphub_submission.vala:897
+msgid "GitHub is still preparing your fork. Please retry shortly."
+msgstr "GitHub всё ещё готовит ваш форк. Повторите попытку через несколько секунд."
+
+#: src/core/apphub_submission.vala:912
+msgid ""
+"The submission branch has additional commits. Review it on GitHub before "
+"retrying."
+msgstr "Ветка заявки содержит дополнительные коммиты. Проверьте её в GitHub перед повторной попыткой."
+
+#: src/core/apphub_submission.vala:916
+msgid ""
+"The submission branch contains other changes. Review it on GitHub before "
+"retrying."
+msgstr "Ветка заявки содержит другие изменения. Проверьте её в GitHub перед повторной попыткой."
+
+#: src/core/apphub_submission.vala:921
+msgid "A previous submission exists. Review its outcome on GitHub."
+msgstr "Существует предыдущая заявка. Проверьте её результат в GitHub."
+
+#: src/core/apphub_submission.vala:931
+msgid "The submission branch belongs to another app."
+msgstr "Ветка заявки принадлежит другому приложению."
+
+#: src/core/apphub_submission.vala:937
+msgid ""
+"A different manifest already exists on the submission branch. Review it on "
+"GitHub before retrying."
+msgstr "На ветке заявки уже существует другой манифест. Проверьте его в GitHub перед повторной попыткой."
+
+#: src/core/apphub_submission.vala:951
+msgid "AppHub submission created."
+msgstr "Заявка в AppHub создана."
+
+#: src/core/github_client.vala:5
+msgid "Expected a JSON object in submission data."
+msgstr "В данных заявки ожидается объект JSON."
+
+#: src/core/github_client.vala:9
+#, c-format
+msgid "Missing submission field: %s"
+msgstr "Отсутствует поле заявки: %s"
+
+#: src/core/github_client.vala:14
+msgid "Expected a JSON array in submission data."
+msgstr "В данных заявки ожидается массив JSON."
+
+#: src/core/github_client.vala:20 src/core/github_client.vala:27
+#: src/core/github_client.vala:33
+#, c-format
+msgid "Invalid submission field: %s"
+msgstr "Недействительное поле заявки: %s"
+
+#: src/core/github_client.vala:61
+#, c-format
+msgid "Token is valid — %s / %s requests remaining"
+msgstr "Токен действителен — осталось %s / %s запросов"
+
+#: src/core/github_client.vala:201
+msgid "GitHub token use is disabled in Preferences."
+msgstr "Использование токена GitHub отключено в настройках."
+
+#: src/core/github_client.vala:222
+msgid "GitHub response is too large."
+msgstr "Ответ GitHub слишком большой."
+
+#: src/core/github_client.vala:248
+msgid ""
+"GitHub token is invalid or expired. Test the corresponding token again in "
+"Preferences."
+msgstr "Токен GitHub недействителен или истёк. Снова проверьте соответствующий токен в настройках."
+
+#: src/core/github_client.vala:249
+msgid ""
+"GitHub denied access or its rate limit was reached. Check token permissions "
+"and try again later."
+msgstr "GitHub отказал в доступе или исчерпан лимит запросов. Проверьте разрешения токена и повторите позже."
+
+#: src/core/github_client.vala:250
+#, c-format
+msgid "GitHub request failed (HTTP %u). Please retry."
+msgstr "Запрос к GitHub не удался (HTTP %u). Повторите попытку."
+
+#: src/core/github_client.vala:257
+msgid "GitHub did not return a valid account."
+msgstr "GitHub не вернул действительный аккаунт."
+
+#: src/core/github_client.vala:259
+msgid ""
+"AppHub submissions require a classic GitHub token with public_repo scope (or "
+"repo scope)."
+msgstr "Для заявок в AppHub требуется классический токен GitHub с областью public_repo (или repo)."
+
+#: src/core/github_client.vala:301
+msgid "Save and test the dedicated AppHub token to enable submissions."
+msgstr "Сохраните и проверьте отдельный токен AppHub, чтобы включить заявки."
+
+#: src/core/github_client.vala:302
+msgid "Save and test a GitHub token for updates."
+msgstr "Сохраните и проверьте токен GitHub для обновлений."
+
+#: src/core/github_client.vala:310 src/core/github_client.vala:326
+msgid "Token use is disabled."
+msgstr "Использование токена отключено."
+
+#: src/core/github_client.vala:326
+msgid "Testing GitHub authentication…"
+msgstr "Тестирование аутентификации GitHub…"
+
+#: src/core/github_client.vala:338
+msgid "Token is valid"
+msgstr "Токен действителен"
+
+#: src/core/github_client.vala:339
+#, c-format
+msgid "Authenticated as %s — AppHub submissions available."
+msgstr "Аутентифицированы как %s — заявки в AppHub доступны."
+
+#: src/core/github_client.vala:340
+#, c-format
+msgid ""
+"Authenticated as %s. AppHub requires a classic token with public_repo scope."
+msgstr "Аутентифицированы как %s. Для AppHub требуется классический токен с областью public_repo."
+
+#: src/core/background_update_service.vala:370
+#: src/core/background_update_service.vala:533
+msgid "App Updates Available"
+msgstr "Доступны обновления приложений"
+
+#: src/core/background_update_service.vala:371
+#: src/core/background_update_service.vala:534
+#, c-format
+msgid "%d app update(s) available"
+msgstr "Доступно обновлений приложений: %d"
+
+#: src/core/background_update_service.vala:422
+msgid "App Updates Failed"
+msgstr "Ошибка обновлений приложений"
+
+#: src/core/background_update_service.vala:423
+#, c-format
+msgid "%d app update(s) failed"
+msgstr "Не удалось обновить приложений: %d"
+
+#: src/core/background_update_service.vala:444
+msgid "Open AppManager"
+msgstr "Открыть AppManager"
+
+#: src/core/flathub_permissions.vala:49
+#, c-format
+msgid "Unable to retrieve Flathub permissions (HTTP %u)"
+msgstr "Не удалось получить разрешения Flathub (HTTP %u)"
+
+#: src/core/installer.vala:444
+msgid "AppHub sandbox policies require a portable installation."
+msgstr "Политики песочницы AppHub требуют портативной установки."
+
+#: src/core/installer.vala:445
+msgid "Install bubblewrap to apply the AppHub sandbox policy."
+msgstr "Установите bubblewrap, чтобы применить политику песочницы AppHub."
+
+#: src/core/installer.vala:1216
+msgid "Unable to write the sandbox manifest."
+msgstr "Не удалось записать манифест песочницы."
+
+#: src/core/path_migration_service.vala:42
+msgid "Path must be absolute"
+msgstr "Путь должен быть абсолютным"
+
+#: src/core/path_migration_service.vala:47
+msgid "This is already the current directory"
+msgstr "Это уже текущая директория"
+
+#: src/core/path_migration_service.vala:56
+msgid "Directory is not writable"
+msgstr "Нет прав на запись в директорию"
+
+#: src/core/path_migration_service.vala:59
+#, c-format
+msgid "Cannot access directory: %s"
+msgstr "Не удалось получить доступ к директории: %s"
+
+#: src/core/path_migration_service.vala:63
+msgid "Path exists but is not a directory"
+msgstr "Путь существует, но это не директория"
+
+#: src/core/path_migration_service.vala:69
+msgid "Invalid path"
+msgstr "Некорректный путь"
+
+#: src/core/path_migration_service.vala:72
+msgid "Parent directory does not exist"
+msgstr "Родительская директория не существует"
+
+#: src/core/path_migration_service.vala:77
+msgid "Cannot create directory: parent is not writable"
+msgstr "Не удалось создать директорию: нет прав на запись в родительскую директорию"
+
+#: src/core/path_migration_service.vala:80
+#, c-format
+msgid "Cannot access parent directory: %s"
+msgstr "Не удалось получить доступ к родительской директории: %s"
+
+#: src/core/path_migration_service.vala:170
+#, c-format
+msgid "Failed to create directory: %s"
+msgstr "Не удалось создать директорию: %s"
+
+#: src/core/path_migration_service.vala:178
+#, c-format
+msgid "Failed to create extracted directory: %s"
+msgstr "Не удалось создать директорию распаковки: %s"
+
+#: src/core/path_migration_service.vala:189
+#, c-format
+msgid "Migrating %s (%d/%d)…"
+msgstr "Миграция %s (%d/%d)…"
+
+#: src/core/path_migration_service.vala:215
+#, c-format
+msgid ""
+"Some apps failed to migrate:\n"
+"%s"
+msgstr ""
+"Не удалось переместить некоторые приложения:\n"
+"%s"
+
+#: src/core/updater.vala:709 src/core/updater.vala:780
+msgid "No update address configured"
+msgstr "Адрес обновлений не настроен"
+
+#: src/core/updater.vala:711 src/core/updater.vala:784
+msgid "Update source not supported"
+msgstr "Источник обновлений не поддерживается"
+
+#: src/core/updater.vala:725 src/core/updater.vala:800
+msgid "Unable to read releases"
+msgstr "Не удалось прочитать список выпусков"
+
+#: src/core/updater.vala:750 src/core/updater.vala:755
+#: src/core/updater.vala:814 src/core/updater.vala:821
+#: src/core/updater.vala:1072 src/core/updater.vala:1102
+#: src/core/updater.vala:1107 src/core/updater.vala:1121
+#: src/core/updater.vala:1871 src/core/updater.vala:1887
+#: src/core/updater.vala:1985 src/core/updater.vala:1996
+msgid "Already up to date"
+msgstr "Уже в актуальном состоянии"
+
+#: src/core/updater.vala:890 src/core/updater.vala:2072
+#: src/core/updater.vala:2178
+#, c-format
+msgid "Updated to %s"
+msgstr "Обновлено до %s"
+
+#: src/core/updater.vala:900 src/core/updater.vala:902
+msgid "App identity mismatch"
+msgstr "Несовпадение идентификатора приложения"
+
+#: src/core/updater.vala:917
+msgid "Update cancelled"
+msgstr "Обновление отменено"
+
+#: src/core/updater.vala:1057 src/core/updater.vala:1092
+msgid "Server does not provide change tracking headers"
+msgstr "Сервер не предоставляет заголовки отслеживания изменений"
+
+#: src/core/updater.vala:1068
+msgid "Baseline recorded"
+msgstr "База записана"
+
+#: src/core/updater.vala:1149 src/core/updater.vala:2073
+#: src/core/updater.vala:2179
+msgid "Updated"
+msgstr "Обновлено"
+
+#: src/core/updater.vala:1242
+#, c-format
+msgid "The asset pattern %s matches %d AppImages in release %s: %s"
+msgstr "Шаблон ресурсов %s совпадает с %d AppImage в выпуске %s: %s"
+
+#: src/core/updater.vala:1244
+#, c-format
+msgid ""
+"Release %s has %d AppImages for %s: %s. Enter an asset pattern in App "
+"Updates."
+msgstr "Выпуск %s содержит %d AppImage для %s: %s. Укажите шаблон ресурсов в «Обновления приложений»."
+
+#: src/core/updater.vala:1249
+#, c-format
+msgid "Release %s has no AppImage matching %s"
+msgstr "В выпуске %s нет AppImage, соответствующего %s"
+
+#: src/core/updater.vala:1252
+#, c-format
+msgid "Release %s has no AppImage"
+msgstr "В выпуске %s нет AppImage"
+
+#: src/core/updater.vala:1255
+#, c-format
+msgid "No AppImage in the recent releases matches the asset pattern %s"
+msgstr "Ни один AppImage в последних выпусках не соответствует шаблону ресурсов %s"
+
+#: src/core/updater.vala:1257
+#, c-format
+msgid "No matching AppImage found for %s"
+msgstr "Не найден подходящий AppImage для %s"
+
+#: src/core/updater.vala:1299 src/core/updater.vala:1307
+msgid "Downloaded file is not a valid AppImage"
+msgstr "Загруженный файл не является действительным AppImage"
+
+#: src/core/updater.vala:1310
+#, c-format
+msgid "AppImage architecture “%s” is incompatible with this system"
+msgstr "Архитектура AppImage «%s» несовместима с этой системой"
+
+#: src/core/updater.vala:1362
+#, c-format
+msgid "App identity mismatch: expected “%s” but got “%s”"
+msgstr "Несовпадение идентификатора приложения: ожидался «%s», получен «%s»"
+
+#: src/core/updater.vala:1417
+msgid ""
+"GitHub authentication failed (401). Check your token in Preferences → GitHub."
+msgstr "Аутентификация GitHub не удалась (401). Проверьте токен в «Настройки → GitHub»."
+
+#: src/core/updater.vala:1422
+msgid ""
+"GitHub API rate limit exceeded. Add a token in Preferences → GitHub to "
+"increase your limit."
+msgstr "Превышен лимит запросов к API GitHub. Добавьте токен в «Настройки → GitHub», чтобы увеличить лимит."
+
+#: src/core/updater.vala:1424
+msgid ""
+"GitHub access forbidden (403). Your token may lack the required permissions."
+msgstr "Доступ к GitHub запрещён (403). У токена могут не быть необходимых разрешений."
+
+#: src/core/updater.vala:1427
+msgid ""
+"GitHub repository or release asset not found (404). Check the address and "
+"your token’s repository access."
+msgstr "Репозиторий GitHub или ресурс выпуска не найден (404). Проверьте адрес и доступ токена к репозиторию."
+
+#: src/core/updater.vala:1455
+#, c-format
+msgid "No recent release has a tag matching %s"
+msgstr "Ни один из недавних выпусков не имеет тега, соответствующего %s"
+
+#: src/core/updater.vala:1823
+msgid "Unknown zsync source type"
+msgstr "Неизвестный тип источника zsync"
+
+#: src/core/updater.vala:1852 src/core/updater.vala:1973
+msgid "Malformed zsync file (no checksum)"
+msgstr "Ошибочный файл zsync (нет контрольной суммы)"
+
+#: src/core/updater.vala:1867
+msgid "Failed to compute local checksum"
+msgstr "Не удалось вычислить локальную контрольную сумму"
+
+#: src/core/updater.vala:1950
+msgid "Unknown zsync source"
+msgstr "Неизвестный источник zsync"
+
+#: src/core/updater.vala:2128
+msgid "Cannot determine download URL from zsync URL"
+msgstr "Не удалось определить URL загрузки из URL zsync"
+
+#: src/windows/app_image_info_window.vala:21
+msgid "AppImage Info"
+msgstr "Информация об AppImage"
+
+#: src/windows/app_image_info_window.vala:82 src/windows/main_window.vala:2740
+#: src/windows/main_window.vala:2744
+msgid "General"
+msgstr "Общие"
+
+#: src/windows/app_image_info_window.vala:84
+msgid "File"
+msgstr "Файл"
+
+#: src/windows/app_image_info_window.vala:85
+#: src/windows/details_window.vala:1529 src/windows/details_window.vala:2512
+msgid "Location"
+msgstr "Расположение"
+
+#: src/windows/app_image_info_window.vala:86
+msgid "Origin"
+msgstr "Источник"
+
+#: src/windows/app_image_info_window.vala:86
+#: src/windows/app_image_info_window.vala:89
+#: src/windows/app_image_info_window.vala:160 src/windows/main_window.vala:1052
+msgid "Unknown"
+msgstr "Неизвестно"
+
+#: src/windows/app_image_info_window.vala:87
+msgid "Size"
+msgstr "Размер"
+
+#: src/windows/app_image_info_window.vala:88
+msgid "Type"
+msgstr "Тип"
+
+#: src/windows/app_image_info_window.vala:89
+msgid "Architecture"
+msgstr "Архитектура"
+
+#: src/windows/app_image_info_window.vala:100
+msgid "Integrity"
+msgstr "Целостность"
+
+#: src/windows/app_image_info_window.vala:102
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#: src/windows/app_image_info_window.vala:109 src/windows/drop_window.vala:861
+msgid "Copy"
+msgstr "Копировать"
+
+#: src/windows/app_image_info_window.vala:119 src/windows/main_window.vala:584
+msgid "Updates"
+msgstr "Обновления"
+
+#: src/windows/app_image_info_window.vala:122
+msgid "Update Type"
+msgstr "Тип обновления"
+
+#: src/windows/app_image_info_window.vala:125
+#: src/windows/details_window.vala:1052
+msgid "Update Link"
+msgstr "Ссылка для обновления"
+
+#: src/windows/app_image_info_window.vala:128
+msgid "Update Info"
+msgstr "Информация об обновлении"
+
+#: src/windows/app_image_info_window.vala:128
+msgid "Not available"
+msgstr "Недоступно"
+
+#: src/windows/app_image_info_window.vala:171
+msgid "Filesystem"
+msgstr "Файловая система"
+
+#: src/windows/details_window.vala:248
+#, c-format
+msgid "%s is not in $PATH, so the terminal command will not work"
+msgstr "%s отсутствует в $PATH, поэтому терминальная команда не будет работать"
+
+#: src/windows/details_window.vala:253
+msgid "FUSE is missing, this app cannot run"
+msgstr "FUSE не установлен, это приложение не может запуститься"
+
+#: src/windows/details_window.vala:254 src/windows/main_window.vala:1418
+#: src/windows/preferences_window.vala:509
+msgid "Learn more"
+msgstr "Подробнее"
+
+#: src/windows/details_window.vala:318
+#, c-format
+msgid "By %s"
+msgstr "Автор: %s"
+
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:402
+msgid "Delete Permanently…"
+msgstr "Удалить безвозвратно…"
+
+#: src/windows/details_window.vala:398 src/windows/main_window.vala:2297
+msgid "Check for Updates"
+msgstr "Проверить обновления"
+
+#: src/windows/details_window.vala:399 src/windows/drop_window.vala:860
+msgid "Get Info"
+msgstr "Получить информацию"
+
+#: src/windows/details_window.vala:411
+msgid "App Menu"
+msgstr "Меню приложения"
+
+#: src/windows/details_window.vala:463 src/windows/details_window.vala:642
+#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1334
+#: src/windows/drop_window.vala:986
+msgid "AppHub"
+msgstr "AppHub"
+
+#: src/windows/details_window.vala:500
+msgid "Update"
+msgstr "Обновить"
+
+#: src/windows/details_window.vala:501 src/windows/details_window.vala:3072
+msgid "Clear"
+msgstr "Очистить"
+
+#: src/windows/details_window.vala:657 src/windows/drop_window.vala:864
+msgid "Show in Files"
+msgstr "Показать в файловом менеджере"
+
+#: src/windows/details_window.vala:659 src/windows/details_window.vala:1193
+msgid "Portable"
+msgstr "Портативное"
+
+#: src/windows/details_window.vala:659 src/windows/main_window.vala:582
+msgid "Extracted"
+msgstr "Распаковано"
+
+#: src/windows/details_window.vala:676
+msgid "App Version"
+msgstr "Версия приложения"
+
+#: src/windows/details_window.vala:689
+msgid "Terminal"
+msgstr "Терминал"
+
+#: src/windows/details_window.vala:697
+msgid "This app supports efficient delta updates"
+msgstr "Это приложение поддерживает эффективные дельта-обновления"
+
+#: src/windows/details_window.vala:703
+msgid "Hidden"
+msgstr "Скрыто"
+
+#: src/windows/details_window.vala:711
+msgid "Web"
+msgstr "Веб"
+
+#: src/windows/details_window.vala:740
+msgid "Command Line Arguments"
+msgstr "Аргументы командной строки"
+
+#: src/windows/details_window.vala:780 src/windows/details_window.vala:860
+msgid "App Updates"
+msgstr "Обновления приложений"
+
+#: src/windows/details_window.vala:781
+msgid "Edit app update details"
+msgstr "Редактировать сведения об обновлении"
+
+#: src/windows/details_window.vala:784 src/windows/details_window.vala:849
+#: src/windows/details_window.vala:2494
+msgid "On"
+msgstr "Включено"
+
+#: src/windows/details_window.vala:784 src/windows/details_window.vala:849
+#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1273
+#: src/windows/details_window.vala:1332 src/windows/details_window.vala:2495
+msgid "Off"
+msgstr "Отключено"
+
+#: src/windows/details_window.vala:801
+#: src/windows/apphub_submission_page.vala:36
+#: src/windows/apphub_submission_page.vala:390
+msgid "Submit to AppHub"
+msgstr "Отправить в AppHub"
+
+#: src/windows/details_window.vala:827
+msgid ""
+"Update info lets AppManager fetch new builds for you. Paste the download "
+"link and AppManager will do the rest."
+msgstr "Сведения об обновлении позволяют AppManager загружать новые сборки за вас. Вставьте ссылку для загрузки — остальное AppManager сделает сам."
+
+#: src/windows/details_window.vala:828
+msgid ""
+"Currently GitHub and GitLab URL formats are fully supported. Direct download "
+"links also work if the server provides Last-Modified or Content-Length "
+"headers."
+msgstr "В настоящее время полностью поддерживаются форматы URL GitHub и GitLab. Прямые ссылки для загрузки также работают, если сервер предоставляет заголовки Last-Modified или Content-Length."
+
+#: src/windows/details_window.vala:830
+msgid "Update Links"
+msgstr "Ссылки для обновления"
+
+#: src/windows/details_window.vala:837
+msgid "Enable App Updates"
+msgstr "Включить обновления приложений"
+
+#: src/windows/details_window.vala:866
+msgid "Update Details"
+msgstr "Сведения об обновлении"
+
+#: src/windows/details_window.vala:876
+msgid "Pre-Release Updates"
+msgstr "Обновления до официального выпуска"
+
+#: src/windows/details_window.vala:877
+msgid "Include pre-release versions when checking for updates"
+msgstr "Включать версии до официального выпуска при проверке обновлений"
+
+#: src/windows/details_window.vala:898
+msgid "Update link is managed by the embedded zsync update mechanism"
+msgstr "Ссылка для обновления управляется встроенным механизмом zsync"
+
+#: src/windows/details_window.vala:903
+#: src/windows/apphub_submission_page.vala:56
+#, c-format
+msgid "Optional tag glob, for example %s"
+msgstr "Необязательный glob-шаблон тега, например %s"
+
+#: src/windows/details_window.vala:904
+#: src/windows/apphub_submission_page.vala:57
+msgid ""
+"Optional release tag pattern that picks one channel when a repository "
+"publishes several"
+msgstr "Необязательный шаблон тега выпуска для выбора одного канала, если в репозитории несколько"
+
+#: src/windows/details_window.vala:906
+#, c-format
+msgid "Optional glob, for example %s"
+msgstr "Необязательный glob-шаблон, например %s"
+
+#: src/windows/details_window.vala:907
+msgid ""
+"Optional filename pattern that picks one AppImage when a release has several"
+msgstr "Необязательный шаблон имени файла для выбора одного AppImage, если в выпуске несколько"
+
+#: src/windows/details_window.vala:1028
+msgid "Enter valid update link below"
+msgstr "Введите действительную ссылку для обновления ниже"
+
+#: src/windows/details_window.vala:1127
+msgid "Web Page"
+msgstr "Веб-страница"
+
+#: src/windows/details_window.vala:1164
+msgid "Open Web Page"
+msgstr "Открыть веб-страницу"
+
+#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1332
+msgid "Standard"
+msgstr "Стандартный"
+
+#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1332
+msgid "Strict"
+msgstr "Строгий"
+
+#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1340
+#: src/windows/apphub_submission_page.vala:65
+msgid "Flathub"
+msgstr "Flathub"
+
+#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1332
+msgid "Custom"
+msgstr "Пользовательский"
+
+#: src/windows/details_window.vala:1211
+msgid "Flathub Permissions Available"
+msgstr "Разрешения Flathub доступны"
+
+#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2262
+#: src/windows/preferences_window.vala:365
+#: src/windows/preferences_window.vala:487
+msgid "Privacy & Security"
+msgstr "Приватность и безопасность"
+
+#: src/windows/details_window.vala:1221
+msgid "Run this app isolated from the rest of your files"
+msgstr "Запускать это приложение в изоляции от остальных файлов"
+
+#: src/windows/details_window.vala:1256
+msgid "Wayland"
+msgstr "Wayland"
+
+#: src/windows/details_window.vala:1256
+msgid "Wayland or X11"
+msgstr "Wayland или X11"
+
+#: src/windows/details_window.vala:1256
+msgid "Legacy"
+msgstr "Устаревший"
+
+#: src/windows/details_window.vala:1256
+msgid "X11"
+msgstr "X11"
+
+#: src/windows/details_window.vala:1256
+msgid "None"
+msgstr "Нет"
+
+#: src/windows/details_window.vala:1261
+msgid "Wayland only. In an X11 session the app does not start."
+msgstr "Только Wayland. В сессии X11 приложение не запускается."
+
+#: src/windows/details_window.vala:1262
+msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
+msgstr "Wayland в сессии Wayland, X11 в сессии X11. Никогда оба сразу."
+
+#: src/windows/details_window.vala:1263
+msgid ""
+"Both Wayland and X11. The app chooses, and X11 lets it read and control "
+"other X11 windows."
+msgstr "Обе: Wayland и X11. Приложение само выбирает, а X11 позволяет читать и управлять другими окнами X11."
+
+#: src/windows/details_window.vala:1264
+msgid "X11 only. The app can read and control other X11 windows."
+msgstr "Только X11. Приложение может читать и управлять другими окнами X11."
+
+#: src/windows/details_window.vala:1265
+msgid "No display. For command-line and background apps."
+msgstr "Без отображения. Для консольных и фоновых приложений."
+
+#: src/windows/details_window.vala:1273 src/windows/details_window.vala:1704
+#: src/windows/details_window.vala:1944 src/windows/details_window.vala:2522
+#: src/windows/preferences_window.vala:603
+msgid "Read-only"
+msgstr "Только чтение"
+
+#: src/windows/details_window.vala:1273 src/windows/details_window.vala:1704
+#: src/windows/details_window.vala:1944 src/windows/details_window.vala:2522
+#: src/windows/preferences_window.vala:603
+msgid "Read and write"
+msgstr "Чтение и запись"
+
+#: src/windows/details_window.vala:1303
+msgid "Sandboxing is not available for this app"
+msgstr "Песочница недоступна для этого приложения"
+
+#: src/windows/details_window.vala:1305
+msgid "Only apps installed in portable mode can be sandboxed"
+msgstr "Песочница доступна только для приложений, установленных в портативном режиме"
+
+#: src/windows/details_window.vala:1306
+msgid "AppManager cannot sandbox itself"
+msgstr "AppManager не может помещать сам себя в песочницу"
+
+#: src/windows/details_window.vala:1308
+msgid "Sandboxing requires bubblewrap"
+msgstr "Песочница требует bubblewrap"
+
+#: src/windows/details_window.vala:1309 src/windows/preferences_window.vala:437
+msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this"
+msgstr "Установите пакеты bubblewrap и xdg-dbus-proxy, чтобы использовать это"
+
+#: src/windows/details_window.vala:1317
+msgid "Sandbox"
+msgstr "Песочница"
+
+#: src/windows/details_window.vala:1318
+msgid ""
+"A sandboxed app gets its own home folder and cannot read the rest of yours. "
+"Standard keeps the network and sound working; Strict takes both away. Apps "
+"that need something you have not granted may fail to start or silently "
+"misbehave."
+msgstr "Приложение в песочнице получает собственную домашнюю папку и не может читать остальные ваши файлы. Режим «Стандартный» сохраняет сеть и звук; режим «Строгий» отключает оба. Приложениям, которым нужно что-то, что вы не разрешили, может не удасться запуститься или они могут молча работать некорректно."
+
+#: src/windows/details_window.vala:1321
+msgid ""
+"Portable .home and .config folders are available only while the sandbox is "
+"off. Turning it on moves their contents into the sandbox’s home folder."
+msgstr "Портативные папки .home и .config доступны только при отключённой песочнице. При включении их содержимое перемещается в домашнюю папку песочницы."
+
+#: src/windows/details_window.vala:1329
+msgid "Profile"
+msgstr "Профиль"
+
+#: src/windows/details_window.vala:1411
+msgid "AppHub Sandbox Template"
+msgstr "Шаблон песочницы AppHub"
+
+#: src/windows/details_window.vala:1422 src/windows/preferences_window.vala:390
+msgid "Portable Folders"
+msgstr "Портативные папки"
+
+#: src/windows/details_window.vala:1423
+msgid ""
+"The AppImage runtime redirects the app’s home and config into folders next "
+"to the AppImage, so its data travels with the file. A sandboxed app never "
+"runs that runtime, so this and the sandbox are alternatives."
+msgstr "Рантайм AppImage перенаправляет домашнюю папку и конфигурацию приложения в папки рядом с файлом AppImage, чтобы данные перемещались вместе с файлом. Приложение в песочнице никогда не запускает этот рантайм, поэтому это и песочница — взаимоисключающие варианты."
+
+#: src/windows/details_window.vala:1426
+msgid "Portable .home Folder"
+msgstr "Портативная папка .home"
+
+#: src/windows/details_window.vala:1427
+msgid "Store the app’s home directory in a .home folder next to the AppImage"
+msgstr "Хранить домашний каталог приложения в папке .home рядом с файлом AppImage"
+
+#: src/windows/details_window.vala:1432
+msgid "Portable .config Folder"
+msgstr "Портативная папка .config"
+
+#: src/windows/details_window.vala:1433
+msgid "Store the app’s config in a .config folder next to the AppImage"
+msgstr "Хранить конфигурацию приложения в папке .config рядом с файлом AppImage"
+
+#: src/windows/details_window.vala:1439
+msgid "Access"
+msgstr "Доступ"
+
+#: src/windows/details_window.vala:1443 src/windows/details_window.vala:2496
+msgid "Network"
+msgstr "Сеть"
+
+#: src/windows/details_window.vala:1447 src/windows/details_window.vala:2496
+msgid "Sound"
+msgstr "Звук"
+
+#: src/windows/details_window.vala:1448
+msgid "Includes microphone: playback and recording share one connection"
+msgstr "Включает микрофон: воспроизведение и запись используют одно соединение"
+
+#: src/windows/details_window.vala:1454 src/windows/details_window.vala:2508
+msgid "Display"
+msgstr "Отображение"
+
+#: src/windows/details_window.vala:1467 src/windows/details_window.vala:2496
+msgid "Full Session Bus"
+msgstr "Полная шина сессии"
+
+#: src/windows/details_window.vala:1468
+msgid ""
+"Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
+"to apps you trust."
+msgstr "Нефильтрованный доступ к сервисам рабочего стола. Ослабляет песочницу, поэтому выдавайте только доверенным приложениям."
+
+#: src/windows/details_window.vala:1476 src/windows/details_window.vala:1668
+msgid "Devices"
+msgstr "Устройства"
+
+#: src/windows/details_window.vala:1479 src/windows/details_window.vala:2497
+msgid "Hardware Acceleration"
+msgstr "Аппаратное ускорение"
+
+#: src/windows/details_window.vala:1480
+msgid ""
+"Access to the graphics card. Without it most apps fall back to software "
+"rendering."
+msgstr "Доступ к видеокарте. Без него большинство приложений переходят на программный рендеринг."
+
+#: src/windows/details_window.vala:1486 src/windows/details_window.vala:2497
+msgid "Camera"
+msgstr "Камера"
+
+#: src/windows/details_window.vala:1487
+msgid "Direct device access"
+msgstr "Прямой доступ к устройству"
+
+#: src/windows/details_window.vala:1493 src/windows/details_window.vala:2497
+msgid "Game Controllers"
+msgstr "Игровые контроллеры"
+
+#: src/windows/details_window.vala:1494
+msgid ""
+"Also exposes keyboards and mice, so grant it only to apps that need a gamepad"
+msgstr "Также предоставляет доступ к клавиатурам и мышам, поэтому выдавайте только приложениям, которым нужен геймпад"
+
+#: src/windows/details_window.vala:1500 src/windows/details_window.vala:2497
+msgid "Security Keys"
+msgstr "Ключи безопасности"
+
+#: src/windows/details_window.vala:1501
+msgid "FIDO2 and U2F keys. Plug the key in before starting the app."
+msgstr "Ключи FIDO2 и U2F. Подключите ключ перед запуском приложения."
+
+#: src/windows/details_window.vala:1507 src/windows/details_window.vala:2513
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/windows/details_window.vala:1514
+msgid "Services"
+msgstr "Сервисы"
+
+#: src/windows/details_window.vala:1517 src/windows/details_window.vala:2512
+msgid "Notifications"
+msgstr "Уведомления"
+
+#: src/windows/details_window.vala:1523 src/windows/details_window.vala:2512
+msgid "Accessibility"
+msgstr "Доступность"
+
+#: src/windows/details_window.vala:1523
+msgid "Connect to the desktop accessibility service through a filtered bus"
+msgstr "Подключение к сервису доступности рабочего стола через отфильтрованную шину"
+
+#: src/windows/details_window.vala:1529
+msgid ""
+"Reaches the system location service. AppManager alone enforces this: it does "
+"not appear in your desktop’s location settings."
+msgstr "Доступ к системной службе определения местоположения. Это контролирует только AppManager: он не отображается в настройках местоположения рабочего стола."
+
+#: src/windows/details_window.vala:1535 src/windows/details_window.vala:2512
+msgid "Network Information"
+msgstr "Сведения о сети"
+
+#: src/windows/details_window.vala:1535
+msgid "Read network status and interface information from NetworkManager"
+msgstr "Получение статуса сети и сведений о интерфейсах из NetworkManager"
+
+#: src/windows/details_window.vala:1541 src/windows/details_window.vala:2513
+msgid "Online Accounts"
+msgstr "Онлайн-аккаунты"
+
+#: src/windows/details_window.vala:1541
+msgid ""
+"Use GNOME Online Accounts and Evolution Data Server to read and change mail, "
+"calendar and contact data. The app can reach every configured account, so "
+"grant it only to apps you trust."
+msgstr "Использование GNOME Online Accounts и Evolution Data Server для чтения и изменения данных почты, календаря и контактов. Приложение получает доступ ко всем настроенным аккаунтам, поэтому выдавайте только доверенным приложениям."
+
+#: src/windows/details_window.vala:1547 src/windows/details_window.vala:2513
+msgid "Keyring"
+msgstr "Хранилище ключей"
+
+#: src/windows/details_window.vala:1547
+msgid ""
+"Save logins in GNOME Keyring or KWallet. The app can also read every "
+"password stored there, so grant it only to apps you trust."
+msgstr "Хранение логинов в GNOME Keyring или KWallet. Приложение также может прочитать все сохранённые там пароли, поэтому выдавайте только доверенным приложениям."
+
+#: src/windows/details_window.vala:1553 src/windows/details_window.vala:2513
+msgid "System Authentication"
+msgstr "Системная аутентификация"
+
+#: src/windows/details_window.vala:1553
+msgid ""
+"Unlock with your system password or fingerprint. The app can also see your "
+"other processes and read their command lines and environment, so grant it "
+"only to apps you trust."
+msgstr "Разблокировка системным паролем или отпечатком пальца. Приложение также может видеть другие ваши процессы и читать их командные строки и переменные окружения, поэтому выдавайте только доверенным приложениям."
+
+#: src/windows/details_window.vala:1559 src/windows/details_window.vala:2513
+msgid "Screenshots"
+msgstr "Снимки экрана"
+
+#: src/windows/details_window.vala:1559
+msgid ""
+"Take screenshots with the desktop’s screenshot tool. They are saved in "
+"Pictures, so the app also needs that folder."
+msgstr "Делание снимков экрана инструментом рабочего стола. Они сохраняются в «Изображения», поэтому приложению нужна и эта папка."
+
+#: src/windows/details_window.vala:1570
+msgid "Add Session Bus Name"
+msgstr "Добавить имя шины сессии"
+
+#: src/windows/details_window.vala:1578 src/windows/details_window.vala:1661
+msgid "Folders"
+msgstr "Папки"
+
+#: src/windows/details_window.vala:1579
+msgid ""
+"Folders shared with the app. Choose read-only or read and write access. "
+"Other folders stay hidden, including anything you pick in a file dialog "
+"inside the app."
+msgstr "Папки, общие с приложением. Выберите доступ только на чтение или на чтение и запись. Остальные папки остаются скрытыми, включая выбранное в диалоге выбора файла внутри приложения."
+
+#: src/windows/details_window.vala:1585 src/windows/preferences_window.vala:477
+msgid "Add Folder…"
+msgstr "Добавить папку…"
+
+#: src/windows/details_window.vala:1591
+msgid "Home"
+msgstr "Дом"
+
+#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2521
+msgid "Downloads"
+msgstr "Загрузки"
+
+#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2521
+msgid "Documents"
+msgstr "Документы"
+
+#: src/windows/details_window.vala:1622 src/windows/details_window.vala:2521
+msgid "Desktop"
+msgstr "Рабочий стол"
+
+#: src/windows/details_window.vala:1625 src/windows/details_window.vala:2521
+msgid "Pictures"
+msgstr "Изображения"
+
+#: src/windows/details_window.vala:1628 src/windows/details_window.vala:2521
+msgid "Videos"
+msgstr "Видео"
+
+#: src/windows/details_window.vala:1631 src/windows/details_window.vala:2521
+msgid "Music"
+msgstr "Музыка"
+
+#: src/windows/details_window.vala:1638
+msgid "Additional Imported Permissions"
+msgstr "Дополнительные импортированные разрешения"
+
+#: src/windows/details_window.vala:1639
+msgid ""
+"Access defined by the AppHub template. Choosing Standard or Strict replaces "
+"these permissions."
+msgstr "Доступ определён шаблоном AppHub. Выбор режима «Стандартный» или «Строгий» заменяет эти разрешения."
+
+#: src/windows/details_window.vala:1647
+msgid "System bus"
+msgstr "Системная шина"
+
+#: src/windows/details_window.vala:1653 src/windows/details_window.vala:2496
+msgid "Full System Bus"
+msgstr "Полная системная шина"
+
+#: src/windows/details_window.vala:1674
+msgid "Host Process Access"
+msgstr "Доступ к процессам хоста"
+
+#: src/windows/details_window.vala:1674 src/windows/details_window.vala:1675
+msgid "Host IPC Access"
+msgstr "Доступ к IPC хоста"
+
+#: src/windows/details_window.vala:1683
+msgid "Media controls"
+msgstr "Управление мультимедиа"
+
+#: src/windows/details_window.vala:1696
+msgid "Global Sandbox"
+msgstr "Глобальная песочница"
+
+#: src/windows/details_window.vala:1697
+msgid ""
+"Folders granted to every sandboxed app. Change them in AppManager "
+"preferences."
+msgstr "Папки, доступные каждому приложению в песочнице. Измените их в настройках AppManager."
+
+#: src/windows/details_window.vala:1780
+msgid "This app can read and change your whole home folder"
+msgstr "Это приложение может читать и изменять всю вашу домашнюю папку"
+
+#: src/windows/details_window.vala:1781
+msgid "This app can read your whole home folder"
+msgstr "Это приложение может читать всю вашу домашнюю папку"
+
+#: src/windows/details_window.vala:1834
+msgid "Enter an exact bus name, such as org.example.Service"
+msgstr "Введите точное имя шины, например org.example.Service"
+
+#: src/windows/details_window.vala:1836
+msgid "Apps cannot own this name"
+msgstr "Приложения не могут владеть этим именем"
+
+#: src/windows/details_window.vala:1839
+msgid "Covered by a switch or granted automatically"
+msgstr "Покрыто переключателем или предоставлено автоматически"
+
+#: src/windows/details_window.vala:1841
+msgid "This name is already listed"
+msgstr "Это имя уже указано"
+
+#: src/windows/details_window.vala:1880
+msgid "See"
+msgstr "Видеть"
+
+#: src/windows/details_window.vala:1880
+msgid "Talk"
+msgstr "Говорить"
+
+#: src/windows/details_window.vala:1880
+msgid "Own"
+msgstr "Владеть"
+
+#: src/windows/details_window.vala:1882
+msgid ""
+"See finds the name, Talk also sends it messages, Own also lets the app take "
+"the name"
+msgstr "«Видеть» находит имя, «Говорить» также отправляет ему сообщения, «Владеть» также позволяет приложению занять имя"
+
+#: src/windows/details_window.vala:1889
+msgid "Remove Bus Name"
+msgstr "Удалить имя шины"
+
+#: src/windows/details_window.vala:1963 src/windows/preferences_window.vala:609
+msgid "Remove Folder"
+msgstr "Удалить папку"
+
+#: src/windows/details_window.vala:2092
+msgid "Unable to Restore the AppHub Profile"
+msgstr "Не удалось восстановить профиль AppHub"
+
+#: src/windows/details_window.vala:2142
+msgid "Unable to Check Flathub"
+msgstr "Не удалось проверить Flathub"
+
+#: src/windows/details_window.vala:2149
+msgid "This app was not found on Flathub"
+msgstr "Это приложение не найдено на Flathub"
+
+#: src/windows/details_window.vala:2192
+msgid ".home"
+msgstr ".home"
+
+#: src/windows/details_window.vala:2209
+msgid ".config"
+msgstr ".config"
+
+#: src/windows/details_window.vala:2237 src/windows/preferences_window.vala:665
+msgid "Select Folder to Share"
+msgstr "Выбрать папку для общего доступа"
+
+#: src/windows/details_window.vala:2270 src/windows/details_window.vala:2313
+msgid "Advanced Settings"
+msgstr "Расширенные настройки"
+
+#: src/windows/details_window.vala:2271
+msgid ""
+"Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
+msgstr "Изменить значок приложения, WM Class запуска, ключевые слова, $PATH или переменные окружения"
+
+#: src/windows/details_window.vala:2288
+msgid "App Settings"
+msgstr "Настройки приложения"
+
+#: src/windows/details_window.vala:2301
+msgid "Extract AppImage…"
+msgstr "Извлечь AppImage…"
+
+#: src/windows/details_window.vala:2336
+msgid "This App Already Has Sandbox Data"
+msgstr "У этого приложения уже есть данные песочницы"
+
+#: src/windows/details_window.vala:2337
+msgid ""
+"Its portable folders and its sandboxed home both hold data. Merge keeps what "
+"is already in the sandbox and moves the rest in. Replace discards the "
+"sandboxed data and uses the portable folders instead."
+msgstr "И его портативные папки, и его домашняя папка в песочнице содержат данные. «Слить» сохранит то, что уже в песочнице, и переместит туда остальное. «Заменить» удалит данные песочницы и вместо этого использует портативные папки."
+
+#: src/windows/details_window.vala:2340
+msgid "Merge"
+msgstr "Слить"
+
+#: src/windows/details_window.vala:2359
+msgid "Verification"
+msgstr "Верификация"
+
+#: src/windows/details_window.vala:2360
+msgid ""
+"Enter the SHA256 checksum the developer publishes to confirm this AppImage "
+"is the exact file they released. A match adds a golden checkmark to the app "
+"icon until the file is updated or replaced."
+msgstr "Введите контрольную сумму SHA256, опубликованную разработчиком, чтобы убедиться, что этот AppImage — точный файл, выпущенный им. При совпадении на значке приложения появится золотая галочка, пока файл не обновится или не будет заменён."
+
+#: src/windows/details_window.vala:2362
+msgid "SHA256 Checksum"
+msgstr "Контрольная сумма SHA256"
+
+#: src/windows/details_window.vala:2379 src/windows/drop_window.vala:1438
+msgid "Verify"
+msgstr "Проверить"
+
+#: src/windows/details_window.vala:2414 src/windows/drop_window.vala:272
+#: src/windows/drop_window.vala:1432
+msgid "SHA256 hash does not match. Verification failed."
+msgstr "Хеш SHA256 не совпадает. Проверка не пройдена."
+
+#: src/windows/details_window.vala:2546
+msgid "Changes"
+msgstr "Изменения"
+
+#: src/windows/details_window.vala:2546
+msgid "The current settings already match"
+msgstr "Текущие настройки уже совпадают"
+
+#: src/windows/details_window.vala:2552
+msgid "Not Applied"
+msgstr "Не применено"
+
+#: src/windows/details_window.vala:2574
+msgid "Flathub Permissions"
+msgstr "Разрешения Flathub"
+
+#: src/windows/details_window.vala:2575
+#, c-format
+msgid ""
+"Flathub lists these permissions for %s. AppManager cannot confirm that this "
+"AppImage is the same app, so review them before applying. Flatpak apps also "
+"open files through a desktop portal the sandbox does not provide, so file "
+"access may need adjusting."
+msgstr "Flathub перечисляет эти разрешения для %s. AppManager не может подтвердить, что этот AppImage — то же самое приложение, поэтому проверьте их перед применением. Приложения Flatpak также открывают файлы через портал рабочего стола, которого нет в песочнице, поэтому доступ к файлам может потребовать корректировки."
+
+#: src/windows/details_window.vala:2579
+msgid "Apply"
+msgstr "Применить"
+
+#: src/windows/details_window.vala:2597
+#, c-format
+msgid "Remove Portable %s Folder?"
+msgstr "Удалить портативную папку %s?"
+
+#: src/windows/details_window.vala:2598
+#, c-format
+msgid ""
+"The %s folder next to this AppImage will be permanently removed, including "
+"any data it contains"
+msgstr "Папка %s рядом с этим AppImage будет безвозвратно удалена, включая все содержащиеся в ней данные"
+
+#: src/windows/details_window.vala:2601
+msgid "Remove Data"
+msgstr "Удалить данные"
+
+#: src/windows/details_window.vala:2619
+msgid "Environment Variables"
+msgstr "Переменные окружения"
+
+#: src/windows/details_window.vala:2620
+msgid "Set custom environment variables for this app"
+msgstr "Задать собственные переменные окружения для этого приложения"
+
+#: src/windows/details_window.vala:2683
+msgid "NAME"
+msgstr "ИМЯ"
+
+#: src/windows/details_window.vala:2699
+msgid "value"
+msgstr "значение"
+
+#: src/windows/details_window.vala:2712
+msgid "Remove Variable"
+msgstr "Удалить переменную"
+
+#: src/windows/details_window.vala:2729
+msgid "Add Environment Variable"
+msgstr "Добавить переменную окружения"
+
+#: src/windows/details_window.vala:2828
+msgid "App Name"
+msgstr "Имя приложения"
+
+#: src/windows/details_window.vala:2843
+msgid "Keywords"
+msgstr "Ключевые слова"
+
+#: src/windows/details_window.vala:2860 src/windows/main_window.vala:687
+msgid "Categories"
+msgstr "Категории"
+
+#: src/windows/details_window.vala:2871
+msgid "Icon Name"
+msgstr "Имя значка"
+
+#: src/windows/details_window.vala:2882
+msgid "Startup WM Class"
+msgstr "WM Class запуска"
+
+#: src/windows/details_window.vala:2893
+msgid "Hide from App Drawer"
+msgstr "Скрыть из панели приложений"
+
+#: src/windows/details_window.vala:2894
+msgid "Don’t show in application menu"
+msgstr "Не показывать в меню приложений"
+
+#: src/windows/details_window.vala:2909
+msgid "Add to $PATH"
+msgstr "Добавить в $PATH"
+
+#: src/windows/details_window.vala:2910
+#, c-format
+msgid "Create a launcher in %s so you can run it from the terminal"
+msgstr "Создать запускатель в %s, чтобы можно было запустить из терминала"
+
+#: src/windows/details_window.vala:2962
+#, c-format
+msgid "Not added to $PATH: “%s” already exists in %s"
+msgstr "Не добавлено в $PATH: «%s» уже существует в %s"
+
+#: src/windows/details_window.vala:2984
+msgid "Submit this app for inclusion in the AppHub catalog"
+msgstr "Отправить это приложение для включения в каталог AppHub"
+
+#: src/windows/details_window.vala:2985
+msgid "View the existing AppHub listing or submission"
+msgstr "Просмотреть существующую страницу или отправку в AppHub"
+
+#: src/windows/details_window.vala:3000
+msgid "Restore Default"
+msgstr "Восстановить по умолчанию"
+
+#: src/windows/details_window.vala:3044
+msgid "Installation cannot be cancelled"
+msgstr "Установку нельзя отменить"
+
+#: src/windows/details_window.vala:3044 src/windows/main_window.vala:1841
+msgid "Cancel Update"
+msgstr "Отменить обновление"
+
+#: src/windows/details_window.vala:3072 src/windows/preferences_window.vala:325
+msgid "Test"
+msgstr "Тест"
+
+#: src/windows/details_window.vala:3073
+msgid "Update Available"
+msgstr "Доступно обновление"
+
+#: src/windows/details_window.vala:3073
+msgid "Manual Update Link"
+msgstr "Ручная ссылка для обновления"
+
+#: src/windows/details_window.vala:3230 src/windows/details_window.vala:3271
+#, c-format
+msgid "<b>%s</b> will be permanently deleted. This action cannot be undone."
+msgstr "<b>%s</b> будет безвозвратно удалено. Это действие нельзя отменить."
+
+#: src/windows/details_window.vala:3231 src/windows/details_window.vala:3269
+msgid "Delete Permanently?"
+msgstr "Удалить безвозвратно?"
+
+#: src/windows/details_window.vala:3272
+msgid "Delete All Data"
+msgstr "Удалить все данные"
+
+#: src/windows/details_window.vala:3273
+msgid "Permanently erase user data to save space"
+msgstr "Безвозвратно стереть данные пользователя, чтобы освободить место"
+
+#: src/windows/details_window.vala:3275
+msgid "Move to Trash?"
+msgstr "Переместить в корзину?"
+
+#: src/windows/details_window.vala:3277
+#, c-format
+msgid "<b>%s</b> will be moved to the Trash"
+msgstr "<b>%s</b> будет перемещено в корзину"
+
+#: src/windows/details_window.vala:3278
+msgid "Trash All Data"
+msgstr "Все данные в корзину"
+
+#: src/windows/details_window.vala:3279
+msgid "Move user data to Trash along with the app"
+msgstr "Переместить данные пользователя в корзину вместе с приложением"
+
+#: src/windows/details_window.vala:3295
+msgid "Keep User Data"
+msgstr "Сохранить данные пользователя"
+
+#: src/windows/details_window.vala:3296
+msgid "Allow restoring personal settings &amp; content"
+msgstr "Разрешить восстановление личных настроек и содержимого"
+
+#: src/windows/details_window.vala:3333
+msgid ""
+"Extracting will unpack the application so it opens faster, but it will "
+"consume more disk space. This action cannot be reversed automatically."
+msgstr "Извлечение распакует приложение, чтобы оно открывалось быстрее, но займёт больше места на диске. Это действие нельзя автоматически отменить."
+
+#: src/windows/details_window.vala:3336
+msgid ""
+"Only portable apps can be sandboxed. The extracted app runs without the "
+"sandbox, with full access to files and devices."
+msgstr "В песочницу можно помещать только портативные приложения. Извлечённое приложение будет работать без песочницы, с полным доступом к файлам и устройствам."
+
+#: src/windows/details_window.vala:3340
+msgid ""
+"The app’s portable and sandbox folders stay where they are, but the "
+"extracted app does not use them."
+msgstr "Портативные и песочные папки приложения остаются на месте, но извлечённое приложение их не использует."
+
+#: src/windows/details_window.vala:3342
+msgid "Extract Application?"
+msgstr "Извлечь приложение?"
+
+#: src/windows/details_window.vala:3345
+msgid "Extract"
+msgstr "Извлечь"
+
+#: src/windows/apphub_submission_page.vala:48
+msgid "Application Listing"
+msgstr "Страница приложения"
+
+#: src/windows/apphub_submission_page.vala:49
+msgid ""
+"AppHub reviews one listing per AppStream ID. Submitting creates a public "
+"manifest and pull request in your GitHub account."
+msgstr "AppHub рассматривает по одной странице на каждый ID AppStream. Отправка создаёт публичный манифест и pull request в вашем аккаунте GitHub."
+
+#: src/windows/apphub_submission_page.vala:50
+msgid "AppStream ID"
+msgstr "ID AppStream"
+
+#: src/windows/apphub_submission_page.vala:51
+msgid "Listing Slug"
+msgstr "Имя страницы (slug)"
+
+#: src/windows/apphub_submission_page.vala:53
+msgid "Update Source"
+msgstr "Источник обновления"
+
+#: src/windows/apphub_submission_page.vala:64
+msgid "Metadata source"
+msgstr "Источник метаданных"
+
+#: src/windows/apphub_submission_page.vala:65
+msgid "Public MetaInfo XML"
+msgstr "Публичный XML MetaInfo"
+
+#: src/windows/apphub_submission_page.vala:65
+msgid "Manual metadata"
+msgstr "Метаданные вручную"
+
+#: src/windows/apphub_submission_page.vala:67
+msgid "Public HTTPS MetaInfo URL"
+msgstr "Публичный HTTPS URL MetaInfo"
+
+#: src/windows/apphub_submission_page.vala:71
+msgid "Published or Endorsed by Upstream"
+msgstr "Опубликовано или одобрено разработчиками"
+
+#: src/windows/apphub_submission_page.vala:72
+msgid "Otherwise the listing is marked third-party"
+msgstr "В противном случае страница будет отмечена как сторонняя"
+
+#: src/windows/apphub_submission_page.vala:74
+msgid "Upstream Evidence HTTPS URL"
+msgstr "HTTPS URL подтверждения от разработчиков"
+
+#: src/windows/apphub_submission_page.vala:80
+msgid "Manual AppStream Source (JSON)"
+msgstr "Ручной источник AppStream (JSON)"
+
+#: src/windows/apphub_submission_page.vala:81
+msgid ""
+"Use only when upstream has no AppStream metadata. Supply metadata, a public "
+"icon URL, and at least one screenshot. See the catalog guide for the format."
+msgstr "Используйте только если у разработчиков нет метаданных AppStream. Укажите метаданные, публичный URL значка и хотя бы один скриншот. Формат описан в руководстве каталога."
+
+#: src/windows/apphub_submission_page.vala:88
+msgid "MetaInfo Media Overrides (Optional JSON)"
+msgstr "Переопределения медиа MetaInfo (необязательный JSON)"
+
+#: src/windows/apphub_submission_page.vala:89
+msgid ""
+"Leave {} when the MetaInfo lists a remote HTTPS icon and screenshots. "
+"Otherwise add an icon URL, screenshots, or both, in the media format of the "
+"catalog guide."
+msgstr "Оставьте {}, если в MetaInfo указаны удалённый HTTPS-значок и скриншоты. В противном случае добавьте URL значка, скриншоты или то и другое в формате медиа из руководства каталога."
+
+#: src/windows/apphub_submission_page.vala:96
+msgid "Required Sandbox Access (AppHub v1 JSON)"
+msgstr "Необходимый доступ песочницы (JSON AppHub v1)"
+
+#: src/windows/apphub_submission_page.vala:97
+msgid ""
+"Prefilled from this app’s AppManager sandbox permissions. AppHub enforces "
+"these for every installation, so review them before submitting."
+msgstr "Заполнено из разрешений песочницы AppManager этого приложения. AppHub применяет их при каждой установке, поэтому проверьте перед отправкой."
+
+#: src/windows/apphub_submission_page.vala:104
+msgid "Review Before Submitting"
+msgstr "Проверьте перед отправкой"
+
+#: src/windows/apphub_submission_page.vala:110
+msgid "Architecture Filename Patterns (Optional JSON)"
+msgstr "Шаблоны имён файлов по архитектурам (необязательный JSON)"
+
+#: src/windows/apphub_submission_page.vala:111
+msgid ""
+"Leave {} for automatic detection. For ambiguous filenames, use architecture "
+"keys and filename patterns ending in .AppImage."
+msgstr "Оставьте {} для автоматического определения. Для неоднозначных имён файлов используйте ключи архитектур и шаблоны имён, оканчивающиеся на .AppImage."
+
+#: src/windows/apphub_submission_page.vala:118
+msgid "AppHub Catalog and Sandbox Guide"
+msgstr "Руководство каталога AppHub и песочницы"
+
+#: src/windows/apphub_submission_page.vala:139
+#: src/windows/apphub_submission_page.vala:320
+#: src/windows/apphub_submission_page.vala:379
+msgid "Check Submission"
+msgstr "Проверить отправку"
+
+#: src/windows/apphub_submission_page.vala:150
+#: src/windows/apphub_submission_page.vala:263
+msgid ""
+"Review the listing information, then check for existing listings and "
+"submissions"
+msgstr "Ознакомьтесь с информацией объявления, затем проверьте существующие объявления и отправки"
+
+#: src/windows/apphub_submission_page.vala:182
+#: src/windows/apphub_submission_page.vala:384
+msgid "View on GitHub"
+msgstr "Открыть в GitHub"
+
+#: src/windows/apphub_submission_page.vala:257
+msgid ""
+"AppHub submissions are disabled. Verify the dedicated token in Preferences → "
+"AppHub Submissions."
+msgstr "Отправки в AppHub отключены. Проверьте выделенный токен в «Настройки → Отправки в AppHub»."
+
+#: src/windows/apphub_submission_page.vala:259
+msgid "Open the existing AppHub listing or submission in your browser"
+msgstr "Открыть существующую страницу или отправку в AppHub в браузере"
+
+#: src/windows/apphub_submission_page.vala:261
+msgid "Submit this manifest for AppHub maintainer review"
+msgstr "Отправить этот манифест на проверку поддерживающим AppHub"
+
+#: src/windows/apphub_submission_page.vala:392
+msgid "No existing listing or open submission found"
+msgstr "Существующая страница или открытая отправка не найдены"
+
+#: src/windows/dialog_window.vala:157
+msgid "App Removed"
+msgstr "Приложение удалено"
+
+#: src/windows/dialog_window.vala:165
+msgid "The application was uninstalled successfully"
+msgstr "Приложение было успешно удалено"
+
+#: src/windows/drop_window.vala:84 src/windows/drop_window.vala:114
+#: src/windows/drop_window.vala:1031
+msgid "AppImage Installer"
+msgstr "Установщик AppImage"
+
+#: src/windows/drop_window.vala:178 src/windows/drop_window.vala:927
+#, c-format
+msgid "Install %s"
+msgstr "Установить %s"
+
+#: src/windows/drop_window.vala:183 src/windows/drop_window.vala:302
+#, c-format
+msgid "Drop the app on the folder to install it in %s"
+msgstr "Перетащите приложение на папку, чтобы установить его в %s"
+
+#: src/windows/drop_window.vala:245
+msgid "Verify…"
+msgstr "Проверить…"
+
+#: src/windows/drop_window.vala:246
+msgid "Verify AppImage with SHA256 Hash"
+msgstr "Проверить AppImage по хешу SHA256"
+
+#: src/windows/drop_window.vala:441
+msgid "This is a terminal application and will be installed in portable mode"
+msgstr "Это терминальное приложение, оно будет установлено в портативном режиме"
+
+#: src/windows/drop_window.vala:514
+msgid "This AppImage is incompatible or corrupted"
+msgstr "Этот AppImage несовместим или повреждён"
+
+#: src/windows/drop_window.vala:516
+msgid "Missing required files (AppRun, .desktop, or icon)"
+msgstr "Отсутствуют необходимые файлы (AppRun, .desktop или значок)"
+
+#: src/windows/drop_window.vala:527
+msgid "Architecture mismatch"
+msgstr "Несовпадение архитектуры"
+
+#: src/windows/drop_window.vala:640
+msgid "Unable to prepare AppImage for installation"
+msgstr "Не удалось подготовить AppImage для установки"
+
+#: src/windows/drop_window.vala:700
+msgid "Successfully Replaced"
+msgstr "Успешно заменено"
+
+#: src/windows/drop_window.vala:867
+msgid "New Terminal at Folder"
+msgstr "Новый терминал в папке"
+
+#: src/windows/drop_window.vala:871 src/utils/ui_utils.vala:44
+#: src/utils/ui_utils.vala:45
+msgid "Sandboxed"
+msgstr "В песочнице"
+
+#: src/windows/drop_window.vala:1392
+msgid "Verify AppImage"
+msgstr "Проверить AppImage"
+
+#: src/windows/drop_window.vala:1410
+msgid "Verify the authenticity of this AppImage"
+msgstr "Проверьте подлинность этого AppImage"
+
+#: src/windows/drop_window.vala:1416
+msgid "Enter the SHA256 hash"
+msgstr "Введите хеш SHA256"
+
+#: src/windows/main_window.vala:102 src/windows/main_window.vala:284
+msgid "AppManager"
+msgstr "AppManager"
+
+#: src/windows/main_window.vala:259
+msgid "No Apps Yet"
+msgstr "Пока нет приложений"
+
+#: src/windows/main_window.vala:263 src/windows/main_window.vala:410
+msgid "Drop AppImages onto this window or open them to install"
+msgstr "Перетащите AppImages в это окно или откройте их, чтобы установить"
+
+#: src/windows/main_window.vala:391 src/windows/main_window.vala:1245
+#: src/windows/main_window.vala:2750
+msgid "Install AppImage…"
+msgstr "Установить AppImage…"
+
+#: src/windows/main_window.vala:405
+msgid "No Results Found"
+msgstr "Ничего не найдено"
+
+#: src/windows/main_window.vala:406
+msgid "Try a different search or filter"
+msgstr "Попробуйте другой поиск или фильтр"
+
+#: src/windows/main_window.vala:409
+msgid "No Apps Installed"
+msgstr "Приложения не установлены"
+
+#: src/windows/main_window.vala:499
+#, c-format
+msgid "Pending Updates"
+msgstr "Ожидающие обновления"
+
+#: src/windows/main_window.vala:501
+msgid "Updated Recently"
+msgstr "Недавно обновлены"
+
+#: src/windows/main_window.vala:568 src/windows/main_window.vala:1436
+msgid "My Apps"
+msgstr "Мои приложения"
+
+#: src/windows/main_window.vala:576
+msgid "All"
+msgstr "Все"
+
+#: src/windows/main_window.vala:578
+msgid "Manually Verified"
+msgstr "Проверены вручную"
+
+#: src/windows/main_window.vala:579
+msgid "Auto Verified"
+msgstr "Проверены автоматически"
+
+#: src/windows/main_window.vala:580
+msgid "Unverified"
+msgstr "Не проверены"
+
+#: src/windows/main_window.vala:581
+msgid "Not Sandboxed"
+msgstr "Без песочницы"
+
+#: src/windows/main_window.vala:583
+msgid "Updates Disabled"
+msgstr "Обновления отключены"
+
+#: src/windows/main_window.vala:599
+msgid "AppHub (Recommended)"
+msgstr "AppHub (рекомендуется)"
+
+#: src/windows/main_window.vala:627
+msgid "Find More AppImages"
+msgstr "Найти ещё AppImages"
+
+#: src/windows/main_window.vala:814
+msgid "Audio & Video"
+msgstr "Аудио и видео"
+
+#: src/windows/main_window.vala:815
+msgid "Development"
+msgstr "Разработка"
+
+#: src/windows/main_window.vala:816
+msgid "Education"
+msgstr "Образование"
+
+#: src/windows/main_window.vala:817
+msgid "Games"
+msgstr "Игры"
+
+#: src/windows/main_window.vala:818
+msgid "Graphics"
+msgstr "Графика"
+
+#: src/windows/main_window.vala:819
+msgid "Internet"
+msgstr "Интернет"
+
+#: src/windows/main_window.vala:820
+msgid "Office"
+msgstr "Офис"
+
+#: src/windows/main_window.vala:821
+msgid "Science"
+msgstr "Наука"
+
+#: src/windows/main_window.vala:822
+msgid "Settings"
+msgstr "Настройки"
+
+#: src/windows/main_window.vala:823
+msgid "System"
+msgstr "Система"
+
+#: src/windows/main_window.vala:824
+msgid "Utilities"
+msgstr "Утилиты"
+
+#: src/windows/main_window.vala:825
+msgid "Other"
+msgstr "Другое"
+
+#: src/windows/main_window.vala:918 src/windows/main_window.vala:1135
+msgid "extracted"
+msgstr "извлечено"
+
+#: src/windows/main_window.vala:961 src/windows/main_window.vala:1040
+msgid "Update available"
+msgstr "Доступно обновление"
+
+#: src/windows/main_window.vala:1205
+msgid "Imported just now"
+msgstr "Импортировано только что"
+
+#: src/windows/main_window.vala:1205
+msgid "Updated just now"
+msgstr "Обновлено только что"
+
+#: src/windows/main_window.vala:1205
+msgid "Installed just now"
+msgstr "Установлено только что"
+
+#: src/windows/main_window.vala:1213
+#, c-format
+msgid "Imported %d min ago"
+msgstr "Импортировано %d мин. назад"
+
+#: src/windows/main_window.vala:1213
+#, c-format
+msgid "Updated %d min ago"
+msgstr "Обновлено %d мин. назад"
+
+#: src/windows/main_window.vala:1213
+#, c-format
+msgid "Installed %d min ago"
+msgstr "Установлено %d мин. назад"
+
+#: src/windows/main_window.vala:1221
+#, c-format
+msgid "Imported %d hours ago"
+msgstr "Импортировано %d ч. назад"
+
+#: src/windows/main_window.vala:1221
+#, c-format
+msgid "Updated %d hours ago"
+msgstr "Обновлено %d ч. назад"
+
+#: src/windows/main_window.vala:1221
+#, c-format
+msgid "Installed %d hours ago"
+msgstr "Установлено %d ч. назад"
+
+#: src/windows/main_window.vala:1228
+#, c-format
+msgid "Imported %d days ago"
+msgstr "Импортировано %d дн. назад"
+
+#: src/windows/main_window.vala:1228
+#, c-format
+msgid "Updated %d days ago"
+msgstr "Обновлено %d дн. назад"
+
+#: src/windows/main_window.vala:1228
+#, c-format
+msgid "Installed %d days ago"
+msgstr "Установлено %d дн. назад"
+
+#: src/windows/main_window.vala:1246
+msgid "Import AppImages…"
+msgstr "Импортировать AppImages…"
+
+#: src/windows/main_window.vala:1251 src/windows/main_window.vala:1734
+msgid "Leave Fullscreen"
+msgstr "Выйти из полноэкранного режима"
+
+#: src/windows/main_window.vala:1251 src/windows/main_window.vala:1734
+msgid "Fullscreen"
+msgstr "Полноэкранный режим"
+
+#: src/windows/main_window.vala:1256 src/windows/main_window.vala:1280
+msgid "Support AppManager"
+msgstr "Поддержать AppManager"
+
+#: src/windows/main_window.vala:1260 src/windows/main_window.vala:2756
+#: src/windows/preferences_window.vala:38
+msgid "Preferences"
+msgstr "Настройки"
+
+#: src/windows/main_window.vala:1261 src/windows/main_window.vala:2732
+msgid "Keyboard Shortcuts"
+msgstr "Горячие клавиши"
+
+#: src/windows/main_window.vala:1262 src/windows/main_window.vala:2758
+msgid "About AppManager"
+msgstr "Об AppManager"
+
+#: src/windows/main_window.vala:1266
+msgid "Quit"
+msgstr "Выход"
+
+#: src/windows/main_window.vala:1295
+msgid "Buy Me a Coffee"
+msgstr "Купить мне кофе"
+
+#: src/windows/main_window.vala:1314
+msgid "Become a Sponsor on GitHub"
+msgstr "Стать спонсором на GitHub"
+
+#: src/windows/main_window.vala:1319
+msgid "Sponsor Me ♡"
+msgstr "Спонсорируйте меня ♡"
+
+#: src/windows/main_window.vala:1330
+msgid "Star AppManager on GitHub"
+msgstr "Оставить звёздочку AppManager на GitHub"
+
+#: src/windows/main_window.vala:1335
+msgid "Star AppManager"
+msgstr "Оставить звёздочку AppManager"
+
+#: src/windows/main_window.vala:1346
+msgid "View Contributors on GitHub"
+msgstr "Посмотреть участников проекта на GitHub"
+
+#: src/windows/main_window.vala:1351 src/windows/main_window.vala:2777
+msgid "Contributors"
+msgstr "Участники проекта"
+
+#: src/windows/main_window.vala:1374
+msgid "Filters"
+msgstr "Фильтры"
+
+#: src/windows/main_window.vala:1379 src/windows/main_window.vala:2754
+msgid "Search"
+msgstr "Поиск"
+
+#: src/windows/main_window.vala:1385
+msgid "Main Menu"
+msgstr "Главное меню"
+
+#: src/windows/main_window.vala:1400
+msgid "Search apps…"
+msgstr "Поиск приложений…"
+
+#: src/windows/main_window.vala:1417
+msgid "FUSE is missing, some apps may fail to run"
+msgstr "FUSE не установлен, некоторые приложения могут не запускаться"
+
+#: src/windows/main_window.vala:1441
+msgid "Shift+click to launch app"
+msgstr "Shift+клик для запуска приложения"
+
+#: src/windows/main_window.vala:1455
+msgid "Sort Apps"
+msgstr "Сортировка приложений"
+
+#: src/windows/main_window.vala:1494
+msgid "Grid View"
+msgstr "Вид в виде сетки"
+
+#: src/windows/main_window.vala:1497
+msgid "List View"
+msgstr "Вид в виде списка"
+
+#: src/windows/main_window.vala:1511
+msgid "Default"
+msgstr "По умолчанию"
+
+#: src/windows/main_window.vala:1515
+msgid "Name (A–Z)"
+msgstr "Имя (А–Я)"
+
+#: src/windows/main_window.vala:1516
+msgid "Name (Z–A)"
+msgstr "Имя (Я–А)"
+
+#: src/windows/main_window.vala:1520
+msgid "Size (Smallest First)"
+msgstr "Размер (сначала меньшие)"
+
+#: src/windows/main_window.vala:1521
+msgid "Size (Largest First)"
+msgstr "Размер (сначала большие)"
+
+#: src/windows/main_window.vala:1532
+msgid "Icon Size"
+msgstr "Размер значков"
+
+#: src/windows/main_window.vala:1538
+msgid "Zoom Out"
+msgstr "Уменьшить"
+
+#: src/windows/main_window.vala:1545
+msgid "Zoom In"
+msgstr "Увеличить"
+
+#: src/windows/main_window.vala:1781 src/windows/main_window.vala:1878
+#: src/windows/main_window.vala:1923 src/windows/main_window.vala:3072
+#: src/windows/main_window.vala:3095
+msgid "Updates already running"
+msgstr "Обновления уже выполняются"
+
+#: src/windows/main_window.vala:1850
+msgid "Clear Pending Updates"
+msgstr "Очистить ожидающие обновления"
+
+#: src/windows/main_window.vala:1912 src/windows/main_window.vala:1939
+msgid "Pending updates cleared"
+msgstr "Ожидающие обновления очищены"
+
+#: src/windows/main_window.vala:2013
+msgid "Update check cancelled"
+msgstr "Проверка обновлений отменена"
+
+#: src/windows/main_window.vala:2054
+#, c-format
+msgid "%d app(s) have updates"
+msgstr "Обновления доступны для %d прилож."
+
+#: src/windows/main_window.vala:2057
+msgid "No updates available right now"
+msgstr "Сейчас обновлений нет"
+
+#: src/windows/main_window.vala:2064
+msgid "Nothing queued for updating"
+msgstr "В очереди для обновления ничего нет"
+
+#: src/windows/main_window.vala:2103 src/windows/main_window.vala:2179
+msgid "Cancelled"
+msgstr "Отменено"
+
+#: src/windows/main_window.vala:2219 src/windows/main_window.vala:2238
+#: src/windows/main_window.vala:2648 src/windows/main_window.vala:2705
+msgid "Update failed"
+msgstr "Не удалось обновить"
+
+#: src/windows/main_window.vala:2288
+msgid "Checking for Updates"
+msgstr "Поиск обновлений"
+
+#: src/windows/main_window.vala:2291
+msgid "Update Apps"
+msgstr "Обновить приложения"
+
+#: src/windows/main_window.vala:2294
+msgid "Updating Apps"
+msgstr "Обновление приложений"
+
+#: src/windows/main_window.vala:2358
+msgid "No installed apps to update"
+msgstr "Нет установленных приложений для обновления"
+
+#: src/windows/main_window.vala:2398
+#, c-format
+msgid "Updated %d app(s)"
+msgstr "Обновлено %d прилож."
+
+#: src/windows/main_window.vala:2401
+#, c-format
+msgid "%d update(s) failed"
+msgstr "Не удалось обновить: %d"
+
+#: src/windows/main_window.vala:2409
+msgid "Add update addresses in Details to enable updates"
+msgstr "Добавьте адреса обновления в «Сведения», чтобы включить обновления"
+
+#: src/windows/main_window.vala:2411
+msgid "All supported apps are already up to date"
+msgstr "Все поддерживаемые приложения уже актуальны"
+
+#: src/windows/main_window.vala:2415
+#, c-format
+msgid "%d app(s) use unsupported update links"
+msgstr "%d прилож. используют неподдерживаемые ссылки для обновления"
+
+#: src/windows/main_window.vala:2505
+#, c-format
+msgid "Update available for %s"
+msgstr "Доступно обновление для %s"
+
+#: src/windows/main_window.vala:2748
+msgid "Window"
+msgstr "Окно"
+
+#: src/windows/main_window.vala:2751
+msgid "Check for updates"
+msgstr "Проверить обновления"
+
+#: src/windows/main_window.vala:2752
+msgid "Update apps"
+msgstr "Обновить приложения"
+
+#: src/windows/main_window.vala:2753
+msgid "Show main menu"
+msgstr "Показать главное меню"
+
+#: src/windows/main_window.vala:2755
+msgid "Toggle sidebar"
+msgstr "Показать/скрыть боковую панель"
+
+#: src/windows/main_window.vala:2757
+msgid "Show shortcuts"
+msgstr "Показать горячие клавиши"
+
+#: src/windows/main_window.vala:2759
+msgid "Close window"
+msgstr "Закрыть окно"
+
+#: src/windows/main_window.vala:2760
+msgid "Quit AppManager"
+msgstr "Выйти из AppManager"
+
+#: src/windows/main_window.vala:2761
+msgid "Toggle fullscreen"
+msgstr "Включить/выключить полноэкранный режим"
+
+#: src/windows/main_window.vala:2778
+msgid "Credits"
+msgstr "Авторы"
+
+#: src/windows/main_window.vala:2814
+msgid "AppImages"
+msgstr "AppImages"
+
+#: src/windows/main_window.vala:2823
+msgid "Install AppImage"
+msgstr "Установить AppImage"
+
+#: src/windows/main_window.vala:2842
+msgid "Select Folder with AppImages"
+msgstr "Выберите папку с AppImages"
+
+#: src/windows/main_window.vala:2856
+msgid "Cannot Import from This Location"
+msgstr "Не удалось импортировать из этого расположения"
+
+#: src/windows/main_window.vala:2857
+#, c-format
+msgid ""
+"This folder is inside the install folder (%s). Select a different folder to "
+"import from."
+msgstr "Эта папка находится внутри папки установки (%s). Выберите другую папку для импорта."
+
+#: src/windows/main_window.vala:2868
+msgid "Import AppImages"
+msgstr "Импортировать AppImages"
+
+#: src/windows/main_window.vala:2869
+#, c-format
+msgid "Install AppImages found in %s"
+msgstr "Установить AppImages, найденные в %s"
+
+#: src/windows/main_window.vala:2871
+msgid "Move AppImages"
+msgstr "Переместить AppImages"
+
+#: src/windows/main_window.vala:2878
+msgid "Import"
+msgstr "Импортировать"
+
+#: src/windows/main_window.vala:2908
+#, c-format
+msgid "Failed to read folder: %s"
+msgstr "Не удалось прочитать папку: %s"
+
+#: src/windows/main_window.vala:2913
+msgid "No AppImage files found in folder"
+msgstr "В папке не найдено файлов AppImage"
+
+#: src/windows/main_window.vala:2924
+msgid "Importing AppImages…"
+msgstr "Импорт AppImages…"
+
+#: src/windows/main_window.vala:2925
+#, c-format
+msgid "Installing %d AppImage(s)…"
+msgstr "Установка %d AppImage…"
+
+#: src/windows/main_window.vala:2947
+msgid "Cancelling…"
+msgstr "Отмена…"
+
+#: src/windows/main_window.vala:2964
+#, c-format
+msgid "%d of %d: %s"
+msgstr "%d из %d: %s"
+
+#: src/windows/main_window.vala:3028
+#, c-format
+msgid "Imported %d app(s)"
+msgstr "Импортировано %d прилож."
+
+#: src/windows/main_window.vala:3031
+#, c-format
+msgid "Skipped %d incompatible architecture app(s)"
+msgstr "Пропущено %d прилож. с неподдерживаемой архитектурой"
+
+#: src/windows/main_window.vala:3034
+#, c-format
+msgid "%d app(s) failed to import"
+msgstr "Не удалось импортировать %d прилож."
+
+#: src/windows/main_window.vala:3037
+#, c-format
+msgid "Cancelled — %d app(s) not imported"
+msgstr "Отменено — %d прилож. не импортировано"
+
+#: src/windows/preferences_window.vala:64
+msgid "Installation"
+msgstr "Установка"
+
+#: src/windows/preferences_window.vala:65
+msgid "Configure where AppImages are installed (default: ~/Applications)"
+msgstr "Настройте папку установки AppImages (по умолчанию: ~/Applications)"
+
+#: src/windows/preferences_window.vala:68
+msgid "Install Folder"
+msgstr "Папка установки"
+
+#: src/windows/preferences_window.vala:84
+msgid "Choose Folder"
+msgstr "Выбрать папку"
+
+#: src/windows/preferences_window.vala:92
+msgid "Reset to Default"
+msgstr "Сбросить к значениям по умолчанию"
+
+#: src/windows/preferences_window.vala:105
+msgid "Skip Drop Window"
+msgstr "Пропускать окно перетаскивания"
+
+#: src/windows/preferences_window.vala:106
+msgid "Show install dialog directly when opening AppImages"
+msgstr "Сразу показывать диалог установки при открытии AppImages"
+
+#: src/windows/preferences_window.vala:111
+msgid "Terminal-Friendly File Names"
+msgstr "Имена файлов для терминала"
+
+#: src/windows/preferences_window.vala:112
+msgid ""
+"Replace spaces with underscores in installed filenames and keep "
+"the .AppImage extension"
+msgstr "Заменять пробелы на подчёркивания в именах установленных файлов и сохранять расширение .AppImage"
+
+#: src/windows/preferences_window.vala:117
+msgid "Hide App Folders"
+msgstr "Скрывать папки приложений"
+
+#: src/windows/preferences_window.vala:118
+msgid ""
+"Hide the .home, .config and .sandbox folders next to apps in the file manager"
+msgstr "Скрывать папки .home, .config и .sandbox рядом с приложениями в файловом менеджере"
+
+#: src/windows/preferences_window.vala:129
+msgid "Appearance"
+msgstr "Оформление"
+
+#: src/windows/preferences_window.vala:132
+msgid "Accent-Colored Sidebar Icons"
+msgstr "Значки боковой панели в акцентном цвете"
+
+#: src/windows/preferences_window.vala:133
+msgid "Show the sidebar icons in the system accent color"
+msgstr "Показывать значки боковой панели в системном акцентном цвете"
+
+#: src/windows/preferences_window.vala:141
+msgid "Plasma Look"
+msgstr "Оформление Plasma"
+
+#: src/windows/preferences_window.vala:142
+msgid ""
+"Use Plasma colors, Breeze buttons and KWin title bars. Applies after restart"
+msgstr "Использовать цвета Plasma, кнопки Breeze и заголовки KWin. Применяется после перезапуска"
+
+#: src/windows/preferences_window.vala:151
+msgid "Automatic Updates"
+msgstr "Автоматические обновления"
+
+#: src/windows/preferences_window.vala:152
+msgid "Configure automatic update checking"
+msgstr "Настроить автоматическую проверку обновлений"
+
+#: src/windows/preferences_window.vala:158
+msgid "Open Update Log"
+msgstr "Открыть журнал обновлений"
+
+#: src/windows/preferences_window.vala:172
+msgid "Background Update Check"
+msgstr "Фоновая проверка обновлений"
+
+#: src/windows/preferences_window.vala:173
+msgid "Will notify when new app updates are available"
+msgstr "Будет уведомлять при появлении новых обновлений приложений"
+
+#: src/windows/preferences_window.vala:185
+msgid "Auto Update Apps"
+msgstr "Автообновление приложений"
+
+#: src/windows/preferences_window.vala:186
+msgid "Will update apps automatically in background"
+msgstr "Будет автоматически обновлять приложения в фоне"
+
+#: src/windows/preferences_window.vala:193
+msgid "Check interval"
+msgstr "Интервал проверки"
+
+#: src/windows/preferences_window.vala:196
+msgid "Daily"
+msgstr "Ежедневно"
+
+#: src/windows/preferences_window.vala:197
+msgid "Weekly"
+msgstr "Еженедельно"
+
+#: src/windows/preferences_window.vala:198
+msgid "Monthly"
+msgstr "Ежемесячно"
+
+#: src/windows/preferences_window.vala:222
+msgid "Enable Updates by Default"
+msgstr "Включать обновления по умолчанию"
+
+#: src/windows/preferences_window.vala:223
+msgid "Newly installed apps start with app updates on"
+msgstr "Новоустановленные приложения запускаются с включёнными обновлениями"
+
+#: src/windows/preferences_window.vala:230
+msgid "Thumbnails"
+msgstr "Миниатюры"
+
+#: src/windows/preferences_window.vala:233
+msgid "AppImage Thumbnailer"
+msgstr "Генератор миниатюр AppImage"
+
+#: src/windows/preferences_window.vala:234
+msgid "Install appimage-thumbnailer to generate thumbnails for AppImages"
+msgstr "Установите appimage-thumbnailer для генерации миниатюр AppImages"
+
+#: src/windows/preferences_window.vala:244
+msgid "Hide Nautilus Thumbnail Background"
+msgstr "Скрывать фон миниатюр Nautilus"
+
+#: src/windows/preferences_window.vala:245
+msgid "Remove the alpha checkerboard behind thumbnails and icons"
+msgstr "Удалять шахматный фон прозрачности за миниатюрами и значками"
+
+#: src/windows/preferences_window.vala:274
+msgid "AppHub Submissions"
+msgstr "Отправки в AppHub"
+
+#: src/windows/preferences_window.vala:274
+msgid "GitHub"
+msgstr "GitHub"
+
+#: src/windows/preferences_window.vala:276
+msgid "Enable AppImage Submission to AppHub"
+msgstr "Включить отправку AppImage в AppHub"
+
+#: src/windows/preferences_window.vala:276
+msgid "GitHub Token Settings"
+msgstr "Настройка токена GitHub"
+
+#: src/windows/preferences_window.vala:278
+msgid ""
+"A dedicated GitHub token for creating public AppHub pull requests, stored "
+"separately from your update token"
+msgstr "Отдельный токен GitHub для создания публичных pull request в AppHub, хранится отдельно от токена обновлений"
+
+#: src/windows/preferences_window.vala:279
+msgid ""
+"Authenticate with GitHub to increase API limits and update apps from private "
+"repositories"
+msgstr "Авторизуйтесь в GitHub для увеличения лимитов API и обновления приложений из приватных репозиториев"
+
+#: src/windows/preferences_window.vala:291
+msgid "AppHub Personal Access Token"
+msgstr "Личный токен доступа AppHub"
+
+#: src/windows/preferences_window.vala:291
+msgid "Personal Access Token"
+msgstr "Личный токен доступа"
+
+#: src/windows/preferences_window.vala:300
+msgid "Apply AppHub Token"
+msgstr "Применить токен AppHub"
+
+#: src/windows/preferences_window.vala:300
+msgid "Apply Token"
+msgstr "Применить токен"
+
+#: src/windows/preferences_window.vala:308
+msgid "Clear AppHub Token"
+msgstr "Очистить токен AppHub"
+
+#: src/windows/preferences_window.vala:308
+msgid "Clear Token"
+msgstr "Очистить токен"
+
+#: src/windows/preferences_window.vala:313
+msgid "AppHub token cleared"
+msgstr "Токен AppHub очищен"
+
+#: src/windows/preferences_window.vala:313
+msgid "GitHub token cleared"
+msgstr "Токен GitHub очищен"
+
+#: src/windows/preferences_window.vala:319
+msgid "Test AppHub Token"
+msgstr "Проверить токен AppHub"
+
+#: src/windows/preferences_window.vala:319
+msgid "Test Token"
+msgstr "Проверить токен"
+
+#: src/windows/preferences_window.vala:320
+msgid "Verify your AppHub account and submission permissions"
+msgstr "Проверьте учётную запись AppHub и разрешения на отправку"
+
+#: src/windows/preferences_window.vala:321
+msgid "Verify your token works and check rate limit status"
+msgstr "Проверьте работоспособность токена и статус лимитов запросов"
+
+#: src/windows/preferences_window.vala:346
+msgid "Create an AppHub Submission Token"
+msgstr "Создать токен для отправки в AppHub"
+
+#: src/windows/preferences_window.vala:346
+msgid "Create a Token on GitHub"
+msgstr "Создать токен на GitHub"
+
+#: src/windows/preferences_window.vala:347
+msgid ""
+"Classic token with public_repo scope; private-repository access is not "
+"required"
+msgstr "Классический токен с областью public_repo; доступ к приватным репозиториям не требуется"
+
+#: src/windows/preferences_window.vala:348
+msgid ""
+"For private repositories, select the repository and grant Contents read "
+"access"
+msgstr "Для приватных репозиториев выберите репозиторий и предоставьте доступ на чтение Contents"
+
+#: src/windows/preferences_window.vala:366
+msgid "App sandboxing and the folders every sandboxed app may use"
+msgstr "Песочницы приложений и папки, доступные всем приложениям в песочнице"
+
+#: src/windows/preferences_window.vala:391
+msgid ""
+"Give new apps a .home or .config folder next to the AppImage, so their data "
+"travels with the file. The AppImage runtime reads these folders and a "
+"sandboxed app never runs it, so portable folders and sandboxing by default "
+"cannot both be on."
+msgstr "Создавайте для новых приложений папку .home или .config рядом с AppImage, чтобы их данные переносились вместе с файлом. Среда AppImage читает эти папки, а приложение в песочнице никогда их не использует, поэтому портативные папки и песочница по умолчанию не могут быть включены одновременно."
+
+#: src/windows/preferences_window.vala:394
+msgid "Portable .home by Default"
+msgstr "Портативная папка .home по умолчанию"
+
+#: src/windows/preferences_window.vala:395
+msgid "Create a .home folder next to every newly installed AppImage"
+msgstr "Создавать папку .home рядом с каждым новым установленным AppImage"
+
+#: src/windows/preferences_window.vala:402
+msgid "Portable .config by Default"
+msgstr "Портативная папка .config по умолчанию"
+
+#: src/windows/preferences_window.vala:403
+msgid "Create a .config folder next to every newly installed AppImage"
+msgstr "Создавать папку .config рядом с каждым новым установленным AppImage"
+
+#: src/windows/preferences_window.vala:411
+msgid "App Sandboxing"
+msgstr "Песочница приложений"
+
+#: src/windows/preferences_window.vala:415
+msgid "Sandboxing is <b>experimental</b>"
+msgstr "Песочница — <b>экспериментальная</b> функция"
+
+#: src/windows/preferences_window.vala:418
+msgid ""
+"Sandboxed apps may misbehave or stop working entirely. If an app breaks, "
+"turn its sandbox off in that app’s security settings."
+msgstr "Приложения в песочнице могут работать некорректно или перестать работать. Если приложение сломалось, отключите его песочницу в настройках безопасности."
+
+#: src/windows/preferences_window.vala:430
+msgid "Sandbox New Apps by Default"
+msgstr "Изолировать новые приложения по умолчанию"
+
+#: src/windows/preferences_window.vala:431
+msgid ""
+"Apps outside AppHub start on the Standard profile. AppHub downloads use the "
+"store’s sandbox template. Apps already installed are left alone."
+msgstr "Приложения вне AppHub запускаются с профилем «Стандартный». Загрузки из AppHub используют шаблон песочницы магазина. Уже установленные приложения не изменяются."
+
+#: src/windows/preferences_window.vala:447
+msgid "Off while new apps are sandboxed by default"
+msgstr "Отключено, пока новые приложения изолируются по умолчанию"
+
+#: src/windows/preferences_window.vala:454
+msgid "Off while new apps get portable folders"
+msgstr "Отключено, пока новым приложениям выделяются портативные папки"
+
+#: src/windows/preferences_window.vala:472
+msgid "Global Folder Access"
+msgstr "Глобальный доступ к папкам"
+
+#: src/windows/preferences_window.vala:473
+msgid ""
+"Folders shared with every sandboxed app, in addition to its own permissions. "
+"Choose read-only or read and write access. A symlink only works if you also "
+"add the folder it points at."
+msgstr "Папки, доступные каждому приложению в песочнице, помимо его собственных разрешений. Выберите доступ только на чтение или чтение и запись. Символическая ссылка работает только при добавлении папки, на которую она указывает."
+
+#: src/windows/preferences_window.vala:507
+msgid ""
+"Sandboxing gives each app a private home and limits file, device and desktop-"
+"service access. It is not a safety guarantee: broad grants weaken isolation, "
+"sound includes microphone access, and X11 can expose other apps’ input and "
+"windows. Apps may need reconfiguration or fail; inaccessible files, browser "
+"links and remote folders may not work."
+msgstr "Песочница выделяет каждому приложению собственный домашний каталог и ограничивает доступ к файлам, устройствам и службам рабочего стола. Это не гарантия безопасности: широкие разрешения ослабляют изоляцию, звук включает доступ к микрофону, а X11 может раскрыть ввод и окна других приложений. Приложения могут потребовать перенастройки или не работать; недоступные файлы, ссылки браузера и удалённые папки могут быть недоступны."
+
+#: src/windows/preferences_window.vala:514
+msgid ""
+"These 19 hidden paths in your home are always shared read-only when present:"
+msgstr "Эти 19 скрытых путей в вашем домашнем каталоге всегда доступны только на чтение при наличии:"
+
+#: src/windows/preferences_window.vala:528
+msgid ""
+"Every sandboxed app can also use these desktop services. They have no switch:"
+msgstr "Каждое приложение в песочнице также может использовать эти службы рабочего стола. Переключателей нет:"
+
+#: src/windows/preferences_window.vala:534
+msgid "Appearance settings, through the Settings portal"
+msgstr "Настройки внешнего вида через портал «Параметры»"
+
+#: src/windows/preferences_window.vala:535
+msgid "Its own name on the session bus, so single-instance apps work"
+msgstr "Собственное имя в шине сессии, чтобы приложения с единственным экземпляром работали"
+
+#: src/windows/preferences_window.vala:536
+msgid ""
+"Sleep and shutdown notices. The app may delay sleep for a few seconds to "
+"lock or save."
+msgstr "Уведомления о засыпании и выключении. Приложение может откладывать засыпание на несколько секунд для блокировки или сохранения."
+
+#: src/windows/preferences_window.vala:537
+msgid "Screen lock state"
+msgstr "Состояние блокировки экрана"
+
+#: src/windows/preferences_window.vala:538
+msgid "Global menu registration, on desktops that show one"
+msgstr "Регистрация глобального меню на рабочих столах, где он отображается"
+
+#: src/windows/preferences_window.vala:546
+msgid ""
+"An app with access to your whole home folder still cannot see these folders:"
+msgstr "Приложение с доступом ко всему домашнему каталогу всё равно не может видеть эти папки:"
+
+#: src/windows/preferences_window.vala:552
+msgid ""
+"The applications folder, with other apps, their private folders and "
+"AppManager itself"
+msgstr "Папка приложений, содержащая другие приложения, их личные папки и сам AppManager"
+
+#: src/windows/preferences_window.vala:553
+#, c-format
+msgid "AppManager’s app list and sandbox settings (%s)"
+msgstr "Список приложений и настройки песочницы AppManager (%s)"
+
+#: src/windows/preferences_window.vala:554
+#, c-format
+msgid "Other sandboxed apps’ caches (%s)"
+msgstr "Кэши других приложений в песочнице (%s)"
+
+#: src/windows/preferences_window.vala:562
+msgid ""
+"It can still change files that run outside the sandbox, such as your shell "
+"startup files. Give write access to your whole home only to apps you trust."
+msgstr "Оно всё равно может изменять файлы, работающие вне песочницы, например файлы запуска вашей оболочки. Давайте доступ на запись ко всему домашнему каталогу только тем приложениям, которым доверяете."
+
+#: src/windows/preferences_window.vala:575
+msgid "About App Sandboxing"
+msgstr "О песочнице приложений"
+
+#: src/windows/preferences_window.vala:734
+msgid "Select Install Folder"
+msgstr "Выбрать папку установки"
+
+#: src/windows/preferences_window.vala:804
+msgid "Invalid Path"
+msgstr "Недопустимый путь"
+
+#: src/windows/preferences_window.vala:814
+msgid "Install folder updated"
+msgstr "Папка установки обновлена"
+
+#: src/windows/preferences_window.vala:824
+msgid "Move Installed Apps?"
+msgstr "Переместить установленные приложения?"
+
+#: src/windows/preferences_window.vala:825
+#, c-format
+msgid ""
+"This will move %d installed app(s) to the new location. This may take a "
+"while depending on the size of your apps."
+msgstr "Будет перемещено %d установленных прилож. в новое расположение. Это может занять некоторое время в зависимости от размера ваших приложений."
+
+#: src/windows/preferences_window.vala:828
+msgid "Move Apps"
+msgstr "Переместить приложения"
+
+#: src/windows/preferences_window.vala:857
+msgid "Moving Apps…"
+msgstr "Перемещение приложений…"
+
+#: src/windows/preferences_window.vala:857
+msgid "This may take a while"
+msgstr "Это может занять некоторое время"
+
+#: src/windows/preferences_window.vala:873
+msgid "Stopping background service…"
+msgstr "Остановка фонового сервиса…"
+
+#: src/windows/preferences_window.vala:901
+msgid "Apps moved successfully"
+msgstr "Приложения успешно перемещены"
+
+#: src/windows/preferences_window.vala:903
+#: src/windows/preferences_window.vala:920
+msgid "Migration Failed"
+msgstr "Ошибка миграции"
+
+#: src/windows/preferences_window.vala:903
+msgid "Unknown error occurred"
+msgstr "Произошла неизвестная ошибка"
+
+#: src/windows/preferences_window.vala:949
+msgid "Unable to save the AppHub token"
+msgstr "Не удалось сохранить токен AppHub"
+
+#: src/windows/preferences_window.vala:949
+msgid "Unable to save the GitHub token"
+msgstr "Не удалось сохранить токен GitHub"
+
+#: src/windows/preferences_window.vala:952
+msgid "AppHub token saved. Test it to enable submissions."
+msgstr "Токен AppHub сохранён. Проверьте его, чтобы включить отправку."
+
+#: src/windows/preferences_window.vala:952
+msgid "GitHub token saved"
+msgstr "Токен GitHub сохранён"
+
+#: src/utils/ui_utils.vala:104
+msgid "SHA256 Verified"
+msgstr "SHA256 проверен"
+
+#: src/utils/ui_utils.vala:104
+msgid "From AppHub"
+msgstr "Из AppHub"
