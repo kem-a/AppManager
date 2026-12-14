@@ -432,11 +432,13 @@ namespace AppManager {
         private async void show_info_window() {
             var path = record.installed_path;
             AppImageMetadata? metadata = null;
+            string? app_id = null;
             // Hashing a large AppImage would stall the UI.
             SourceFunc callback = show_info_window.callback;
             new Thread<void>("appmgr-info", () => {
                 try {
                     metadata = new AppImageMetadata(File.new_for_path(path));
+                    app_id = AppImageAssets.extract_app_id(path);
                 } catch (Error e) {
                     warning("Get Info failed for %s: %s", path, e.message);
                 }
@@ -473,7 +475,7 @@ namespace AppManager {
                 }
             }
             new AppImageInfoWindow((Application) window.application, window, path, Path.get_dirname(path),
-                origin, record.name, record.version, metadata, icon).present();
+                origin, record.name, record.version, app_id, metadata, icon).present();
         }
 
         private void request_uninstall(bool permanently) {

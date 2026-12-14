@@ -692,6 +692,28 @@ namespace AppManager.Core {
             return selector.matched_id();
         }
 
+        // Get Info's App ID: the matched AppStream ID, else the bundled desktop file name.
+        public static string? extract_app_id(string appimage_path) {
+            string? app_id = null;
+            string? temp_dir = null;
+            try {
+                temp_dir = Utils.FileUtils.create_temp_dir("appmgr-appid-");
+                var desktop = extract_desktop_entry(appimage_path, temp_dir);
+                var desktop_id = Path.get_basename(desktop);
+                app_id = extract_appstream_id(appimage_path, temp_dir, desktop_id, new DesktopEntry(desktop).name);
+                if (app_id == null && desktop_id.has_suffix(".desktop")) {
+                    app_id = desktop_id.substring(0, desktop_id.length - ".desktop".length);
+                }
+            } catch (Error e) {
+                debug("App ID lookup failed for %s: %s", appimage_path, e.message);
+            } finally {
+                if (temp_dir != null) {
+                    Utils.FileUtils.remove_dir_recursive(temp_dir);
+                }
+            }
+            return app_id;
+        }
+
         private static string ensure_metainfo_extracted(string appimage_path, string temp_root) {
             var metainfo_root = Path.build_filename(temp_root, "metainfo");
             var marker = Path.build_filename(metainfo_root, ".extracted");

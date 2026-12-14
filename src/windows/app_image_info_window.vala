@@ -9,12 +9,14 @@ namespace AppManager {
     public class AppImageInfoWindow : Adw.Window {
         private string appimage_path;
         private AppImageMetadata metadata;
+        private Adw.ToastOverlay toast_overlay;
+        private Adw.Toast? copied_toast = null;
 
         // location: where the AppImage came from (folder, download URL or "AppHub").
         // origin: where it is published (project or site), null when unknown.
         public AppImageInfoWindow(Application app, Gtk.Window parent, string appimage_path,
                                   string location, string? origin, string app_name, string? app_version,
-                                  AppImageMetadata metadata, Gdk.Paintable? icon) {
+                                  string? app_id, AppImageMetadata metadata, Gdk.Paintable? icon) {
             Object(application: app,
                 transient_for: parent,
                 modal: true,
@@ -24,13 +26,16 @@ namespace AppManager {
                 destroy_with_parent: true);
             this.appimage_path = appimage_path;
             this.metadata = metadata;
-            build_ui(location, origin, app_name, app_version, icon);
+            build_ui(location, origin, app_name, app_version, app_id, icon);
             UiUtils.close_on_escape(this);
         }
 
-        private void build_ui(string location, string? origin, string app_name, string? app_version, Gdk.Paintable? icon) {
+        private void build_ui(string location, string? origin, string app_name, string? app_version,
+                              string? app_id, Gdk.Paintable? icon) {
+            toast_overlay = new Adw.ToastOverlay();
+            content = toast_overlay;
             var toolbar_view = new Adw.ToolbarView();
-            content = toolbar_view;
+            toast_overlay.child = toolbar_view;
 
             var header = new Adw.HeaderBar();
             toolbar_view.add_top_bar(header);
@@ -81,6 +86,9 @@ namespace AppManager {
             var general = new Adw.PreferencesGroup();
             general.title = _("General");
             general.margin_top = 12;
+            if (app_id != null) {
+                general.add(make_copy_row(_("App ID"), app_id));
+            }
             general.add(make_row(_("File"), Path.get_basename(appimage_path)));
             general.add(make_row(_("Location"), location));
             general.add(make_row(_("Origin"), origin ?? _("Unknown")));
@@ -98,20 +106,7 @@ namespace AppManager {
             // Integrity
             var integrity = new Adw.PreferencesGroup();
             integrity.title = _("Integrity");
-            var sha_row = new Adw.ActionRow();
-            sha_row.title = _("SHA-256");
-            sha_row.subtitle = metadata.checksum;
-            sha_row.subtitle_selectable = true;
-            sha_row.add_css_class("property");
-            var copy_btn = new Gtk.Button.from_icon_name("edit-copy-symbolic");
-            copy_btn.valign = Gtk.Align.CENTER;
-            copy_btn.add_css_class("flat");
-            copy_btn.tooltip_text = _("Copy");
-            copy_btn.clicked.connect(() => {
-                get_clipboard().set_text(metadata.checksum);
-            });
-            sha_row.add_suffix(copy_btn);
-            integrity.add(sha_row);
+            integrity.add(make_copy_row(_("SHA-256"), metadata.checksum));
             box.append(integrity);
 
             // Update info
@@ -138,6 +133,25 @@ namespace AppManager {
             row.subtitle = value;
             row.subtitle_selectable = true;
             row.add_css_class("property");
+            return row;
+        }
+
+        private Adw.ActionRow make_copy_row(string title, string value) {
+            var row = make_row(title, value);
+            var copy_btn = new Gtk.Button.from_icon_name("edit-copy-symbolic");
+            copy_btn.valign = Gtk.Align.CENTER;
+            copy_btn.add_css_class("flat");
+            copy_btn.tooltip_text = _("Copy");
+            copy_btn.clicked.connect(() => {
+                get_clipboard().set_text(value);
+                // The overlay queues toasts; repeated copies would line up identical ones.
+                if (copied_toast != null) {
+                    copied_toast.dismiss();
+                }
+                copied_toast = new Adw.Toast(_("Copied to clipboard"));
+                toast_overlay.add_toast(copied_toast);
+            });
+            row.add_suffix(copy_btn);
             return row;
         }
 

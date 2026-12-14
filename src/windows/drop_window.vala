@@ -80,6 +80,7 @@ namespace AppManager {
         private GLib.SimpleAction sandbox_action;
         private bool sandbox_overridden = false;
         private bool is_self_app = false;
+        private bool info_loading = false;
 
         public DropWindow(Application app, InstallationRegistry registry, Installer installer, Settings settings, string path) throws Error {
             Object(application: app,
@@ -893,7 +894,7 @@ namespace AppManager {
             open_action.activate.connect(() => run_appimage_standalone());
             actions.add_action(open_action);
             var info_action = new GLib.SimpleAction("info", null);
-            info_action.activate.connect(() => show_info_window());
+            info_action.activate.connect(() => show_info_window.begin());
             actions.add_action(info_action);
             var copy_action = new GLib.SimpleAction("copy", null);
             copy_action.activate.connect(() => copy_appimage_to_clipboard());
@@ -992,14 +993,28 @@ namespace AppManager {
             return sandbox_action.get_state().get_boolean() ? SandboxChoice.ON : SandboxChoice.OFF;
         }
 
-        private void show_info_window() {
-            if (metadata == null) {
+        private async void show_info_window() {
+            if (metadata == null || info_loading) {
+                return;
+            }
+            // Reading the metainfo takes about 150 ms on a DwarFS AppImage.
+            info_loading = true;
+            var path = appimage_path;
+            string? app_id = null;
+            SourceFunc callback = show_info_window.callback;
+            new Thread<void>("appmgr-info", () => {
+                app_id = AppImageAssets.extract_app_id(path);
+                Idle.add((owned) callback);
+            });
+            yield;
+            info_loading = false;
+            if (!visible) {
                 return;
             }
             // A download sits in a temp dir, so show where it came from instead.
             var location = download_policy != null ? _("AppHub") : (download_url ?? Path.get_dirname(appimage_path));
             var info_window = new AppImageInfoWindow(app_ref, this, appimage_path, location, compute_origin(),
-                resolved_app_name, resolved_app_version, metadata, app_icon.get_paintable());
+                resolved_app_name, resolved_app_version, app_id, metadata, app_icon.get_paintable());
             info_window.present();
         }
 
