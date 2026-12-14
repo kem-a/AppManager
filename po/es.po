@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: app-manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 01:24+0200\n"
-"PO-Revision-Date: 2026-08-17 14:50-0400\n"
+"POT-Creation-Date: 2026-12-13 01:25+0200\n"
+"PO-Revision-Date: 2026-12-14 18:29-0300\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "Language: es\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: src/application.vala:571
 msgid "Invalid Install Link"
@@ -1750,7 +1750,7 @@ msgstr "Añadir carpeta…"
 
 #: src/windows/details_window.vala:1579
 msgid "Home"
-msgstr ""
+msgstr "Inicio"
 
 #: src/windows/details_window.vala:1604 src/windows/details_window.vala:2394
 msgid "Downloads"
@@ -1827,10 +1827,12 @@ msgstr ""
 #: src/windows/details_window.vala:1772
 msgid "This app can read and change your whole home folder"
 msgstr ""
+"Esta aplicación puede leer y modificar todo el contenido de tu carpeta de "
+"inicio"
 
 #: src/windows/details_window.vala:1773
 msgid "This app can read your whole home folder"
-msgstr ""
+msgstr "Esta aplicación puede leer todo el contenido de tu carpeta de inicio"
 
 #: src/windows/details_window.vala:1839 src/windows/preferences_window.vala:609
 msgid "Remove Folder"
