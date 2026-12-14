@@ -365,12 +365,28 @@ namespace AppManager {
             row.title = Markup.escape_text(_("Privacy & Security"));
             row.subtitle = _("App sandboxing and the folders every sandboxed app may use");
             row.add_prefix(new Gtk.Image.from_icon_name("security-high-symbolic"));
+            var status_label = new Gtk.Label(security_status_text());
+            status_label.add_css_class("dim-label");
+            row.add_suffix(status_label);
             row.add_suffix(new Gtk.Image.from_icon_name("go-next-symbolic"));
             row.activatable = true;
             row.activated.connect(() => {
                 this.push_subpage(build_security_page());
             });
+            var status_handler = settings.changed.connect(() => status_label.label = security_status_text());
+            closed.connect(() => settings.disconnect(status_handler));
             return row;
+        }
+
+        // Sandboxing and portable folders exclude each other, so one word sums up the page.
+        private string security_status_text() {
+            if (settings.get_boolean("default-sandbox-enabled")) return _("On");
+            bool home = settings.get_boolean("portable-home-default");
+            bool config = settings.get_boolean("portable-config-default");
+            if (home && config) return "%s/%s".printf(_("Home"), _("Config"));
+            if (home) return _("Home");
+            if (config) return _("Config");
+            return _("Off");
         }
 
         private delegate void ToggleDefaultFunc();
