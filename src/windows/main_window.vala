@@ -881,7 +881,11 @@ namespace AppManager {
 
         private Gtk.Box build_app_name_box(Gtk.Label name_label, bool sandboxed) {
             var name_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
-            if (sandboxed) name_box.append(UiUtils.sandbox_indicator());
+            if (sandboxed) {
+                var shield = UiUtils.sandbox_indicator();
+                shield.pixel_size = 14;
+                name_box.append(shield);
+            }
             name_box.append(name_label);
             return name_box;
         }

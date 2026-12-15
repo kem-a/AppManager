@@ -182,7 +182,7 @@ namespace AppManager {
         private void refresh_header_badge() {
             if (header_icon_overlay == null) return;
             if (header_badge != null) header_icon_overlay.remove_overlay(header_badge);
-            header_badge = UiUtils.app_badge(record, 32);
+            header_badge = UiUtils.app_badge(record, 28);
             if (header_badge != null) header_icon_overlay.add_overlay(header_badge);
         }
 
@@ -302,7 +302,7 @@ namespace AppManager {
             name_label.set_valign(Gtk.Align.START);
             // Sandbox shield before the name, as in the app list.
             header_shield = UiUtils.sandbox_indicator();
-            header_shield.pixel_size = 24;
+            header_shield.pixel_size = 20;
             header_shield.visible = record.sandbox_enabled();
             var name_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
             name_box.append(header_shield);
