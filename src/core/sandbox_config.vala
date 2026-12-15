@@ -131,6 +131,7 @@ namespace AppManager.Core {
                 expected.appstream_id = record.appstream_id;
                 expected.original_startup_wm_class = record.original_startup_wm_class;
                 expected.copy_index = record.copy_index;
+                expected.custom_app_id = record.custom_app_id;
                 AppHubPolicy.parse(record.apphub_id, record.apphub_policy).apply(expected);
                 bool[] actual_flags = { record.sandbox_allow_network, record.sandbox_allow_audio, record.sandbox_allow_x11,
                     record.sandbox_allow_gpu, record.sandbox_allow_camera, record.sandbox_allow_input, record.sandbox_allow_dbus,

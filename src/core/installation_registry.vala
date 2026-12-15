@@ -347,7 +347,7 @@ namespace AppManager.Core {
         }
 
         // Set by the post-install Flathub check, only on the installation it checked.
-        // A match also raises the one-time notice.
+        // A match also raises the one-time notice, unless AppHub already gave a profile.
         public void set_flathub_result(string id, string checksum, string? flathub_id) {
             registry_mutex.lock();
             var record = records.get(id);
@@ -355,7 +355,7 @@ namespace AppManager.Core {
                 && record.source_checksum == checksum) {
                 record.flathub_id = flathub_id;
                 record.flathub_checked = true;
-                record.flathub_notice = flathub_id != null;
+                record.flathub_notice = flathub_id != null && record.apphub_id == null;
                 save_unlocked();
             }
             registry_mutex.unlock();

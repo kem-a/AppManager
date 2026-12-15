@@ -61,6 +61,10 @@ namespace AppManager {
         private Gtk.Button trash_button;
         // Typed text not yet saved. Focus passing through a row is not an edit.
         private bool unsaved_edits = false;
+        // The custom App ID as last saved: a new one needs a new Flathub lookup.
+        private string? saved_app_id = null;
+        // Shows the current sandbox profile and Flathub notice on the Privacy & Security row.
+        private UpdateFunc? sync_security_row = null;
 
         public signal void uninstall_requested(InstallationRecord record, bool permanently, bool preserve_portable);
         public signal void update_requested(InstallationRecord record);
@@ -166,6 +170,11 @@ namespace AppManager {
 
         private void persist_record_and_refresh_desktop() {
             unsaved_edits = false;
+            if (record.custom_app_id != saved_app_id) {
+                saved_app_id = record.custom_app_id;
+                Core.FlathubPermissions.app_id_changed(record);
+                if (sync_security_row != null) sync_security_row();
+            }
             registry.update(record);
             installer.apply_record_customizations_to_desktop(record);
             refresh_apphub_action();
@@ -211,6 +220,7 @@ namespace AppManager {
 
         private void build_ui() {
             // Initialize shared state
+            saved_app_id = record.custom_app_id;
             desktop_props = load_desktop_file_properties(record.desktop_file);
             exec_path = installer.resolve_exec_path_for_record(record);
             
@@ -474,9 +484,9 @@ namespace AppManager {
                         image.icon_name, null, 96, image.scale_factor, Gtk.TextDirection.NONE, 0);
                 }
             }
-            // Catalog IDs first, as the AppHub submission page orders them: Pinta's file
-            // only names Pinta.desktop.
-            app_id = record.apphub_id ?? record.flathub_id ?? app_id;
+            // The user's App ID, then catalog IDs: Pinta's file only names Pinta.desktop.
+            app_id = record.custom_app_id != null ? record.get_effective_app_id()
+                : record.apphub_id ?? record.flathub_id ?? app_id;
             new AppImageInfoWindow((Application) window.application, window, path, Path.get_dirname(path),
                 origin, record.name, record.version, app_id, metadata, icon).present();
         }
@@ -1311,6 +1321,10 @@ namespace AppManager {
             var status_label = new Gtk.Label(sandbox_status_label());
             status_label.add_css_class("dim-label");
             row.add_suffix(status_label);
+            sync_security_row = () => {
+                status_label.set_label(sandbox_status_label());
+                notice_dot.visible = record.flathub_notice;
+            };
 
             var icon = new Gtk.Image.from_icon_name("go-next-symbolic");
             row.add_suffix(icon);
@@ -2253,6 +2267,7 @@ namespace AppManager {
                     return;
                 }
                 var preview = InstallationRecord.from_json(record.to_json().get_object());
+                preview.custom_app_id = record.custom_app_id;
                 if (picked == Core.SANDBOX_PROFILE_APPHUB) {
                     try {
                         Core.SandboxConfig.restore_apphub_profile(preview);
@@ -2401,6 +2416,7 @@ namespace AppManager {
             var advanced_group = new Adw.PreferencesGroup();
             advanced_group.title = _("App Settings");
             advanced_group.add(build_name_row());
+            advanced_group.add(build_app_id_row());
             advanced_group.add(build_keywords_row());
             advanced_group.add(build_categories_row());
             advanced_group.add(build_icon_row());
@@ -2590,6 +2606,7 @@ namespace AppManager {
         /** Lists what Flathub's permissions would change, and applies them only on request. */
         private void present_flathub_suggestion(Core.FlathubPermissions flathub, owned UpdateFunc on_apply, owned UpdateFunc on_cancel) {
             var preview = InstallationRecord.from_json(record.to_json().get_object());
+            preview.custom_app_id = record.custom_app_id;
             var skipped = flathub.apply(preview);
             // Asked even with nothing to change: applying still switches the profile
             // to Flathub, so the page shows where these settings come from.
@@ -2976,6 +2993,17 @@ namespace AppManager {
                     // Keep the display name in sync so the app list reflects the edit.
                     record.name = record.get_effective_name();
                 }
+            );
+        }
+
+        private Adw.EntryRow build_app_id_row() {
+            return build_customizable_entry_row(
+                _("App ID"),
+                "application-x-executable-symbolic",
+                () => record.get_effective_app_id(),
+                () => record.get_original_app_id(),
+                () => record.custom_app_id,
+                (v) => { record.custom_app_id = v; }
             );
         }
 

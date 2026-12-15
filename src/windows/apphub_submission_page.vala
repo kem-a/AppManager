@@ -60,7 +60,8 @@ namespace AppManager {
             listing_group = group;
             group.title = _("Application Listing");
             group.description = _("AppHub reviews one listing per AppStream ID. Submitting creates a public manifest and pull request in your GitHub account.");
-            id_row = entry(_("AppStream ID"), record.apphub_id ?? record.flathub_id ?? record.appstream_id ?? "");
+            id_row = entry(_("AppStream ID"), record.apphub_id
+                ?? (record.custom_app_id != null ? record.get_effective_app_id() : record.flathub_id ?? record.appstream_id) ?? "");
             slug_row = entry(_("Listing Slug"), make_slug(record.original_name ?? record.name));
             source_row = new Adw.ActionRow();
             source_row.title = _("Update Source");

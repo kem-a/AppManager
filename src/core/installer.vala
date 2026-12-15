@@ -506,6 +506,7 @@ namespace AppManager.Core {
                 record.update_asset_pattern = old_record.update_asset_pattern;
                 record.update_tag_pattern = old_record.update_tag_pattern;
                 record.custom_web_page = old_record.custom_web_page;
+                record.custom_app_id = old_record.custom_app_id;
                 record.custom_no_display = old_record.custom_no_display;
                 record.custom_add_to_path = old_record.custom_add_to_path;
                 record.custom_env_vars = old_record.custom_env_vars;

@@ -82,9 +82,9 @@ namespace AppManager.Core {
             });
         }
 
-        /** Whether a lookup could offer anything: AppHub's verified template wins. */
+        /** Whether a lookup could offer anything. For an AppHub app it is only a second choice. */
         public static bool should_check(InstallationRecord record) {
-            return !record.flathub_checked && record.apphub_id == null && AppPaths.sandbox_available
+            return !record.flathub_checked && AppPaths.sandbox_available
                 && SandboxConfig.supports_record(record) && candidate_ids(record).length > 0;
         }
 
@@ -93,13 +93,21 @@ namespace AppManager.Core {
         private const string[] CHANNEL_SUFFIXES = { ".Stable", ".Devel", ".Nightly", ".Beta" };
 
         /**
-         * The ids to try on Flathub, in order: those the app declares (desktop file,
-         * matched AppStream id, window class), then the same without a channel
-         * suffix, as long as a three-part id remains.
+         * The ids to try on Flathub, in order: AppHub's catalog id, those the app
+         * declares (desktop file, matched AppStream id, window class), then the
+         * declared ones without a channel suffix, as long as a three-part id remains.
+         * An App ID the user set is exact, so it is the only one tried.
          */
         public static string[] candidate_ids(InstallationRecord record) {
+            if (record.custom_app_id != null) {
+                var custom = record.get_effective_app_id();
+                return custom != null ? new string[] { custom } : new string[0];
+            }
             var ids = new ArrayList<string>();
-            foreach (var id in SandboxIdentity.own_names_for(record)) ids.add(id);
+            if (record.apphub_id != null) ids.add(record.apphub_id);
+            foreach (var id in SandboxIdentity.own_names_for(record)) {
+                if (!ids.contains(id)) ids.add(id);
+            }
             foreach (var id in SandboxIdentity.own_names_for(record)) {
                 foreach (var suffix in CHANNEL_SUFFIXES) {
                     if (!id.has_suffix(suffix)) continue;
@@ -108,6 +116,16 @@ namespace AppManager.Core {
                 }
             }
             return ids.to_array();
+        }
+
+        /** After an App ID edit: drops a match the new id does not give, so it is looked up again. */
+        public static void app_id_changed(InstallationRecord record) {
+            if (record.flathub_id != null && record.flathub_id in candidate_ids(record)) return;
+            record.flathub_id = null;
+            record.flathub_checked = false;
+            record.flathub_notice = false;
+            // The permissions stay, but they came from another app's listing.
+            if (record.sandbox_profile == SANDBOX_PROFILE_FLATHUB) record.sandbox_profile = SANDBOX_PROFILE_CUSTOM;
         }
 
         private string[] strings(Json.Object obj, string key) {

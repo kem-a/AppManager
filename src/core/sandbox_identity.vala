@@ -109,15 +109,23 @@ namespace AppManager.Core {
             return true;
         }
 
+        /** The bus names the sandbox lets the app own: the declared ones and the App ID the user set. */
+        public static string[] own_names_for(InstallationRecord record) {
+            var names = declared_names_for(record);
+            var custom = record.custom_app_id ?? "";
+            if (is_ownable_bus_name(custom) && !(custom in names)) names += custom;
+            return names;
+        }
+
         /**
-         * The bus names a record's app should be allowed to own, taken from its desktop
+         * The bus names an AppImage declares for itself, taken from its desktop
          * entry's file name and matched bundled AppStream metadata. GApplication
          * conventionally uses these as the identity it will try to claim.
          *
          * Returns an empty list when nothing name-like can be derived, in which case
          * the app simply gets no --own rule.
          */
-        public static string[] own_names_for(InstallationRecord record) {
+        public static string[] declared_names_for(InstallationRecord record) {
             var names = new Gee.ArrayList<string>();
             if (record.desktop_file != null && record.desktop_file.strip() != "") {
                 var basename = Path.get_basename(record.desktop_file.strip());

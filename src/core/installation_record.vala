@@ -121,6 +121,7 @@ namespace AppManager.Core {
         // Release tag glob for repositories that publish several channels (desktop-v*, cli-v*).
         public string? update_tag_pattern { get; set; }
         public string? custom_web_page { get; set; }
+        public string? custom_app_id { get; set; }
         // Boolean toggle overrides. Only set when the user deviates from the default,
         // so they survive updates. Stored as "true"/"false"; null means "use default".
         // - custom_no_display: default comes from the bundled .desktop file at install/update.
@@ -373,6 +374,17 @@ namespace AppManager.Core {
             return get_effective(custom_web_page, original_web_page);
         }
 
+        /** The ID the app declares itself; AppHub's catalog ID wins. */
+        public string? get_original_app_id() {
+            if (apphub_id != null) return apphub_id;
+            var declared = SandboxIdentity.declared_names_for(this);
+            return declared.length > 0 ? declared[0] : null;
+        }
+
+        public string? get_effective_app_id() {
+            return get_effective(custom_app_id, get_original_app_id());
+        }
+
         /**
          * Returns true if this record has any custom values worth preserving.
          */
@@ -389,6 +401,7 @@ namespace AppManager.Core {
                    update_asset_pattern != null ||
                    update_tag_pattern != null ||
                    custom_web_page != null ||
+                   custom_app_id != null ||
                    custom_no_display != null ||
                    custom_add_to_path != null ||
                    custom_env_vars != null ||
@@ -621,6 +634,10 @@ namespace AppManager.Core {
             if (custom_web_page != null) {
                 builder.set_member_name("custom_web_page");
                 builder.add_string_value(custom_web_page);
+            }
+            if (custom_app_id != null) {
+                builder.set_member_name("custom_app_id");
+                builder.add_string_value(custom_app_id);
             }
             if (custom_no_display != null) {
                 builder.set_member_name("custom_no_display");
@@ -1059,6 +1076,9 @@ namespace AppManager.Core {
             }
             if (custom_web_page == null && obj.has_member("custom_web_page")) {
                 custom_web_page = obj.get_string_member("custom_web_page");
+            }
+            if (custom_app_id == null && obj.has_member("custom_app_id")) {
+                custom_app_id = obj.get_string_member("custom_app_id");
             }
             if (custom_no_display == null && obj.has_member("custom_no_display")) {
                 custom_no_display = obj.get_string_member("custom_no_display");
