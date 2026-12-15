@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: app-manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 01:24+0200\n"
+"POT-Creation-Date: 2026-12-15 17:22+0200\n"
 "PO-Revision-Date: 2026-01-27 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: Lithuanian\n"
@@ -17,75 +17,75 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "(n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: src/application.vala:571
+#: src/application.vala:574
 msgid "Invalid Install Link"
 msgstr "Netinkama diegimo nuoroda"
 
-#: src/application.vala:579 src/application.vala:722
+#: src/application.vala:582 src/application.vala:725
 msgid "Download Failed"
 msgstr "Atsisiuntimas nepavyko"
 
-#: src/application.vala:634
+#: src/application.vala:637
 msgid "Downloading"
 msgstr "Atsisiunčiama"
 
-#: src/application.vala:641 src/application.vala:948
+#: src/application.vala:644 src/application.vala:951
 msgid "Run"
 msgstr "Paleisti"
 
-#: src/application.vala:643 src/application.vala:949
-#: src/windows/drop_window.vala:446 src/windows/drop_window.vala:856
+#: src/application.vala:646 src/application.vala:952
+#: src/windows/drop_window.vala:450 src/windows/drop_window.vala:871
 msgid "Install"
 msgstr "Įdiegti"
 
-#: src/application.vala:645 src/application.vala:950 src/application.vala:1002
-#: src/application.vala:1481 src/windows/details_window.vala:2212
-#: src/windows/details_window.vala:2451 src/windows/details_window.vala:2473
-#: src/windows/details_window.vala:3107 src/windows/details_window.vala:3187
-#: src/windows/details_window.vala:3216 src/windows/drop_window.vala:447
-#: src/windows/drop_window.vala:599 src/windows/drop_window.vala:1425
-#: src/windows/main_window.vala:2877 src/windows/main_window.vala:2926
-#: src/windows/preferences_window.vala:827
+#: src/application.vala:648 src/application.vala:953 src/application.vala:1005
+#: src/application.vala:1487 src/windows/details_window.vala:2454
+#: src/windows/details_window.vala:2710 src/windows/details_window.vala:2741
+#: src/windows/details_window.vala:3376 src/windows/details_window.vala:3456
+#: src/windows/details_window.vala:3485 src/windows/drop_window.vala:451
+#: src/windows/drop_window.vala:603 src/windows/drop_window.vala:1457
+#: src/windows/main_window.vala:2881 src/windows/main_window.vala:2930
+#: src/windows/preferences_window.vala:843
 msgid "Cancel"
 msgstr "Atšaukti"
 
-#: src/application.vala:677
+#: src/application.vala:680
 msgid "Checking AppHub sandbox policy…"
 msgstr "Tikrinama AppHub smėlio dėžės politika…"
 
-#: src/application.vala:681
+#: src/application.vala:684
 #, c-format
 msgid "Downloading %s of %s"
 msgstr "Atsisiunčiama %s iš %s"
 
-#: src/application.vala:684
+#: src/application.vala:687
 #, c-format
 msgid "Downloading %s"
 msgstr "Atsisiunčiama %s"
 
-#: src/application.vala:686 src/windows/drop_window.vala:140
-#: src/windows/main_window.vala:2937
+#: src/application.vala:689 src/windows/drop_window.vala:143
+#: src/windows/main_window.vala:2941
 msgid "Starting…"
 msgstr "Pradedama…"
 
-#: src/application.vala:719 src/windows/drop_window.vala:197
+#: src/application.vala:722 src/windows/drop_window.vala:201
 msgid "Download failed"
 msgstr "Atsisiuntimas nepavyko"
 
-#: src/application.vala:738 src/application.vala:759 src/application.vala:865
-#: src/application.vala:869 src/application.vala:1497 src/application.vala:1635
-#: src/application.vala:1647 src/windows/details_window.vala:1969
-#: src/windows/details_window.vala:2019 src/windows/dialog_window.vala:166
-#: src/windows/drop_window.vala:253 src/windows/drop_window.vala:263
-#: src/windows/main_window.vala:2858 src/windows/preferences_window.vala:933
+#: src/application.vala:742 src/application.vala:763 src/application.vala:869
+#: src/application.vala:873 src/application.vala:1503 src/application.vala:1641
+#: src/application.vala:1653 src/windows/details_window.vala:2177
+#: src/windows/details_window.vala:2227 src/windows/dialog_window.vala:166
+#: src/windows/drop_window.vala:257 src/windows/drop_window.vala:267
+#: src/windows/main_window.vala:2862 src/windows/preferences_window.vala:949
 msgid "Close"
 msgstr "Uždaryti"
 
-#: src/application.vala:757
+#: src/application.vala:761
 msgid "Cannot Install from This Location"
 msgstr "Negalima įdiegti iš šios vietos"
 
-#: src/application.vala:758
+#: src/application.vala:762
 #, c-format
 msgid ""
 "This AppImage is already inside the install folder (%s). Move it elsewhere "
@@ -94,15 +94,15 @@ msgstr ""
 "Ši AppImage jau yra diegimo aplanke (%s). Norėdami ją įdiegti, pirmiausia "
 "perkelkite ją kitur."
 
-#: src/application.vala:795
+#: src/application.vala:799
 msgid "Cannot Read AppImage"
 msgstr "Nepavyko perskaityti AppImage"
 
-#: src/application.vala:801
+#: src/application.vala:805
 msgid "Incompatible AppImage"
 msgstr "Nesuderinama AppImage"
 
-#: src/application.vala:802
+#: src/application.vala:806
 msgid ""
 "This AppImage is incompatible or corrupted. Missing required files "
 "(AppRun, .desktop, or icon)."
@@ -110,108 +110,108 @@ msgstr ""
 "Ši AppImage yra nesuderinama arba sugadinta. Trūksta būtinų failų "
 "(AppRun, .desktop arba piktogramos)."
 
-#: src/application.vala:810 src/windows/drop_window.vala:524
+#: src/application.vala:814 src/windows/drop_window.vala:528
 msgid "unknown"
 msgstr "nežinomas"
 
-#: src/application.vala:811
+#: src/application.vala:815
 msgid "Architecture Mismatch"
 msgstr "Architektūros neatitikimas"
 
-#: src/application.vala:812 src/windows/drop_window.vala:525
+#: src/application.vala:816 src/windows/drop_window.vala:529
 #, c-format
 msgid "This app is built for %s and cannot run here"
 msgstr "Ši programa sukurta architektūrai %s ir čia negali veikti"
 
-#: src/application.vala:925 src/windows/drop_window.vala:433
+#: src/application.vala:929 src/windows/drop_window.vala:437
 #, c-format
 msgid "Install “%s”?"
 msgstr "Įdiegti „%s“?"
 
-#: src/application.vala:941 src/windows/drop_window.vala:436
+#: src/application.vala:944 src/windows/drop_window.vala:440
 #, c-format
 msgid "The source of %s cannot be verified"
 msgstr "Programos %s kilmė negali būti patvirtinta"
 
-#: src/application.vala:945 src/windows/drop_window.vala:443
+#: src/application.vala:948 src/windows/drop_window.vala:447
 msgid "Install the AppImage to add it to your applications"
 msgstr "Įdiekite AppImage, kad pridėtumėte ją prie savo programų"
 
-#: src/application.vala:977 src/windows/drop_window.vala:581
+#: src/application.vala:980 src/windows/drop_window.vala:585
 #, c-format
 msgid "Replace “%s”?"
 msgstr "Pakeisti %s?"
 
-#: src/application.vala:988 src/windows/drop_window.vala:585
+#: src/application.vala:991 src/windows/drop_window.vala:589
 #, c-format
 msgid "An older version of “%s” is already installed"
 msgstr "Senesnė „%s“ versija jau įdiegta"
 
-#: src/application.vala:990 src/windows/drop_window.vala:587
+#: src/application.vala:993 src/windows/drop_window.vala:591
 #, c-format
 msgid "A newer version of “%s” is already installed"
 msgstr "Naujesnė „%s“ versija jau įdiegta"
 
-#: src/application.vala:992 src/windows/drop_window.vala:589
+#: src/application.vala:995 src/windows/drop_window.vala:593
 #, c-format
 msgid "“%s” is already installed"
 msgstr "Programa „%s“ jau įdiegta"
 
-#: src/application.vala:995 src/windows/drop_window.vala:593
+#: src/application.vala:998 src/windows/drop_window.vala:597
 #, c-format
 msgid "Installed: %s | Incoming: %s"
 msgstr "Įdiegta: %s | Gaunama: %s"
 
-#: src/application.vala:1001 src/windows/drop_window.vala:598
+#: src/application.vala:1004 src/windows/drop_window.vala:602
 msgid "Keep Both"
 msgstr "Palikti abu"
 
-#: src/application.vala:1003 src/windows/details_window.vala:2214
-#: src/windows/drop_window.vala:600
+#: src/application.vala:1006 src/windows/details_window.vala:2456
+#: src/windows/drop_window.vala:604
 msgid "Replace"
 msgstr "Pakeisti"
 
-#: src/application.vala:1098 src/windows/drop_window.vala:700
+#: src/application.vala:1104 src/windows/drop_window.vala:715
 msgid "Successfully Updated"
 msgstr "Sėkmingai atnaujinta"
 
-#: src/application.vala:1098 src/windows/drop_window.vala:698
+#: src/application.vala:1104 src/windows/drop_window.vala:713
 msgid "Successfully Installed"
 msgstr "Sėkmingai įdiegta"
 
-#: src/application.vala:1114 src/windows/drop_window.vala:717
+#: src/application.vala:1120 src/windows/drop_window.vala:732
 msgid "Unknown version"
 msgstr "Nežinoma versija"
 
-#: src/application.vala:1115 src/windows/app_image_info_window.vala:75
-#: src/windows/drop_window.vala:718
+#: src/application.vala:1121 src/windows/app_image_info_window.vala:80
+#: src/windows/drop_window.vala:733
 #, c-format
 msgid "Version %s"
 msgstr "Versija %s"
 
-#: src/application.vala:1119 src/windows/details_window.vala:499
-#: src/windows/drop_window.vala:722 src/windows/drop_window.vala:859
+#: src/application.vala:1125 src/windows/details_window.vala:504
+#: src/windows/drop_window.vala:737 src/windows/drop_window.vala:874
 msgid "Open"
 msgstr "Atidaryti"
 
-#: src/application.vala:1120 src/windows/drop_window.vala:723
+#: src/application.vala:1126 src/windows/drop_window.vala:738
 msgid "Done"
 msgstr "Atlikta"
 
-#: src/application.vala:1145 src/windows/drop_window.vala:749
+#: src/application.vala:1151 src/windows/drop_window.vala:764
 msgid "Installation Failed"
 msgstr "Diegimas nepavyko"
 
-#: src/application.vala:1147 src/windows/details_window.vala:1584
-#: src/windows/drop_window.vala:759 src/windows/main_window.vala:1420
+#: src/application.vala:1153 src/windows/details_window.vala:1680
+#: src/windows/drop_window.vala:774 src/windows/main_window.vala:1424
 msgid "Dismiss"
 msgstr "Atmesti"
 
-#: src/application.vala:1262
+#: src/application.vala:1268
 msgid "Leftover Portable Folder Found"
 msgstr "Rastas likęs nešiojamas aplankas"
 
-#: src/application.vala:1263
+#: src/application.vala:1269
 #, c-format
 msgid ""
 "A leftover portable folder was found next to AppManager (%s). AppManager "
@@ -224,25 +224,25 @@ msgstr ""
 "ši klaida - perkelkite iš jo viską, ko jums reikia (pvz., AppImage failus jo "
 "poaplankyje Applications), tada jį ištrinkite."
 
-#: src/application.vala:1265
+#: src/application.vala:1271
 msgid "Ignore"
 msgstr "Nepaisyti"
 
-#: src/application.vala:1266 src/core/installer.vala:1625
-#: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:368 src/windows/details_window.vala:3149
+#: src/application.vala:1272 src/core/installer.vala:1645
+#: src/core/installer.vala:1716 src/core/path_migration_service.vala:404
+#: src/windows/details_window.vala:368 src/windows/details_window.vala:3418
 msgid "Move to Trash"
 msgstr "Perkelti į šiukšlinę"
 
-#: src/application.vala:1414 src/application.vala:1553
+#: src/application.vala:1420 src/application.vala:1559
 msgid "Restored"
 msgstr "Atkurta"
 
-#: src/application.vala:1478
+#: src/application.vala:1484
 msgid "Cannot Move to Trash"
 msgstr "Nepavyko perkelti į šiukšlinę"
 
-#: src/application.vala:1479
+#: src/application.vala:1485
 #, c-format
 msgid ""
 "%s could not be moved to the Trash. Delete it permanently instead?\n"
@@ -253,146 +253,251 @@ msgstr ""
 "\n"
 "Šio veiksmo atšaukti neįmanoma."
 
-#: src/application.vala:1482 src/core/installer.vala:1625
-#: src/core/installer.vala:1696 src/core/path_migration_service.vala:404
-#: src/windows/details_window.vala:3108 src/windows/details_window.vala:3143
+#: src/application.vala:1488 src/core/installer.vala:1645
+#: src/core/installer.vala:1716 src/core/path_migration_service.vala:404
+#: src/windows/details_window.vala:3377 src/windows/details_window.vala:3412
 msgid "Delete Permanently"
 msgstr "Ištrinti visam laikui"
 
-#: src/application.vala:1494
+#: src/application.vala:1500
 msgid "Uninstall Failed"
 msgstr "Pašalinimas nepavyko"
 
-#: src/application.vala:1495
+#: src/application.vala:1501
 #, c-format
 msgid "%s could not be removed: %s"
 msgstr "%s nepavyko pašalinti: %s"
 
-#: src/application.vala:1503
+#: src/application.vala:1509
 msgid "Deleted permanently"
 msgstr "Ištrinta visam laikui"
 
-#: src/application.vala:1505 src/application.vala:1511
+#: src/application.vala:1511 src/application.vala:1517
 #, c-format
 msgid "%s moved to Trash"
 msgstr "%s perkelta į šiukšlinę"
 
-#: src/application.vala:1506
+#: src/application.vala:1512
 msgid "Undo"
 msgstr "Atšaukti"
 
-#: src/application.vala:1550
+#: src/application.vala:1556
 msgid "Undo failed"
 msgstr "Nepavyko atšaukti"
 
-#: src/application.vala:1573
+#: src/application.vala:1579
 msgid "Extraction is only available for portable installations"
 msgstr "Išskleidimas galimas tik nešiojamiems diegimams"
 
-#: src/application.vala:1629
+#: src/application.vala:1635
 msgid "Extracted for faster launch"
 msgstr "Išskleista greitesniam paleidimui"
 
-#: src/application.vala:1632
+#: src/application.vala:1638
 msgid "Extraction Complete"
 msgstr "Išskleidimas baigtas"
 
-#: src/application.vala:1633
+#: src/application.vala:1639
 #, c-format
 msgid "%s was extracted and will open faster"
 msgstr "%s išskleista ir atsidarys greičiau"
 
-#: src/application.vala:1644
+#: src/application.vala:1650
 msgid "Extraction Failed"
 msgstr "Išskleidimas nepavyko"
 
-#: src/application.vala:1645
+#: src/application.vala:1651
 #, c-format
 msgid "%s could not be extracted: %s"
 msgstr "%s nepavyko išskleisti: %s"
 
-#: src/core/appimg_link.vala:58 src/core/appimg_link.vala:62
+#: src/core/appimg_link.vala:60 src/core/appimg_link.vala:64
 msgid "This is not a valid install link."
 msgstr "Tai nėra tinkama diegimo nuoroda."
 
-#: src/core/appimg_link.vala:73
+#: src/core/appimg_link.vala:75
 #, c-format
 msgid "Unsupported install link action “%s”."
 msgstr "Nepalaikomas diegimo nuorodos veiksmas „%s“."
 
-#: src/core/appimg_link.vala:80
+#: src/core/appimg_link.vala:82
 msgid "The install link is malformed."
 msgstr "Diegimo nuoroda netaisyklinga."
 
-#: src/core/appimg_link.vala:85
+#: src/core/appimg_link.vala:87
 msgid "The install link carries no download URL."
 msgstr "Diegimo nuorodoje nėra atsisiuntimo URL."
 
-#: src/core/appimg_link.vala:93
+#: src/core/appimg_link.vala:95
 msgid "The download URL in the install link is malformed."
 msgstr "Diegimo nuorodoje esantis atsisiuntimo URL netaisyklingas."
 
-#: src/core/appimg_link.vala:97
+#: src/core/appimg_link.vala:99
 #, c-format
 msgid "Only https downloads are allowed, but this link points to %s."
 msgstr "Leidžiami tik https atsisiuntimai, tačiau ši nuoroda nukreipia į %s."
 
-#: src/core/appimg_link.vala:101
+#: src/core/appimg_link.vala:103
 msgid "The download URL in the install link has no host."
 msgstr "Diegimo nuorodoje esančiame atsisiuntimo URL nenurodytas serveris."
 
-#: src/core/appimg_link.vala:112
+#: src/core/appimg_link.vala:114
 msgid "The install link carries an invalid AppHub application ID."
 msgstr "Diegimo nuorodoje yra netinkamas AppHub programos ID."
 
-#: src/core/appimg_link.vala:120
+#: src/core/appimg_link.vala:122
 msgid "The install link carries a malformed SHA-256 checksum."
 msgstr "Diegimo nuorodoje yra netaisyklinga SHA-256 kontrolinė suma."
 
-#: src/core/appimg_link.vala:129
+#: src/core/appimg_link.vala:131
 msgid "The install link carries a malformed size."
 msgstr "Diegimo nuorodoje yra netaisyklingas dydis."
 
-#: src/core/appimg_link.vala:161
+#: src/core/appimg_link.vala:164
 #, c-format
 msgid "Download failed (HTTP %u)"
 msgstr "Atsisiuntimas nepavyko (HTTP %u)"
 
-#: src/core/appimg_link.vala:178
+#: src/core/appimg_link.vala:181
 msgid "The download is larger than the install link declared."
 msgstr "Atsisiųstas failas didesnis, nei nurodyta diegimo nuorodoje."
 
-#: src/core/appimg_link.vala:188
+#: src/core/appimg_link.vala:191
 msgid "The download is smaller than the install link declared."
 msgstr "Atsisiųstas failas mažesnis, nei nurodyta diegimo nuorodoje."
 
-#: src/core/appimg_link.vala:192
+#: src/core/appimg_link.vala:195
 msgid "The downloaded file does not match the checksum in the install link."
 msgstr ""
 "Atsisiųstas failas neatitinka diegimo nuorodoje nurodytos kontrolinės sumos."
 
-#: src/core/appimg_link.vala:199 src/core/apphub_policy.vala:481
-#: src/core/installer.vala:391 src/core/installer.vala:453
+#: src/core/appimg_link.vala:203 src/core/apphub_policy.vala:513
+#: src/core/installer.vala:391 src/core/installer.vala:459
 msgid "The AppHub sandbox policy could not be matched to this download."
 msgstr "Nepavyko susieti AppHub smėlio dėžės politikos su šiuo atsisiuntimu."
 
-#: src/core/apphub_policy.vala:39
+#: src/core/apphub_metainfo.vala:130
+#, c-format
+msgid "The MetaInfo is missing: %s"
+msgstr "MetaInfo trūksta: %s"
+
+#: src/core/apphub_metainfo.vala:144
+msgid "The MetaInfo must not contain DOCTYPE or ENTITY declarations."
+msgstr "MetaInfo negali turėti DOCTYPE ar ENTITY deklaracijų."
+
+#: src/core/apphub_metainfo.vala:147 src/core/apphub_metainfo.vala:317
+#, c-format
+msgid "The MetaInfo is not valid XML: %s"
+msgstr "MetaInfo nėra tinkamas XML: %s"
+
+#: src/core/apphub_metainfo.vala:149
+msgid "AppHub needs one MetaInfo file, not an AppStream collection."
+msgstr "AppHub reikia vieno MetaInfo failo, o ne AppStream rinkinio."
+
+#: src/core/apphub_metainfo.vala:152
+msgid "The MetaInfo must describe one component of type desktop-application."
+msgstr "MetaInfo turi aprašyti vieną desktop-application tipo komponentą."
+
+#: src/core/apphub_metainfo.vala:154 src/core/apphub_metainfo.vala:156
+#, c-format
+msgid "AppHub does not accept %s in the MetaInfo. Use %s."
+msgstr "AppHub nepriima %s MetaInfo faile. Naudokite %s."
+
+#: src/core/apphub_metainfo.vala:161
+#, c-format
+msgid ""
+"AppHub cannot redistribute MetaInfo under %s. Use a metadata_license such as "
+"CC0-1.0 or MIT."
+msgstr "AppHub negali platinti MetaInfo pagal %s. Naudokite metadata_license, pavyzdžiui, CC0-1.0 arba MIT."
+
+#: src/core/apphub_metainfo.vala:175
+#, c-format
+msgid "The MetaInfo project_license is not a valid SPDX expression: %s"
+msgstr "MetaInfo project_license nėra tinkama SPDX išraiška: %s"
+
+#: src/core/apphub_metainfo.vala:196
+#, c-format
+msgid "The MetaInfo mediatype %s is not a valid MIME type."
+msgstr "MetaInfo mediatype %s nėra tinkamas MIME tipas."
+
+#: src/core/apphub_metainfo.vala:197 src/core/apphub_metainfo.vala:217
+#: src/core/apphub_metainfo.vala:237 src/core/apphub_metainfo.vala:283
+#: src/core/apphub_metainfo.vala:306
+#, c-format
+msgid "The MetaInfo repeats %s: %s"
+msgstr "MetaInfo kartoja %s: %s"
+
+#: src/core/apphub_metainfo.vala:199 src/core/apphub_metainfo.vala:220
+#: src/core/apphub_metainfo.vala:285 src/core/apphub_metainfo.vala:331
+#: src/core/apphub_metainfo.vala:343
+#, c-format
+msgid "The MetaInfo has more than %d %s."
+msgstr "MetaInfo turi daugiau nei %d %s."
+
+#: src/core/apphub_metainfo.vala:216
+#, c-format
+msgid "%s is not an AppHub category."
+msgstr "%s nėra AppHub kategorija."
+
+#: src/core/apphub_metainfo.vala:221
+msgid ""
+"AppHub needs a main category, such as Utility, Office, Graphics or Game."
+msgstr "AppHub reikia pagrindinės kategorijos, pavyzdžiui, Utility, Office, Graphics arba Game."
+
+#: src/core/apphub_metainfo.vala:229
+#, c-format
+msgid "The MetaInfo uses lang on %s. AppHub needs xml:lang."
+msgstr "MetaInfo naudoja lang ties %s. AppHub reikia xml:lang."
+
+#: src/core/apphub_metainfo.vala:232
+#, c-format
+msgid "The MetaInfo %s is longer than %d characters."
+msgstr "MetaInfo laukas %s ilgesnis nei %d simbolių."
+
+#: src/core/apphub_metainfo.vala:251
+#, c-format
+msgid "AppHub does not accept the MetaInfo language tag %s."
+msgstr "AppHub nepriima MetaInfo kalbos žymės %s."
+
+#: src/core/apphub_metainfo.vala:269 src/core/apphub_metainfo.vala:271
+#: src/core/apphub_metainfo.vala:273
+#, c-format
+msgid "The MetaInfo %s link must use HTTPS."
+msgstr "MetaInfo nuoroda %s turi naudoti HTTPS."
+
+#: src/core/apphub_metainfo.vala:321
+msgid "The MetaInfo description has text outside p, ul and ol."
+msgstr "MetaInfo apraše yra teksto už p, ul ir ol ribų."
+
+#: src/core/apphub_metainfo.vala:326 src/core/apphub_metainfo.vala:330
+#: src/core/apphub_metainfo.vala:334
+msgid "The MetaInfo description has an empty paragraph or list."
+msgstr "MetaInfo apraše yra tuščia pastraipa arba sąrašas."
+
+#: src/core/apphub_metainfo.vala:337 src/core/apphub_metainfo.vala:350
+#: src/core/apphub_metainfo.vala:353
+#, c-format
+msgid ""
+"The MetaInfo description may use only p, ul, ol, li, em and code, not %s."
+msgstr "MetaInfo apraše galima naudoti tik p, ul, ol, li, em ir code, bet ne %s."
+
+#: src/core/apphub_policy.vala:47
 #, c-format
 msgid "Invalid AppHub sandbox policy: %s"
 msgstr "Netinkama AppHub smėlio dėžės politika: %s"
 
-#: src/core/apphub_policy.vala:155
+#: src/core/apphub_policy.vala:165
 msgid ""
 "AppHub policy requires FUSE access inside the sandbox, which is not "
 "supported."
 msgstr ""
 "AppHub politika reikalauja FUSE prieigos smėlio dėžėje, o tai nepalaikoma."
 
-#: src/core/apphub_policy.vala:292 src/core/apphub_policy.vala:302
+#: src/core/apphub_policy.vala:316 src/core/apphub_policy.vala:326
 msgid "This AppHub artifact is not available for installation."
 msgstr "Šio AppHub artefakto įdiegti negalima."
 
-#: src/core/apphub_policy.vala:348
+#: src/core/apphub_policy.vala:380
 msgid "Unable to retrieve the AppHub sandbox policy."
 msgstr "Nepavyko gauti AppHub smėlio dėžės politikos."
 
@@ -420,70 +525,70 @@ msgstr ""
 "AppHub reikia GitHub, GitLab.com, Codeberg arba viešo AppHub JSON laidų "
 "sklaidos kanalo. Tiesioginio AppImage ar zsync URL nepakanka."
 
-#: src/core/apphub_submission.vala:90
+#: src/core/apphub_submission.vala:101
 msgid "Source and media URLs must use public HTTPS."
 msgstr "Šaltinio ir medijos URL turi naudoti viešą HTTPS."
 
-#: src/core/apphub_submission.vala:107
+#: src/core/apphub_submission.vala:118
 msgid "AppHub sources must be publicly accessible."
 msgstr "AppHub šaltiniai turi būti viešai pasiekiami."
 
-#: src/core/apphub_submission.vala:117
+#: src/core/apphub_submission.vala:128
 msgid "Invalid source redirect."
 msgstr "Netinkamas šaltinio peradresavimas."
 
-#: src/core/apphub_submission.vala:122
+#: src/core/apphub_submission.vala:133
 #, c-format
 msgid "Public source is unavailable (HTTP %u)."
 msgstr "Viešas šaltinis nepasiekiamas (HTTP %u)."
 
-#: src/core/apphub_submission.vala:127
+#: src/core/apphub_submission.vala:138
 msgid "Public source response is too large."
 msgstr "Viešo šaltinio atsakymas per didelis."
 
-#: src/core/apphub_submission.vala:136
+#: src/core/apphub_submission.vala:147
 msgid "Too many source redirects."
 msgstr "Per daug šaltinio peradresavimų."
 
-#: src/core/apphub_submission.vala:154
+#: src/core/apphub_submission.vala:165
 msgid "Flathub did not return application metadata."
 msgstr "Flathub negrąžino programos metaduomenų."
 
-#: src/core/apphub_submission.vala:157
+#: src/core/apphub_submission.vala:169
 msgid "The MetaInfo XML does not identify this application."
 msgstr "MetaInfo XML neidentifikuoja šios programos."
 
-#: src/core/apphub_submission.vala:162
+#: src/core/apphub_submission.vala:175
 msgid "The MetaInfo has no remote HTTPS icon. Add one under media overrides."
 msgstr ""
 "MetaInfo neturi nuotolinės HTTPS piktogramos. Pridėkite ją medijos "
 "pakeitimuose."
 
-#: src/core/apphub_submission.vala:165
+#: src/core/apphub_submission.vala:178
 msgid ""
 "The MetaInfo has no remote HTTPS screenshots. Add them under media overrides."
 msgstr ""
 "MetaInfo neturi nuotolinių HTTPS ekrano nuotraukų. Pridėkite jas medijos "
 "pakeitimuose."
 
-#: src/core/apphub_submission.vala:174
+#: src/core/apphub_submission.vala:187
 msgid "AppHub cannot list a private release repository."
 msgstr "AppHub negali įtraukti privačios laidų saugyklos."
 
-#: src/core/apphub_submission.vala:191
+#: src/core/apphub_submission.vala:204
 msgid "The source did not return a release list."
 msgstr "Šaltinis negrąžino laidų sąrašo."
 
-#: src/core/apphub_submission.vala:195
+#: src/core/apphub_submission.vala:208
 #, c-format
 msgid "No stable release has a tag matching %s."
 msgstr "Nė viena stabili laida neturi žymės, atitinkančios %s."
 
-#: src/core/apphub_submission.vala:196
+#: src/core/apphub_submission.vala:209
 msgid "The release source has no stable release."
 msgstr "Laidų šaltinis neturi stabilios laidos."
 
-#: src/core/apphub_submission.vala:213 src/core/apphub_submission.vala:474
+#: src/core/apphub_submission.vala:226 src/core/apphub_submission.vala:487
 #, c-format
 msgid ""
 "The latest stable release %s does not publish an AppImage. AppHub uses only "
@@ -492,15 +597,15 @@ msgstr ""
 "Naujausioje stabilioje laidoje %s nėra AppImage. AppHub naudoja tik "
 "naujausią šaltinio stabilią laidą."
 
-#: src/core/apphub_submission.vala:325 src/core/apphub_submission.vala:574
+#: src/core/apphub_submission.vala:338 src/core/apphub_submission.vala:595
 msgid "Invalid GitHub blob identity."
 msgstr "Netinkamas GitHub blob identifikatorius."
 
-#: src/core/apphub_submission.vala:329 src/core/apphub_submission.vala:576
+#: src/core/apphub_submission.vala:342 src/core/apphub_submission.vala:597
 msgid "Unexpected GitHub manifest encoding."
 msgstr "Netikėta GitHub manifesto koduotė."
 
-#: src/core/apphub_submission.vala:468
+#: src/core/apphub_submission.vala:481
 #, c-format
 msgid ""
 "The %s pattern %s matches %d files in the latest stable release %s. It must "
@@ -509,7 +614,7 @@ msgstr ""
 "Architektūros %s šablonas %s atitinka %d failą(-us) naujausioje stabilioje "
 "laidoje %s. Jis turi atitikti lygiai vieną."
 
-#: src/core/apphub_submission.vala:469
+#: src/core/apphub_submission.vala:482
 #, c-format
 msgid ""
 "The latest stable release %s has %d AppImages for %s: %s. Add an "
@@ -518,71 +623,71 @@ msgstr ""
 "Naujausioje stabilioje laidoje %s yra %d AppImage architektūrai %s: %s. "
 "Pridėkite architektūros failo pavadinimo šabloną, kuris parinktų vieną."
 
-#: src/core/apphub_submission.vala:471
+#: src/core/apphub_submission.vala:484
 #, c-format
 msgid "Two architecture patterns select %s."
 msgstr "Du architektūrų šablonai parenka %s."
 
-#: src/core/apphub_submission.vala:479
+#: src/core/apphub_submission.vala:492
 msgid "Provide one to five public screenshots."
 msgstr "Pateikite nuo vienos iki penkių viešų ekrano nuotraukų."
 
-#: src/core/apphub_submission.vala:482
+#: src/core/apphub_submission.vala:495
 msgid "Screenshot captions are required."
 msgstr "Ekrano nuotraukų antraštės privalomos."
 
-#: src/core/apphub_submission.vala:492
+#: src/core/apphub_submission.vala:505
 msgid "Release tags apply to GitHub, GitLab, and Codeberg sources only."
 msgstr "Laidų žymės taikomos tik GitHub, GitLab ir Codeberg šaltiniams."
 
-#: src/core/apphub_submission.vala:493
+#: src/core/apphub_submission.vala:506
 msgid "The release tag glob is longer than 200 characters."
 msgstr "Laidos žymės šablonas ilgesnis nei 200 simbolių."
 
-#: src/core/apphub_submission.vala:500
+#: src/core/apphub_submission.vala:513
 msgid "Manual metadata must use the same AppStream ID."
 msgstr "Rankiniai metaduomenys turi naudoti tą patį AppStream ID."
 
-#: src/core/apphub_submission.vala:502
+#: src/core/apphub_submission.vala:515
 #, c-format
 msgid "Unknown manual source field: %s"
 msgstr "Nežinomas rankinio šaltinio laukas: %s"
 
-#: src/core/apphub_submission.vala:505
+#: src/core/apphub_submission.vala:518
 #, c-format
 msgid "Manual metadata is missing: %s"
 msgstr "Rankiniuose metaduomenyse trūksta: %s"
 
-#: src/core/apphub_submission.vala:508
+#: src/core/apphub_submission.vala:521
 msgid "Manual metadata needs a developer, description, and categories."
 msgstr "Rankiniuose metaduomenyse turi būti kūrėjas, aprašas ir kategorijos."
 
-#: src/core/apphub_submission.vala:517
+#: src/core/apphub_submission.vala:531
 msgid "Media overrides must be a JSON object."
 msgstr "Medijos pakeitimai turi būti JSON objektas."
 
-#: src/core/apphub_submission.vala:521
+#: src/core/apphub_submission.vala:535
 msgid "Media overrides need a public MetaInfo URL."
 msgstr "Medijos pakeitimams reikia viešo MetaInfo URL."
 
-#: src/core/apphub_submission.vala:523
+#: src/core/apphub_submission.vala:537
 #, c-format
 msgid "Unknown media field: %s"
 msgstr "Nežinomas medijos laukas: %s"
 
-#: src/core/apphub_submission.vala:546
+#: src/core/apphub_submission.vala:560
 msgid "Architecture patterns must be a JSON object."
 msgstr "Architektūrų šablonai turi būti JSON objektas."
 
-#: src/core/apphub_submission.vala:551
+#: src/core/apphub_submission.vala:565
 msgid "Invalid architecture filename pattern."
 msgstr "Netinkamas architektūros failo pavadinimo šablonas."
 
-#: src/core/apphub_submission.vala:578
+#: src/core/apphub_submission.vala:599
 msgid "AppHub manifest is too large."
 msgstr "AppHub manifestas per didelis."
 
-#: src/core/apphub_submission.vala:594
+#: src/core/apphub_submission.vala:616
 msgid ""
 "This app is already listed or proposed from another release source. Changing "
 "the source requires AppHub maintainer review."
@@ -590,20 +695,20 @@ msgstr ""
 "Ši programa jau įtraukta arba pasiūlyta iš kito laidų šaltinio. Šaltiniui "
 "pakeisti reikia AppHub prižiūrėtojų peržiūros."
 
-#: src/core/apphub_submission.vala:595
+#: src/core/apphub_submission.vala:617
 msgid "This app already has an AppHub listing or submission."
 msgstr "Ši programa jau turi AppHub įrašą arba paraišką."
 
-#: src/core/apphub_submission.vala:605
+#: src/core/apphub_submission.vala:633
 msgid "Incomplete GitHub tree response."
 msgstr "Nepilnas GitHub medžio atsakymas."
 
-#: src/core/apphub_submission.vala:606 src/core/apphub_submission.vala:649
-#: src/core/apphub_submission.vala:654
+#: src/core/apphub_submission.vala:634 src/core/apphub_submission.vala:682
+#: src/core/apphub_submission.vala:687
 msgid "AppHub duplicate check is incomplete. Please retry later."
 msgstr "AppHub dublikatų patikra nebaigta. Bandykite vėliau."
 
-#: src/core/apphub_submission.vala:621
+#: src/core/apphub_submission.vala:650
 msgid ""
 "This release repository is already used by another AppStream ID. Submit only "
 "if it genuinely publishes a separate application."
@@ -611,19 +716,19 @@ msgstr ""
 "Šią laidų saugyklą jau naudoja kitas AppStream ID. Pateikite tik tada, jei "
 "ji iš tikrųjų skelbia atskirą programą."
 
-#: src/core/apphub_submission.vala:628
+#: src/core/apphub_submission.vala:657
 msgid "Invalid pull request number."
 msgstr "Netinkamas sujungimo užklausos numeris."
 
-#: src/core/apphub_submission.vala:631
+#: src/core/apphub_submission.vala:660
 msgid "An AppHub submission could not be checked. Please retry later."
 msgstr "Nepavyko patikrinti AppHub paraiškos. Bandykite vėliau."
 
-#: src/core/apphub_submission.vala:633
+#: src/core/apphub_submission.vala:662
 msgid "Invalid pull request repository."
 msgstr "Netinkama sujungimo užklausos saugykla."
 
-#: src/core/apphub_submission.vala:645
+#: src/core/apphub_submission.vala:678
 msgid ""
 "Another submission uses this repository for a different AppStream ID. "
 "Confirm that your listing is a separate application."
@@ -631,19 +736,14 @@ msgstr ""
 "Kita paraiška naudoja šią saugyklą kitam AppStream ID. Patvirtinkite, kad "
 "jūsų įrašas yra atskira programa."
 
-#: src/core/apphub_submission.vala:732
-#, c-format
-msgid "Custom folder: %s"
-msgstr "Pasirinktinis aplankas: %s"
-
-#: src/core/apphub_submission.vala:767
+#: src/core/apphub_submission.vala:817
 msgid ""
 "Tray items register dynamic bus names that AppHub sandbox v1 cannot express."
 msgstr ""
 "Dėklo elementai registruoja dinaminius magistralės vardus, kurių AppHub "
 "smėlio dėžės v1 formatas negali aprašyti."
 
-#: src/core/apphub_submission.vala:774
+#: src/core/apphub_submission.vala:824
 msgid ""
 "Accessibility (AT-SPI) uses a separate bus that AppHub sandbox v1 cannot "
 "express."
@@ -651,7 +751,7 @@ msgstr ""
 "Prieinamumas (AT-SPI) naudoja atskirą magistralę, kurios AppHub smėlio dėžės "
 "v1 formatas negali aprašyti."
 
-#: src/core/apphub_submission.vala:795
+#: src/core/apphub_submission.vala:845
 msgid ""
 "Sandboxing is currently off for this app; these values come from its saved "
 "permissions."
@@ -659,76 +759,40 @@ msgstr ""
 "Šios programos smėlio dėžė šiuo metu išjungta; šios reikšmės paimtos iš jos "
 "išsaugotų leidimų."
 
-#: src/core/apphub_submission.vala:797
+#: src/core/apphub_submission.vala:847
 msgid "Security keys (FIDO2) have no AppHub sandbox v1 category."
 msgstr "Saugos raktai (FIDO2) neturi AppHub smėlio dėžės v1 kategorijos."
 
-#: src/core/apphub_submission.vala:799
-msgid "Custom folder grants are not part of AppHub sandbox v1."
-msgstr "Pasirinktinių aplankų leidimai nėra AppHub smėlio dėžės v1 dalis."
-
-#: src/core/apphub_submission.vala:807
+#: src/core/apphub_submission.vala:855
 msgid "Enter a valid AppStream ID."
 msgstr "Įveskite tinkamą AppStream ID."
 
-#: src/core/apphub_submission.vala:815
+#: src/core/apphub_submission.vala:863
 msgid "The MetaInfo URL must use public HTTPS."
 msgstr "MetaInfo URL turi naudoti viešą HTTPS."
 
-#: src/core/apphub_submission.vala:829
+#: src/core/apphub_submission.vala:882
 msgid "Use an AppHub sandbox v1 policy."
 msgstr "Naudokite AppHub smėlio dėžės v1 politiką."
 
-#: src/core/apphub_submission.vala:842
-#: src/windows/apphub_submission_page.vala:328
+#: src/core/apphub_submission.vala:939
+#: src/windows/apphub_submission_page.vala:409
 msgid "Use a lowercase listing slug with hyphens."
 msgstr "Naudokite įrašo trumpinį mažosiomis raidėmis su brūkšneliais."
 
-#: src/core/apphub_submission.vala:854
+#: src/core/apphub_submission.vala:948 src/core/apphub_submission.vala:1003
 msgid "The application manifest exceeds AppHub’s 64 KiB limit."
 msgstr "Programos manifestas viršija AppHub 64 KiB limitą."
 
-#: src/core/apphub_submission.vala:857
+#: src/core/apphub_submission.vala:951
 msgid "That listing slug is already in use. Choose another."
 msgstr "Šis įrašo trumpinys jau naudojamas. Pasirinkite kitą."
 
-#: src/core/apphub_submission.vala:859
-msgid "Use a contributor account with its own AppHub fork."
-msgstr "Naudokite bendradarbio paskyrą su savo AppHub atšaka."
-
-#: src/core/apphub_submission.vala:873
-msgid "Your apphub repository is not a fork of xlc-dev/apphub."
-msgstr "Jūsų apphub saugykla nėra xlc-dev/apphub atšaka."
-
-#: src/core/apphub_submission.vala:881
-msgid "GitHub is still preparing your fork. Please retry shortly."
-msgstr "GitHub vis dar ruošia jūsų atšaką. Netrukus bandykite dar kartą."
-
-#: src/core/apphub_submission.vala:896
-msgid ""
-"The submission branch has additional commits. Review it on GitHub before "
-"retrying."
-msgstr ""
-"Paraiškos šakoje yra papildomų pakeitimų (commit). Prieš bandydami dar "
-"kartą, peržiūrėkite ją GitHub."
-
-#: src/core/apphub_submission.vala:900
-msgid ""
-"The submission branch contains other changes. Review it on GitHub before "
-"retrying."
-msgstr ""
-"Paraiškos šakoje yra kitų pakeitimų. Prieš bandydami dar kartą, peržiūrėkite "
-"ją GitHub."
-
-#: src/core/apphub_submission.vala:905
-msgid "A previous submission exists. Review its outcome on GitHub."
-msgstr "Yra ankstesnė paraiška. Peržiūrėkite jos rezultatą GitHub."
-
-#: src/core/apphub_submission.vala:915
+#: src/core/apphub_submission.vala:967
 msgid "The submission branch belongs to another app."
 msgstr "Paraiškos šaka priklauso kitai programai."
 
-#: src/core/apphub_submission.vala:921
+#: src/core/apphub_submission.vala:973 src/core/apphub_submission.vala:1035
 msgid ""
 "A different manifest already exists on the submission branch. Review it on "
 "GitHub before retrying."
@@ -736,9 +800,58 @@ msgstr ""
 "Paraiškos šakoje jau yra kitas manifestas. Prieš bandydami dar kartą, "
 "peržiūrėkite jį GitHub."
 
-#: src/core/apphub_submission.vala:935
+#: src/core/apphub_submission.vala:981
 msgid "AppHub submission created."
 msgstr "AppHub paraiška sukurta."
+
+#: src/core/apphub_submission.vala:995 src/core/apphub_submission.vala:1001
+msgid "The AppHub listing changed since your check. Check again."
+msgstr "AppHub įrašas pasikeitė po jūsų patikrinimo. Patikrinkite dar kartą."
+
+#: src/core/apphub_submission.vala:999 src/core/apphub_submission.vala:1007
+msgid "AppHub submission updated."
+msgstr "AppHub paraiška atnaujinta."
+
+#: src/core/apphub_submission.vala:1016
+msgid "AppHub update created."
+msgstr "AppHub atnaujinimas sukurtas."
+
+#: src/core/apphub_submission.vala:1047
+msgid "A previous submission exists. Review its outcome on GitHub."
+msgstr "Yra ankstesnė paraiška. Peržiūrėkite jos rezultatą GitHub."
+
+#: src/core/apphub_submission.vala:1063
+msgid "Use a contributor account with its own AppHub fork."
+msgstr "Naudokite bendradarbio paskyrą su savo AppHub atšaka."
+
+#: src/core/apphub_submission.vala:1077
+msgid "Your apphub repository is not a fork of xlc-dev/apphub."
+msgstr "Jūsų apphub saugykla nėra xlc-dev/apphub atšaka."
+
+#: src/core/apphub_submission.vala:1085
+msgid "GitHub is still preparing your fork. Please retry shortly."
+msgstr "GitHub vis dar ruošia jūsų atšaką. Netrukus bandykite dar kartą."
+
+#: src/core/apphub_submission.vala:1103
+#, c-format
+msgid "Sync your fork %s with xlc-dev/apphub on GitHub, then submit again."
+msgstr "Sinchronizuokite savo atšaką %s su xlc-dev/apphub GitHub svetainėje, tada pateikite dar kartą."
+
+#: src/core/apphub_submission.vala:1111
+msgid ""
+"The submission branch has additional commits. Review it on GitHub before "
+"retrying."
+msgstr ""
+"Paraiškos šakoje yra papildomų pakeitimų (commit). Prieš bandydami dar "
+"kartą, peržiūrėkite ją GitHub."
+
+#: src/core/apphub_submission.vala:1115
+msgid ""
+"The submission branch contains other changes. Review it on GitHub before "
+"retrying."
+msgstr ""
+"Paraiškos šakoje yra kitų pakeitimų. Prieš bandydami dar kartą, peržiūrėkite "
+"ją GitHub."
 
 #: src/core/github_client.vala:5
 msgid "Expected a JSON object in submission data."
@@ -869,15 +982,15 @@ msgstr "Atidaryti AppManager"
 msgid "Unable to retrieve Flathub permissions (HTTP %u)"
 msgstr "Nepavyko gauti Flathub leidimų (HTTP %u)"
 
-#: src/core/installer.vala:444
+#: src/core/installer.vala:450
 msgid "AppHub sandbox policies require a portable installation."
 msgstr "AppHub smėlio dėžės politikoms reikia nešiojamo diegimo."
 
-#: src/core/installer.vala:445
+#: src/core/installer.vala:451
 msgid "Install bubblewrap to apply the AppHub sandbox policy."
 msgstr "Įdiekite bubblewrap, kad būtų pritaikyta AppHub smėlio dėžės politika."
 
-#: src/core/installer.vala:1216
+#: src/core/installer.vala:1236
 msgid "Unable to write the sandbox manifest."
 msgstr "Nepavyko įrašyti smėlio dėžės manifesto."
 
@@ -1094,80 +1207,88 @@ msgstr "Nežinomas zsync šaltinis"
 msgid "Cannot determine download URL from zsync URL"
 msgstr "Nepavyko nustatyti atsisiuntimo URL iš zsync URL"
 
-#: src/windows/app_image_info_window.vala:21
+#: src/windows/app_image_info_window.vala:23
 msgid "AppImage Info"
 msgstr "AppImage informacija"
 
-#: src/windows/app_image_info_window.vala:82 src/windows/main_window.vala:2740
-#: src/windows/main_window.vala:2744
+#: src/windows/app_image_info_window.vala:87 src/windows/main_window.vala:2744
+#: src/windows/main_window.vala:2748
 msgid "General"
 msgstr "Bendra"
 
-#: src/windows/app_image_info_window.vala:84
+#: src/windows/app_image_info_window.vala:90
+msgid "App ID"
+msgstr "Programos ID"
+
+#: src/windows/app_image_info_window.vala:92
 msgid "File"
 msgstr "Failas"
 
-#: src/windows/app_image_info_window.vala:85
-#: src/windows/details_window.vala:1528 src/windows/details_window.vala:2385
+#: src/windows/app_image_info_window.vala:93
+#: src/windows/details_window.vala:1613 src/windows/details_window.vala:2643
 msgid "Location"
 msgstr "Vieta"
 
-#: src/windows/app_image_info_window.vala:86
+#: src/windows/app_image_info_window.vala:94
 msgid "Origin"
 msgstr "Kilmė"
 
-#: src/windows/app_image_info_window.vala:86
-#: src/windows/app_image_info_window.vala:89
-#: src/windows/app_image_info_window.vala:160 src/windows/main_window.vala:1052
+#: src/windows/app_image_info_window.vala:94
+#: src/windows/app_image_info_window.vala:97
+#: src/windows/app_image_info_window.vala:174 src/windows/main_window.vala:1056
 msgid "Unknown"
 msgstr "Nežinoma"
 
-#: src/windows/app_image_info_window.vala:87
+#: src/windows/app_image_info_window.vala:95
 msgid "Size"
 msgstr "Dydis"
 
-#: src/windows/app_image_info_window.vala:88
+#: src/windows/app_image_info_window.vala:96
 msgid "Type"
 msgstr "Tipas"
 
-#: src/windows/app_image_info_window.vala:89
+#: src/windows/app_image_info_window.vala:97
 msgid "Architecture"
 msgstr "Architektūra"
 
-#: src/windows/app_image_info_window.vala:100
+#: src/windows/app_image_info_window.vala:108
 msgid "Integrity"
 msgstr "Vientisumas"
 
-#: src/windows/app_image_info_window.vala:102
+#: src/windows/app_image_info_window.vala:109
 msgid "SHA-256"
 msgstr "SHA-256"
 
-#: src/windows/app_image_info_window.vala:109 src/windows/drop_window.vala:861
-msgid "Copy"
-msgstr "Kopijuoti"
-
-#: src/windows/app_image_info_window.vala:119 src/windows/main_window.vala:584
+#: src/windows/app_image_info_window.vala:114 src/windows/main_window.vala:584
 msgid "Updates"
 msgstr "Atnaujinimai"
 
-#: src/windows/app_image_info_window.vala:122
+#: src/windows/app_image_info_window.vala:117
 msgid "Update Type"
 msgstr "Atnaujinimo tipas"
 
-#: src/windows/app_image_info_window.vala:125
-#: src/windows/details_window.vala:1052
+#: src/windows/app_image_info_window.vala:120
+#: src/windows/details_window.vala:1136
 msgid "Update Link"
 msgstr "Atnaujinimo nuoroda"
 
-#: src/windows/app_image_info_window.vala:128
+#: src/windows/app_image_info_window.vala:123
 msgid "Update Info"
 msgstr "Atnaujinimo informacija"
 
-#: src/windows/app_image_info_window.vala:128
+#: src/windows/app_image_info_window.vala:123
 msgid "Not available"
 msgstr "Nepasiekiama"
 
-#: src/windows/app_image_info_window.vala:171
+#: src/windows/app_image_info_window.vala:144 src/windows/drop_window.vala:876
+msgid "Copy"
+msgstr "Kopijuoti"
+
+#: src/windows/app_image_info_window.vala:151
+msgid "Copied to clipboard"
+msgstr "Nukopijuota į iškarpinę"
+
+#: src/windows/app_image_info_window.vala:185
 msgid "Filesystem"
 msgstr "Failų sistema"
 
@@ -1180,8 +1301,8 @@ msgstr "%s nėra įtrauktas į $PATH, todėl terminalo komanda neveiks"
 msgid "FUSE is missing, this app cannot run"
 msgstr "Trūksta FUSE, ši programa negali veikti"
 
-#: src/windows/details_window.vala:254 src/windows/main_window.vala:1418
-#: src/windows/preferences_window.vala:509
+#: src/windows/details_window.vala:254 src/windows/main_window.vala:1422
+#: src/windows/preferences_window.vala:525
 msgid "Learn more"
 msgstr "Sužinoti daugiau"
 
@@ -1194,11 +1315,11 @@ msgstr "Kūrėjas: %s"
 msgid "Delete Permanently…"
 msgstr "Ištrinti visam laikui…"
 
-#: src/windows/details_window.vala:398 src/windows/main_window.vala:2297
+#: src/windows/details_window.vala:398 src/windows/main_window.vala:2301
 msgid "Check for Updates"
 msgstr "Tikrinti atnaujinimus"
 
-#: src/windows/details_window.vala:399 src/windows/drop_window.vala:860
+#: src/windows/details_window.vala:399 src/windows/drop_window.vala:875
 msgid "Get Info"
 msgstr "Rodyti informaciją"
 
@@ -1206,82 +1327,105 @@ msgstr "Rodyti informaciją"
 msgid "App Menu"
 msgstr "Programos meniu"
 
-#: src/windows/details_window.vala:463 src/windows/details_window.vala:642
-#: src/windows/details_window.vala:1198 src/windows/details_window.vala:1333
-#: src/windows/drop_window.vala:986
+#: src/windows/details_window.vala:465 src/windows/details_window.vala:647
+#: src/windows/details_window.vala:1282 src/windows/details_window.vala:1418
+#: src/windows/drop_window.vala:1018
 msgid "AppHub"
 msgstr "AppHub"
 
-#: src/windows/details_window.vala:500
+#: src/windows/details_window.vala:505
 msgid "Update"
 msgstr "Atnaujinti"
 
-#: src/windows/details_window.vala:501 src/windows/details_window.vala:2945
+#: src/windows/details_window.vala:506 src/windows/details_window.vala:3214
 msgid "Clear"
 msgstr "Išvalyti"
 
-#: src/windows/details_window.vala:657 src/windows/drop_window.vala:864
+#: src/windows/details_window.vala:662 src/windows/drop_window.vala:879
 msgid "Show in Files"
 msgstr "Rodyti failuose"
 
-#: src/windows/details_window.vala:659 src/windows/details_window.vala:1193
+#: src/windows/details_window.vala:664 src/windows/details_window.vala:1277
 msgid "Portable"
 msgstr "Nešiojama"
 
-#: src/windows/details_window.vala:659 src/windows/main_window.vala:582
+#: src/windows/details_window.vala:664 src/windows/main_window.vala:582
 msgid "Extracted"
 msgstr "Išskleista"
 
-#: src/windows/details_window.vala:676
+#: src/windows/details_window.vala:681
 msgid "App Version"
 msgstr "Versija"
 
-#: src/windows/details_window.vala:689
+#: src/windows/details_window.vala:694
 msgid "Terminal"
 msgstr "Terminalas"
 
-#: src/windows/details_window.vala:697
+#: src/windows/details_window.vala:702
 msgid "This app supports efficient delta updates"
 msgstr "Ši programa palaiko efektyvius delta atnaujinimus"
 
-#: src/windows/details_window.vala:703
+#: src/windows/details_window.vala:708
 msgid "Hidden"
 msgstr "Paslėpta"
 
-#: src/windows/details_window.vala:711
+#: src/windows/details_window.vala:716
 msgid "Web"
 msgstr "Tinklalapis"
 
-#: src/windows/details_window.vala:740
+#: src/windows/details_window.vala:745
 msgid "Command Line Arguments"
 msgstr "Komandinės eilutės argumentai"
 
-#: src/windows/details_window.vala:780 src/windows/details_window.vala:860
+#: src/windows/details_window.vala:799 src/windows/details_window.vala:813
+msgid "Start at Login"
+msgstr "Paleisti prisijungus"
+
+#: src/windows/details_window.vala:801
+msgid ""
+"The app’s own login option points to a temporary folder and cannot start it. "
+"Turn it off there to use this switch"
+msgstr "Pačios programos prisijungimo parinktis nurodo laikiną aplanką ir negali jos paleisti. Išjunkite ją ten, kad galėtumėte naudoti šį jungiklį"
+
+#: src/windows/details_window.vala:802
+msgid "On in the app’s own settings. Turn it off there to use this switch"
+msgstr "Įjungta pačios programos nustatymuose. Išjunkite tai ten, kad galėtumėte naudoti šį jungiklį"
+
+#: src/windows/details_window.vala:814
+msgid ""
+"Open automatically when you log in. Turning on the app’s own login option "
+"replaces this"
+msgstr "Atverti automatiškai prisijungus. Įjungus pačios programos prisijungimo parinktį, ji pakeis šią"
+
+#: src/windows/details_window.vala:831
+msgid "Extra Login Arguments"
+msgstr "Papildomi prisijungimo argumentai"
+
+#: src/windows/details_window.vala:852
+msgid "Delay in Seconds"
+msgstr "Delsa sekundėmis"
+
+#: src/windows/details_window.vala:865 src/windows/details_window.vala:944
 msgid "App Updates"
 msgstr "Programos atnaujinimai"
 
-#: src/windows/details_window.vala:781
+#: src/windows/details_window.vala:866
 msgid "Edit app update details"
 msgstr "Redaguoti programos atnaujinimo duomenis"
 
-#: src/windows/details_window.vala:784 src/windows/details_window.vala:849
-#: src/windows/details_window.vala:2367
+#: src/windows/details_window.vala:869 src/windows/details_window.vala:933
+#: src/windows/details_window.vala:2622 src/windows/preferences_window.vala:383
 msgid "On"
 msgstr "Įjungta"
 
-#: src/windows/details_window.vala:784 src/windows/details_window.vala:849
-#: src/windows/details_window.vala:1193 src/windows/details_window.vala:1272
-#: src/windows/details_window.vala:1331 src/windows/details_window.vala:2368
+#: src/windows/details_window.vala:869 src/windows/details_window.vala:933
+#: src/windows/details_window.vala:1277 src/windows/details_window.vala:1357
+#: src/windows/details_window.vala:1416 src/windows/details_window.vala:2623
+#: src/windows/preferences_window.vala:389
 msgid "Off"
 msgstr "Išjungta"
 
-#: src/windows/details_window.vala:801
-#: src/windows/apphub_submission_page.vala:36
-#: src/windows/apphub_submission_page.vala:390
-msgid "Submit to AppHub"
-msgstr "Pateikti į AppHub"
-
-#: src/windows/details_window.vala:827
+#: src/windows/details_window.vala:911
 msgid ""
 "Update info lets AppManager fetch new builds for you. Paste the download "
 "link and AppManager will do the rest."
@@ -1289,7 +1433,7 @@ msgstr ""
 "Atnaujinimo informacija leidžia AppManager gauti naujas versijas. "
 "Įklijuokite atsisiuntimo nuorodą ir AppManager padarys likusį darbą."
 
-#: src/windows/details_window.vala:828
+#: src/windows/details_window.vala:912
 msgid ""
 "Currently GitHub and GitLab URL formats are fully supported. Direct download "
 "links also work if the server provides Last-Modified or Content-Length "
@@ -1299,38 +1443,38 @@ msgstr ""
 "atsisiuntimo nuorodos taip pat veikia, jei serveris pateikia Last-Modified "
 "arba Content-Length antraštes."
 
-#: src/windows/details_window.vala:830
+#: src/windows/details_window.vala:914
 msgid "Update Links"
 msgstr "Atnaujinimų nuorodos"
 
-#: src/windows/details_window.vala:837
+#: src/windows/details_window.vala:921
 msgid "Enable App Updates"
 msgstr "Įjungti programos atnaujinimus"
 
-#: src/windows/details_window.vala:866
+#: src/windows/details_window.vala:950
 msgid "Update Details"
 msgstr "Atnaujinimo duomenys"
 
-#: src/windows/details_window.vala:876
+#: src/windows/details_window.vala:960
 msgid "Pre-Release Updates"
 msgstr "Bandomieji atnaujinimai"
 
-#: src/windows/details_window.vala:877
+#: src/windows/details_window.vala:961
 msgid "Include pre-release versions when checking for updates"
 msgstr "Įtraukti bandomąsias versijas tikrinant atnaujinimus"
 
-#: src/windows/details_window.vala:898
+#: src/windows/details_window.vala:982
 msgid "Update link is managed by the embedded zsync update mechanism"
 msgstr "Atnaujinimo nuorodą tvarko integruotas zsync atnaujinimo mechanizmas"
 
-#: src/windows/details_window.vala:903
-#: src/windows/apphub_submission_page.vala:56
+#: src/windows/details_window.vala:987
+#: src/windows/apphub_submission_page.vala:69
 #, c-format
 msgid "Optional tag glob, for example %s"
 msgstr "Nebūtinas žymės šablonas, pvz., %s"
 
-#: src/windows/details_window.vala:904
-#: src/windows/apphub_submission_page.vala:57
+#: src/windows/details_window.vala:988
+#: src/windows/apphub_submission_page.vala:70
 msgid ""
 "Optional release tag pattern that picks one channel when a repository "
 "publishes several"
@@ -1338,92 +1482,92 @@ msgstr ""
 "Nebūtinas laidos žymės šablonas, kuris parenka vieną kanalą, kai saugykla "
 "skelbia kelis"
 
-#: src/windows/details_window.vala:906
+#: src/windows/details_window.vala:990
 #, c-format
 msgid "Optional glob, for example %s"
 msgstr "Nebūtinas šablonas, pvz., %s"
 
-#: src/windows/details_window.vala:907
+#: src/windows/details_window.vala:991
 msgid ""
 "Optional filename pattern that picks one AppImage when a release has several"
 msgstr ""
 "Nebūtinas failo pavadinimo šablonas, kuris parenka vieną AppImage, kai "
 "laidoje jų yra kelios"
 
-#: src/windows/details_window.vala:1028
+#: src/windows/details_window.vala:1112
 msgid "Enter valid update link below"
 msgstr "Žemiau įveskite tinkamą atnaujinimo nuorodą"
 
-#: src/windows/details_window.vala:1127
+#: src/windows/details_window.vala:1211
 msgid "Web Page"
 msgstr "Tinklalapis"
 
-#: src/windows/details_window.vala:1164
+#: src/windows/details_window.vala:1248
 msgid "Open Web Page"
 msgstr "Atidaryti tinklalapį"
 
-#: src/windows/details_window.vala:1196 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1280 src/windows/details_window.vala:1416
 msgid "Standard"
 msgstr "Standartinis"
 
-#: src/windows/details_window.vala:1197 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1281 src/windows/details_window.vala:1416
 msgid "Strict"
 msgstr "Griežtas"
 
-#: src/windows/details_window.vala:1199 src/windows/details_window.vala:1339
-#: src/windows/apphub_submission_page.vala:65
+#: src/windows/details_window.vala:1283 src/windows/details_window.vala:1424
+#: src/windows/apphub_submission_page.vala:78
 msgid "Flathub"
 msgstr "Flathub"
 
-#: src/windows/details_window.vala:1200 src/windows/details_window.vala:1331
+#: src/windows/details_window.vala:1284 src/windows/details_window.vala:1416
 msgid "Custom"
 msgstr "Pasirinktinis"
 
-#: src/windows/details_window.vala:1211
+#: src/windows/details_window.vala:1295
 msgid "Flathub Permissions Available"
 msgstr "Yra Flathub leidimų"
 
-#: src/windows/details_window.vala:1220 src/windows/details_window.vala:2138
+#: src/windows/details_window.vala:1304 src/windows/details_window.vala:2376
 #: src/windows/preferences_window.vala:365
-#: src/windows/preferences_window.vala:487
+#: src/windows/preferences_window.vala:503
 msgid "Privacy & Security"
 msgstr "Privatumas ir saugumas"
 
-#: src/windows/details_window.vala:1221
+#: src/windows/details_window.vala:1305
 msgid "Run this app isolated from the rest of your files"
 msgstr "Paleisti šią programą atskirai nuo kitų jūsų failų"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1340
 msgid "Wayland"
 msgstr "Wayland"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1340
 msgid "Wayland or X11"
 msgstr "Wayland arba X11"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1340
 msgid "Legacy"
 msgstr "Senasis"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1340
 msgid "X11"
 msgstr "X11"
 
-#: src/windows/details_window.vala:1255
+#: src/windows/details_window.vala:1340
 msgid "None"
 msgstr "Nėra"
 
-#: src/windows/details_window.vala:1260
+#: src/windows/details_window.vala:1345
 msgid "Wayland only. In an X11 session the app does not start."
 msgstr "Tik Wayland. X11 seanse programa nepasileidžia."
 
-#: src/windows/details_window.vala:1261
+#: src/windows/details_window.vala:1346
 msgid "Wayland in a Wayland session, X11 in an X11 session. Never both."
 msgstr ""
 "Wayland seanse naudojamas Wayland, X11 seanse naudojamas X11. Niekada abu "
 "kartu."
 
-#: src/windows/details_window.vala:1262
+#: src/windows/details_window.vala:1347
 msgid ""
 "Both Wayland and X11. The app chooses, and X11 lets it read and control "
 "other X11 windows."
@@ -1431,52 +1575,52 @@ msgstr ""
 "Ir Wayland, ir X11. Programa renkasi pati, o X11 leidžia jai skaityti ir "
 "valdyti kitus X11 langus."
 
-#: src/windows/details_window.vala:1263
+#: src/windows/details_window.vala:1348
 msgid "X11 only. The app can read and control other X11 windows."
 msgstr "Tik X11. Programa gali skaityti ir valdyti kitus X11 langus."
 
-#: src/windows/details_window.vala:1264
+#: src/windows/details_window.vala:1349
 msgid "No display. For command-line and background apps."
 msgstr "Be ekrano. Komandinės eilutės ir foninėms programoms."
 
-#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
-#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
-#: src/windows/preferences_window.vala:603
+#: src/windows/details_window.vala:1357 src/windows/details_window.vala:1788
+#: src/windows/details_window.vala:2028 src/windows/details_window.vala:2653
+#: src/windows/preferences_window.vala:619
 msgid "Read-only"
 msgstr "Tik skaityti"
 
-#: src/windows/details_window.vala:1272 src/windows/details_window.vala:1699
-#: src/windows/details_window.vala:1820 src/windows/details_window.vala:2395
-#: src/windows/preferences_window.vala:603
+#: src/windows/details_window.vala:1357 src/windows/details_window.vala:1788
+#: src/windows/details_window.vala:2028 src/windows/details_window.vala:2653
+#: src/windows/preferences_window.vala:619
 msgid "Read and write"
 msgstr "Skaityti ir rašyti"
 
-#: src/windows/details_window.vala:1302
+#: src/windows/details_window.vala:1387
 msgid "Sandboxing is not available for this app"
 msgstr "Šiai programai smėlio dėžė negalima"
 
-#: src/windows/details_window.vala:1304
+#: src/windows/details_window.vala:1389
 msgid "Only apps installed in portable mode can be sandboxed"
 msgstr "Smėlio dėžėje galima paleisti tik nešiojamu režimu įdiegtas programas"
 
-#: src/windows/details_window.vala:1305
+#: src/windows/details_window.vala:1390
 msgid "AppManager cannot sandbox itself"
 msgstr "AppManager negali savęs paleisti smėlio dėžėje"
 
-#: src/windows/details_window.vala:1307
+#: src/windows/details_window.vala:1392
 msgid "Sandboxing requires bubblewrap"
 msgstr "Smėlio dėžei reikia bubblewrap"
 
-#: src/windows/details_window.vala:1308 src/windows/preferences_window.vala:437
+#: src/windows/details_window.vala:1393 src/windows/preferences_window.vala:453
 msgid "Install the bubblewrap and xdg-dbus-proxy packages to use this"
 msgstr ""
 "Įdiekite bubblewrap ir xdg-dbus-proxy paketus, kad galėtumėte tai naudoti"
 
-#: src/windows/details_window.vala:1316
+#: src/windows/details_window.vala:1401
 msgid "Sandbox"
 msgstr "Smėlio dėžė"
 
-#: src/windows/details_window.vala:1317
+#: src/windows/details_window.vala:1402
 msgid ""
 "A sandboxed app gets its own home folder and cannot read the rest of yours. "
 "Standard keeps the network and sound working; Strict takes both away. Apps "
@@ -1488,7 +1632,7 @@ msgstr ""
 "„Griežtas“ juos abu atima. Programos, kurioms reikia to, ko nesuteikėte, "
 "gali nepasileisti arba tyliai veikti netinkamai."
 
-#: src/windows/details_window.vala:1320
+#: src/windows/details_window.vala:1405
 msgid ""
 "Portable .home and .config folders are available only while the sandbox is "
 "off. Turning it on moves their contents into the sandbox’s home folder."
@@ -1496,19 +1640,19 @@ msgstr ""
 "Nešiojami .home ir .config aplankai pasiekiami tik tada, kai smėlio dėžė "
 "išjungta. Ją įjungus, jų turinys perkeliamas į smėlio dėžės namų aplanką."
 
-#: src/windows/details_window.vala:1328
+#: src/windows/details_window.vala:1413
 msgid "Profile"
 msgstr "Profilis"
 
-#: src/windows/details_window.vala:1410
+#: src/windows/details_window.vala:1495
 msgid "AppHub Sandbox Template"
 msgstr "AppHub smėlio dėžės šablonas"
 
-#: src/windows/details_window.vala:1421 src/windows/preferences_window.vala:390
+#: src/windows/details_window.vala:1506 src/windows/preferences_window.vala:406
 msgid "Portable Folders"
 msgstr "Nešiojami aplankai"
 
-#: src/windows/details_window.vala:1422
+#: src/windows/details_window.vala:1507
 msgid ""
 "The AppImage runtime redirects the app’s home and config into folders next "
 "to the AppImage, so its data travels with the file. A sandboxed app never "
@@ -1519,47 +1663,47 @@ msgstr ""
 "Smėlio dėžėje veikianti programa šios vykdymo aplinkos niekada nepaleidžia, "
 "todėl ši funkcija ir smėlio dėžė yra alternatyvos."
 
-#: src/windows/details_window.vala:1425
+#: src/windows/details_window.vala:1510
 msgid "Portable .home Folder"
 msgstr "Nešiojamas .home aplankas"
 
-#: src/windows/details_window.vala:1426
+#: src/windows/details_window.vala:1511
 msgid "Store the app’s home directory in a .home folder next to the AppImage"
 msgstr "Laikyti programos namų katalogą .home aplanke šalia AppImage"
 
-#: src/windows/details_window.vala:1431
+#: src/windows/details_window.vala:1516
 msgid "Portable .config Folder"
 msgstr "Nešiojamas .config aplankas"
 
-#: src/windows/details_window.vala:1432
+#: src/windows/details_window.vala:1517
 msgid "Store the app’s config in a .config folder next to the AppImage"
 msgstr "Laikyti programos konfigūraciją .config aplanke šalia AppImage"
 
-#: src/windows/details_window.vala:1438
+#: src/windows/details_window.vala:1523
 msgid "Access"
 msgstr "Prieiga"
 
-#: src/windows/details_window.vala:1442 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1527 src/windows/details_window.vala:2624
 msgid "Network"
 msgstr "Tinklas"
 
-#: src/windows/details_window.vala:1446 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1531 src/windows/details_window.vala:2624
 msgid "Sound"
 msgstr "Garsas"
 
-#: src/windows/details_window.vala:1447
+#: src/windows/details_window.vala:1532
 msgid "Includes microphone: playback and recording share one connection"
 msgstr "Apima mikrofoną: atkūrimas ir įrašymas naudoja tą patį ryšį"
 
-#: src/windows/details_window.vala:1453 src/windows/details_window.vala:2381
+#: src/windows/details_window.vala:1538 src/windows/details_window.vala:2639
 msgid "Display"
 msgstr "Ekranas"
 
-#: src/windows/details_window.vala:1466 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1551 src/windows/details_window.vala:2624
 msgid "Full Session Bus"
 msgstr "Visa seanso magistralė"
 
-#: src/windows/details_window.vala:1467
+#: src/windows/details_window.vala:1552
 msgid ""
 "Unfiltered access to desktop services. Weakens the sandbox, so grant it only "
 "to apps you trust."
@@ -1567,15 +1711,15 @@ msgstr ""
 "Nefiltruota prieiga prie darbalaukio paslaugų. Susilpnina smėlio dėžę, todėl "
 "suteikite tik programoms, kuriomis pasitikite."
 
-#: src/windows/details_window.vala:1475 src/windows/details_window.vala:1663
+#: src/windows/details_window.vala:1560 src/windows/details_window.vala:1752
 msgid "Devices"
 msgstr "Įrenginiai"
 
-#: src/windows/details_window.vala:1478 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1563 src/windows/details_window.vala:2625
 msgid "Hardware Acceleration"
 msgstr "Aparatinis spartinimas"
 
-#: src/windows/details_window.vala:1479
+#: src/windows/details_window.vala:1564
 msgid ""
 "Access to the graphics card. Without it most apps fall back to software "
 "rendering."
@@ -1583,55 +1727,55 @@ msgstr ""
 "Prieiga prie vaizdo plokštės. Be jos dauguma programų pereina prie "
 "programinio atvaizdavimo."
 
-#: src/windows/details_window.vala:1485 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1570 src/windows/details_window.vala:2625
 msgid "Camera"
 msgstr "Kamera"
 
-#: src/windows/details_window.vala:1486
+#: src/windows/details_window.vala:1571
 msgid "Direct device access"
 msgstr "Tiesioginė prieiga prie įrenginio"
 
-#: src/windows/details_window.vala:1492 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1577 src/windows/details_window.vala:2625
 msgid "Game Controllers"
 msgstr "Žaidimų valdikliai"
 
-#: src/windows/details_window.vala:1493
+#: src/windows/details_window.vala:1578
 msgid ""
 "Also exposes keyboards and mice, so grant it only to apps that need a gamepad"
 msgstr ""
 "Taip pat atveria prieigą prie klaviatūrų ir pelių, todėl suteikite tik "
 "programoms, kurioms reikia žaidimų pultelio"
 
-#: src/windows/details_window.vala:1499 src/windows/details_window.vala:2370
+#: src/windows/details_window.vala:1584 src/windows/details_window.vala:2625
 msgid "Security Keys"
 msgstr "Saugos raktai"
 
-#: src/windows/details_window.vala:1500
+#: src/windows/details_window.vala:1585
 msgid "FIDO2 and U2F keys. Plug the key in before starting the app."
 msgstr "FIDO2 ir U2F raktai. Prijunkite raktą prieš paleisdami programą."
 
-#: src/windows/details_window.vala:1506 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1591 src/windows/details_window.vala:2644
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: src/windows/details_window.vala:1513
+#: src/windows/details_window.vala:1598
 msgid "Services"
 msgstr "Paslaugos"
 
-#: src/windows/details_window.vala:1516 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1601 src/windows/details_window.vala:2643
 msgid "Notifications"
 msgstr "Pranešimai"
 
-#: src/windows/details_window.vala:1522 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1607 src/windows/details_window.vala:2643
 msgid "Accessibility"
 msgstr "Prieinamumas"
 
-#: src/windows/details_window.vala:1522
+#: src/windows/details_window.vala:1607
 msgid "Connect to the desktop accessibility service through a filtered bus"
 msgstr ""
 "Jungtis prie darbalaukio prieinamumo paslaugos per filtruojamą magistralę"
 
-#: src/windows/details_window.vala:1528
+#: src/windows/details_window.vala:1613
 msgid ""
 "Reaches the system location service. AppManager alone enforces this: it does "
 "not appear in your desktop’s location settings."
@@ -1639,19 +1783,19 @@ msgstr ""
 "Pasiekia sistemos vietos nustatymo paslaugą. Tai užtikrina tik AppManager - "
 "šis leidimas nerodomas jūsų darbalaukio vietos nustatymuose."
 
-#: src/windows/details_window.vala:1534 src/windows/details_window.vala:2385
+#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2643
 msgid "Network Information"
 msgstr "Tinklo informacija"
 
-#: src/windows/details_window.vala:1534
+#: src/windows/details_window.vala:1619
 msgid "Read network status and interface information from NetworkManager"
 msgstr "Skaityti tinklo būseną ir sąsajų informaciją iš NetworkManager"
 
-#: src/windows/details_window.vala:1540 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1625 src/windows/details_window.vala:2644
 msgid "Online Accounts"
 msgstr "Internetinės paskyros"
 
-#: src/windows/details_window.vala:1540
+#: src/windows/details_window.vala:1625
 msgid ""
 "Use GNOME Online Accounts and Evolution Data Server to read and change mail, "
 "calendar and contact data. The app can reach every configured account, so "
@@ -1661,11 +1805,11 @@ msgstr ""
 "ir kontaktų duomenims skaityti ir keisti. Programa gali pasiekti kiekvieną "
 "sukonfigūruotą paskyrą, todėl suteikite tik programoms, kuriomis pasitikite."
 
-#: src/windows/details_window.vala:1546 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1631 src/windows/details_window.vala:2644
 msgid "Keyring"
 msgstr "Raktinė"
 
-#: src/windows/details_window.vala:1546
+#: src/windows/details_window.vala:1631
 msgid ""
 "Save logins in GNOME Keyring or KWallet. The app can also read every "
 "password stored there, so grant it only to apps you trust."
@@ -1674,11 +1818,11 @@ msgstr ""
 "pat gali skaityti visus ten saugomus slaptažodžius, todėl suteikite tik "
 "programoms, kuriomis pasitikite."
 
-#: src/windows/details_window.vala:1552 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1637 src/windows/details_window.vala:2644
 msgid "System Authentication"
 msgstr "Sistemos autentifikavimas"
 
-#: src/windows/details_window.vala:1552
+#: src/windows/details_window.vala:1637
 msgid ""
 "Unlock with your system password or fingerprint. The app can also see your "
 "other processes and read their command lines and environment, so grant it "
@@ -1688,11 +1832,11 @@ msgstr ""
 "matyti kitus jūsų procesus ir skaityti jų komandines eilutes bei aplinką, "
 "todėl suteikite tik programoms, kuriomis pasitikite."
 
-#: src/windows/details_window.vala:1558 src/windows/details_window.vala:2386
+#: src/windows/details_window.vala:1643 src/windows/details_window.vala:2644
 msgid "Screenshots"
 msgstr "Ekrano nuotraukos"
 
-#: src/windows/details_window.vala:1558
+#: src/windows/details_window.vala:1643
 msgid ""
 "Take screenshots with the desktop’s screenshot tool. They are saved in "
 "Pictures, so the app also needs that folder."
@@ -1700,11 +1844,15 @@ msgstr ""
 "Daryti ekrano nuotraukas darbalaukio ekrano nuotraukų įrankiu. Jos "
 "išsaugomos aplanke „Paveikslėliai“, todėl programai reikia ir šio aplanko."
 
-#: src/windows/details_window.vala:1566 src/windows/details_window.vala:1656
+#: src/windows/details_window.vala:1654
+msgid "Add Session Bus Name"
+msgstr "Pridėti seanso magistralės pavadinimą"
+
+#: src/windows/details_window.vala:1662 src/windows/details_window.vala:1745
 msgid "Folders"
 msgstr "Aplankai"
 
-#: src/windows/details_window.vala:1567
+#: src/windows/details_window.vala:1663
 msgid ""
 "Folders shared with the app. Choose read-only or read and write access. "
 "Other folders stay hidden, including anything you pick in a file dialog "
@@ -1714,43 +1862,46 @@ msgstr ""
 "skaityti ir rašyti. Kiti aplankai lieka paslėpti, įskaitant viską, ką "
 "pasirenkate failų dialoge programoje."
 
-#: src/windows/details_window.vala:1573 src/windows/preferences_window.vala:477
+#: src/windows/details_window.vala:1669 src/windows/preferences_window.vala:493
 msgid "Add Folder…"
 msgstr "Pridėti aplanką…"
 
-#: src/windows/details_window.vala:1579
+#: src/windows/details_window.vala:1675 src/windows/details_window.vala:2652
+#: src/windows/preferences_window.vala:386
+#: src/windows/preferences_window.vala:387
+#, c-format
 msgid "Home"
-msgstr ""
+msgstr "Namų aplankas"
 
-#: src/windows/details_window.vala:1604 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1700 src/windows/details_window.vala:2652
 msgid "Downloads"
 msgstr "Atsiuntimai"
 
-#: src/windows/details_window.vala:1607 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1703 src/windows/details_window.vala:2652
 msgid "Documents"
 msgstr "Dokumentai"
 
-#: src/windows/details_window.vala:1610 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1706 src/windows/details_window.vala:2652
 msgid "Desktop"
 msgstr "Darbalaukis"
 
-#: src/windows/details_window.vala:1613 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1709 src/windows/details_window.vala:2652
 msgid "Pictures"
 msgstr "Paveikslėliai"
 
-#: src/windows/details_window.vala:1616 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1712 src/windows/details_window.vala:2652
 msgid "Videos"
 msgstr "Vaizdo įrašai"
 
-#: src/windows/details_window.vala:1619 src/windows/details_window.vala:2394
+#: src/windows/details_window.vala:1715 src/windows/details_window.vala:2652
 msgid "Music"
 msgstr "Muzika"
 
-#: src/windows/details_window.vala:1626
+#: src/windows/details_window.vala:1722
 msgid "Additional Imported Permissions"
 msgstr "Papildomi importuoti leidimai"
 
-#: src/windows/details_window.vala:1627
+#: src/windows/details_window.vala:1723
 msgid ""
 "Access defined by the AppHub template. Choosing Standard or Strict replaces "
 "these permissions."
@@ -1758,35 +1909,32 @@ msgstr ""
 "Prieiga, apibrėžta AppHub šablone. Pasirinkus „Standartinis“ arba "
 "„Griežtas“, šie leidimai pakeičiami."
 
-#: src/windows/details_window.vala:1635
-msgid "Session bus"
-msgstr "Seanso magistralė"
-
-#: src/windows/details_window.vala:1642
+#: src/windows/details_window.vala:1731
 msgid "System bus"
 msgstr "Sistemos magistralė"
 
-#: src/windows/details_window.vala:1648 src/windows/details_window.vala:2369
+#: src/windows/details_window.vala:1737 src/windows/details_window.vala:2624
 msgid "Full System Bus"
 msgstr "Visa sistemos magistralė"
 
-#: src/windows/details_window.vala:1669
+#: src/windows/details_window.vala:1758 src/windows/details_window.vala:2626
 msgid "Host Process Access"
 msgstr "Prieiga prie pagrindinės sistemos procesų"
 
-#: src/windows/details_window.vala:1669 src/windows/details_window.vala:1670
+#: src/windows/details_window.vala:1758 src/windows/details_window.vala:1759
+#: src/windows/details_window.vala:2626
 msgid "Host IPC Access"
 msgstr "Prieiga prie pagrindinės sistemos IPC"
 
-#: src/windows/details_window.vala:1678
+#: src/windows/details_window.vala:1767
 msgid "Media controls"
 msgstr "Medijos valdymas"
 
-#: src/windows/details_window.vala:1691
+#: src/windows/details_window.vala:1780
 msgid "Global Sandbox"
 msgstr "Visuotinė smėlio dėžė"
 
-#: src/windows/details_window.vala:1692
+#: src/windows/details_window.vala:1781
 msgid ""
 "Folders granted to every sandboxed app. Change them in AppManager "
 "preferences."
@@ -1794,66 +1942,109 @@ msgstr ""
 "Aplankai, suteikti kiekvienai smėlio dėžėje veikiančiai programai. Juos "
 "keiskite AppManager nuostatose."
 
-#: src/windows/details_window.vala:1772
+#: src/windows/details_window.vala:1864
 msgid "This app can read and change your whole home folder"
-msgstr ""
+msgstr "Ši programa gali skaityti ir keisti visą jūsų namų aplanką"
 
-#: src/windows/details_window.vala:1773
+#: src/windows/details_window.vala:1865
 msgid "This app can read your whole home folder"
-msgstr ""
+msgstr "Ši programa gali skaityti visą jūsų namų aplanką"
 
-#: src/windows/details_window.vala:1839 src/windows/preferences_window.vala:609
+#: src/windows/details_window.vala:1918
+msgid "Enter an exact bus name, such as org.example.Service"
+msgstr "Įveskite tikslų magistralės pavadinimą, pavyzdžiui, org.example.Service"
+
+#: src/windows/details_window.vala:1920
+msgid "Apps cannot own this name"
+msgstr "Programos negali valdyti šio pavadinimo"
+
+#: src/windows/details_window.vala:1923
+msgid "Covered by a switch or granted automatically"
+msgstr "Apima jungiklis arba suteikiama automatiškai"
+
+#: src/windows/details_window.vala:1925
+msgid "This name is already listed"
+msgstr "Šis pavadinimas jau yra sąraše"
+
+#: src/windows/details_window.vala:1964
+msgid "See"
+msgstr "Matyti"
+
+#: src/windows/details_window.vala:1964
+msgid "Talk"
+msgstr "Kalbėtis"
+
+#: src/windows/details_window.vala:1964
+msgid "Own"
+msgstr "Valdyti"
+
+#: src/windows/details_window.vala:1966
+msgid ""
+"See finds the name, Talk also sends it messages, Own also lets the app take "
+"the name"
+msgstr "Matyti randa pavadinimą, Kalbėtis dar siunčia jam pranešimus, Valdyti dar leidžia programai perimti pavadinimą"
+
+#: src/windows/details_window.vala:1973
+msgid "Remove Bus Name"
+msgstr "Pašalinti magistralės pavadinimą"
+
+#: src/windows/details_window.vala:2047 src/windows/preferences_window.vala:625
 msgid "Remove Folder"
 msgstr "Pašalinti aplanką"
 
-#: src/windows/details_window.vala:1968
+#: src/windows/details_window.vala:2176
 msgid "Unable to Restore the AppHub Profile"
 msgstr "Nepavyko atkurti AppHub profilio"
 
-#: src/windows/details_window.vala:2018
+#: src/windows/details_window.vala:2226
 msgid "Unable to Check Flathub"
 msgstr "Nepavyko patikrinti Flathub"
 
-#: src/windows/details_window.vala:2025
+#: src/windows/details_window.vala:2233
 msgid "This app was not found on Flathub"
 msgstr "Ši programa nerasta Flathub kataloge"
 
-#: src/windows/details_window.vala:2068
+#: src/windows/details_window.vala:2268
+#, c-format
+msgid "Switch to the %s Profile?"
+msgstr "Perjungti į profilį %s?"
+
+#: src/windows/details_window.vala:2306
 msgid ".home"
 msgstr ".home"
 
-#: src/windows/details_window.vala:2085
+#: src/windows/details_window.vala:2323
 msgid ".config"
 msgstr ".config"
 
-#: src/windows/details_window.vala:2113 src/windows/preferences_window.vala:665
+#: src/windows/details_window.vala:2351 src/windows/preferences_window.vala:681
 msgid "Select Folder to Share"
 msgstr "Pasirinkite bendrinamą aplanką"
 
-#: src/windows/details_window.vala:2143 src/windows/details_window.vala:2186
+#: src/windows/details_window.vala:2384 src/windows/details_window.vala:2427
 msgid "Advanced Settings"
 msgstr "Išplėstiniai nustatymai"
 
-#: src/windows/details_window.vala:2144
+#: src/windows/details_window.vala:2385
 msgid ""
 "Change app icon, Startup WM Class, Keywords, $PATH or environment variables"
 msgstr ""
 "Keisti programos piktogramą, paleidimo WM klasę, raktažodžius, $PATH ar "
 "aplinkos kintamuosius"
 
-#: src/windows/details_window.vala:2161
+#: src/windows/details_window.vala:2402
 msgid "App Settings"
 msgstr "Programos nustatymai"
 
-#: src/windows/details_window.vala:2174
+#: src/windows/details_window.vala:2415
 msgid "Extract AppImage…"
 msgstr "Išskleisti AppImage…"
 
-#: src/windows/details_window.vala:2209
+#: src/windows/details_window.vala:2451
 msgid "This App Already Has Sandbox Data"
 msgstr "Ši programa jau turi smėlio dėžės duomenų"
 
-#: src/windows/details_window.vala:2210
+#: src/windows/details_window.vala:2452
 msgid ""
 "Its portable folders and its sandboxed home both hold data. Merge keeps what "
 "is already in the sandbox and moves the rest in. Replace discards the "
@@ -1864,15 +2055,15 @@ msgstr ""
 "duomenis. „Pakeisti“ atmeta smėlio dėžės duomenis ir vietoj jų naudoja "
 "nešiojamus aplankus."
 
-#: src/windows/details_window.vala:2213
+#: src/windows/details_window.vala:2455
 msgid "Merge"
 msgstr "Sujungti"
 
-#: src/windows/details_window.vala:2232
+#: src/windows/details_window.vala:2474
 msgid "Verification"
 msgstr "Patvirtinimas"
 
-#: src/windows/details_window.vala:2233
+#: src/windows/details_window.vala:2475
 msgid ""
 "Enter the SHA256 checksum the developer publishes to confirm this AppImage "
 "is the exact file they released. A match adds a golden checkmark to the app "
@@ -1883,36 +2074,24 @@ msgstr ""
 "programos piktogramos pridedama auksinė varnelė, kol failas bus atnaujintas "
 "arba pakeistas."
 
-#: src/windows/details_window.vala:2235
+#: src/windows/details_window.vala:2477
 msgid "SHA256 Checksum"
 msgstr "SHA256 kontrolinė suma"
 
-#: src/windows/details_window.vala:2252 src/windows/drop_window.vala:1438
+#: src/windows/details_window.vala:2494 src/windows/drop_window.vala:1470
 msgid "Verify"
 msgstr "Patvirtinti"
 
-#: src/windows/details_window.vala:2287 src/windows/drop_window.vala:272
-#: src/windows/drop_window.vala:1432
+#: src/windows/details_window.vala:2529 src/windows/drop_window.vala:276
+#: src/windows/drop_window.vala:1464
 msgid "SHA256 hash does not match. Verification failed."
 msgstr "SHA256 maiša nesutampa. Patvirtinimas nepavyko."
 
-#: src/windows/details_window.vala:2419
-msgid "Changes"
-msgstr "Pakeitimai"
-
-#: src/windows/details_window.vala:2419
-msgid "The current settings already match"
-msgstr "Dabartiniai nustatymai jau atitinka"
-
-#: src/windows/details_window.vala:2425
-msgid "Not Applied"
-msgstr "Netaikyta"
-
-#: src/windows/details_window.vala:2447
+#: src/windows/details_window.vala:2596
 msgid "Flathub Permissions"
 msgstr "Flathub leidimai"
 
-#: src/windows/details_window.vala:2448
+#: src/windows/details_window.vala:2597
 #, c-format
 msgid ""
 "Flathub lists these permissions for %s. AppManager cannot confirm that this "
@@ -1926,16 +2105,28 @@ msgstr ""
 "kurio smėlio dėžė nesuteikia, todėl gali tekti pakoreguoti prieigą prie "
 "failų."
 
-#: src/windows/details_window.vala:2452
+#: src/windows/details_window.vala:2681
+msgid "Changes"
+msgstr "Pakeitimai"
+
+#: src/windows/details_window.vala:2681
+msgid "The current settings already match"
+msgstr "Dabartiniai nustatymai jau atitinka"
+
+#: src/windows/details_window.vala:2687
+msgid "Not Applied"
+msgstr "Netaikyta"
+
+#: src/windows/details_window.vala:2711
 msgid "Apply"
 msgstr "Taikyti"
 
-#: src/windows/details_window.vala:2470
+#: src/windows/details_window.vala:2738
 #, c-format
 msgid "Remove Portable %s Folder?"
 msgstr "Pašalinti nešiojamą aplanką %s?"
 
-#: src/windows/details_window.vala:2471
+#: src/windows/details_window.vala:2739
 #, c-format
 msgid ""
 "The %s folder next to this AppImage will be permanently removed, including "
@@ -1944,151 +2135,166 @@ msgstr ""
 "Aplankas %s šalia šios AppImage bus visam laikui pašalintas kartu su visais "
 "jame esančiais duomenimis"
 
-#: src/windows/details_window.vala:2474
+#: src/windows/details_window.vala:2742
 msgid "Remove Data"
 msgstr "Pašalinti duomenis"
 
-#: src/windows/details_window.vala:2492
+#: src/windows/details_window.vala:2760
 msgid "Environment Variables"
 msgstr "Aplinkos kintamieji"
 
-#: src/windows/details_window.vala:2493
+#: src/windows/details_window.vala:2761
 msgid "Set custom environment variables for this app"
 msgstr "Nustatyti pasirinktinius aplinkos kintamuosius šiai programai"
 
-#: src/windows/details_window.vala:2556
+#: src/windows/details_window.vala:2824
 msgid "NAME"
 msgstr "PAVADINIMAS"
 
-#: src/windows/details_window.vala:2572
+#: src/windows/details_window.vala:2840
 msgid "value"
 msgstr "reikšmė"
 
-#: src/windows/details_window.vala:2585
+#: src/windows/details_window.vala:2853
 msgid "Remove Variable"
 msgstr "Pašalinti kintamąjį"
 
-#: src/windows/details_window.vala:2602
+#: src/windows/details_window.vala:2870
 msgid "Add Environment Variable"
 msgstr "Pridėti aplinkos kintamąjį"
 
-#: src/windows/details_window.vala:2701
+#: src/windows/details_window.vala:2969
 msgid "App Name"
 msgstr "Programos pavadinimas"
 
-#: src/windows/details_window.vala:2716
+#: src/windows/details_window.vala:2984
 msgid "Keywords"
 msgstr "Raktažodžiai"
 
-#: src/windows/details_window.vala:2733 src/windows/main_window.vala:687
+#: src/windows/details_window.vala:3001 src/windows/main_window.vala:687
 msgid "Categories"
 msgstr "Kategorijos"
 
-#: src/windows/details_window.vala:2744
+#: src/windows/details_window.vala:3012
 msgid "Icon Name"
 msgstr "Piktogramos pavadinimas"
 
-#: src/windows/details_window.vala:2755
+#: src/windows/details_window.vala:3023
 msgid "Startup WM Class"
 msgstr "Paleidimo WM klasė"
 
-#: src/windows/details_window.vala:2766
+#: src/windows/details_window.vala:3034
 msgid "Hide from App Drawer"
 msgstr "Slėpti iš programų stalčiaus"
 
-#: src/windows/details_window.vala:2767
+#: src/windows/details_window.vala:3035
 msgid "Don’t show in application menu"
 msgstr "Nerodyti programų meniu"
 
-#: src/windows/details_window.vala:2782
+#: src/windows/details_window.vala:3050
 msgid "Add to $PATH"
 msgstr "Pridėti į $PATH"
 
-#: src/windows/details_window.vala:2783
+#: src/windows/details_window.vala:3051
 #, c-format
 msgid "Create a launcher in %s so you can run it from the terminal"
 msgstr "Sukurti paleidiklį kataloge %s, kad galėtumėte paleisti iš terminalo"
 
-#: src/windows/details_window.vala:2835
+#: src/windows/details_window.vala:3103
 #, c-format
 msgid "Not added to $PATH: “%s” already exists in %s"
 msgstr "Nepridėta į $PATH: „%s“ jau yra kataloge %s"
 
-#: src/windows/details_window.vala:2857
-msgid "Submit this app for inclusion in the AppHub catalog"
-msgstr "Pasiūlyti įtraukti šią programą į AppHub katalogą"
+#: src/windows/details_window.vala:3127
+#: src/windows/apphub_submission_page.vala:361
+msgid "Update AppHub Listing"
+msgstr "Atnaujinti AppHub įrašą"
 
-#: src/windows/details_window.vala:2858
+#: src/windows/details_window.vala:3127
+#: src/windows/apphub_submission_page.vala:47
+#: src/windows/apphub_submission_page.vala:485
+msgid "Submit to AppHub"
+msgstr "Pateikti į AppHub"
+
+#: src/windows/details_window.vala:3128
 msgid "View the existing AppHub listing or submission"
 msgstr "Peržiūrėti esamą AppHub įrašą arba paraišką"
 
-#: src/windows/details_window.vala:2873
+#: src/windows/details_window.vala:3129
+msgid "Propose changes to this app’s AppHub listing"
+msgstr "Siūlyti šios programos AppHub įrašo pakeitimus"
+
+#: src/windows/details_window.vala:3129
+msgid "Submit this app for inclusion in the AppHub catalog"
+msgstr "Pasiūlyti įtraukti šią programą į AppHub katalogą"
+
+#: src/windows/details_window.vala:3142
 msgid "Restore Default"
 msgstr "Atkurti numatytąsias reikšmes"
 
-#: src/windows/details_window.vala:2917
+#: src/windows/details_window.vala:3186
 msgid "Installation cannot be cancelled"
 msgstr "Diegimo atšaukti negalima"
 
-#: src/windows/details_window.vala:2917 src/windows/main_window.vala:1841
+#: src/windows/details_window.vala:3186 src/windows/main_window.vala:1845
 msgid "Cancel Update"
 msgstr "Atšaukti atnaujinimą"
 
-#: src/windows/details_window.vala:2945 src/windows/preferences_window.vala:325
+#: src/windows/details_window.vala:3214 src/windows/preferences_window.vala:325
 msgid "Test"
 msgstr "Išbandyti"
 
-#: src/windows/details_window.vala:2946
+#: src/windows/details_window.vala:3215
 msgid "Update Available"
 msgstr "Yra atnaujinimas"
 
-#: src/windows/details_window.vala:2946
+#: src/windows/details_window.vala:3215
 msgid "Manual Update Link"
 msgstr "Rankinė atnaujinimo nuoroda"
 
-#: src/windows/details_window.vala:3103 src/windows/details_window.vala:3144
+#: src/windows/details_window.vala:3372 src/windows/details_window.vala:3413
 #, c-format
 msgid "<b>%s</b> will be permanently deleted. This action cannot be undone."
 msgstr "<b>%s</b> bus ištrinta visam laikui. Šio veiksmo atšaukti neįmanoma."
 
-#: src/windows/details_window.vala:3104 src/windows/details_window.vala:3142
+#: src/windows/details_window.vala:3373 src/windows/details_window.vala:3411
 msgid "Delete Permanently?"
 msgstr "Ištrinti visam laikui?"
 
-#: src/windows/details_window.vala:3145
+#: src/windows/details_window.vala:3414
 msgid "Delete All Data"
 msgstr "Ištrinti visus duomenis"
 
-#: src/windows/details_window.vala:3146
+#: src/windows/details_window.vala:3415
 msgid "Permanently erase user data to save space"
 msgstr "Visam laikui ištrinti naudotojo duomenis, kad atsilaisvintų vietos"
 
-#: src/windows/details_window.vala:3148
+#: src/windows/details_window.vala:3417
 msgid "Move to Trash?"
 msgstr "Perkelti į šiukšlinę?"
 
-#: src/windows/details_window.vala:3150
+#: src/windows/details_window.vala:3419
 #, c-format
 msgid "<b>%s</b> will be moved to the Trash"
 msgstr "<b>%s</b> bus perkelta į šiukšlinę"
 
-#: src/windows/details_window.vala:3151
+#: src/windows/details_window.vala:3420
 msgid "Trash All Data"
 msgstr "Perkelti visus duomenis į šiukšlinę"
 
-#: src/windows/details_window.vala:3152
+#: src/windows/details_window.vala:3421
 msgid "Move user data to Trash along with the app"
 msgstr "Perkelti naudotojo duomenis į šiukšlinę kartu su programa"
 
-#: src/windows/details_window.vala:3168
+#: src/windows/details_window.vala:3437
 msgid "Keep User Data"
 msgstr "Palikti naudotojo duomenis"
 
-#: src/windows/details_window.vala:3169
+#: src/windows/details_window.vala:3438
 msgid "Allow restoring personal settings &amp; content"
 msgstr "Leisti atkurti asmeninius nustatymus &amp; turinį"
 
-#: src/windows/details_window.vala:3206
+#: src/windows/details_window.vala:3475
 msgid ""
 "Extracting will unpack the application so it opens faster, but it will "
 "consume more disk space. This action cannot be reversed automatically."
@@ -2096,7 +2302,7 @@ msgstr ""
 "Išskleidimas išpakuos programą, kad ji atsidarytų greičiau, tačiau užims "
 "daugiau vietos diske. Šio veiksmo negalima automatiškai atšaukti."
 
-#: src/windows/details_window.vala:3209
+#: src/windows/details_window.vala:3478
 msgid ""
 "Only portable apps can be sandboxed. The extracted app runs without the "
 "sandbox, with full access to files and devices."
@@ -2104,7 +2310,7 @@ msgstr ""
 "Smėlio dėžėje galima paleisti tik nešiojamas programas. Išskleista programa "
 "veikia be smėlio dėžės, turėdama visišką prieigą prie failų ir įrenginių."
 
-#: src/windows/details_window.vala:3213
+#: src/windows/details_window.vala:3482
 msgid ""
 "The app’s portable and sandbox folders stay where they are, but the "
 "extracted app does not use them."
@@ -2112,19 +2318,19 @@ msgstr ""
 "Programos nešiojami ir smėlio dėžės aplankai lieka savo vietoje, tačiau "
 "išskleista programa jų nenaudoja."
 
-#: src/windows/details_window.vala:3215
+#: src/windows/details_window.vala:3484
 msgid "Extract Application?"
 msgstr "Išskleisti programą?"
 
-#: src/windows/details_window.vala:3218
+#: src/windows/details_window.vala:3487
 msgid "Extract"
 msgstr "Išskleisti"
 
-#: src/windows/apphub_submission_page.vala:48
+#: src/windows/apphub_submission_page.vala:61
 msgid "Application Listing"
 msgstr "Programos įrašas"
 
-#: src/windows/apphub_submission_page.vala:49
+#: src/windows/apphub_submission_page.vala:62
 msgid ""
 "AppHub reviews one listing per AppStream ID. Submitting creates a public "
 "manifest and pull request in your GitHub account."
@@ -2132,51 +2338,55 @@ msgstr ""
 "AppHub peržiūri vieną įrašą kiekvienam AppStream ID. Pateikus jūsų GitHub "
 "paskyroje sukuriamas viešas manifestas ir sujungimo užklausa."
 
-#: src/windows/apphub_submission_page.vala:50
+#: src/windows/apphub_submission_page.vala:63
 msgid "AppStream ID"
 msgstr "AppStream ID"
 
-#: src/windows/apphub_submission_page.vala:51
+#: src/windows/apphub_submission_page.vala:64
 msgid "Listing Slug"
 msgstr "Įrašo trumpinys"
 
-#: src/windows/apphub_submission_page.vala:53
+#: src/windows/apphub_submission_page.vala:66
 msgid "Update Source"
 msgstr "Atnaujinimo šaltinis"
 
-#: src/windows/apphub_submission_page.vala:64
+#: src/windows/apphub_submission_page.vala:77
 msgid "Metadata source"
 msgstr "Metaduomenų šaltinis"
 
-#: src/windows/apphub_submission_page.vala:65
+#: src/windows/apphub_submission_page.vala:78
 msgid "Public MetaInfo XML"
 msgstr "Viešas MetaInfo XML"
 
-#: src/windows/apphub_submission_page.vala:65
+#: src/windows/apphub_submission_page.vala:78
 msgid "Manual metadata"
 msgstr "Rankiniai metaduomenys"
 
-#: src/windows/apphub_submission_page.vala:67
+#: src/windows/apphub_submission_page.vala:80
 msgid "Public HTTPS MetaInfo URL"
 msgstr "Viešas HTTPS MetaInfo URL"
 
-#: src/windows/apphub_submission_page.vala:71
+#: src/windows/apphub_submission_page.vala:84
 msgid "Published or Endorsed by Upstream"
 msgstr "Paskelbta arba patvirtinta pirminių kūrėjų"
 
-#: src/windows/apphub_submission_page.vala:72
+#: src/windows/apphub_submission_page.vala:85
 msgid "Otherwise the listing is marked third-party"
 msgstr "Kitaip įrašas pažymimas kaip trečiosios šalies"
 
-#: src/windows/apphub_submission_page.vala:74
+#: src/windows/apphub_submission_page.vala:87
 msgid "Upstream Evidence HTTPS URL"
 msgstr "Pirminių kūrėjų patvirtinimo HTTPS URL"
 
-#: src/windows/apphub_submission_page.vala:80
+#: src/windows/apphub_submission_page.vala:91
+msgid "View Listing on GitHub"
+msgstr "Peržiūrėti įrašą GitHub svetainėje"
+
+#: src/windows/apphub_submission_page.vala:99
 msgid "Manual AppStream Source (JSON)"
 msgstr "Rankinis AppStream šaltinis (JSON)"
 
-#: src/windows/apphub_submission_page.vala:81
+#: src/windows/apphub_submission_page.vala:100
 msgid ""
 "Use only when upstream has no AppStream metadata. Supply metadata, a public "
 "icon URL, and at least one screenshot. See the catalog guide for the format."
@@ -2185,11 +2395,11 @@ msgstr ""
 "Pateikite metaduomenis, viešą piktogramos URL ir bent vieną ekrano "
 "nuotrauką. Formatas aprašytas katalogo vadove."
 
-#: src/windows/apphub_submission_page.vala:88
+#: src/windows/apphub_submission_page.vala:107
 msgid "MetaInfo Media Overrides (Optional JSON)"
 msgstr "MetaInfo medijos pakeitimai (nebūtinas JSON)"
 
-#: src/windows/apphub_submission_page.vala:89
+#: src/windows/apphub_submission_page.vala:108
 msgid ""
 "Leave {} when the MetaInfo lists a remote HTTPS icon and screenshots. "
 "Otherwise add an icon URL, screenshots, or both, in the media format of the "
@@ -2199,11 +2409,11 @@ msgstr ""
 "nuotraukas. Kitaip pridėkite piktogramos URL, ekrano nuotraukas arba abu, "
 "katalogo vadove aprašytu medijos formatu."
 
-#: src/windows/apphub_submission_page.vala:96
+#: src/windows/apphub_submission_page.vala:115
 msgid "Required Sandbox Access (AppHub v1 JSON)"
 msgstr "Reikalinga smėlio dėžės prieiga (AppHub v1 JSON)"
 
-#: src/windows/apphub_submission_page.vala:97
+#: src/windows/apphub_submission_page.vala:116
 msgid ""
 "Prefilled from this app’s AppManager sandbox permissions. AppHub enforces "
 "these for every installation, so review them before submitting."
@@ -2211,15 +2421,15 @@ msgstr ""
 "Užpildyta pagal šios programos AppManager smėlio dėžės leidimus. AppHub juos "
 "taiko kiekvienam diegimui, todėl prieš pateikdami juos peržiūrėkite."
 
-#: src/windows/apphub_submission_page.vala:104
+#: src/windows/apphub_submission_page.vala:123
 msgid "Review Before Submitting"
 msgstr "Peržiūrėkite prieš pateikdami"
 
-#: src/windows/apphub_submission_page.vala:110
+#: src/windows/apphub_submission_page.vala:129
 msgid "Architecture Filename Patterns (Optional JSON)"
 msgstr "Architektūrų failų pavadinimų šablonai (nebūtinas JSON)"
 
-#: src/windows/apphub_submission_page.vala:111
+#: src/windows/apphub_submission_page.vala:130
 msgid ""
 "Leave {} for automatic detection. For ambiguous filenames, use architecture "
 "keys and filename patterns ending in .AppImage."
@@ -2228,18 +2438,27 @@ msgstr ""
 "naudokite architektūrų raktus ir failų pavadinimų šablonus, kurie "
 "baigiasi .AppImage."
 
-#: src/windows/apphub_submission_page.vala:118
+#: src/windows/apphub_submission_page.vala:136
+msgid "Changes to the Listing"
+msgstr "Įrašo pakeitimai"
+
+#: src/windows/apphub_submission_page.vala:137
+msgid ""
+"Lines this update removes (-) and adds (+). Submit only what you mean to "
+"change."
+msgstr "Eilutės, kurias šis atnaujinimas pašalina (-) ir prideda (+). Pateikite tik tai, ką norite pakeisti."
+
+#: src/windows/apphub_submission_page.vala:146
 msgid "AppHub Catalog and Sandbox Guide"
 msgstr "AppHub katalogo ir smėlio dėžės vadovas"
 
-#: src/windows/apphub_submission_page.vala:139
-#: src/windows/apphub_submission_page.vala:320
-#: src/windows/apphub_submission_page.vala:379
+#: src/windows/apphub_submission_page.vala:167
+#: src/windows/apphub_submission_page.vala:354
 msgid "Check Submission"
 msgstr "Tikrinti paraišką"
 
-#: src/windows/apphub_submission_page.vala:150
-#: src/windows/apphub_submission_page.vala:263
+#: src/windows/apphub_submission_page.vala:178
+#: src/windows/apphub_submission_page.vala:296
 msgid ""
 "Review the listing information, then check for existing listings and "
 "submissions"
@@ -2247,12 +2466,12 @@ msgstr ""
 "Peržiūrėkite įrašo informaciją, tada patikrinkite, ar nėra esamų įrašų ir "
 "paraiškų"
 
-#: src/windows/apphub_submission_page.vala:182
-#: src/windows/apphub_submission_page.vala:384
+#: src/windows/apphub_submission_page.vala:212
+#: src/windows/apphub_submission_page.vala:476
 msgid "View on GitHub"
 msgstr "Peržiūrėti GitHub svetainėje"
 
-#: src/windows/apphub_submission_page.vala:257
+#: src/windows/apphub_submission_page.vala:287
 msgid ""
 "AppHub submissions are disabled. Verify the dedicated token in Preferences → "
 "AppHub Submissions."
@@ -2260,15 +2479,43 @@ msgstr ""
 "AppHub paraiškos išjungtos. Patikrinkite skirtąjį prieigos raktą skiltyje "
 "„Nuostatos“ → „AppHub paraiškos“."
 
-#: src/windows/apphub_submission_page.vala:259
+#: src/windows/apphub_submission_page.vala:289
 msgid "Open the existing AppHub listing or submission in your browser"
 msgstr "Atidaryti esamą AppHub įrašą arba paraišką naršyklėje"
 
-#: src/windows/apphub_submission_page.vala:261
+#: src/windows/apphub_submission_page.vala:291
+msgid "Propose these changes for AppHub maintainer review"
+msgstr "Siūlyti šiuos pakeitimus AppHub prižiūrėtojų peržiūrai"
+
+#: src/windows/apphub_submission_page.vala:292
 msgid "Submit this manifest for AppHub maintainer review"
 msgstr "Pateikti šį manifestą AppHub prižiūrėtojų peržiūrai"
 
-#: src/windows/apphub_submission_page.vala:392
+#: src/windows/apphub_submission_page.vala:294
+msgid "Compare this app’s sandbox permissions with its AppHub listing"
+msgstr "Palyginti šios programos smėlio dėžės leidimus su jos AppHub įrašu"
+
+#: src/windows/apphub_submission_page.vala:354
+#: src/windows/apphub_submission_page.vala:367
+msgid "Check Changes"
+msgstr "Tikrinti pakeitimus"
+
+#: src/windows/apphub_submission_page.vala:362
+msgid ""
+"Changes go to AppHub maintainers as a pull request from your GitHub account. "
+"Metadata, origin and release source stay as listed."
+msgstr "Pakeitimai pateikiami AppHub prižiūrėtojams kaip sujungimo užklausa iš jūsų GitHub paskyros. Metaduomenys, kilmė ir leidimų šaltinis lieka kaip įraše."
+
+#: src/windows/apphub_submission_page.vala:398
+msgid "No changes to submit"
+msgstr "Nėra ką pateikti"
+
+#: src/windows/apphub_submission_page.vala:402
+msgid "Submit Changes"
+msgstr "Pateikti pakeitimus"
+
+#: src/windows/apphub_submission_page.vala:482
+#: src/windows/apphub_submission_page.vala:487
 msgid "No existing listing or open submission found"
 msgstr "Esamų įrašų ar atvirų paraiškų nerasta"
 
@@ -2280,71 +2527,75 @@ msgstr "Programa pašalinta"
 msgid "The application was uninstalled successfully"
 msgstr "Programa sėkmingai pašalinta"
 
-#: src/windows/drop_window.vala:84 src/windows/drop_window.vala:114
-#: src/windows/drop_window.vala:1031
+#: src/windows/drop_window.vala:87 src/windows/drop_window.vala:117
+#: src/windows/drop_window.vala:1063
 msgid "AppImage Installer"
 msgstr "AppImage diegimo programa"
 
-#: src/windows/drop_window.vala:178 src/windows/drop_window.vala:927
+#: src/windows/drop_window.vala:182 src/windows/drop_window.vala:942
 #, c-format
 msgid "Install %s"
 msgstr "Įdiegti %s"
 
-#: src/windows/drop_window.vala:183 src/windows/drop_window.vala:302
+#: src/windows/drop_window.vala:187 src/windows/drop_window.vala:306
 #, c-format
 msgid "Drop the app on the folder to install it in %s"
 msgstr "Numeskite programą ant aplanko, kad ją įdiegtumėte į %s"
 
-#: src/windows/drop_window.vala:245
+#: src/windows/drop_window.vala:249
 msgid "Verify…"
 msgstr "Patvirtinti…"
 
-#: src/windows/drop_window.vala:246
+#: src/windows/drop_window.vala:250
 msgid "Verify AppImage with SHA256 Hash"
 msgstr "Patvirtinti AppImage su SHA256 maiša"
 
-#: src/windows/drop_window.vala:441
+#: src/windows/drop_window.vala:445
 msgid "This is a terminal application and will be installed in portable mode"
 msgstr "Tai terminalo programa ir ji bus įdiegta nešiojamu režimu"
 
-#: src/windows/drop_window.vala:514
+#: src/windows/drop_window.vala:518
 msgid "This AppImage is incompatible or corrupted"
 msgstr "Ši AppImage yra nesuderinama arba sugadinta"
 
-#: src/windows/drop_window.vala:516
+#: src/windows/drop_window.vala:520
 msgid "Missing required files (AppRun, .desktop, or icon)"
 msgstr "Trūksta reikalingų failų (AppRun, .desktop arba piktograma)"
 
-#: src/windows/drop_window.vala:527
+#: src/windows/drop_window.vala:531
 msgid "Architecture mismatch"
 msgstr "Architektūros neatitikimas"
 
-#: src/windows/drop_window.vala:640
+#: src/windows/drop_window.vala:645
+msgid "Turn off Sandboxed in the app’s menu to install it without a sandbox."
+msgstr "Išjunkite „Smėlio dėžėje“ programos meniu, kad ją įdiegtumėte be smėlio dėžės."
+
+#: src/windows/drop_window.vala:655
 msgid "Unable to prepare AppImage for installation"
 msgstr "Nepavyko paruošti AppImage diegimui"
 
-#: src/windows/drop_window.vala:700
+#: src/windows/drop_window.vala:715
 msgid "Successfully Replaced"
 msgstr "Sėkmingai pakeista"
 
-#: src/windows/drop_window.vala:867
+#: src/windows/drop_window.vala:882
 msgid "New Terminal at Folder"
 msgstr "Naujas terminalas aplanke"
 
-#: src/windows/drop_window.vala:871 src/utils/ui_utils.vala:44
+#: src/windows/drop_window.vala:886 src/utils/ui_utils.vala:44
 #: src/utils/ui_utils.vala:45
 msgid "Sandboxed"
 msgstr "Smėlio dėžėje"
 
-#: src/windows/drop_window.vala:1392
+#: src/windows/drop_window.vala:1424
 msgid "Verify AppImage"
 msgstr "Patvirtinti AppImage"
 
-#: src/windows/drop_window.vala:1410
+#: src/windows/drop_window.vala:1442
 msgid "Verify the authenticity of this AppImage"
 msgstr "Patvirtinkite šios AppImage autentiškumą"
 
-#: src/windows/drop_window.vala:1416
+#: src/windows/drop_window.vala:1448
 msgid "Enter the SHA256 hash"
 msgstr "Įveskite SHA256 maišą"
 
@@ -2360,8 +2611,8 @@ msgstr "Programų dar nėra"
 msgid "Drop AppImages onto this window or open them to install"
 msgstr "Numeskite AppImage į šį langą arba atidarykite jas, kad įdiegtumėte"
 
-#: src/windows/main_window.vala:391 src/windows/main_window.vala:1245
-#: src/windows/main_window.vala:2750
+#: src/windows/main_window.vala:391 src/windows/main_window.vala:1249
+#: src/windows/main_window.vala:2754
 msgid "Install AppImage…"
 msgstr "Įdiegti AppImage…"
 
@@ -2386,7 +2637,7 @@ msgstr "Laukiantys atnaujinimai"
 msgid "Updated Recently"
 msgstr "Neseniai atnaujintos"
 
-#: src/windows/main_window.vala:568 src/windows/main_window.vala:1436
+#: src/windows/main_window.vala:568 src/windows/main_window.vala:1440
 msgid "My Apps"
 msgstr "Mano programos"
 
@@ -2470,343 +2721,343 @@ msgstr "Įrankiai"
 msgid "Other"
 msgstr "Kita"
 
-#: src/windows/main_window.vala:918 src/windows/main_window.vala:1135
+#: src/windows/main_window.vala:922 src/windows/main_window.vala:1139
 msgid "extracted"
 msgstr "išskleista"
 
-#: src/windows/main_window.vala:961 src/windows/main_window.vala:1040
+#: src/windows/main_window.vala:965 src/windows/main_window.vala:1044
 msgid "Update available"
 msgstr "Yra atnaujinimas"
 
-#: src/windows/main_window.vala:1205
+#: src/windows/main_window.vala:1209
 msgid "Imported just now"
 msgstr "Ką tik importuota"
 
-#: src/windows/main_window.vala:1205
+#: src/windows/main_window.vala:1209
 msgid "Updated just now"
 msgstr "Ką tik atnaujinta"
 
-#: src/windows/main_window.vala:1205
+#: src/windows/main_window.vala:1209
 msgid "Installed just now"
 msgstr "Ką tik įdiegta"
 
-#: src/windows/main_window.vala:1213
+#: src/windows/main_window.vala:1217
 #, c-format
 msgid "Imported %d min ago"
 msgstr "Importuota prieš %d min"
 
-#: src/windows/main_window.vala:1213
+#: src/windows/main_window.vala:1217
 #, c-format
 msgid "Updated %d min ago"
 msgstr "Atnaujinta prieš %d min"
 
-#: src/windows/main_window.vala:1213
+#: src/windows/main_window.vala:1217
 #, c-format
 msgid "Installed %d min ago"
 msgstr "Įdiegta prieš %d min"
 
-#: src/windows/main_window.vala:1221
+#: src/windows/main_window.vala:1225
 #, c-format
 msgid "Imported %d hours ago"
 msgstr "Importuota prieš %d val"
 
-#: src/windows/main_window.vala:1221
+#: src/windows/main_window.vala:1225
 #, c-format
 msgid "Updated %d hours ago"
 msgstr "Atnaujinta prieš %d val"
 
-#: src/windows/main_window.vala:1221
+#: src/windows/main_window.vala:1225
 #, c-format
 msgid "Installed %d hours ago"
 msgstr "Įdiegta prieš %d val"
 
-#: src/windows/main_window.vala:1228
+#: src/windows/main_window.vala:1232
 #, c-format
 msgid "Imported %d days ago"
 msgstr "Importuota prieš %d d."
 
-#: src/windows/main_window.vala:1228
+#: src/windows/main_window.vala:1232
 #, c-format
 msgid "Updated %d days ago"
 msgstr "Atnaujinta prieš %d d."
 
-#: src/windows/main_window.vala:1228
+#: src/windows/main_window.vala:1232
 #, c-format
 msgid "Installed %d days ago"
 msgstr "Įdiegta prieš %d d."
 
-#: src/windows/main_window.vala:1246
+#: src/windows/main_window.vala:1250
 msgid "Import AppImages…"
 msgstr "Importuoti AppImages…"
 
-#: src/windows/main_window.vala:1251 src/windows/main_window.vala:1734
+#: src/windows/main_window.vala:1255 src/windows/main_window.vala:1738
 msgid "Leave Fullscreen"
 msgstr "Išeiti iš viso ekrano"
 
-#: src/windows/main_window.vala:1251 src/windows/main_window.vala:1734
+#: src/windows/main_window.vala:1255 src/windows/main_window.vala:1738
 msgid "Fullscreen"
 msgstr "Visas ekranas"
 
-#: src/windows/main_window.vala:1256 src/windows/main_window.vala:1280
+#: src/windows/main_window.vala:1260 src/windows/main_window.vala:1284
 msgid "Support AppManager"
 msgstr "Palaikykite AppManager"
 
-#: src/windows/main_window.vala:1260 src/windows/main_window.vala:2756
+#: src/windows/main_window.vala:1264 src/windows/main_window.vala:2760
 #: src/windows/preferences_window.vala:38
 msgid "Preferences"
 msgstr "Nuostatos"
 
-#: src/windows/main_window.vala:1261 src/windows/main_window.vala:2732
+#: src/windows/main_window.vala:1265 src/windows/main_window.vala:2736
 msgid "Keyboard Shortcuts"
 msgstr "Klaviatūros spartieji klavišai"
 
-#: src/windows/main_window.vala:1262 src/windows/main_window.vala:2758
+#: src/windows/main_window.vala:1266 src/windows/main_window.vala:2762
 msgid "About AppManager"
 msgstr "Apie AppManager"
 
-#: src/windows/main_window.vala:1266
+#: src/windows/main_window.vala:1270
 msgid "Quit"
 msgstr "Išeiti"
 
-#: src/windows/main_window.vala:1295
+#: src/windows/main_window.vala:1299
 msgid "Buy Me a Coffee"
 msgstr "Nupirk man kavos"
 
-#: src/windows/main_window.vala:1314
+#: src/windows/main_window.vala:1318
 msgid "Become a Sponsor on GitHub"
 msgstr "Tapkite GitHub rėmėju"
 
-#: src/windows/main_window.vala:1319
+#: src/windows/main_window.vala:1323
 msgid "Sponsor Me ♡"
 msgstr "Paremk mane ♡"
 
-#: src/windows/main_window.vala:1330
+#: src/windows/main_window.vala:1334
 msgid "Star AppManager on GitHub"
 msgstr "Pažymėkite AppManager žvaigždute GitHub svetainėje"
 
-#: src/windows/main_window.vala:1335
+#: src/windows/main_window.vala:1339
 msgid "Star AppManager"
 msgstr "Pažymėti AppManager žvaigždute"
 
-#: src/windows/main_window.vala:1346
+#: src/windows/main_window.vala:1350
 msgid "View Contributors on GitHub"
 msgstr "Peržiūrėkite bendradarbius GitHub svetainėje"
 
-#: src/windows/main_window.vala:1351 src/windows/main_window.vala:2777
+#: src/windows/main_window.vala:1355 src/windows/main_window.vala:2781
 msgid "Contributors"
 msgstr "Bendradarbiai"
 
-#: src/windows/main_window.vala:1374
+#: src/windows/main_window.vala:1378
 msgid "Filters"
 msgstr "Filtrai"
 
-#: src/windows/main_window.vala:1379 src/windows/main_window.vala:2754
+#: src/windows/main_window.vala:1383 src/windows/main_window.vala:2758
 msgid "Search"
 msgstr "Ieškoti"
 
-#: src/windows/main_window.vala:1385
+#: src/windows/main_window.vala:1389
 msgid "Main Menu"
 msgstr "Pagrindinis meniu"
 
-#: src/windows/main_window.vala:1400
+#: src/windows/main_window.vala:1404
 msgid "Search apps…"
 msgstr "Ieškoti programų…"
 
-#: src/windows/main_window.vala:1417
+#: src/windows/main_window.vala:1421
 msgid "FUSE is missing, some apps may fail to run"
 msgstr "Trūksta FUSE, kai kurios programos gali nepasileisti"
 
-#: src/windows/main_window.vala:1441
+#: src/windows/main_window.vala:1445
 msgid "Shift+click to launch app"
 msgstr "Shift+spustelėjimas programai paleisti"
 
-#: src/windows/main_window.vala:1455
+#: src/windows/main_window.vala:1459
 msgid "Sort Apps"
 msgstr "Rikiuoti programas"
 
-#: src/windows/main_window.vala:1494
+#: src/windows/main_window.vala:1498
 msgid "Grid View"
 msgstr "Tinklelio rodinys"
 
-#: src/windows/main_window.vala:1497
+#: src/windows/main_window.vala:1501
 msgid "List View"
 msgstr "Sąrašo rodinys"
 
-#: src/windows/main_window.vala:1511
+#: src/windows/main_window.vala:1515
 msgid "Default"
 msgstr "Numatyta"
 
-#: src/windows/main_window.vala:1515
+#: src/windows/main_window.vala:1519
 msgid "Name (A–Z)"
 msgstr "Pavadinimas (A-Ž)"
 
-#: src/windows/main_window.vala:1516
+#: src/windows/main_window.vala:1520
 msgid "Name (Z–A)"
 msgstr "Pavadinimas (Ž-A)"
 
-#: src/windows/main_window.vala:1520
+#: src/windows/main_window.vala:1524
 msgid "Size (Smallest First)"
 msgstr "Dydis (mažiausios pirmiau)"
 
-#: src/windows/main_window.vala:1521
+#: src/windows/main_window.vala:1525
 msgid "Size (Largest First)"
 msgstr "Dydis (didžiausios pirmiau)"
 
-#: src/windows/main_window.vala:1532
+#: src/windows/main_window.vala:1536
 msgid "Icon Size"
 msgstr "Piktogramų dydis"
 
-#: src/windows/main_window.vala:1538
+#: src/windows/main_window.vala:1542
 msgid "Zoom Out"
 msgstr "Mažinti"
 
-#: src/windows/main_window.vala:1545
+#: src/windows/main_window.vala:1549
 msgid "Zoom In"
 msgstr "Didinti"
 
-#: src/windows/main_window.vala:1781 src/windows/main_window.vala:1878
-#: src/windows/main_window.vala:1923 src/windows/main_window.vala:3072
-#: src/windows/main_window.vala:3095
+#: src/windows/main_window.vala:1785 src/windows/main_window.vala:1882
+#: src/windows/main_window.vala:1927 src/windows/main_window.vala:3076
+#: src/windows/main_window.vala:3099
 msgid "Updates already running"
 msgstr "Atnaujinimai jau vykdomi"
 
-#: src/windows/main_window.vala:1850
+#: src/windows/main_window.vala:1854
 msgid "Clear Pending Updates"
 msgstr "Išvalyti laukiančius atnaujinimus"
 
-#: src/windows/main_window.vala:1912 src/windows/main_window.vala:1939
+#: src/windows/main_window.vala:1916 src/windows/main_window.vala:1943
 msgid "Pending updates cleared"
 msgstr "Laukiantys atnaujinimai išvalyti"
 
-#: src/windows/main_window.vala:2013
+#: src/windows/main_window.vala:2017
 msgid "Update check cancelled"
 msgstr "Atnaujinimų tikrinimas atšauktas"
 
-#: src/windows/main_window.vala:2054
+#: src/windows/main_window.vala:2058
 #, c-format
 msgid "%d app(s) have updates"
 msgstr "%d programa(-os) turi atnaujinimų"
 
-#: src/windows/main_window.vala:2057
+#: src/windows/main_window.vala:2061
 msgid "No updates available right now"
 msgstr "Šiuo metu atnaujinimų nėra"
 
-#: src/windows/main_window.vala:2064
+#: src/windows/main_window.vala:2068
 msgid "Nothing queued for updating"
 msgstr "Eilėje atnaujinimui nieko nėra"
 
-#: src/windows/main_window.vala:2103 src/windows/main_window.vala:2179
+#: src/windows/main_window.vala:2107 src/windows/main_window.vala:2183
 msgid "Cancelled"
 msgstr "Atšaukta"
 
-#: src/windows/main_window.vala:2219 src/windows/main_window.vala:2238
-#: src/windows/main_window.vala:2648 src/windows/main_window.vala:2705
+#: src/windows/main_window.vala:2223 src/windows/main_window.vala:2242
+#: src/windows/main_window.vala:2652 src/windows/main_window.vala:2709
 msgid "Update failed"
 msgstr "Atnaujinimas nepavyko"
 
-#: src/windows/main_window.vala:2288
+#: src/windows/main_window.vala:2292
 msgid "Checking for Updates"
 msgstr "Tikrinami atnaujinimai"
 
-#: src/windows/main_window.vala:2291
+#: src/windows/main_window.vala:2295
 msgid "Update Apps"
 msgstr "Atnaujinti programas"
 
-#: src/windows/main_window.vala:2294
+#: src/windows/main_window.vala:2298
 msgid "Updating Apps"
 msgstr "Atnaujinamos programos"
 
-#: src/windows/main_window.vala:2358
+#: src/windows/main_window.vala:2362
 msgid "No installed apps to update"
 msgstr "Nėra įdiegtų programų atnaujinimui"
 
-#: src/windows/main_window.vala:2398
+#: src/windows/main_window.vala:2402
 #, c-format
 msgid "Updated %d app(s)"
 msgstr "Atnaujinta %d programa(-os)"
 
-#: src/windows/main_window.vala:2401
+#: src/windows/main_window.vala:2405
 #, c-format
 msgid "%d update(s) failed"
 msgstr "%d atnaujinimas(-ai) nepavyko"
 
-#: src/windows/main_window.vala:2409
+#: src/windows/main_window.vala:2413
 msgid "Add update addresses in Details to enable updates"
 msgstr ""
 "Pridėkite atnaujinimų adresus skiltyje Išsami informacija, kad įgalintumėte "
 "atnaujinimus"
 
-#: src/windows/main_window.vala:2411
+#: src/windows/main_window.vala:2415
 msgid "All supported apps are already up to date"
 msgstr "Visos palaikomos programos jau atnaujintos"
 
-#: src/windows/main_window.vala:2415
+#: src/windows/main_window.vala:2419
 #, c-format
 msgid "%d app(s) use unsupported update links"
 msgstr "%d programa(-os) naudoja nepalaikomas atnaujinimų nuorodas"
 
-#: src/windows/main_window.vala:2505
+#: src/windows/main_window.vala:2509
 #, c-format
 msgid "Update available for %s"
 msgstr "Yra atnaujinimas programai %s"
 
-#: src/windows/main_window.vala:2748
+#: src/windows/main_window.vala:2752
 msgid "Window"
 msgstr "Langas"
 
-#: src/windows/main_window.vala:2751
+#: src/windows/main_window.vala:2755
 msgid "Check for updates"
 msgstr "Tikrinti atnaujinimus"
 
-#: src/windows/main_window.vala:2752
+#: src/windows/main_window.vala:2756
 msgid "Update apps"
 msgstr "Atnaujinti programas"
 
-#: src/windows/main_window.vala:2753
+#: src/windows/main_window.vala:2757
 msgid "Show main menu"
 msgstr "Rodyti pagrindinį meniu"
 
-#: src/windows/main_window.vala:2755
+#: src/windows/main_window.vala:2759
 msgid "Toggle sidebar"
 msgstr "Perjungti šoninę juostą"
 
-#: src/windows/main_window.vala:2757
+#: src/windows/main_window.vala:2761
 msgid "Show shortcuts"
 msgstr "Rodyti sparčiuosius klavišus"
 
-#: src/windows/main_window.vala:2759
+#: src/windows/main_window.vala:2763
 msgid "Close window"
 msgstr "Uždaryti langą"
 
-#: src/windows/main_window.vala:2760
+#: src/windows/main_window.vala:2764
 msgid "Quit AppManager"
 msgstr "Išeiti iš AppManager"
 
-#: src/windows/main_window.vala:2761
+#: src/windows/main_window.vala:2765
 msgid "Toggle fullscreen"
 msgstr "Perjungti viso ekrano režimą"
 
-#: src/windows/main_window.vala:2778
+#: src/windows/main_window.vala:2782
 msgid "Credits"
 msgstr "Padėkos"
 
-#: src/windows/main_window.vala:2814
+#: src/windows/main_window.vala:2818
 msgid "AppImages"
 msgstr "AppImage failai"
 
-#: src/windows/main_window.vala:2823
+#: src/windows/main_window.vala:2827
 msgid "Install AppImage"
 msgstr "Įdiegti AppImage"
 
-#: src/windows/main_window.vala:2842
+#: src/windows/main_window.vala:2846
 msgid "Select Folder with AppImages"
 msgstr "Pasirinkite aplanką su AppImages"
 
-#: src/windows/main_window.vala:2856
+#: src/windows/main_window.vala:2860
 msgid "Cannot Import from This Location"
 msgstr "Negalima importuoti iš šios vietos"
 
-#: src/windows/main_window.vala:2857
+#: src/windows/main_window.vala:2861
 #, c-format
 msgid ""
 "This folder is inside the install folder (%s). Select a different folder to "
@@ -2815,66 +3066,66 @@ msgstr ""
 "Šis aplankas yra diegimo aplanke (%s). Pasirinkite kitą aplanką, iš kurio "
 "importuoti."
 
-#: src/windows/main_window.vala:2868
+#: src/windows/main_window.vala:2872
 msgid "Import AppImages"
 msgstr "Importuoti AppImages"
 
-#: src/windows/main_window.vala:2869
+#: src/windows/main_window.vala:2873
 #, c-format
 msgid "Install AppImages found in %s"
 msgstr "Įdiegti aplanke %s rastus AppImage failus"
 
-#: src/windows/main_window.vala:2871
+#: src/windows/main_window.vala:2875
 msgid "Move AppImages"
 msgstr "Perkelti AppImages"
 
-#: src/windows/main_window.vala:2878
+#: src/windows/main_window.vala:2882
 msgid "Import"
 msgstr "Importuoti"
 
-#: src/windows/main_window.vala:2908
+#: src/windows/main_window.vala:2912
 #, c-format
 msgid "Failed to read folder: %s"
 msgstr "Nepavyko perskaityti aplanko: %s"
 
-#: src/windows/main_window.vala:2913
+#: src/windows/main_window.vala:2917
 msgid "No AppImage files found in folder"
 msgstr "Aplanke AppImage failų nerasta"
 
-#: src/windows/main_window.vala:2924
+#: src/windows/main_window.vala:2928
 msgid "Importing AppImages…"
 msgstr "Importuojama AppImages…"
 
-#: src/windows/main_window.vala:2925
+#: src/windows/main_window.vala:2929
 #, c-format
 msgid "Installing %d AppImage(s)…"
 msgstr "Įdiegiama %d AppImage(-ių)…"
 
-#: src/windows/main_window.vala:2947
+#: src/windows/main_window.vala:2951
 msgid "Cancelling…"
 msgstr "Atšaukiama…"
 
-#: src/windows/main_window.vala:2964
+#: src/windows/main_window.vala:2968
 #, c-format
 msgid "%d of %d: %s"
 msgstr "%d iš %d: %s"
 
-#: src/windows/main_window.vala:3028
+#: src/windows/main_window.vala:3032
 #, c-format
 msgid "Imported %d app(s)"
 msgstr "Importuota %d programa(-os)"
 
-#: src/windows/main_window.vala:3031
+#: src/windows/main_window.vala:3035
 #, c-format
 msgid "Skipped %d incompatible architecture app(s)"
 msgstr "Praleista %d nesuderinamos architektūros programa(-os)"
 
-#: src/windows/main_window.vala:3034
+#: src/windows/main_window.vala:3038
 #, c-format
 msgid "%d app(s) failed to import"
 msgstr "Nepavyko importuoti %d programos(-ų)"
 
-#: src/windows/main_window.vala:3037
+#: src/windows/main_window.vala:3041
 #, c-format
 msgid "Cancelled — %d app(s) not imported"
 msgstr "Atšaukta — %d programa(-os) neimportuota(-os)"
@@ -3138,7 +3389,12 @@ msgstr ""
 "Programų smėlio dėžė ir aplankai, kuriuos gali naudoti kiekviena smėlio "
 "dėžėje veikianti programa"
 
-#: src/windows/preferences_window.vala:391
+#: src/windows/preferences_window.vala:386
+#: src/windows/preferences_window.vala:388
+msgid "Config"
+msgstr "Konfigūracija"
+
+#: src/windows/preferences_window.vala:407
 msgid ""
 "Give new apps a .home or .config folder next to the AppImage, so their data "
 "travels with the file. The AppImage runtime reads these folders and a "
@@ -3150,31 +3406,31 @@ msgstr ""
 "aplinka, o smėlio dėžėje veikianti programa jos niekada nepaleidžia, todėl "
 "nešiojamų aplankų ir numatytosios smėlio dėžės negalima įjungti kartu."
 
-#: src/windows/preferences_window.vala:394
+#: src/windows/preferences_window.vala:410
 msgid "Portable .home by Default"
 msgstr "Numatytai nešiojamas .home"
 
-#: src/windows/preferences_window.vala:395
+#: src/windows/preferences_window.vala:411
 msgid "Create a .home folder next to every newly installed AppImage"
 msgstr "Sukurti .home aplanką šalia kiekvienos naujai įdiegtos AppImage"
 
-#: src/windows/preferences_window.vala:402
+#: src/windows/preferences_window.vala:418
 msgid "Portable .config by Default"
 msgstr "Numatytai nešiojamas .config"
 
-#: src/windows/preferences_window.vala:403
+#: src/windows/preferences_window.vala:419
 msgid "Create a .config folder next to every newly installed AppImage"
 msgstr "Sukurti .config aplanką šalia kiekvienos naujai įdiegtos AppImage"
 
-#: src/windows/preferences_window.vala:411
+#: src/windows/preferences_window.vala:427
 msgid "App Sandboxing"
 msgstr "Programų smėlio dėžė"
 
-#: src/windows/preferences_window.vala:415
+#: src/windows/preferences_window.vala:431
 msgid "Sandboxing is <b>experimental</b>"
 msgstr "Smėlio dėžė yra <b>eksperimentinė</b>"
 
-#: src/windows/preferences_window.vala:418
+#: src/windows/preferences_window.vala:434
 msgid ""
 "Sandboxed apps may misbehave or stop working entirely. If an app breaks, "
 "turn its sandbox off in that app’s security settings."
@@ -3183,11 +3439,11 @@ msgstr ""
 "nustoti veikti. Jei programa sugenda, išjunkite jos smėlio dėžę tos "
 "programos saugumo nustatymuose."
 
-#: src/windows/preferences_window.vala:430
+#: src/windows/preferences_window.vala:446
 msgid "Sandbox New Apps by Default"
 msgstr "Numatytai naujas programas leisti smėlio dėžėje"
 
-#: src/windows/preferences_window.vala:431
+#: src/windows/preferences_window.vala:447
 msgid ""
 "Apps outside AppHub start on the Standard profile. AppHub downloads use the "
 "store’s sandbox template. Apps already installed are left alone."
@@ -3196,19 +3452,19 @@ msgstr ""
 "atsisiuntimams taikomas parduotuvės smėlio dėžės šablonas. Jau įdiegtos "
 "programos nekeičiamos."
 
-#: src/windows/preferences_window.vala:447
+#: src/windows/preferences_window.vala:463
 msgid "Off while new apps are sandboxed by default"
 msgstr "Išjungta, kol naujos programos numatytai leidžiamos smėlio dėžėje"
 
-#: src/windows/preferences_window.vala:454
+#: src/windows/preferences_window.vala:470
 msgid "Off while new apps get portable folders"
 msgstr "Išjungta, kol naujos programos gauna nešiojamus aplankus"
 
-#: src/windows/preferences_window.vala:472
+#: src/windows/preferences_window.vala:488
 msgid "Global Folder Access"
 msgstr "Visuotinė prieiga prie aplankų"
 
-#: src/windows/preferences_window.vala:473
+#: src/windows/preferences_window.vala:489
 msgid ""
 "Folders shared with every sandboxed app, in addition to its own permissions. "
 "Choose read-only or read and write access. A symlink only works if you also "
@@ -3218,7 +3474,7 @@ msgstr ""
 "pačios leidimų. Pasirinkite prieigą tik skaityti arba skaityti ir rašyti. "
 "Simbolinė nuoroda veikia tik tada, jei pridėsite ir aplanką, į kurį ji rodo."
 
-#: src/windows/preferences_window.vala:507
+#: src/windows/preferences_window.vala:523
 msgid ""
 "Sandboxing gives each app a private home and limits file, device and desktop-"
 "service access. It is not a safety guarantee: broad grants weaken isolation, "
@@ -3233,30 +3489,30 @@ msgstr ""
 "gali tekti perkonfigūruoti arba jos gali neveikti; nepasiekiami failai, "
 "naršyklės nuorodos ir nuotoliniai aplankai gali neveikti."
 
-#: src/windows/preferences_window.vala:514
+#: src/windows/preferences_window.vala:530
 msgid ""
 "These 19 hidden paths in your home are always shared read-only when present:"
 msgstr ""
 "Šie 19 paslėptų kelių jūsų namų aplanke, jei jie yra, visada bendrinami tik "
 "skaitymui:"
 
-#: src/windows/preferences_window.vala:528
+#: src/windows/preferences_window.vala:544
 msgid ""
 "Every sandboxed app can also use these desktop services. They have no switch:"
 msgstr ""
 "Kiekviena smėlio dėžėje veikianti programa taip pat gali naudoti šias "
 "darbalaukio paslaugas. Jos neturi jungiklio:"
 
-#: src/windows/preferences_window.vala:534
+#: src/windows/preferences_window.vala:550
 msgid "Appearance settings, through the Settings portal"
 msgstr "Išvaizdos nustatymai per Settings portalą"
 
-#: src/windows/preferences_window.vala:535
+#: src/windows/preferences_window.vala:551
 msgid "Its own name on the session bus, so single-instance apps work"
 msgstr ""
 "Savas vardas seanso magistralėje, kad veiktų vieno egzemplioriaus programos"
 
-#: src/windows/preferences_window.vala:536
+#: src/windows/preferences_window.vala:552
 msgid ""
 "Sleep and shutdown notices. The app may delay sleep for a few seconds to "
 "lock or save."
@@ -3264,22 +3520,22 @@ msgstr ""
 "Pranešimai apie miego režimą ir išjungimą. Programa gali kelioms sekundėms "
 "atidėti miego režimą, kad užsirakintų ar išsaugotų."
 
-#: src/windows/preferences_window.vala:537
+#: src/windows/preferences_window.vala:553
 msgid "Screen lock state"
 msgstr "Ekrano užrakto būsena"
 
-#: src/windows/preferences_window.vala:538
+#: src/windows/preferences_window.vala:554
 msgid "Global menu registration, on desktops that show one"
 msgstr "Globalaus meniu registravimas darbalaukiuose, kurie jį rodo"
 
-#: src/windows/preferences_window.vala:546
+#: src/windows/preferences_window.vala:562
 msgid ""
 "An app with access to your whole home folder still cannot see these folders:"
 msgstr ""
 "Programa, turinti prieigą prie viso jūsų namų aplanko, vis tiek nemato šių "
 "aplankų:"
 
-#: src/windows/preferences_window.vala:552
+#: src/windows/preferences_window.vala:568
 msgid ""
 "The applications folder, with other apps, their private folders and "
 "AppManager itself"
@@ -3287,17 +3543,17 @@ msgstr ""
 "Programų aplankas su kitomis programomis, jų privačiais aplankais ir pačiu "
 "AppManager"
 
-#: src/windows/preferences_window.vala:553
+#: src/windows/preferences_window.vala:569
 #, c-format
 msgid "AppManager’s app list and sandbox settings (%s)"
 msgstr "AppManager programų sąrašas ir smėlio dėžės nustatymai (%s)"
 
-#: src/windows/preferences_window.vala:554
+#: src/windows/preferences_window.vala:570
 #, c-format
 msgid "Other sandboxed apps’ caches (%s)"
 msgstr "Kitų smėlio dėžėje veikiančių programų podėliai (%s)"
 
-#: src/windows/preferences_window.vala:562
+#: src/windows/preferences_window.vala:578
 msgid ""
 "It can still change files that run outside the sandbox, such as your shell "
 "startup files. Give write access to your whole home only to apps you trust."
@@ -3306,27 +3562,27 @@ msgstr ""
 "pavyzdžiui, jūsų apvalkalo paleisties failus. Rašymo prieigą prie viso namų "
 "aplanko suteikite tik programoms, kuriomis pasitikite."
 
-#: src/windows/preferences_window.vala:575
+#: src/windows/preferences_window.vala:591
 msgid "About App Sandboxing"
 msgstr "Apie programų smėlio dėžę"
 
-#: src/windows/preferences_window.vala:734
+#: src/windows/preferences_window.vala:750
 msgid "Select Install Folder"
 msgstr "Pasirinkite diegimo aplanką"
 
-#: src/windows/preferences_window.vala:804
+#: src/windows/preferences_window.vala:820
 msgid "Invalid Path"
 msgstr "Neteisingas kelias"
 
-#: src/windows/preferences_window.vala:814
+#: src/windows/preferences_window.vala:830
 msgid "Install folder updated"
 msgstr "Diegimo aplankas atnaujintas"
 
-#: src/windows/preferences_window.vala:824
+#: src/windows/preferences_window.vala:840
 msgid "Move Installed Apps?"
 msgstr "Perkelti įdiegtas programas?"
 
-#: src/windows/preferences_window.vala:825
+#: src/windows/preferences_window.vala:841
 #, c-format
 msgid ""
 "This will move %d installed app(s) to the new location. This may take a "
@@ -3335,49 +3591,49 @@ msgstr ""
 "Tai perkels %d įdiegtą (-as) programą (-as) į naują vietą. Tai gali šiek "
 "tiek užtrukti, atsižvelgiant į jūsų programų dydį."
 
-#: src/windows/preferences_window.vala:828
+#: src/windows/preferences_window.vala:844
 msgid "Move Apps"
 msgstr "Perkelti programas"
 
-#: src/windows/preferences_window.vala:857
+#: src/windows/preferences_window.vala:873
 msgid "Moving Apps…"
 msgstr "Perkeliamos programos…"
 
-#: src/windows/preferences_window.vala:857
+#: src/windows/preferences_window.vala:873
 msgid "This may take a while"
 msgstr "Tai gali šiek tiek užtrukti"
 
-#: src/windows/preferences_window.vala:873
+#: src/windows/preferences_window.vala:889
 msgid "Stopping background service…"
 msgstr "Stabdoma foninė paslauga…"
 
-#: src/windows/preferences_window.vala:901
+#: src/windows/preferences_window.vala:917
 msgid "Apps moved successfully"
 msgstr "Programos sėkmingai perkeltos"
 
-#: src/windows/preferences_window.vala:903
-#: src/windows/preferences_window.vala:920
+#: src/windows/preferences_window.vala:919
+#: src/windows/preferences_window.vala:936
 msgid "Migration Failed"
 msgstr "Perkėlimas nepavyko"
 
-#: src/windows/preferences_window.vala:903
+#: src/windows/preferences_window.vala:919
 msgid "Unknown error occurred"
 msgstr "Įvyko nežinoma klaida"
 
-#: src/windows/preferences_window.vala:949
+#: src/windows/preferences_window.vala:965
 msgid "Unable to save the AppHub token"
 msgstr "Nepavyko išsaugoti AppHub prieigos rakto"
 
-#: src/windows/preferences_window.vala:949
+#: src/windows/preferences_window.vala:965
 msgid "Unable to save the GitHub token"
 msgstr "Nepavyko išsaugoti GitHub prieigos rakto"
 
-#: src/windows/preferences_window.vala:952
+#: src/windows/preferences_window.vala:968
 msgid "AppHub token saved. Test it to enable submissions."
 msgstr ""
 "AppHub prieigos raktas išsaugotas. Išbandykite jį, kad įjungtumėte paraiškas."
 
-#: src/windows/preferences_window.vala:952
+#: src/windows/preferences_window.vala:968
 msgid "GitHub token saved"
 msgstr "GitHub prieigos raktas išsaugotas"
 
@@ -3388,6 +3644,16 @@ msgstr "SHA256 patvirtinta"
 #: src/utils/ui_utils.vala:104
 msgid "From AppHub"
 msgstr "Iš AppHub"
+
+#, c-format
+#~ msgid "Custom folder: %s"
+#~ msgstr "Pasirinktinis aplankas: %s"
+
+#~ msgid "Custom folder grants are not part of AppHub sandbox v1."
+#~ msgstr "Pasirinktinių aplankų leidimai nėra AppHub smėlio dėžės v1 dalis."
+
+#~ msgid "Session bus"
+#~ msgstr "Seanso magistralė"
 
 #~ msgid "com.github.AppManager"
 #~ msgstr "com.github.AppManager"
