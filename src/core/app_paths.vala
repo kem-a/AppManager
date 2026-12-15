@@ -407,6 +407,27 @@ namespace AppManager.Core {
                 try {
                     var path = GLib.FileUtils.read_link("/proc/self/exe");
                     if (path != null && path.strip() != "") {
+                        // A package may wrap the binary as `.<name>-wrapped` and
+                        // install the real launcher next to it. Exec lines and
+                        // child processes must name the wrapper, or they run
+                        // without the environment it sets.
+                        var name = Path.get_basename(path);
+                        if (name.has_prefix(".") && name.has_suffix("-wrapped")) {
+                            var launcher = Path.build_filename(
+                                Path.get_dirname(path),
+                                name.substring(1, name.length - 9)
+                            );
+                            if (FileUtils.test(launcher, FileTest.IS_EXECUTABLE)) {
+                                // A /nix/store path dies with the next upgrade:
+                                // prefer the profile link on PATH when it is
+                                // this launcher.
+                                var linked = Environment.find_program_in_path(Path.get_basename(launcher));
+                                if (linked != null && Utils.FileUtils.same_file(linked, launcher)) {
+                                    return linked;
+                                }
+                                return launcher;
+                            }
+                        }
                         return path;
                     }
                 } catch (Error e) {
