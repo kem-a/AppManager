@@ -18,7 +18,8 @@ namespace AppManager.Core {
      * proxy passes the Settings calls but no property read, and Chromium 158+ and
      * GTK 4 use the portal only after reading its version. Without it Chromium takes
      * dark or light from the GTK theme name only, never the dark style, and GTK 4 on
-     * Wayland keeps the settings it started with.
+     * Wayland keeps the settings it started with. Chromium up to 156 reads only the
+     * FileChooser version and takes it for every portal, so that one gets a 1.
      *
      * Renamed: "<own name>-<pid>", KDBusService's name for an app that may run
      * more than once (Kdenlive). Every sandbox numbers its pids from 1, so a second
@@ -36,6 +37,11 @@ namespace AppManager.Core {
         // What is answered here is version 1; SetStatus came with 2.
         private const uint32 BACKGROUND_VERSION = 1;
         private const string SETTINGS = "org.freedesktop.portal.Settings";
+        private const string FILE_CHOOSER = "org.freedesktop.portal.FileChooser";
+        // Enough for Chromium to use the Settings portal. Chromium, GTK 4 and Godot want
+        // 3 for a portal file dialog, whose calls the proxy refuses. Can go once no app
+        // is on Electron 45 or older.
+        private const uint32 FILE_CHOOSER_VERSION = 1;
         private const string BUS_NAME = "org.freedesktop.DBus";
         private const string KDBUS_INFIX = ".kdbus-";
 
@@ -51,6 +57,7 @@ namespace AppManager.Core {
         private Mutex host_bus_lock = Mutex();
         // The host's Settings portal version once read, under host_bus_lock.
         private uint32 settings_version = 0;
+        private bool answers_file_chooser = true;
         // Own names whose pid-suffixed forms are renamed. None when the app shares
         // the host's pids, which keep those names unique.
         private string[] own_names = {};
@@ -72,6 +79,7 @@ namespace AppManager.Core {
             if (!manifest.share_processes) {
                 self.own_names = manifest.own_names;
             }
+            self.answers_file_chooser = !uses_qt_portal_theme(manifest);
             self.socket_path = proxy_socket + "-app";
             GLib.FileUtils.unlink(self.socket_path);
             try {
@@ -85,6 +93,18 @@ namespace AppManager.Core {
             }
             new Thread<void>("portal", self.accept_connections);
             return self;
+        }
+
+        // Qt's portal theme, under any of its names, moves file dialogs to the portal
+        // whatever the version.
+        private static bool uses_qt_portal_theme(SandboxManifest manifest) {
+            var theme = Environment.get_variable("QT_QPA_PLATFORMTHEME") ?? "";
+            foreach (var entry in manifest.env) {
+                if (entry.has_prefix("QT_QPA_PLATFORMTHEME=")) {
+                    theme = entry;
+                }
+            }
+            return theme.contains("xdgdesktopportal") || theme.contains("flatpak") || theme.contains("snap");
         }
 
         public void stop() {
@@ -192,6 +212,8 @@ namespace AppManager.Core {
                     number = BACKGROUND_VERSION;
                 } else if (iface == SETTINGS) {
                     number = host_settings_version();
+                } else if (iface == FILE_CHOOSER && member == "Get" && answers_file_chooser) {
+                    number = FILE_CHOOSER_VERSION;
                 }
                 if (number > 0) {
                     var version = new Variant.uint32(number);
@@ -539,7 +561,7 @@ namespace AppManager.Core {
                 if (blob[1] != (uint8) DBusMessageType.METHOD_CALL) {
                     return null;
                 }
-                if (!contains(blob, BACKGROUND) && !contains(blob, SETTINGS)) {
+                if (!contains(blob, BACKGROUND) && !contains(blob, SETTINGS) && !contains(blob, FILE_CHOOSER)) {
                     return renamed_call(blob);
                 }
                 state.lock();
