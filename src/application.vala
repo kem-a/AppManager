@@ -65,7 +65,9 @@ namespace AppManager {
             if (Core.SandboxConfig.refresh_all(registry.list())) {
                 registry.persist(false);
             }
-            Core.AppAutostart.refresh(registry.list());
+            if (Core.AppAutostart.refresh(registry.list())) {
+                registry.persist(false);
+            }
 
             add_main_option_entries(options);
             set_option_context_parameter_string("[FILE...]");

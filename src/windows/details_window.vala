@@ -776,8 +776,88 @@ namespace AppManager {
             exec_row.add_controller(exec_focus);
             exec_row.entry_activated.connect(() => { persist_unsaved_edits(); });
             props_group.add(exec_row);
+            if (!record.is_self_app()) {
+                props_group.add(build_autostart_row());
+            }
 
             return props_group;
+        }
+
+        // An app gets one login entry and its own setting wins, so the switch is locked
+        // while that setting is on. The reason stays on the row (HIG: no hidden
+        // dependencies); a plain row keeps it readable, an insensitive one would dim it.
+        private Adw.PreferencesRow build_autostart_row() {
+            // Mid-update the record is unregistered and its entry deleted; reconciling
+            // then would clear the flag before the upgrade carries it.
+            var current = registry.lookup_by_installed_path(record.installed_path ?? "");
+            if (current != null && current.id == record.id && AppAutostart.reconcile(record)) {
+                registry.update(record, false);
+            }
+            var own = AppAutostart.own_entry(record);
+            if (own != OwnAutostart.NONE) {
+                var locked_row = new Adw.ActionRow();
+                locked_row.title = _("Start at Login");
+                locked_row.subtitle = (own == OwnAutostart.BROKEN)
+                    ? _("The app’s own login option points to a temporary folder and cannot start it. Turn it off there to use this switch")
+                    : _("On in the app’s own settings. Turn it off there to use this switch");
+                locked_row.add_prefix(new Gtk.Image.from_icon_name("system-run-symbolic"));
+                var locked_switch = new Gtk.Switch();
+                locked_switch.active = (own == OwnAutostart.ENABLED);
+                locked_switch.sensitive = false;
+                locked_switch.valign = Gtk.Align.CENTER;
+                locked_row.add_suffix(locked_switch);
+                return locked_row;
+            }
+
+            var row = new Adw.ExpanderRow();
+            row.title = _("Start at Login");
+            row.subtitle = _("Open automatically when you log in. Turning on the app’s own login option replaces this");
+            row.add_prefix(new Gtk.Image.from_icon_name("system-run-symbolic"));
+            row.show_enable_switch = true;
+            row.enable_expansion = record.autostart_enabled;
+            row.expanded = false;
+
+            // No list refresh needed, and a refresh per spin click would rebuild this page.
+            UpdateFunc flush = () => {
+                registry.update(record, false);
+                AppAutostart.sync_record(record);
+            };
+            row.notify["enable-expansion"].connect(() => {
+                record.autostart_enabled = row.enable_expansion;
+                flush();
+            });
+
+            var args_row = new Adw.EntryRow();
+            args_row.title = _("Extra Login Arguments");
+            args_row.text = record.custom_autostart_args ?? "";
+            bool args_edited = false;
+            args_row.changed.connect(() => {
+                var value = args_row.text.strip();
+                record.custom_autostart_args = value == "" ? null : value;
+                args_edited = true;
+            });
+            UpdateFunc flush_args = () => {
+                if (args_edited) {
+                    args_edited = false;
+                    flush();
+                }
+            };
+            var args_focus = new Gtk.EventControllerFocus();
+            args_focus.leave.connect(() => { flush_args(); });
+            args_row.add_controller(args_focus);
+            args_row.entry_activated.connect(() => { flush_args(); });
+            row.add_row(args_row);
+
+            var delay_row = new Adw.SpinRow.with_range(0, 300, 1);
+            delay_row.title = _("Delay in Seconds");
+            delay_row.value = record.custom_autostart_delay;
+            delay_row.notify["value"].connect(() => {
+                record.custom_autostart_delay = (int) delay_row.value;
+                flush();
+            });
+            row.add_row(delay_row);
+
+            return row;
         }
 
         private Adw.ActionRow build_update_info_action_row() {

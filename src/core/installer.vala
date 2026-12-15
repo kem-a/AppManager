@@ -507,6 +507,9 @@ namespace AppManager.Core {
                 record.custom_no_display = old_record.custom_no_display;
                 record.custom_add_to_path = old_record.custom_add_to_path;
                 record.custom_env_vars = old_record.custom_env_vars;
+                record.autostart_enabled = old_record.autostart_enabled;
+                record.custom_autostart_args = old_record.custom_autostart_args;
+                record.custom_autostart_delay = old_record.custom_autostart_delay;
                 record.prerelease_enabled = old_record.prerelease_enabled;
                 record.updates_enabled = old_record.updates_enabled;
                 record.copy_sandbox_from(old_record);

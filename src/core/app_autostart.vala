@@ -1,6 +1,16 @@
 namespace AppManager.Core {
+    /** What the app's own login setting has done (AppAutostart.own_entry). */
+    public enum OwnAutostart {
+        NONE,
+        ENABLED,
+        // Runs a program from the AppImage's temporary mount, which is gone at login.
+        BROKEN
+    }
+
     /**
-     * Login entries of installed apps. The app's own setting switches them on and off.
+     * Login entries of installed apps. The app's own setting switches them on and off,
+     * and so does the "Start at Login" switch while that setting is off or missing.
+     * An app gets one entry, and its own setting wins over the switch.
      *
      * A sandboxed app writes its entry into its private home (SandboxBwrap binds that
      * folder over ~/.config/autostart even when the real home is granted), where the
@@ -16,6 +26,9 @@ namespace AppManager.Core {
      */
     public class AppAutostart {
         private const string MARKER = "X-AppManager-Autostart";
+        // Set on an entry the switch made. sandbox-run keeps it: only the GUI has the
+        // record to rewrite it from.
+        private const string USER_MARKER = "X-AppManager-Autostart-User";
         private const string PREFIX = "appmanager-";
         private const string PORTAL_ENTRY = "appmanager-portal.desktop";
         // Meaningless at login; systemd's autostart generator drops them too.
@@ -42,24 +55,61 @@ namespace AppManager.Core {
             return Path.build_filename(sandbox_home, ".config", "autostart");
         }
 
-        /** Mirrors a sandboxed record's entry; any other record has none. */
+        /**
+         * Mirrors a sandboxed record's own entry, else writes the switch's entry when
+         * it is on and the app has none of its own.
+         */
         public static void sync_record(InstallationRecord record) {
+            var path = entry_path(record.desktop_file);
+            if (path != null) {
+                var own = own_entry(record);
+                string? contents = null;
+                if (record.sandbox_enabled() && own != OwnAutostart.NONE) {
+                    var args = requested_args(private_dir(SandboxConfig.sandbox_home_path(record)));
+                    contents = build_entry(record.id, record.desktop_file, args ?? new string[0]);
+                } else if (own == OwnAutostart.NONE && record.autostart_enabled && !record.is_self_app()) {
+                    contents = build_entry(record.id, record.desktop_file, user_args(record), record);
+                }
+                sync_lock.lock();
+                put_entry(path, record.desktop_file, contents);
+                sync_lock.unlock();
+            }
             if (record.sandbox_enabled()) {
-                sync(record.id, SandboxConfig.sandbox_home_path(record), record.desktop_file);
                 remove_leftovers({ record });
-            } else {
-                remove(record.desktop_file);
             }
         }
 
         /**
-         * Runs when AppManager starts. Brings our entries in line with their records,
-         * which drops those of apps that are not sandboxed, and removes leftovers.
-         * Reads the one autostart folder, not every app's private one: sandbox-run
-         * keeps those in step. Our entries no record names are left alone, as another
-         * registry (a run with its own XDG_DATA_HOME) may own them.
+         * Turns the switch off when the app's own setting took over, or when its entry
+         * was removed outside AppManager (another autostart editor, or sandbox-run after
+         * the app's own entry had replaced it). Returns whether the record changed.
          */
-        public static void refresh(InstallationRecord[] records) {
+        public static bool reconcile(InstallationRecord record) {
+            if (!record.autostart_enabled) {
+                return false;
+            }
+            var path = entry_path(record.desktop_file);
+            if (path != null && is_user_entry(path) && own_entry(record) == OwnAutostart.NONE) {
+                return false;
+            }
+            record.autostart_enabled = false;
+            sync_record(record);
+            return true;
+        }
+
+        /**
+         * Runs when AppManager starts. Turns off switches the app took over, brings our
+         * entries in line with their records, which drops mirrored ones of apps that
+         * are not sandboxed, and removes leftovers. Reads the one autostart folder, not
+         * every app's private one: sandbox-run keeps those in step. Our entries no
+         * record names are left alone, as another registry (a run with its own
+         * XDG_DATA_HOME) may own them. Returns whether a record changed.
+         */
+        public static bool refresh(InstallationRecord[] records) {
+            bool changed = false;
+            foreach (var record in records) {
+                changed = reconcile(record) || changed;
+            }
             var names = new Gee.HashSet<string>();
             try {
                 var listing = Dir.open(autostart_dir());
@@ -68,7 +118,7 @@ namespace AppManager.Core {
                     names.add(name);
                 }
             } catch (FileError e) {
-                return;
+                return changed;
             }
             foreach (var record in records) {
                 var path = entry_path(record.desktop_file);
@@ -77,6 +127,7 @@ namespace AppManager.Core {
                 }
             }
             remove_leftovers(records);
+            return changed;
         }
 
         /**
@@ -189,7 +240,15 @@ namespace AppManager.Core {
                 return false;
             }
             var args = requested_args(private_dir(sandbox_home));
-            var contents = (args != null) ? build_entry(record_id, desktop_file, args) : null;
+            if (args == null && is_user_entry(path)) {
+                return true;
+            }
+            return put_entry(path, desktop_file, (args != null) ? build_entry(record_id, desktop_file, args) : null);
+        }
+
+        // Writes the entry, or removes ours when there is nothing to write. Returns
+        // whether an entry is in place afterwards.
+        private static bool put_entry(string path, string desktop_file, string? contents) {
             if (contents == null) {
                 remove(desktop_file);
                 return false;
@@ -301,11 +360,7 @@ namespace AppManager.Core {
                 try {
                     var keyfile = new KeyFile();
                     keyfile.load_from_file(Path.build_filename(dir, name), KeyFileFlags.NONE);
-                    if (keyfile.has_key(group, "Hidden") && keyfile.get_boolean(group, "Hidden")) {
-                        continue;
-                    }
-                    if (keyfile.has_key(group, "X-GNOME-Autostart-enabled")
-                        && !keyfile.get_boolean(group, "X-GNOME-Autostart-enabled")) {
+                    if (!is_enabled(keyfile)) {
                         continue;
                     }
                     string[] argv;
@@ -316,6 +371,92 @@ namespace AppManager.Core {
                 }
             }
             return null;
+        }
+
+        private static bool is_enabled(KeyFile keyfile) throws KeyFileError {
+            var group = KeyFileDesktop.GROUP;
+            if (keyfile.has_key(group, "Hidden") && keyfile.get_boolean(group, "Hidden")) {
+                return false;
+            }
+            return !keyfile.has_key(group, "X-GNOME-Autostart-enabled")
+                || keyfile.get_boolean(group, "X-GNOME-Autostart-enabled");
+        }
+
+        /**
+         * The app's own login entry. Exact for a sandboxed app: an enabled entry in its
+         * private folder. For any other app a guess over the real folder: an enabled
+         * entry whose program is the AppImage (by path, through PATH or a launcher
+         * link) or lies in the extracted folder, or whose file name is the app's
+         * desktop file name, as Bitwarden's is. A miss means two entries, a false
+         * match a locked switch.
+         */
+        public static OwnAutostart own_entry(InstallationRecord record) {
+            if (record.sandbox_enabled()) {
+                return requested_args(private_dir(SandboxConfig.sandbox_home_path(record))) != null
+                    ? OwnAutostart.ENABLED : OwnAutostart.NONE;
+            }
+            var installed = (record.installed_path ?? "").strip();
+            var desktop_name = Path.get_basename(record.desktop_file ?? "");
+            if (installed == "") {
+                return OwnAutostart.NONE;
+            }
+            installed = SandboxConfig.canonicalize(installed);
+            var group = KeyFileDesktop.GROUP;
+            try {
+                var listing = Dir.open(autostart_dir());
+                string? name;
+                while ((name = listing.read_name()) != null) {
+                    if (!name.has_suffix(".desktop") || name.has_prefix(PREFIX)) {
+                        continue;
+                    }
+                    try {
+                        var keyfile = new KeyFile();
+                        keyfile.load_from_file(Path.build_filename(autostart_dir(), name), KeyFileFlags.NONE);
+                        if (!is_enabled(keyfile)) {
+                            continue;
+                        }
+                        string[] argv;
+                        Shell.parse_argv(keyfile.get_string(group, "Exec"), out argv);
+                        int i = program_index(argv);
+                        var program = (i < argv.length) ? argv[i] : "";
+                        if (program != "" && !Path.is_absolute(program)) {
+                            program = Environment.find_program_in_path(program) ?? program;
+                        }
+                        var resolved = SandboxConfig.canonicalize(program);
+                        if (name == desktop_name || resolved == installed || resolved.has_prefix(installed + "/")) {
+                            return program.contains("/.mount_") ? OwnAutostart.BROKEN : OwnAutostart.ENABLED;
+                        }
+                    } catch (Error e) {
+                        debug("Ignoring autostart entry %s: %s", name, e.message);
+                    }
+                }
+            } catch (FileError e) {
+                return OwnAutostart.NONE;
+            }
+            return OwnAutostart.NONE;
+        }
+
+        private static bool is_user_entry(string path) {
+            try {
+                var keyfile = new KeyFile();
+                keyfile.load_from_file(path, KeyFileFlags.NONE);
+                return keyfile.has_key(KeyFileDesktop.GROUP, USER_MARKER);
+            } catch (Error e) {
+                return false;
+            }
+        }
+
+        private static string[] user_args(InstallationRecord record) {
+            var text = (record.custom_autostart_args ?? "").strip();
+            string[] args = {};
+            if (text != "") {
+                try {
+                    Shell.parse_argv(text, out args);
+                } catch (ShellError e) {
+                    warning("Ignoring login arguments of %s: %s", record.name, e.message);
+                }
+            }
+            return args;
         }
 
         // Index of the program, past an env prefix.
@@ -373,23 +514,36 @@ namespace AppManager.Core {
                 line.append(token);
             }
             foreach (var arg in args) {
-                line.append(" \"%s\"".printf(arg.replace("\\", "\\\\").replace("\"", "\\\"")
-                    .replace("$", "\\$").replace("`", "\\`").replace("%", "%%")));
+                line.append_c(' ').append(exec_quote(arg));
             }
             return line.str;
         }
 
-        // The host entry, or null when the app's desktop entry does not launch it
-        // sandboxed: a login entry must never start it unconfined. The app's
-        // arguments land after sandbox-run's "--", next to the user's own.
-        private static string? build_entry(string record_id, string desktop_file, string[] args) {
+        private static string exec_quote(string arg) {
+            return "\"%s\"".printf(arg.replace("\\", "\\\\").replace("\"", "\\\"")
+                .replace("$", "\\$").replace("`", "\\`").replace("%", "%%"));
+        }
+
+        // The host entry, or null when a sandboxed app's desktop entry does not launch
+        // it sandboxed: a login entry must never start it unconfined. The arguments
+        // land after sandbox-run's "--", next to the user's own. With `user` it is the
+        // switch's entry, with that record's delay.
+        private static string? build_entry(string record_id, string desktop_file, string[] args,
+                                           InstallationRecord? user = null) {
             var group = KeyFileDesktop.GROUP;
             try {
                 var source = new KeyFile();
                 source.load_from_file(desktop_file, KeyFileFlags.NONE);
                 var exec = source.get_string(group, "Exec");
-                if (!(exec + " ").contains(" %s --id=%s ".printf(SANDBOX_RUN_VERB, record_id))) {
+                if ((user == null || user.sandbox_enabled())
+                    && !(exec + " ").contains(" %s --id=%s ".printf(SANDBOX_RUN_VERB, record_id))) {
                     return null;
+                }
+                var line = launch_line(exec, args);
+                if (user != null && user.custom_autostart_delay > 0) {
+                    // X-GNOME-Autostart-Delay is an Ubuntu patch that systemd's generator ignores.
+                    line = "/bin/sh -c %s sh %s".printf(
+                        exec_quote("sleep %d; exec \"$@\"".printf(user.custom_autostart_delay)), line);
                 }
                 var entry = new KeyFile();
                 entry.set_string(group, "Type", "Application");
@@ -397,8 +551,11 @@ namespace AppManager.Core {
                 if (source.has_key(group, "Icon")) {
                     entry.set_string(group, "Icon", source.get_string(group, "Icon"));
                 }
-                entry.set_string(group, "Exec", launch_line(exec, args));
+                entry.set_string(group, "Exec", line);
                 entry.set_boolean(group, MARKER, true);
+                if (user != null) {
+                    entry.set_boolean(group, USER_MARKER, true);
+                }
                 return entry.to_data();
             } catch (Error e) {
                 warning("Cannot mirror the autostart entry of %s: %s", desktop_file, e.message);
