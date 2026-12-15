@@ -33,6 +33,7 @@
   <url type="faq">https://github.com/kem-a/AppManager/discussions/categories/q-a</url>
   <url type="donation">https://github.com/sponsors/kem-a</url>
   <url type="contribute">https://github.com/kem-a/AppManager/graphs/contributors</url>
+  <url type="vcs-browser">https://github.com/kem-a/AppManager</url>
   <provides>
     <binary>app-manager</binary>
   </provides>
