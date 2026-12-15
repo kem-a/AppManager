@@ -71,11 +71,11 @@ namespace AppManager.Core {
 
         /**
          * GTK 4 on Wayland takes these settings only from the Settings portal, and
-         * uses the portal only after reading its version property, which the filtered
-         * bus refuses (properties would also enable portals the proxy blocks). It then
-         * falls back to built-in defaults: window buttons on the right, the default
-         * icon theme, "Sans 10". So the host portal's values go in as a settings.ini,
-         * read at startup: later changes reach the app on its next launch.
+         * uses the portal only after reading its version property, which only
+         * SandboxPortal answers. A launch without it (no session bus proxy) falls
+         * back to built-in defaults: window buttons on the right, the default icon
+         * theme, "Sans 10". So the host portal's values also go in as a settings.ini,
+         * read at startup: there later changes reach the app on its next launch.
          */
         public static string? host_gtk_settings() {
             try {

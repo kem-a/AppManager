@@ -702,7 +702,8 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                 SandboxSettings.seed(manifest.home);
             }
 
-            // GTK 4 cannot use the Settings portal here; see SandboxSettings.host_gtk_settings.
+            // GTK 4 reaches the Settings portal only through SandboxPortal; see
+            // SandboxSettings.host_gtk_settings.
             var gtk_settings_dir = manifest.full_session_bus ? null : add_gtk_settings();
 
             // libadwaita takes the color scheme from GSettings only with this set. With

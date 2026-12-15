@@ -370,7 +370,8 @@ namespace AppManager.Core {
          * The Settings portal alone, for every app: apps following Granite's pattern
          * (Planify) read the color scheme only here, and libadwaita gets live changes
          * through it. It exposes nothing the ro-bound dconf does not. As with
-         * screenshot_rules, properties stay refused.
+         * screenshot_rules, properties stay refused; SandboxPortal answers the
+         * version read.
          */
         public static Gee.ArrayList<string> settings_portal_rules() {
             var rules = new Gee.ArrayList<string>();

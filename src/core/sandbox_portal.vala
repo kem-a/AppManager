@@ -14,6 +14,12 @@ namespace AppManager.Core {
      * more than the app can do by writing the entry itself; apps built for Flatpak
      * ask the portal and write nothing.
      *
+     * Also answered: reads of the Settings portal's version, with the host's. The
+     * proxy passes the Settings calls but no property read, and Chromium 158+ and
+     * GTK 4 use the portal only after reading its version. Without it Chromium takes
+     * dark or light from the GTK theme name only, never the dark style, and GTK 4 on
+     * Wayland keeps the settings it started with.
+     *
      * Renamed: "<own name>-<pid>", KDBusService's name for an app that may run
      * more than once (Kdenlive). Every sandbox numbers its pids from 1, so a second
      * instance would ask the host bus for the first one's name and quit. The bus
@@ -29,6 +35,7 @@ namespace AppManager.Core {
         private const string BACKGROUND = "org.freedesktop.portal.Background";
         // What is answered here is version 1; SetStatus came with 2.
         private const uint32 BACKGROUND_VERSION = 1;
+        private const string SETTINGS = "org.freedesktop.portal.Settings";
         private const string BUS_NAME = "org.freedesktop.DBus";
         private const string KDBUS_INFIX = ".kdbus-";
 
@@ -42,6 +49,8 @@ namespace AppManager.Core {
         private Cancellable cancellable = new Cancellable();
         private DBusConnection? host_bus = null;
         private Mutex host_bus_lock = Mutex();
+        // The host's Settings portal version once read, under host_bus_lock.
+        private uint32 settings_version = 0;
         // Own names whose pid-suffixed forms are renamed. None when the app shares
         // the host's pids, which keep those names unique.
         private string[] own_names = {};
@@ -107,11 +116,7 @@ namespace AppManager.Core {
         private string? portal_owner() {
             host_bus_lock.lock();
             try {
-                if (host_bus == null) {
-                    host_bus = Bus.get_sync(BusType.SESSION);
-                    host_bus.set_exit_on_close(false);
-                }
-                var reply = host_bus.call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus",
+                var reply = host().call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus",
                     "org.freedesktop.DBus", "GetNameOwner", new Variant("(s)", PORTAL_NAME),
                     new VariantType("(s)"), DBusCallFlags.NONE, 2000);
                 string owner;
@@ -123,6 +128,36 @@ namespace AppManager.Core {
             } finally {
                 host_bus_lock.unlock();
             }
+        }
+
+        // The host's Settings portal version, 0 when there is none to pass on.
+        private uint32 host_settings_version() {
+            host_bus_lock.lock();
+            try {
+                if (settings_version == 0) {
+                    var reply = host().call_sync(PORTAL_NAME, PORTAL_PATH, "org.freedesktop.DBus.Properties", "Get",
+                        new Variant("(ss)", SETTINGS, "version"), new VariantType("(v)"), DBusCallFlags.NONE, 2000);
+                    var version = reply.get_child_value(0).get_variant();
+                    if (version.is_of_type(VariantType.UINT32)) {
+                        settings_version = version.get_uint32();
+                    }
+                }
+                return settings_version;
+            } catch (Error e) {
+                debug("Sandbox: no Settings portal version: %s", e.message);
+                return 0;
+            } finally {
+                host_bus_lock.unlock();
+            }
+        }
+
+        // The host session bus. host_bus_lock must be held.
+        private DBusConnection host() throws Error {
+            if (host_bus == null) {
+                host_bus = Bus.get_sync(BusType.SESSION);
+                host_bus.set_exit_on_close(false);
+            }
+            return host_bus;
         }
 
         /**
@@ -143,18 +178,30 @@ namespace AppManager.Core {
                 result = request_background(body.get_child_value(1), client_name, out response);
             } else if (call.get_interface() == "org.freedesktop.DBus.Properties" && body != null) {
                 // Clients read the version before the first call (zbus reads them all)
-                // and give up when refused. Only for this interface: GTK 4 switches
+                // and give up when refused. Only for these interfaces: GTK 4 switches
                 // to every portal whose version it can read.
-                var version = new Variant.uint32(BACKGROUND_VERSION);
-                if (member == "GetAll" && body.is_of_type(new VariantType("(s)"))
-                    && body.get_child_value(0).get_string() == BACKGROUND) {
-                    var all = new VariantBuilder(new VariantType("a{sv}"));
-                    all.add("{sv}", "version", version);
-                    result = new Variant("(a{sv})", all);
+                string? iface = null;
+                if (member == "GetAll" && body.is_of_type(new VariantType("(s)"))) {
+                    iface = body.get_child_value(0).get_string();
                 } else if (member == "Get" && body.is_of_type(new VariantType("(ss)"))
-                    && body.get_child_value(0).get_string() == BACKGROUND
                     && body.get_child_value(1).get_string() == "version") {
-                    result = new Variant("(v)", version);
+                    iface = body.get_child_value(0).get_string();
+                }
+                uint32 number = 0;
+                if (iface == BACKGROUND) {
+                    number = BACKGROUND_VERSION;
+                } else if (iface == SETTINGS) {
+                    number = host_settings_version();
+                }
+                if (number > 0) {
+                    var version = new Variant.uint32(number);
+                    if (member == "GetAll") {
+                        var all = new VariantBuilder(new VariantType("a{sv}"));
+                        all.add("{sv}", "version", version);
+                        result = new Variant("(a{sv})", all);
+                    } else {
+                        result = new Variant("(v)", version);
+                    }
                 }
             }
             if (result == null) {
@@ -492,7 +539,7 @@ namespace AppManager.Core {
                 if (blob[1] != (uint8) DBusMessageType.METHOD_CALL) {
                     return null;
                 }
-                if (!contains(blob, BACKGROUND)) {
+                if (!contains(blob, BACKGROUND) && !contains(blob, SETTINGS)) {
                     return renamed_call(blob);
                 }
                 state.lock();
