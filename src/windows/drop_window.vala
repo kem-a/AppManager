@@ -979,8 +979,7 @@ namespace AppManager {
             // AppManager never sandboxes itself, so neither the switch nor the shield applies.
             bool available = AppPaths.sandbox_available && !is_self_app;
             if (!sandbox_overridden) {
-                bool by_default = download_policy != null || settings.get_boolean("default-sandbox-enabled");
-                sandbox_action.set_state(new Variant.boolean(available && by_default));
+                sandbox_action.set_state(new Variant.boolean(available && settings.get_boolean("default-sandbox-enabled")));
             }
             sandbox_action.set_enabled(available);
             sandbox_badge.visible = available && sandbox_action.get_state().get_boolean();

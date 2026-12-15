@@ -934,8 +934,7 @@ Examples:
 
             bool from_apphub = appimg_policies.has_key(appimage_path);
             // Same rule as the drop window's shield; AppManager never sandboxes itself.
-            if (AppPaths.sandbox_available && !is_self_app
-                && (from_apphub || settings.get_boolean("default-sandbox-enabled"))) {
+            if (AppPaths.sandbox_available && !is_self_app && settings.get_boolean("default-sandbox-enabled")) {
                 dialog.set_title_prefix(UiUtils.sandbox_indicator());
             }
 

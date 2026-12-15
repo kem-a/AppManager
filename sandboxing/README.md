@@ -86,15 +86,19 @@ keeps file chooser bookmarks.
 
 ## Apps installed from AppHub
 
-Downloads matching [AppHub](https://xlc-dev.github.io/apphub/)'s catalog receive
-the store's per-app sandbox template. The downloaded URL and SHA-256 must match
+When **Sandbox New Apps by Default** is on, downloads matching
+[AppHub](https://xlc-dev.github.io/apphub/)'s catalog receive the store's per-app
+sandbox template instead of Standard. The downloaded URL and SHA-256 must match
 the catalog before that template is applied. For example, a music player can
 receive read-only Music access, while an image editor can have network and sound
-disabled. The Standard-default preference applies to apps outside AppHub.
+disabled. When the preference is off, AppHub downloads install unsandboxed like
+any other app, unless you turn on **Sandboxed** in the installer. The template is
+kept, so selecting **AppHub** later applies it.
 
 Your changes, including turning sandboxing off, survive restarts and updates.
 Existing installed-app settings take precedence when an app is first recognized
-as an AppHub download. Selecting **AppHub** restores the saved template. After
+as an AppHub download; with the preference off, an unsandboxed app stays
+unsandboxed. Selecting **AppHub** restores the saved template. After
 uninstalling and reinstalling, only folders you added are restored;
 the app otherwise receives its current template or normal installation defaults.
 

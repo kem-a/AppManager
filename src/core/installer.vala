@@ -390,8 +390,10 @@ namespace AppManager.Core {
             if (resolved_policy != null && resolved_policy.sha256 != null && resolved_policy.sha256 != incoming_checksum) {
                 throw new AppHubPolicyError.ARTIFACT_MISMATCH(_("The AppHub sandbox policy could not be matched to this download."));
             }
+            // Same rule as the carry in install_sync.
             bool preserve_permissions = old_record.apphub_policy_customized
-                || (old_record.apphub_id == null && old_record.sandbox_profile != null);
+                || (old_record.apphub_id == null
+                    && (old_record.sandbox_profile != null || !settings.get_boolean("default-sandbox-enabled")));
             if (!preserve_permissions && !old_record.is_self_app()) {
                 if (resolved_policy != null) {
                     // Refused before the uninstall, so the installed version stays. An app that
@@ -514,8 +516,10 @@ namespace AppManager.Core {
                 record.updates_enabled = old_record.updates_enabled;
                 record.copy_sandbox_from(old_record);
                 // First catalog recognition must not replace existing non-store
-                // permissions, including configurations made by older builds.
-                if (policy != null && old_record.apphub_id == null && old_record.sandbox_profile != null) {
+                // permissions, including configurations made by older builds. With the
+                // sandbox default off, an unsandboxed app stays unsandboxed.
+                if (policy != null && old_record.apphub_id == null
+                    && (old_record.sandbox_profile != null || !settings.get_boolean("default-sandbox-enabled"))) {
                     record.apphub_policy_customized = true;
                 }
                 // Note: original_* values will be updated from the new AppImage's .desktop
@@ -1157,10 +1161,13 @@ namespace AppManager.Core {
                 record.original_action_args = capture_action_args(desktop_entry, out action_env);
                 record.original_action_env_vars = action_env;
 
+                // The installer's switch, else the Preferences default. AppHub downloads follow it too.
+                bool sandbox_on = sandbox == SandboxChoice.ON
+                    || (sandbox == SandboxChoice.DEFAULT && settings.get_boolean("default-sandbox-enabled"));
                 if (record.apphub_policy != null && record.apphub_id != null
                     && !record.apphub_policy_customized && !record.is_self_app()) {
-                    if (!is_upgrade && sandbox == SandboxChoice.OFF) {
-                        // Turned off in the installer: the template stays for a later restore.
+                    if (!is_upgrade && !sandbox_on) {
+                        // Sandbox off: the template stays for a later restore.
                         record.sandbox_profile = SANDBOX_PROFILE_OFF;
                         record.apphub_policy_customized = true;
                     } else {
@@ -1169,7 +1176,7 @@ namespace AppManager.Core {
                     }
                 } else if (!is_upgrade && sandbox_error != null && !record.is_self_app()) {
                     // The listing's sandbox cannot be applied: install only with the sandbox off.
-                    if (sandbox != SandboxChoice.OFF) throw new AppHubPolicyError.UNSUPPORTED(sandbox_error);
+                    if (sandbox_on) throw new AppHubPolicyError.UNSUPPORTED(sandbox_error);
                     // Own permissions from now on, so updates do not refuse it either.
                     record.apphub_policy_customized = true;
                 }
@@ -1183,8 +1190,7 @@ namespace AppManager.Core {
                     && !record.apphub_policy_customized
                     && AppPaths.sandbox_available
                     && SandboxConfig.supports_record(record)
-                    && (sandbox == SandboxChoice.ON
-                        || (sandbox == SandboxChoice.DEFAULT && settings.get_boolean("default-sandbox-enabled")))) {
+                    && sandbox_on) {
                     SandboxConfig.apply_preset(record, SANDBOX_PROFILE_STANDARD);
                 }
                 // Carried active settings may be unsupported after a mode change or
