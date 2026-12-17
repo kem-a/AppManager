@@ -234,6 +234,9 @@ namespace AppManager {
             // update_group will be handled inside build_app_updates_page()
             props_group.add(build_path_row());
             props_group.add(build_nodisplay_row());
+            if (!record.is_self_app()) {
+                props_group.add(build_autostart_row());
+            }
             props_group.add(build_advanced_action_row());
             
             detail_page.add(props_group);
@@ -785,9 +788,6 @@ namespace AppManager {
             exec_row.add_controller(exec_focus);
             exec_row.entry_activated.connect(() => { persist_unsaved_edits(); });
             props_group.add(exec_row);
-            if (!record.is_self_app()) {
-                props_group.add(build_autostart_row());
-            }
 
             return props_group;
         }
