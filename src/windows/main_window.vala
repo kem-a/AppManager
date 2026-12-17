@@ -1878,6 +1878,8 @@ namespace AppManager {
                     start_update_install();
                     break;
                 case UpdateWorkflowState.CHECKING:
+                    handle_cancel_clicked();
+                    break;
                 case UpdateWorkflowState.UPDATING:
                     add_toast(_("Updates already running"));
                     break;
@@ -1889,6 +1891,9 @@ namespace AppManager {
                 update_cancellable.cancel();
                 if (cancel_button != null) {
                     cancel_button.set_sensitive(false);
+                }
+                if (update_state == UpdateWorkflowState.CHECKING && update_button != null) {
+                    update_button.set_sensitive(false);
                 }
             }
         }
@@ -1970,8 +1975,14 @@ namespace AppManager {
                     }
                     return false;
                 }
-                if (update_state == UpdateWorkflowState.UPDATING
-                    || update_state == UpdateWorkflowState.CHECKING) {
+                if (update_state == UpdateWorkflowState.CHECKING) {
+                    if (update_cancellable == null || update_cancellable.is_cancelled()) {
+                        return false;
+                    }
+                    handle_cancel_clicked();
+                    return true;
+                }
+                if (update_state == UpdateWorkflowState.UPDATING) {
                     if (cancel_button == null || !cancel_button.get_visible() || !cancel_button.get_sensitive()) {
                         return false;
                     }
@@ -2275,12 +2286,13 @@ namespace AppManager {
             }
 
             var busy = (state == UpdateWorkflowState.CHECKING || state == UpdateWorkflowState.UPDATING);
-            update_update_button_sensitive(busy);
+            var updating = state == UpdateWorkflowState.UPDATING;
+            // While checking, the update button itself cancels.
+            update_update_button_sensitive(updating);
 
-            // Show/hide cancel button
             if (cancel_button != null) {
-                cancel_button.set_visible(busy);
-                cancel_button.set_sensitive(busy);
+                cancel_button.set_visible(updating);
+                cancel_button.set_sensitive(updating);
             }
 
             update_button_spinner_widget.set_visible(busy);
@@ -2289,7 +2301,7 @@ namespace AppManager {
             string label;
             switch (state) {
                 case UpdateWorkflowState.CHECKING:
-                    label = _("Checking for Updates");
+                    label = _("Cancel Updates");
                     break;
                 case UpdateWorkflowState.READY_TO_UPDATE:
                     label = _("Update Apps");
