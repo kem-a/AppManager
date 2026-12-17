@@ -757,10 +757,9 @@ namespace AppManager.Core {
                 filesystem.add_object_element(rule);
             }
             foreach (var entry in record.sandbox_other_dirs ?? new string[0]) {
-                var text = entry.strip();
-                var writable = text.has_suffix(":rw");
-                if (!writable && text.has_suffix(":ro")) text = text.substring(0, text.length - 3);
-                else if (writable) text = text.substring(0, text.length - 3);
+                string mode;
+                var text = SandboxConfig.split_mode(entry.strip(), "ro", out mode);
+                var writable = mode != "ro";
                 // A template's folder paths go back as they were listed.
                 bool path = text.has_prefix("~/") || text.has_prefix("/");
                 if (!(path || text in new string[] { "home", "public-share", "templates", "removable-media" }) || !locations.add(text)) continue;

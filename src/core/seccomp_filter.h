@@ -12,7 +12,8 @@
  *
  * allow_bluetooth adds AF_BLUETOOTH to the socket families the app may use.
  * Without it a Bluetooth app cannot open its socket even with the bus rule.
+ * allow_devel lifts the block on ptrace, perf_event_open and personality.
  */
-int am_seccomp_build_fd (int allow_bluetooth);
+int am_seccomp_build_fd (int allow_bluetooth, int allow_devel);
 
 #endif /* AM_SECCOMP_FILTER_H */

@@ -90,7 +90,7 @@ add_rules (scmp_filter_ctx ctx, const struct am_rule *rules, size_t n)
 }
 
 int
-am_seccomp_build_fd (int allow_bluetooth)
+am_seccomp_build_fd (int allow_bluetooth, int allow_devel)
 {
   /* Everything is allowed except what follows. An allowlist would be stronger
    * and would also break every app that uses a syscall nobody thought of. */
@@ -130,10 +130,6 @@ am_seccomp_build_fd (int allow_bluetooth)
     { SCMP_SYS (umount2),        EPERM, 0, { 0 } },
     { SCMP_SYS (pivot_root),     EPERM, 0, { 0 } },
     { SCMP_SYS (chroot),         EPERM, 0, { 0 } },
-    /* Seeing other processes' performance data is seeing their behaviour. */
-    { SCMP_SYS (perf_event_open), EPERM, 0, { 0 } },
-    /* Attaching to another process would defeat everything else here. */
-    { SCMP_SYS (ptrace),         EPERM, 0, { 0 } },
     /* A new user namespace would let the app become root inside it and mount. */
     { SCMP_SYS (clone),          EPERM, 1, AM_CLONE_NEWUSER_CMP },
     /* TIOCSTI injects keystrokes into the controlling terminal, which is how a
@@ -145,10 +141,6 @@ am_seccomp_build_fd (int allow_bluetooth)
       SCMP_A1 (SCMP_CMP_MASKED_EQ, 0xFFFFFFFFu, (int) TIOCSTI) },
     { SCMP_SYS (ioctl),          EPERM, 1,
       SCMP_A1 (SCMP_CMP_MASKED_EQ, 0xFFFFFFFFu, (int) TIOCLINUX) },
-    /* A non-default personality changes how other syscalls behave, including
-     * turning off address-space randomization. */
-    { SCMP_SYS (personality),    EPERM, 1,
-      SCMP_A0 (SCMP_CMP_NE, AM_PER_LINUX) },
 
     /* ENOSYS, not EPERM: userspace has a working fallback for each of these
      * and takes it when told the kernel is too old. */
@@ -160,6 +152,18 @@ am_seccomp_build_fd (int allow_bluetooth)
     { SCMP_SYS (fsmount),        ENOSYS, 0, { 0 } },
     { SCMP_SYS (fspick),         ENOSYS, 0, { 0 } },
     { SCMP_SYS (mount_setattr),  ENOSYS, 0, { 0 } },
+  };
+
+  /* What flatpak's --allow=devel lifts, for debuggers, Wine and crash reporters. */
+  const struct am_rule blocked_without_devel[] = {
+    /* Seeing other processes' performance data is seeing their behaviour. */
+    { SCMP_SYS (perf_event_open), EPERM, 0, { 0 } },
+    /* Attaching to another process would defeat everything else here. */
+    { SCMP_SYS (ptrace),         EPERM, 0, { 0 } },
+    /* A non-default personality changes how other syscalls behave, including
+     * turning off address-space randomization. */
+    { SCMP_SYS (personality),    EPERM, 1,
+      SCMP_A0 (SCMP_CMP_NE, AM_PER_LINUX) },
   };
 
   if (ctx == NULL)
@@ -178,6 +182,9 @@ am_seccomp_build_fd (int allow_bluetooth)
     goto out;
 
   r = add_rules (ctx, blocked, sizeof (blocked) / sizeof (blocked[0]));
+  if (r >= 0 && !allow_devel)
+    r = add_rules (ctx, blocked_without_devel,
+                   sizeof (blocked_without_devel) / sizeof (blocked_without_devel[0]));
   if (r < 0)
     goto out;
 
@@ -248,9 +255,10 @@ out:
 #else /* !HAVE_LIBSECCOMP */
 
 int
-am_seccomp_build_fd (int allow_bluetooth)
+am_seccomp_build_fd (int allow_bluetooth, int allow_devel)
 {
   (void) allow_bluetooth;
+  (void) allow_devel;
   return -1;
 }
 

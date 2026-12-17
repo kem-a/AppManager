@@ -72,6 +72,7 @@ namespace AppManager.Core {
             record.sandbox_display = null;
             record.sandbox_share_processes = false;
             record.sandbox_share_ipc = false;
+            record.sandbox_allow_devel = false;
             record.sandbox_session_bus = null;
             record.sandbox_system_bus = null;
             record.sandbox_session_rules = null;
@@ -140,14 +141,14 @@ namespace AppManager.Core {
                     record.sandbox_allow_accessibility, record.sandbox_allow_network_info, record.sandbox_allow_bluetooth,
                     record.sandbox_allow_location, record.sandbox_allow_keyring, record.sandbox_allow_online_accounts,
                     record.sandbox_allow_polkit, record.sandbox_allow_screenshots, record.sandbox_allow_screen_sharing, record.sandbox_share_processes,
-                    record.sandbox_share_ipc, record.sandbox_allow_security_keys };
+                    record.sandbox_share_ipc, record.sandbox_allow_security_keys, record.sandbox_allow_devel };
                 bool[] wanted_flags = { expected.sandbox_allow_network, expected.sandbox_allow_audio, expected.sandbox_allow_x11,
                     expected.sandbox_allow_gpu, expected.sandbox_allow_camera, expected.sandbox_allow_input, expected.sandbox_allow_dbus,
                     expected.sandbox_allow_notifications, expected.sandbox_allow_tray, expected.sandbox_allow_media_controls,
                     expected.sandbox_allow_accessibility, expected.sandbox_allow_network_info, expected.sandbox_allow_bluetooth,
                     expected.sandbox_allow_location, expected.sandbox_allow_keyring, expected.sandbox_allow_online_accounts,
                     expected.sandbox_allow_polkit, expected.sandbox_allow_screenshots, expected.sandbox_allow_screen_sharing, expected.sandbox_share_processes,
-                    expected.sandbox_share_ipc, expected.sandbox_allow_security_keys };
+                    expected.sandbox_share_ipc, expected.sandbox_allow_security_keys, expected.sandbox_allow_devel };
                 for (int i = 0; i < actual_flags.length; i++) if (actual_flags[i] != wanted_flags[i]) return false;
                 foreach (var location in new string[] { "downloads", "documents", "desktop", "pictures", "videos", "music" }) {
                     if (folder_access(record, location) != folder_access(expected, location)) return false;
@@ -189,7 +190,7 @@ namespace AppManager.Core {
                 && !r.sandbox_allow_pictures
                 && !r.sandbox_allow_videos
                 && !r.sandbox_allow_music
-                && !r.sandbox_share_processes && !r.sandbox_share_ipc
+                && !r.sandbox_share_processes && !r.sandbox_share_ipc && !r.sandbox_allow_devel
                 && r.sandbox_display == (open ? "wayland-or-x11" : null)
                 && r.sandbox_session_bus == null && r.sandbox_system_bus == null
                 && (r.sandbox_read_only_dirs == null || r.sandbox_read_only_dirs.length == 0)
@@ -500,9 +501,8 @@ namespace AppManager.Core {
          * The path below the host's XDG config or data home a Flatpak
          * "xdg-config/<path>[:ro|:rw|:create]" or "xdg-data/<path>" grant names, with
          * its base ("config" or "data") and mode (rw when unstated), or null when it
-         * is not one or is not inside the shared theming. Only those are honoured:
-         * the grant can widen what every sandbox already reads (Inkscape's GTK 3
-         * bookmarks), never open another host folder such as the launchers.
+         * is not one. The login entries and AppManager's own data stay out:
+         * AppAutostart mirrors the first, and the second holds the sandbox's own rules.
          */
         public static string? base_dir_grant(string token, out string base_name, out string mode) {
             base_name = "";
@@ -527,7 +527,7 @@ namespace AppManager.Core {
                 if (part == "" || part == "." || part == ".." || ":" in part) return null;
             }
             base_name = prefix.substring("xdg-".length);
-            return shared_appearance_root(Path.build_filename(host_base_dir(base_name), spec)) != null ? spec : null;
+            return parts[0] == (base_name == "config" ? "autostart" : DATA_DIRNAME) ? null : spec;
         }
 
         /** The host's XDG home for a base_dir_grant base. */
@@ -541,6 +541,53 @@ namespace AppManager.Core {
                 if (path == shared || path.has_prefix(shared + "/")) return shared;
             }
             return null;
+        }
+
+        /** `entries` without `entry`, or null when nothing is left. */
+        public static string[]? without(string[]? entries, string entry) {
+            var kept = new Gee.ArrayList<string>();
+            foreach (var existing in entries ?? new string[0]) {
+                if (existing != entry) kept.add(existing);
+            }
+            return kept.size > 0 ? kept.to_array() : null;
+        }
+
+        /** Splits a "path[:ro|:rw|:create]" entry; `fallback` is the mode of a bare path. */
+        public static string split_mode(string entry, string fallback, out string mode) {
+            foreach (var suffix in new string[] { "ro", "rw", "create" }) {
+                if (entry.has_suffix(":" + suffix)) {
+                    mode = suffix;
+                    return entry.substring(0, entry.length - suffix.length - 1);
+                }
+            }
+            mode = fallback;
+            return entry;
+        }
+
+        // Folders and sockets that hand an app the host rather than its files: shared
+        // temp folders (tmux keeps a socket in /tmp that runs commands), the raw session
+        // and system bus, systemd, system-wide container sockets, and what the sandbox
+        // builds itself.
+        private const string[] REFUSED_TREES = {
+            "/tmp", "/var/tmp", "/run/user", "/run/dbus", "/run/systemd", "/run/docker", "/run/docker.sock",
+            "/run/containerd", "/run/podman", "/run/libvirt", "/run/flatpak", "/run/app-manager-home", "/proc", "/dev"
+        };
+
+        /**
+         * Whether a resolved path is one no AppHub template or Flathub listing may
+         * grant. Folders the user picks are not checked. A folder that holds the home
+         * would replace the private one, and whole /run, /var and /sys hold mount
+         * points and nodes the sandbox sets up itself.
+         */
+        public static bool refused_path(string path) {
+            foreach (var home in new string[] { Environment.get_home_dir(), canonicalize(Environment.get_home_dir()) }) {
+                if (path.has_prefix(home + "/")) return false;
+                if (path == "/" || path == home || home.has_prefix(path + "/")) return true;
+            }
+            foreach (var tree in REFUSED_TREES) {
+                if (path == tree || path.has_prefix(tree + "/")) return true;
+            }
+            return path in new string[] { "/run", "/var", "/sys" };
         }
 
         /**

@@ -61,6 +61,7 @@ namespace AppManager.Core {
         public string display = "legacy";
         public bool share_processes = false;
         public bool share_ipc = false;
+        public bool devel = false;
         public string session_bus_access = "legacy";
         public string system_bus_access = "legacy";
         public string[] session_rules = new string[0];
@@ -115,6 +116,7 @@ namespace AppManager.Core {
             // another process there, and the check fails.
             m.share_processes = record.sandbox_share_processes || record.sandbox_allow_polkit;
             m.share_ipc = record.sandbox_share_ipc;
+            m.devel = record.sandbox_allow_devel;
             m.session_bus_access = record.sandbox_session_bus ?? "legacy";
             m.system_bus_access = record.sandbox_system_bus ?? "legacy";
             m.session_rules = record.sandbox_session_rules ?? new string[0];
@@ -143,7 +145,7 @@ namespace AppManager.Core {
             foreach (var entry in record.sandbox_extra_dirs ?? new string[0]) {
                 requested.add(entry);
             }
-            // A template never reaches AppManager's own folders: an app could rewrite its own
+            // Nor does it reach AppManager's own folders: an app could rewrite its own
             // sandbox there. Parents of them are fine, the bwrap step hides them inside.
             var own = new string[] {
                 SandboxConfig.canonicalize(Path.get_dirname(record.installed_path ?? "/")),
@@ -151,10 +153,12 @@ namespace AppManager.Core {
                 SandboxConfig.canonicalize(Path.build_filename(Environment.get_user_cache_dir(), DATA_DIRNAME))
             };
             foreach (var entry in template_paths) {
-                var path = SandboxConfig.canonicalize(SandboxConfig.strip_access_suffix(entry));
+                string mode;
+                var path = SandboxConfig.canonicalize(SandboxConfig.split_mode(entry, "ro", out mode));
                 bool inside = false;
                 foreach (var dir in own) inside = inside || path == dir || path.has_prefix(dir + "/");
                 if (inside) warning("Sandbox: template folder %s is inside AppManager's own folders, not granted", path);
+                else if (SandboxConfig.refused_path(path)) warning("Sandbox: template folder %s reaches past the sandbox, not granted", path);
                 else requested.add(entry);
             }
             foreach (var entry in SandboxConfig.global_extra_dirs()) {
@@ -167,16 +171,14 @@ namespace AppManager.Core {
                 if (entry == null || entry.strip() == "") {
                     continue;
                 }
-                var trimmed = entry.strip();
-                var writable = trimmed.has_suffix(":rw");
-                var path = writable ? trimmed.substring(0, trimmed.length - 3) : trimmed;
+                string mode;
                 // Resolve here as well as when the UI stores it, so entries written by
                 // an older build are corrected too. See SandboxConfig.canonicalize.
-                path = SandboxConfig.canonicalize(path);
+                var path = SandboxConfig.canonicalize(SandboxConfig.split_mode(entry.strip(), "ro", out mode));
                 if (!seen.add(path)) {
                     continue;
                 }
-                extras.add(writable ? "%s:rw".printf(path) : path);
+                extras.add(mode == "ro" ? path : "%s:%s".printf(path, mode));
             }
             // Parents first, so a folder inside a granted one keeps its own access (more specific wins).
             extras.sort((a, b) => a.split("/").length - b.split("/").length);
@@ -253,6 +255,7 @@ namespace AppManager.Core {
                 kf.set_string(GROUP_PERMISSIONS, "display", display);
                 kf.set_boolean(GROUP_PERMISSIONS, "share-processes", share_processes);
                 kf.set_boolean(GROUP_PERMISSIONS, "share-ipc", share_ipc);
+                kf.set_boolean(GROUP_PERMISSIONS, "devel", devel);
                 kf.set_string(GROUP_PERMISSIONS, "session-bus-access", session_bus_access);
                 kf.set_string(GROUP_PERMISSIONS, "system-bus-access", system_bus_access);
                 kf.set_string_list(GROUP_PERMISSIONS, "session-rules", session_rules);
@@ -335,6 +338,7 @@ namespace AppManager.Core {
             m.display = read_string(kf, GROUP_PERMISSIONS, "display", "legacy");
             m.share_processes = read_bool(kf, GROUP_PERMISSIONS, "share-processes", false);
             m.share_ipc = read_bool(kf, GROUP_PERMISSIONS, "share-ipc", false);
+            m.devel = read_bool(kf, GROUP_PERMISSIONS, "devel", false);
             m.session_bus_access = read_string(kf, GROUP_PERMISSIONS, "session-bus-access", "legacy");
             m.system_bus_access = read_string(kf, GROUP_PERMISSIONS, "system-bus-access", "legacy");
             m.session_rules = read_list(kf, GROUP_PERMISSIONS, "session-rules");
@@ -402,14 +406,23 @@ namespace AppManager.Core {
             return true;
         }
 
-        /** An exact "see|talk|own:name" bus rule, the form a manifest accepts. */
+        /**
+         * A "see|talk|own:name" bus rule, the form a manifest accepts. "name.*" stands for
+         * the names below a service's own (Zen takes org.mozilla.zen.<profile>), never
+         * for everything of a vendor.
+         */
         public static bool valid_rule(string rule) {
             int colon = rule.index_of_char(':');
             if (colon <= 0) return false;
             var access = rule.substring(0, colon);
             var name = rule.substring(colon + 1);
+            if (name.has_suffix(".*")) {
+                name = name.substring(0, name.length - 2);
+                if (name.split(".").length < 3) return false;
+            }
             if (!(access in new string[] { "see", "talk", "own" }) || !DBus.is_name(name) || name.has_prefix(":")) return false;
-            return access != "own" || SandboxIdentity.is_ownable_bus_name(name);
+            // Every media player's name at once would let the app pose as any of them.
+            return access != "own" || (SandboxIdentity.is_ownable_bus_name(name) && rule != "own:org.mpris.MediaPlayer2.*");
         }
 
         /**

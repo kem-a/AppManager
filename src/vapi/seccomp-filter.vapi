@@ -11,5 +11,5 @@ namespace AppManager.Seccomp {
      * build has no libseccomp.
      */
     [CCode (cname = "am_seccomp_build_fd")]
-    public int build_fd (bool allow_bluetooth);
+    public int build_fd (bool allow_bluetooth, bool allow_devel);
 }

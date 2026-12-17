@@ -1742,55 +1742,8 @@ namespace AppManager {
             imported_group.title = _("Additional Imported Permissions");
             imported_group.description = _("Access defined by the AppHub template. Choosing Standard or Strict replaces these permissions.");
             var imported_rows = new Gee.ArrayList<Adw.ActionRow>();
-            UpdateFunc sync_imported_permissions = () => {
-                foreach (var row in imported_rows) imported_group.remove(row);
-                imported_rows.clear();
-                foreach (var rule in record.sandbox_system_rules ?? new string[0]) {
-                    var row = new Adw.ActionRow();
-                    row.title = rule;
-                    row.subtitle = _("System bus");
-                    imported_group.add(row);
-                    imported_rows.add(row);
-                }
-                if (record.sandbox_system_bus == "full") {
-                    var row = new Adw.ActionRow();
-                    row.title = _("Full System Bus");
-                    imported_group.add(row);
-                    imported_rows.add(row);
-                }
-                foreach (var permission in record.sandbox_other_dirs ?? new string[0]) {
-                    if (permission.has_prefix("home:")) continue;
-                    var row = new Adw.ActionRow();
-                    row.title = permission;
-                    row.subtitle = _("Folders");
-                    imported_group.add(row);
-                    imported_rows.add(row);
-                }
-                foreach (var device in record.sandbox_extra_devices ?? new string[0]) {
-                    var row = new Adw.ActionRow();
-                    row.title = device;
-                    row.subtitle = _("Devices");
-                    imported_group.add(row);
-                    imported_rows.add(row);
-                }
-                if (record.sandbox_share_processes || record.sandbox_share_ipc) {
-                    var row = new Adw.ActionRow();
-                    row.title = record.sandbox_share_processes ? _("Host Process Access") : _("Host IPC Access");
-                    if (record.sandbox_share_processes && record.sandbox_share_ipc) row.subtitle = _("Host IPC Access");
-                    imported_group.add(row);
-                    imported_rows.add(row);
-                }
-                if (record.sandbox_allow_media_controls) {
-                    foreach (var name in record.sandbox_media_names ?? new string[0]) {
-                        var row = new Adw.ActionRow();
-                        row.title = name;
-                        row.subtitle = _("Media controls");
-                        imported_group.add(row);
-                        imported_rows.add(row);
-                    }
-                }
-            };
-            sync_imported_permissions();
+            // Filled in further down, where a removed row can be saved.
+            UpdateFunc sync_imported_permissions = () => {};
             prefs_page.add(imported_group);
 
             // Folders Preferences grants to every sandboxed app. Listed here so this
@@ -1895,7 +1848,7 @@ namespace AppManager {
                     if (!entry.has_prefix("home:")) other_imported = true;
                 }
                 imported_group.visible = show_permissions && (
-                    record.sandbox_share_processes || record.sandbox_share_ipc || record.sandbox_system_bus == "full"
+                    record.sandbox_share_processes || record.sandbox_share_ipc || record.sandbox_allow_devel || record.sandbox_system_bus == "full"
                     || (record.sandbox_allow_media_controls && record.sandbox_media_names != null && record.sandbox_media_names.length > 0)
                     || other_imported
                     || (record.sandbox_system_rules != null && record.sandbox_system_rules.length > 0)
@@ -1918,6 +1871,101 @@ namespace AppManager {
                     record.sandbox_profile = Core.SandboxConfig.detect_profile(record);
                 }
             };
+
+            // Imported grants go one at a time, like the folder rows below. `remove` takes
+            // the grant out of the record; a row without it cannot be removed.
+            ImportedRowFunc add_imported_row = (title, subtitle, remove) => {
+                var row = new Adw.ActionRow();
+                row.use_markup = false;
+                row.title = title;
+                if (subtitle != null) row.subtitle = subtitle;
+                if (remove != null) {
+                    var remove_button = new Gtk.Button.from_icon_name("user-trash-symbolic");
+                    remove_button.valign = Gtk.Align.CENTER;
+                    remove_button.tooltip_text = _("Remove Permission");
+                    remove_button.add_css_class("flat");
+                    remove_button.clicked.connect(() => {
+                        remove();
+                        int index = imported_rows.index_of(row);
+                        imported_group.remove(row);
+                        imported_rows.remove_at(index);
+                        // To the button of the row that took its place, so several can go in a row.
+                        if (imported_rows.size > 0) {
+                            imported_rows[int.min(index, imported_rows.size - 1)].child_focus(Gtk.DirectionType.TAB_BACKWARD);
+                        }
+                        // An imported rule can be what keeps a service switch on.
+                        suppress = true;
+                        foreach (var service in service_rows.keys) {
+                            service_rows.get(service).active = Core.SandboxConfig.service_enabled(record, service);
+                        }
+                        suppress = false;
+                        relabel_profile();
+                        sync_profile_row();
+                        update_sensitivity();
+                        commit(true);
+                    });
+                    row.add_suffix(remove_button);
+                }
+                imported_group.add(row);
+                imported_rows.add(row);
+            };
+
+            sync_imported_permissions = () => {
+                foreach (var row in imported_rows) imported_group.remove(row);
+                imported_rows.clear();
+                if (record.apphub_policy == null) {
+                    imported_group.description = _("Access Flathub lists for this app. Choosing Standard or Strict replaces these permissions.");
+                }
+                foreach (var entry in record.sandbox_system_rules ?? new string[0]) {
+                    var rule = entry;
+                    add_imported_row(rule, _("System bus"), () => {
+                        record.sandbox_system_rules = Core.SandboxConfig.without(record.sandbox_system_rules, rule);
+                    });
+                }
+                if (record.sandbox_system_bus == "full") {
+                    add_imported_row(_("Full System Bus"), null, () => { record.sandbox_system_bus = null; });
+                }
+                foreach (var entry in record.sandbox_other_dirs ?? new string[0]) {
+                    var permission = entry;
+                    if (permission.has_prefix("home:")) continue;
+                    var title = grant_title(permission);
+                    add_imported_row(title, title == permission ? _("Folders") : _("Services"), () => {
+                        record.sandbox_other_dirs = Core.SandboxConfig.without(record.sandbox_other_dirs, permission);
+                    });
+                }
+                foreach (var entry in record.sandbox_extra_devices ?? new string[0]) {
+                    var device = entry;
+                    add_imported_row(device, _("Devices"), () => {
+                        record.sandbox_extra_devices = Core.SandboxConfig.without(record.sandbox_extra_devices, device);
+                    });
+                }
+                if (record.sandbox_share_processes) {
+                    add_imported_row(_("Host Process Access"), null, () => { record.sandbox_share_processes = false; });
+                }
+                if (record.sandbox_share_ipc) {
+                    add_imported_row(_("Host IPC Access"), null, () => { record.sandbox_share_ipc = false; });
+                }
+                if (record.sandbox_allow_devel) {
+                    add_imported_row(_("Process Tracing"), _("Debugging tools can attach to the app's own processes"), () => {
+                        record.sandbox_allow_devel = false;
+                    });
+                }
+                if (record.sandbox_allow_media_controls) {
+                    var automatic = Core.SandboxIdentity.automatic_media_names(record);
+                    foreach (var entry in record.sandbox_media_names ?? new string[0]) {
+                        var name = entry;
+                        // Names made from the app's own come with Media controls anyway.
+                        if ((name.has_suffix(".*") ? name.substring(0, name.length - 2) : name) in automatic) {
+                            add_imported_row(name, _("Media controls"), null);
+                            continue;
+                        }
+                        add_imported_row(name, _("Media controls"), () => {
+                            record.sandbox_media_names = Core.SandboxConfig.without(record.sandbox_media_names, name);
+                        });
+                    }
+                }
+            };
+            sync_imported_permissions();
 
             // The valid, distinct rules in the bus rows, kept current while typing and
             // saved on Enter or focus-leave. A half-typed name never reaches the
@@ -2458,6 +2506,7 @@ namespace AppManager {
         private delegate void UpdateFunc();
         private delegate void CommitFunc(bool permission_edit);
         private delegate void StringUpdateFunc(string value);
+        private delegate void ImportedRowFunc(string title, string? subtitle, owned UpdateFunc? remove);
         private delegate void ChangeRowFunc(string title, string before, string after);
         private delegate void TokensFunc(string[] before, string[] after);
         private delegate Adw.ActionRow EnvRowFunc(string? name, string? value, Adw.ButtonRow add_row);
@@ -2646,15 +2695,15 @@ namespace AppManager {
             var off = _("Off");
             string[] switch_labels = { _("Network"), _("Sound"), _("Full Session Bus"), _("Full System Bus"),
                 _("Hardware Acceleration"), _("Camera"), _("Game Controllers"), _("Security Keys"),
-                _("Host Process Access"), _("Host IPC Access") };
+                _("Host Process Access"), _("Host IPC Access"), _("Process Tracing") };
             bool[] before = { record.sandbox_allow_network, record.sandbox_allow_audio, record.sandbox_allow_dbus,
                 record.sandbox_system_bus == "full", record.sandbox_allow_gpu, record.sandbox_allow_camera,
                 record.sandbox_allow_input, record.sandbox_allow_security_keys,
-                record.sandbox_share_processes, record.sandbox_share_ipc };
+                record.sandbox_share_processes, record.sandbox_share_ipc, record.sandbox_allow_devel };
             bool[] after = { preview.sandbox_allow_network, preview.sandbox_allow_audio, preview.sandbox_allow_dbus,
                 preview.sandbox_system_bus == "full", preview.sandbox_allow_gpu, preview.sandbox_allow_camera,
                 preview.sandbox_allow_input, preview.sandbox_allow_security_keys,
-                preview.sandbox_share_processes, preview.sandbox_share_ipc };
+                preview.sandbox_share_processes, preview.sandbox_share_ipc, preview.sandbox_allow_devel };
             for (int i = 0; i < switch_labels.length; i++) {
                 add_change(switch_labels[i], before[i] ? on : off, after[i] ? on : off);
             }
@@ -2687,7 +2736,7 @@ namespace AppManager {
                 foreach (var token in tokens_before) all_tokens.add(token);
                 foreach (var token in tokens_after) all_tokens.add(token);
                 foreach (var token in all_tokens) {
-                    add_change(token, token in tokens_before ? on : off, token in tokens_after ? on : off);
+                    add_change(grant_title(token), token in tokens_before ? on : off, token in tokens_after ? on : off);
                 }
             };
             add_token_changes(grant_tokens(record), grant_tokens(preview));
@@ -2743,6 +2792,17 @@ namespace AppManager {
                 }
             });
             KwinFrames.present_dialog(dialog, this);
+        }
+
+        // The sockets a Flathub listing brings along, by name; any other token as it is.
+        private static string grant_title(string token) {
+            switch (token) {
+                case "/run/cups/cups.sock:ro": return _("Printing");
+                case "/run/pcscd/pcscd.comm:ro": return _("Smart Cards");
+                case "xdg-run/gnupg/S.gpg-agent:ro": return _("GPG Keys");
+                case Core.SandboxBwrap.SSH_AGENT_TOKEN + ":ro": return _("SSH Keys");
+                default: return token;
+            }
         }
 
         /** Folder, device and media player tokens; home access has its own row. */

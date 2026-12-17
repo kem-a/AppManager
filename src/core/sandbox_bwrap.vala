@@ -1174,6 +1174,36 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                     debug("Sandbox: device enumeration failed: %s", e.message);
                 }
             }
+            if (manifest.gpu && manifest.camera && manifest.input && manifest.security_keys && manifest.extra_devices.length == 4) {
+                add_other_devices();
+            }
+        }
+
+        /**
+         * With every device permission on, the app gets every device, as with Flatpak's
+         * --device=all: raw HID (hardware wallets, controllers), uinput, FUSE, tun.
+         * Bound one by one rather than as /dev, which would also expose the user's
+         * other terminals and every app's shared memory. A top-level node plugged in
+         * later is not seen.
+         */
+        private void add_other_devices() {
+            try {
+                var dir = Dir.open("/dev");
+                string? name;
+                while ((name = dir.read_name()) != null) {
+                    // Terminals, shared memory, and the basic nodes --dev already makes.
+                    if (name in new string[] { "pts", "ptmx", "tty", "console", "shm", "mqueue", "hugepages",
+                                               "null", "zero", "full", "random", "urandom" }) continue;
+                    if (name.has_prefix("tty") && name.length > 3 && name[3].isdigit()) continue;
+                    // Sound has its own switch, which covers the microphone too.
+                    if (name == "snd" && !manifest.audio) continue;
+                    var path = "/dev/" + name;
+                    // Links (fd, stdin, log) point at what is above or at host sockets.
+                    if (!GLib.FileUtils.test(path, FileTest.IS_SYMLINK)) dev_bind_try(path, path);
+                }
+            } catch (FileError e) {
+                debug("Sandbox: device enumeration failed: %s", e.message);
+            }
         }
 
         private void add_folders() {
@@ -1195,6 +1225,10 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                 bool read_only = name.has_suffix(":ro");
                 var location = (read_only || name.has_suffix(":rw")) ? name.substring(0, name.length - 3) : name;
                 if (location == "home") continue;
+                if (location == SSH_AGENT_TOKEN) {
+                    add_ssh_agent();
+                    continue;
+                }
                 var flag = read_only ? "--ro-bind-try" : "--bind-try";
                 if (location == "removable-media") {
                     foreach (var mount_base in new string[] { "/media", "/mnt", "/run/media" }) bind_folder(flag, mount_base, mount_base, true);
@@ -1213,11 +1247,12 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                 if (entry.strip() == "") {
                     continue;
                 }
-                var trimmed = entry.strip();
-                var writable = trimmed.has_suffix(":rw");
-                var requested = writable ? trimmed.substring(0, trimmed.length - 3) : trimmed;
+                string mode;
+                var requested = SandboxConfig.split_mode(entry.strip(), "ro", out mode);
+                // Flatpak's "create" makes a missing folder at every launch.
+                if (mode == "create") DirUtils.create_with_parents(requested, 0755);
                 var path = SandboxConfig.canonicalize(requested);
-                var flag = writable ? "--bind-try" : "--ro-bind-try";
+                var flag = mode == "ro" ? "--ro-bind-try" : "--bind-try";
                 // "-try" so a folder the user has since deleted degrades to "the app
                 // cannot see it" rather than "the app will not start".
                 bind_folder(flag, path, path);
@@ -1264,6 +1299,18 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                 printerr("%s: %s is reached through a link, using an empty login-entry folder instead\n", SANDBOX_RUN_VERB, autostart);
                 add("--tmpfs", autostart_inside);
             }
+        }
+
+        // The template token for the ssh agent; its socket has no fixed path.
+        public const string SSH_AGENT_TOKEN = "ssh-agent";
+
+        /** The user's ssh agent: the app can sign with the loaded keys, not read them. */
+        private void add_ssh_agent() {
+            var socket = Environment.get_variable("SSH_AUTH_SOCK");
+            if (socket == null || !GLib.FileUtils.test(socket, FileTest.EXISTS)) return;
+            var inside = Path.build_filename(runtime_base, DATA_DIRNAME, SSH_AGENT_TOKEN);
+            add2("--ro-bind", socket, inside);
+            setenv("SSH_AUTH_SOCK", inside);
         }
 
         /**
@@ -1400,11 +1447,10 @@ x-scheme-handler/https=app-manager-open-uri.desktop
         }
 
         /**
-         * A shared theming folder made writable (or created): the host folder under
-         * the XDG config or data home, bound where the app reads it, under its own
-         * XDG home, as flatpak binds it into ~/.var/app/<id>. It comes after the
-         * read-only theming bind it widens: Inkscape asks for ~/.config/gtk-3.0
-         * writable to keep GTK bookmarks.
+         * A folder of the host's XDG config or data home, bound where the app reads
+         * it, under its own XDG home, as flatpak binds it into ~/.var/app/<id>. It
+         * comes after the read-only theming bind it may widen: Inkscape asks for
+         * ~/.config/gtk-3.0 writable to keep GTK bookmarks.
          */
         private void add_base_dir_grant(string relative, string base_name, string mode, string? storage) {
             var inside_home = storage ?? home;
@@ -1417,15 +1463,16 @@ x-scheme-handler/https=app-manager-open-uri.desktop
             }
             if (!GLib.FileUtils.test(path, FileTest.EXISTS)) return;
             // A symlink must not lead the grant out of what the theming bind already
-            // shows, nor onto the home, the login entries or AppManager's own folders.
+            // shows or, for any other folder, out of the XDG home, nor onto the home,
+            // the login entries or AppManager's own folders.
             var source = SandboxConfig.canonicalize(path);
             var root = SandboxConfig.shared_appearance_root(path);
-            var shown = root != null ? SandboxConfig.canonicalize(root) : null;
+            var shown = SandboxConfig.canonicalize(root ?? SandboxConfig.host_base_dir(base_name));
             var real_home = SandboxConfig.canonicalize(home);
             var refused = new Gee.ArrayList<string>();
             foreach (var dir in host_state_dirs()) refused.add(SandboxConfig.canonicalize(dir));
             refused.add(SandboxConfig.canonicalize(Path.build_filename(Environment.get_user_config_dir(), "autostart")));
-            bool blocked = shown == null || !(source == shown || source.has_prefix(shown + "/"))
+            bool blocked = !((root != null && source == shown) || source.has_prefix(shown + "/"))
                 || source == real_home || real_home.has_prefix(source + "/");
             foreach (var dir in refused) blocked = blocked || source == dir || source.has_prefix(dir + "/");
             if (blocked) {
@@ -1524,7 +1571,9 @@ x-scheme-handler/https=app-manager-open-uri.desktop
             if (seccomp_fd >= 0) {
                 return;
             }
-            var fd = Seccomp.build_fd(manifest.bluetooth);
+            // Tracing stays off with host pids shared: the app could attach to any of
+            // the user's programs, not only its own.
+            var fd = Seccomp.build_fd(manifest.bluetooth, manifest.devel && !manifest.share_processes);
             if (fd < 0) {
                 debug("Sandbox: no seccomp filter available; syscall filtering is off");
                 return;

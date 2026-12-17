@@ -7,30 +7,19 @@ namespace AppManager.Core {
      * copy, so this is only ever offered as a suggestion the user confirms.
      */
     public class FlathubPermissions : Object {
-        public const string API_BASE = "https://flathub.org/api/v2/summary/";
+        // The repository flatpak installs from. flathub.org's own API leaves out the
+        // system bus and the features (checked 2026-12-17).
+        public const string REPO_BASE = "https://dl.flathub.org/repo/";
         public string app_id { get; private set; }
-        private Json.Object permissions;
+        private KeyFile metadata;
 
-        private FlathubPermissions(string app_id, Json.Object permissions) {
-            this.app_id = app_id;
-            this.permissions = permissions;
-        }
-
-        /** Null when the summary carries no build metadata (an unknown or removed app). */
-        public static FlathubPermissions? parse(string app_id, string json) throws Error {
-            var parser = new Json.Parser();
-            parser.load_from_data(json);
-            return from_root(app_id, parser.get_root());
-        }
-
-        private static FlathubPermissions? from_root(string app_id, Json.Node? root) {
-            if (root == null || root.get_node_type() != Json.NodeType.OBJECT) return null;
-            var metadata = root.get_object().get_member("metadata");
-            if (metadata == null || metadata.get_node_type() != Json.NodeType.OBJECT) return null;
-            var node = metadata.get_object().get_member("permissions");
-            var permissions = node != null && node.get_node_type() == Json.NodeType.OBJECT
-                ? node.get_object() : new Json.Object();
-            return new FlathubPermissions(app_id, permissions);
+        /** `data` is the "metadata" keyfile of a Flatpak build. */
+        public static FlathubPermissions parse(string app_id, string data) throws Error {
+            var self = new FlathubPermissions();
+            self.app_id = app_id;
+            self.metadata = new KeyFile();
+            self.metadata.load_from_data(data, -1, KeyFileFlags.NONE);
+            return self;
         }
 
         /** The first of `ids` Flathub knows, or null when it knows none. */
@@ -42,19 +31,40 @@ namespace AppManager.Core {
                 if (!AppHubPolicy.valid_id(id)) continue;
                 FlathubPermissions? found = null;
                 TlsSession.with_session(() => {
-                    var message = new Soup.Message("GET", API_BASE + id);
-                    var bytes = session.send_and_read(message, cancellable);
-                    if (message.status_code == 404) return;
-                    if (message.status_code != 200 || message.uri.get_host() != "flathub.org") {
-                        throw new IOError.FAILED(_("Unable to retrieve Flathub permissions (HTTP %u)").printf(message.status_code));
-                    }
-                    var parser = new Json.Parser();
-                    parser.load_from_stream(new MemoryInputStream.from_bytes(bytes), cancellable);
-                    found = from_root(id, parser.get_root());
+                    // Every app has an x86_64 build, and the permissions are not per architecture.
+                    var head = fetch(session, "refs/heads/app/%s/x86_64/stable".printf(id), cancellable);
+                    if (head == null) return;
+                    var checksum = new DataInputStream(new MemoryInputStream.from_bytes(head)).read_line() ?? "";
+                    if (!Regex.match_simple("^[0-9a-f]{64}$", checksum)) throw new IOError.INVALID_DATA("Unexpected Flathub reference");
+                    var commit = fetch(session, "objects/%s/%s.commit".printf(checksum.substring(0, 2), checksum.substring(2)), cancellable);
+                    if (commit == null) throw new IOError.NOT_FOUND("Missing Flathub commit");
+                    found = parse(id, commit_metadata(commit, checksum));
                 });
                 if (found != null) return found;
             }
             return null;
+        }
+
+        // Null when the repository has no such file, as for an app Flathub does not list.
+        private static Bytes? fetch(Soup.Session session, string path, Cancellable? cancellable) throws Error {
+            var message = new Soup.Message("GET", REPO_BASE + path);
+            var bytes = session.send_and_read(message, cancellable);
+            if (message.status_code == 404) return null;
+            if (message.status_code != 200 || message.uri.get_host() != "dl.flathub.org") {
+                throw new IOError.FAILED(_("Unable to retrieve Flathub permissions (HTTP %u)").printf(message.status_code));
+            }
+            return bytes;
+        }
+
+        /** The build's metadata from an OSTree commit object, which is named by its SHA-256. */
+        public static string commit_metadata(Bytes commit, string checksum) throws Error {
+            if (Checksum.compute_for_bytes(ChecksumType.SHA256, commit) != checksum) {
+                throw new IOError.INVALID_DATA("Flathub commit does not match its checksum");
+            }
+            var root = new Variant.from_bytes(new VariantType("(a{sv}aya(say)sstayay)"), commit, false);
+            var value = root.get_child_value(0).lookup_value("xa.metadata", VariantType.STRING);
+            if (value == null) throw new IOError.INVALID_DATA("Flathub commit has no metadata");
+            return value.get_string();
         }
 
         /**
@@ -128,21 +138,18 @@ namespace AppManager.Core {
             if (record.sandbox_profile == SANDBOX_PROFILE_FLATHUB) record.sandbox_profile = SANDBOX_PROFILE_CUSTOM;
         }
 
-        private string[] strings(Json.Object obj, string key) {
-            var list = new ArrayList<string>();
-            var node = obj.get_member(key);
-            if (node == null || node.get_node_type() != Json.NodeType.ARRAY) return list.to_array();
-            foreach (var item in node.get_array().get_elements()) {
-                if (item.get_node_type() == Json.NodeType.VALUE && item.get_value_type() == typeof(string)) {
-                    list.add(item.get_string());
-                }
-            }
-            return list.to_array();
+        private string[] list(string key, string group = "Context") {
+            try { return metadata.get_string_list(group, key); } catch (KeyFileError e) { return new string[0]; }
         }
+
+        private const string[] USER_FOLDERS = { "downloads", "documents", "desktop", "pictures", "videos", "music" };
+        private const string[] FLATPAK_FOLDERS = { "xdg-download", "xdg-documents", "xdg-desktop", "xdg-pictures", "xdg-videos", "xdg-music" };
 
         /**
          * Replaces the record's permissions with Flathub's and returns the Flatpak
-         * options that have no equivalent here, spelled as on the flatpak command line.
+         * options that are not granted, spelled as on the flatpak command line. What
+         * Flathub lists is granted as listed, except what would hand the app the host
+         * itself (SandboxConfig.refused_path, HOST_CONTROL_NAMES).
          * Special folders the user added survive, as they do with every preset.
          */
         public string[] apply(InstallationRecord record) {
@@ -155,6 +162,8 @@ namespace AppManager.Core {
             bool network_info = record.sandbox_allow_network_info;
             bool keyring = record.sandbox_allow_keyring;
             bool camera = record.sandbox_allow_camera;
+            int[] folders = {};
+            foreach (var folder in USER_FOLDERS) folders += SandboxConfig.folder_access(record, folder);
             SandboxConfig.apply_preset(record, SANDBOX_PROFILE_STRICT);
             record.sandbox_media_names = null;
             record.sandbox_allow_screenshots = screenshots;
@@ -166,9 +175,11 @@ namespace AppManager.Core {
 
             // --share=ipc is X11 shared-memory boilerplate in nearly every manifest;
             // apps run without it here, so it is dropped rather than reported.
-            record.sandbox_allow_network = "network" in strings(permissions, "shared");
+            record.sandbox_allow_network = "network" in list("shared");
 
-            var sockets = strings(permissions, "sockets");
+            // Folder tokens and their widest mode, without the mode.
+            var grants = new HashMap<string, string>();
+            var sockets = list("sockets");
             bool wayland = "wayland" in sockets;
             bool x11 = "x11" in sockets;
             bool fallback = "fallback-x11" in sockets;
@@ -176,12 +187,16 @@ namespace AppManager.Core {
                                      : (x11 || fallback ? "x11" : "none");
             record.sandbox_display = display == "legacy" ? null : display;
             record.sandbox_allow_x11 = display != "wayland" && display != "none";
-            record.sandbox_allow_audio = "pulseaudio" in sockets;
             foreach (var socket in sockets) {
                 switch (socket) {
-                    case "wayland": case "x11": case "fallback-x11": case "pulseaudio": break;
+                    case "wayland": case "x11": case "fallback-x11": break;
+                    case "pulseaudio": record.sandbox_allow_audio = true; break;
                     case "session-bus": record.sandbox_allow_dbus = true; break;
                     case "system-bus": record.sandbox_system_bus = "full"; break;
+                    case "cups": add_grant(grants, "/run/cups/cups.sock", "ro"); break;
+                    case "pcsc": add_grant(grants, "/run/pcscd/pcscd.comm", "ro"); break;
+                    case "gpg-agent": add_grant(grants, "xdg-run/gnupg/S.gpg-agent", "ro"); break;
+                    case "ssh-auth": add_grant(grants, SandboxBwrap.SSH_AGENT_TOKEN, "ro"); break;
                     default: skipped.add("--socket=" + socket); break;
                 }
             }
@@ -196,7 +211,7 @@ namespace AppManager.Core {
 
             record.sandbox_allow_gpu = false;
             var extra_devices = new ArrayList<string>();
-            foreach (var device in strings(permissions, "devices")) {
+            foreach (var device in list("devices")) {
                 switch (device) {
                     case "dri": record.sandbox_allow_gpu = true; break;
                     case "input": record.sandbox_allow_input = true; break;
@@ -214,186 +229,167 @@ namespace AppManager.Core {
                             if (!extra_devices.contains(category)) extra_devices.add(category);
                         }
                         break;
+                    // Fallbacks for Flatpak versions without the narrower device.
+                    case "if:all:!has-input-device": case "if:all:!has-usb-device": break;
                     default: skipped.add("--device=" + device); break;
                 }
             }
             record.sandbox_extra_devices = extra_devices.size > 0 ? extra_devices.to_array() : null;
 
-            var others = new HashMap<string, bool>();
-            var runtime = new HashMap<string, string>();
-            // "xdg-config/<path>" and "xdg-data/<path>", keyed without the mode.
-            var base_dirs = new HashMap<string, string>();
-            // Paths with no switch of their own, judged once every grant is known.
-            var unmapped = new ArrayList<string>();
-            foreach (var entry in strings(permissions, "filesystems")) {
-                var spec = entry;
-                var mode = "rw";
-                int colon = entry.last_index_of_char(':');
-                if (colon > 0) {
-                    spec = entry.substring(0, colon);
-                    mode = entry.substring(colon + 1);
+            foreach (var feature in list("features")) {
+                switch (feature) {
+                    case "bluetooth": record.sandbox_allow_bluetooth = true; break;
+                    case "devel": record.sandbox_allow_devel = true; break;
+                    case "multiarch": break; // 32-bit programs always run
+                    default: skipped.add("--allow=" + feature); break;
                 }
-                bool writable = mode != "ro";
+            }
+
+            bool lists_folder = false;
+            // Paths, judged once the wider grants are known.
+            var paths = new ArrayList<string>();
+            foreach (var entry in list("filesystems")) {
+                string mode, ignored;
+                var spec = SandboxConfig.split_mode(entry, "rw", out mode);
                 string? folder = null;
+                for (int i = 0; i < FLATPAK_FOLDERS.length; i++) {
+                    if (spec == FLATPAK_FOLDERS[i]) folder = USER_FOLDERS[i];
+                }
                 string[] locations = new string[0];
                 switch (spec) {
-                    case "xdg-download": folder = "downloads"; break;
-                    case "xdg-documents": folder = "documents"; break;
-                    case "xdg-desktop": folder = "desktop"; break;
-                    case "xdg-pictures": folder = "pictures"; break;
-                    case "xdg-videos": folder = "videos"; break;
-                    case "xdg-music": folder = "music"; break;
                     case "xdg-public-share": locations = new string[] { "public-share" }; break;
                     case "xdg-templates": locations = new string[] { "templates" }; break;
                     case "home": case "~": locations = new string[] { "home" }; break;
                     case "/media": case "/mnt": case "/run/media": locations = new string[] { "removable-media" }; break;
                     // The closest grant there is: the user's own files and mounted drives.
                     case "host": locations = new string[] { "home", "removable-media" }; break;
+                    // Every sandbox reads the host's /usr and /etc at their own paths.
+                    case "host-os": case "host-etc": continue;
+                    // Sound binds this socket.
+                    case "xdg-run/pipewire-0": record.sandbox_allow_audio = true; continue;
                 }
-                string runtime_mode;
-                var runtime_path = SandboxConfig.runtime_grant(entry, out runtime_mode);
-                string base_name, base_mode;
-                var base_path = SandboxConfig.base_dir_grant(entry, out base_name, out base_mode);
-                bool base_entry = spec.has_prefix("xdg-config/") || spec.has_prefix("xdg-data/") || spec.has_prefix("xdg-cache/");
-                if (!(mode in new string[] { "ro", "rw", "create" })) {
-                    skipped.add("--filesystem=" + entry);
-                } else if (runtime_path != null) {
-                    if (!runtime.has_key(runtime_path) || mode_rank(runtime_mode) > mode_rank(runtime.get(runtime_path))) {
-                        runtime.set(runtime_path, runtime_mode);
-                    }
-                } else if (base_path != null) {
-                    // A shared theming folder: reading it needs no grant of its own.
-                    if (base_mode != "ro") {
-                        var key = "xdg-%s/%s".printf(base_name, base_path);
-                        if (!base_dirs.has_key(key) || mode_rank(base_mode) > mode_rank(base_dirs.get(key))) {
-                            base_dirs.set(key, base_mode);
-                        }
-                    }
-                } else if (base_entry) {
-                    // Any other folder under the XDG homes stays closed, also with a
-                    // granted home: the app reads its own redirected XDG homes.
-                    skipped.add("--filesystem=" + entry);
-                } else if (folder == null && locations.length == 0) {
-                    unmapped.add(entry);
-                } else if (folder != null) {
-                    SandboxConfig.set_folder_access(record, folder, int.max(SandboxConfig.folder_access(record, folder), writable ? 2 : 1));
-                } else {
+                string base_name;
+                var runtime_path = SandboxConfig.runtime_grant(entry, out ignored);
+                var base_path = SandboxConfig.base_dir_grant(entry, out base_name, out ignored);
+                if (folder != null) {
+                    lists_folder = true;
+                    SandboxConfig.set_folder_access(record, folder, int.max(SandboxConfig.folder_access(record, folder), mode == "ro" ? 1 : 2));
+                } else if (locations.length > 0) {
                     foreach (var location in locations) {
-                        others.set(location, writable || (others.has_key(location) && others.get(location)));
+                        if (location == "home") lists_folder = true;
+                        add_grant(grants, location, mode == "ro" ? "ro" : "rw");
                     }
+                } else if (runtime_path != null) {
+                    add_grant(grants, "xdg-run/" + runtime_path, mode);
+                } else if (base_path != null) {
+                    // Shared theming is readable without a grant of its own.
+                    var host = Path.build_filename(SandboxConfig.host_base_dir(base_name), base_path);
+                    if (mode != "ro" || SandboxConfig.shared_appearance_root(host) == null) {
+                        add_grant(grants, "xdg-%s/%s".printf(base_name, base_path), mode);
+                    }
+                } else if (spec == "xdg-config/autostart" || spec == "~/.config/autostart") {
+                    // AppAutostart mirrors the app's own login entries to the host.
+                } else {
+                    paths.add(entry);
                 }
             }
+            // An app that opens files through the file portal lists no folder, and there
+            // is no such portal here: keep the folders it has.
+            if (!lists_folder) {
+                for (int i = 0; i < folders.length; i++) SandboxConfig.set_folder_access(record, USER_FOLDERS[i], folders[i]);
+            }
+            add_paths(record, grants, paths, skipped);
             var other_dirs = new ArrayList<string>();
-            foreach (var location in others.keys) other_dirs.add(location + (others.get(location) ? ":rw" : ":ro"));
-            foreach (var path in runtime.keys) other_dirs.add("xdg-run/%s:%s".printf(path, runtime.get(path)));
-            foreach (var key in base_dirs.keys) other_dirs.add("%s:%s".printf(key, base_dirs.get(key)));
+            foreach (var grant in grants.entries) other_dirs.add("%s:%s".printf(grant.key, grant.value));
             other_dirs.sort();
             record.sandbox_other_dirs = other_dirs.size > 0 ? other_dirs.to_array() : null;
-            var reachable = reachable_paths(record);
-            foreach (var entry in unmapped) {
-                int colon = entry.last_index_of_char(':');
-                var spec = colon > 0 ? entry.substring(0, colon) : entry;
-                // Sound binds this socket itself.
-                if (spec == "xdg-run/pipewire-0" && record.sandbox_allow_audio) continue;
-                var path = host_path(spec);
-                if (path == null || !covered(reachable, path)) skipped.add("--filesystem=" + entry);
-            }
 
-            apply_bus(record, "session-bus");
-            apply_bus(record, "system-bus");
-            // Judge each name against the rules the proxy will actually build, so a
-            // name a switch brings along (Online accounts grants Contacts) is not
-            // reported as missing.
-            var manifest = SandboxManifest.from_record(record);
-            if (!record.sandbox_allow_dbus) report_bus("session-bus", SandboxDbusProxy.session_rules(manifest), skipped);
-            if (record.sandbox_system_bus != "full") report_bus("system-bus", SandboxDbusProxy.system_rules(manifest), skipped);
-
-            foreach (var key in permissions.get_members()) {
-                if (!(key in new string[] { "shared", "sockets", "devices", "filesystems", "session-bus", "system-bus" })) {
-                    foreach (var value in strings(permissions, key)) skipped.add("%s=%s".printf(key, value));
-                }
-            }
+            apply_buses(record, skipped);
+            foreach (var device in list("enumerable-devices", "USB Devices")) skipped.add("--usb=" + device);
             record.sandbox_profile = SANDBOX_PROFILE_FLATHUB;
             return skipped.to_array();
         }
 
-        // A repeated runtime path keeps its widest mode.
+        // A repeated grant keeps its widest mode.
+        private static void add_grant(HashMap<string, string> grants, string name, string mode) {
+            if (!grants.has_key(name) || mode_rank(mode) > mode_rank(grants.get(name))) grants.set(name, mode);
+        }
+
         private static int mode_rank(string mode) {
             return mode == "create" ? 2 : mode == "rw" ? 1 : 0;
         }
 
-        // The host path a Flatpak filesystem entry names; null for the rest of xdg-run
-        // (what runtime_grant refuses) and the like, which no grant here reaches.
-        private static string? host_path(string spec) {
-            if (spec.has_prefix("~/")) return Path.build_filename(Environment.get_home_dir(), spec.substring(2));
-            if (spec.has_prefix("/")) return spec;
-            return null;
-        }
-
-        // What every sandbox of this record reaches regardless of the template:
-        // shared theming, folders granted to every app, the app's special folders,
-        // and the whole home when the template grants it.
-        private static string[] reachable_paths(InstallationRecord record) {
-            var paths = new ArrayList<string>();
-            foreach (var path in SandboxBwrap.host_appearance_paths()) paths.add(path);
-            foreach (var entry in SandboxConfig.global_extra_dirs()) paths.add(SandboxConfig.strip_access_suffix(entry));
-            foreach (var entry in record.sandbox_extra_dirs ?? new string[0]) paths.add(SandboxConfig.strip_access_suffix(entry));
-            foreach (var entry in record.sandbox_other_dirs ?? new string[0]) {
-                if (entry.has_prefix("home:")) paths.add(Environment.get_home_dir());
+        /**
+         * Grants the single paths as template tokens ("~/…" below the home), parents
+         * first. A path that a wider writable grant already covers gets none of its own:
+         * the app could put a link in its place there, and the next launch would follow it.
+         */
+        private static void add_paths(InstallationRecord record, HashMap<string, string> grants, ArrayList<string> paths,
+                ArrayList<string> skipped) {
+            var home = Environment.get_home_dir();
+            // What the app reaches so far, with true for writable.
+            var reachable = new HashMap<string, bool>();
+            foreach (var path in SandboxBwrap.host_appearance_paths()) reachable.set(path, false);
+            var chosen = new ArrayList<string>.wrap(SandboxConfig.global_extra_dirs());
+            chosen.add_all_array(record.sandbox_extra_dirs ?? new string[0]);
+            foreach (var entry in chosen) reachable.set(SandboxConfig.strip_access_suffix(entry), entry.strip().has_suffix(":rw"));
+            if (grants.has_key("home")) reachable.set(home, grants.get("home") != "ro");
+            if (grants.has_key("removable-media")) {
+                foreach (var base_dir in new string[] { "/media", "/mnt", "/run/media" }) reachable.set(base_dir, grants.get("removable-media") != "ro");
             }
-            return paths.to_array();
-        }
-
-        private static bool covered(string[] reachable, string path) {
-            foreach (var root in reachable) {
-                if (path == root || path.has_prefix(root + "/")) return true;
+            foreach (var folder in USER_FOLDERS) {
+                string requested;
+                var dir = SandboxBwrap.xdg_dir_path(folder, out requested);
+                int access = SandboxConfig.folder_access(record, folder);
+                if (dir != null && access > 0) reachable.set(requested, access == 2);
             }
-            return false;
-        }
-
-        // Names that turn on one of the page's switches. Whether every requested
-        // name is then reachable is report_bus's question.
-        private void apply_bus(InstallationRecord record, string key) {
-            var node = permissions.get_member(key);
-            if (node == null || node.get_node_type() != Json.NodeType.OBJECT) return;
-            foreach (var name in strings(node.get_object(), "talk")) {
-                if (key == "system-bus") {
-                    switch (name) {
-                        case "org.freedesktop.NetworkManager": record.sandbox_allow_network_info = true; break;
-                        case "org.freedesktop.GeoClue2": record.sandbox_allow_location = true; break;
-                        case "org.bluez": record.sandbox_allow_bluetooth = true; break;
-                    }
-                } else if (name in SandboxDbusProxy.KEYRING_NAMES) {
-                    record.sandbox_allow_keyring = true;
-                } else if (name == "org.gnome.OnlineAccounts"
-                    || name.has_prefix(SandboxDbusProxy.EVOLUTION_DATASERVER_NAMESPACE + ".")) {
-                    record.sandbox_allow_online_accounts = true;
-                } else if (name == "org.freedesktop.Notifications") {
-                    record.sandbox_allow_notifications = true;
-                } else if (name in SCREENSHOT_NAMES) {
-                    record.sandbox_allow_screenshots = true;
+            paths.sort((a, b) => a.split("/").length - b.split("/").length);
+            foreach (var entry in paths) {
+                string mode;
+                var path = host_path(SandboxConfig.split_mode(entry, "rw", out mode));
+                if (path == null || SandboxConfig.refused_path(SandboxConfig.canonicalize(path))) {
+                    skipped.add("--filesystem=" + entry);
+                    continue;
                 }
+                bool covered = false;
+                foreach (var root in reachable.entries) {
+                    if ((path == root.key || path.has_prefix(root.key + "/")) && (root.value || mode == "ro")) covered = true;
+                }
+                if (covered) continue;
+                add_grant(grants, path.has_prefix(home + "/") ? "~" + path.substring(home.length) : path, mode);
+                reachable.set(path, mode != "ro");
             }
-            if (key != "session-bus") return;
-            var media = new ArrayList<string>();
-            foreach (var name in strings(node.get_object(), "own")) {
-                if (AppHubPolicy.valid_media_name(name)) media.add(name);
+        }
+
+        // The host path a Flatpak filesystem entry names; null for what has none here.
+        private static string? host_path(string spec) {
+            string? path = null;
+            if (spec.has_prefix("~/")) path = Path.build_filename(Environment.get_home_dir(), spec.substring(2));
+            else if (spec.has_prefix("/")) path = spec;
+            else if (spec == "xdg-config" || spec == "xdg-data") path = SandboxConfig.host_base_dir(spec.substring("xdg-".length));
+            for (int i = 0; i < FLATPAK_FOLDERS.length; i++) {
+                if (!spec.has_prefix(FLATPAK_FOLDERS[i] + "/")) continue;
+                string requested;
+                var dir = SandboxBwrap.xdg_dir_path(USER_FOLDERS[i], out requested);
+                if (dir != null) path = requested + spec.substring(FLATPAK_FOLDERS[i].length);
             }
-            if (media.size > 0) {
-                record.sandbox_allow_media_controls = true;
-                record.sandbox_media_names = media.to_array();
+            if (path == null) return null;
+            while (path.length > 1 && path.has_suffix("/")) path = path.substring(0, path.length - 1);
+            foreach (var part in path.substring(1).split("/")) {
+                if (part == "" || part == "." || part == "..") return null;
             }
+            return path;
         }
 
         // Reached by every app through narrower --call rules that cover what apps use.
         private const string[] CALL_ONLY_NAMES = {
-            "com.canonical.AppMenu.Registrar", "com.canonical.AppMenu.Registrar.*", "org.freedesktop.login1",
+            "com.canonical.AppMenu.Registrar", "com.canonical.AppMenu.Registrar.*",
             "org.gnome.ScreenSaver", "org.freedesktop.ScreenSaver", "org.freedesktop.FileManager1"
         };
 
         // Desktop screenshot APIs that refuse third-party callers since 2021. Apps
         // still listing them (GIMP) take screenshots through the portal instead,
-        // which the Screenshots switch grants; apply_bus turns it on for them.
+        // which the Screenshots switch grants.
         private const string[] SCREENSHOT_NAMES = { "org.gnome.Shell.Screenshot", "org.kde.kwin.Screenshot" };
 
         // KDE's settings-change interfaces. Their signals come from connections that
@@ -402,19 +398,79 @@ namespace AppManager.Core {
         // kdeglobals, part of the shared theming, at startup instead.
         private const string[] BROADCAST_ONLY_NAMES = { "org.kde.kconfig.notify", "org.kde.KGlobalSettings" };
 
-        private void report_bus(string key, Gee.List<string> rules, ArrayList<string> skipped) {
-            var node = permissions.get_member(key);
-            if (node == null || node.get_node_type() != Json.NodeType.OBJECT) return;
-            var prefix = key == "system-bus" ? "--system-" : "--";
-            foreach (var access in new string[] { "talk", "own" }) {
-                foreach (var name in strings(node.get_object(), access)) {
-                    bool portal_screenshot = access == "talk" && name in SCREENSHOT_NAMES;
-                    bool broadcast_only = access == "talk" && name in BROADCAST_ONLY_NAMES;
-                    if (!(name in CALL_ONLY_NAMES) && !portal_screenshot && !broadcast_only && !granted(rules, access, name)) {
-                        skipped.add("%s%s-name=%s".printf(prefix, access, name));
-                    }
+        // Session services that run programs on the host or widen the app's own rights,
+        // and do nothing for an AppImage otherwise: only a Flatpak build calls Flatpak's
+        // own, GVfs is switched off here, and settings go to a private file.
+        private const string[] HOST_CONTROL_NAMES = {
+            "org.freedesktop.Flatpak", "org.freedesktop.systemd1", "org.freedesktop.impl.portal",
+            "org.kde.klauncher", "org.gtk.vfs", "ca.desrt.dconf"
+        };
+
+        // The bus policy of one group as "talk:name" rules.
+        private string[] bus_rules(string group) {
+            string[] rules = {};
+            try {
+                foreach (var name in metadata.get_keys(group)) rules += "%s:%s".printf(metadata.get_string(group, name), name);
+            } catch (KeyFileError e) {
+                // No such group: the app asks for nothing on this bus.
+            }
+            return rules;
+        }
+
+        /**
+         * Turns names that stand for a switch into that switch, as for AppHub templates,
+         * and keeps the others as rules of their own.
+         */
+        private void apply_buses(InstallationRecord record, ArrayList<string> skipped) {
+            var session = new ArrayList<string>();
+            foreach (var rule in record.sandbox_allow_dbus ? new string[0] : bus_rules("Session Bus Policy")) {
+                var name = rule.substring(rule.index_of_char(':') + 1);
+                if (rule.has_prefix("own:") && AppHubPolicy.valid_media_name(name)) {
+                    record.sandbox_allow_media_controls = true;
+                    string[] names = record.sandbox_media_names ?? new string[0];
+                    names += name;
+                    record.sandbox_media_names = names;
+                } else if (name in SCREENSHOT_NAMES) {
+                    record.sandbox_allow_screenshots = true;
+                } else if (!(name in CALL_ONLY_NAMES) && !(name in BROADCAST_ONLY_NAMES)
+                    && !name.has_prefix("org.freedesktop.DBus") && !name.has_prefix("org.a11y.")) {
+                    session.add(rule);
                 }
             }
+            var system = new ArrayList<string>();
+            foreach (var rule in record.sandbox_system_bus == "full" ? new string[0] : bus_rules("System Bus Policy")) {
+                // The service's own sub-names come with its switch.
+                var plain = rule.has_suffix(".*") ? rule.substring(0, rule.length - 2) : rule;
+                system.add(plain in new string[] { "talk:org.freedesktop.NetworkManager", "talk:org.freedesktop.GeoClue2", "talk:org.bluez" } ? plain : rule);
+            }
+            record.sandbox_session_rules = session.to_array();
+            record.sandbox_system_rules = system.to_array();
+            SandboxConfig.adopt_imported_rules(record);
+
+            // All names asked for: a switch does not bring every name it replaces along.
+            var session_rules = session.to_array();
+            var system_rules = record.sandbox_system_rules;
+            record.sandbox_session_rules = null;
+            record.sandbox_system_rules = null;
+            // Judge each name against the rules the proxy will actually build, so one a
+            // switch brings along is neither kept nor reported.
+            var manifest = SandboxManifest.from_record(record);
+            record.sandbox_session_rules = kept_rules(session_rules, SandboxDbusProxy.session_rules(manifest), "--", HOST_CONTROL_NAMES, skipped);
+            record.sandbox_system_rules = kept_rules(system_rules, SandboxDbusProxy.system_rules(manifest), "--system-", new string[0], skipped);
+        }
+
+        private static string[]? kept_rules(string[]? rules, Gee.List<string> granted_rules, string prefix, string[] refused, ArrayList<string> skipped) {
+            string[] kept = {};
+            foreach (var rule in rules ?? new string[0]) {
+                var access = rule.substring(0, rule.index_of_char(':'));
+                var name = rule.substring(access.length + 1);
+                if (granted(granted_rules, access, name)) continue;
+                bool host_control = false;
+                foreach (var service in refused) host_control = host_control || name.has_prefix(service);
+                if (!host_control && SandboxManifest.valid_rule(rule)) kept += rule;
+                else skipped.add("%s%s-name=%s".printf(prefix, access, name));
+            }
+            return kept.length > 0 ? kept : null;
         }
 
         // As in xdg-dbus-proxy: owning implies talking, and "name.*" covers every

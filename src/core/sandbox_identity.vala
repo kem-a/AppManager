@@ -154,6 +154,15 @@ namespace AppManager.Core {
             foreach (var declared in record.sandbox_media_names ?? new string[0]) {
                 if (AppHubPolicy.valid_media_name(declared) && !names.contains(declared)) names.add(declared);
             }
+            foreach (var name in automatic_media_names(record)) {
+                if (!names.contains(name)) names.add(name);
+            }
+            return names.to_array();
+        }
+
+        /** The player names every app with Media controls gets, declared or not. */
+        public static string[] automatic_media_names(InstallationRecord record) {
+            var names = new Gee.ArrayList<string>();
             // Players commonly publish under a name derived from the application ID
             // (Gapless: org.mpris.MediaPlayer2.com.github.neithern.g4music), which a
             // declared display-name entry alone would not cover. Grant both.
