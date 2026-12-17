@@ -651,7 +651,6 @@ namespace AppManager {
                 var page = record.apphub_page_url ?? Core.AppHubPolicy.SITE_URL;
                 var apphub_badge = new Gtk.Button();
                 apphub_badge.add_css_class("card");
-                apphub_badge.add_css_class("accent");
                 apphub_badge.set_valign(Gtk.Align.CENTER);
                 apphub_badge.set_tooltip_text(page);
                 var apphub_label = new Gtk.Label(_("AppHub"));

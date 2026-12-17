@@ -1,9 +1,7 @@
-.card.accent,
 .app-card.accent {
     background-color: @accent_bg_color;
     color: @accent_fg_color;
 }
-.card.accent label,
 .app-card.accent label {
     color: @accent_fg_color;
 }
