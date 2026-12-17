@@ -21,6 +21,9 @@ namespace AppManager.Core {
      * Wayland keeps the settings it started with. Chromium up to 156 reads only the
      * FileChooser version and takes it for every portal, so that one gets a 1.
      *
+     * With Screen Sharing on, also reads of the ScreenCast portal's properties, with
+     * the host's answer. Without them WebRTC apps share the screen with no cursor.
+     *
      * Renamed: "<own name>-<pid>", KDBusService's name for an app that may run
      * more than once (Kdenlive). Every sandbox numbers its pids from 1, so a second
      * instance would ask the host bus for the first one's name and quit. The bus
@@ -42,6 +45,7 @@ namespace AppManager.Core {
         // 3 for a portal file dialog, whose calls the proxy refuses. Can go once no app
         // is on Electron 45 or older.
         private const uint32 FILE_CHOOSER_VERSION = 1;
+        private const string SCREEN_CAST = "org.freedesktop.portal.ScreenCast";
         private const string BUS_NAME = "org.freedesktop.DBus";
         private const string KDBUS_INFIX = ".kdbus-";
 
@@ -58,6 +62,7 @@ namespace AppManager.Core {
         // The host's Settings portal version once read, under host_bus_lock.
         private uint32 settings_version = 0;
         private bool answers_file_chooser = true;
+        private bool answers_screen_cast = false;
         // Own names whose pid-suffixed forms are renamed. None when the app shares
         // the host's pids, which keep those names unique.
         private string[] own_names = {};
@@ -80,6 +85,7 @@ namespace AppManager.Core {
                 self.own_names = manifest.own_names;
             }
             self.answers_file_chooser = !uses_qt_portal_theme(manifest);
+            self.answers_screen_cast = manifest.screen_sharing;
             self.socket_path = proxy_socket + "-app";
             GLib.FileUtils.unlink(self.socket_path);
             try {
@@ -171,6 +177,20 @@ namespace AppManager.Core {
             }
         }
 
+        // The host's reply to a ScreenCast property read, null when it has none.
+        private Variant? host_screen_cast_properties(string member, Variant body) {
+            host_bus_lock.lock();
+            try {
+                return host().call_sync(PORTAL_NAME, PORTAL_PATH, "org.freedesktop.DBus.Properties", member,
+                    body, null, DBusCallFlags.NONE, 2000);
+            } catch (Error e) {
+                debug("Sandbox: no ScreenCast portal properties: %s", e.message);
+                return null;
+            } finally {
+                host_bus_lock.unlock();
+            }
+        }
+
         // The host session bus. host_bus_lock must be held.
         private DBusConnection host() throws Error {
             if (host_bus == null) {
@@ -196,6 +216,11 @@ namespace AppManager.Core {
             if (call.get_interface() == BACKGROUND && member == "RequestBackground"
                 && body != null && body.is_of_type(new VariantType("(sa{sv})"))) {
                 result = request_background(body.get_child_value(1), client_name, out response);
+            } else if (answers_screen_cast && call.get_interface() == "org.freedesktop.DBus.Properties" && body != null
+                && ((member == "GetAll" && body.is_of_type(new VariantType("(s)")))
+                    || (member == "Get" && body.is_of_type(new VariantType("(ss)"))))
+                && body.get_child_value(0).get_string() == SCREEN_CAST) {
+                result = host_screen_cast_properties(member, body);
             } else if (call.get_interface() == "org.freedesktop.DBus.Properties" && body != null) {
                 // Clients read the version before the first call (zbus reads them all)
                 // and give up when refused. Only for these interfaces: GTK 4 switches
@@ -561,7 +586,8 @@ namespace AppManager.Core {
                 if (blob[1] != (uint8) DBusMessageType.METHOD_CALL) {
                     return null;
                 }
-                if (!contains(blob, BACKGROUND) && !contains(blob, SETTINGS) && !contains(blob, FILE_CHOOSER)) {
+                if (!contains(blob, BACKGROUND) && !contains(blob, SETTINGS) && !contains(blob, FILE_CHOOSER)
+                    && !contains(blob, SCREEN_CAST)) {
                     return renamed_call(blob);
                 }
                 state.lock();

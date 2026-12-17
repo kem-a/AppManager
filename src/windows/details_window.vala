@@ -1659,6 +1659,12 @@ namespace AppManager {
             service_rows.set("screenshots", screenshots_row);
             services_group.add(screenshots_row);
 
+            var screen_sharing_row = build_permission_row(
+                _("Screen Sharing"), _("Share the screen or a window, for example in video calls. The desktop asks which one, unless you let it remember your choice."),
+                "display-projector-symbolic", Core.SandboxConfig.service_enabled(record, "screen-sharing"));
+            service_rows.set("screen-sharing", screen_sharing_row);
+            services_group.add(screen_sharing_row);
+
             // Session bus names added by hand, laid out like the environment variables.
             // The rows come from sync_bus_rows, assigned with the wiring below.
             var bus_rows = new Gee.ArrayList<Adw.ActionRow>();
@@ -2656,9 +2662,9 @@ namespace AppManager {
             add_change(_("Display"), displays[sandbox_display_index(record)], displays[sandbox_display_index(preview)]);
 
             string[] services = { "notifications", "accessibility", "location", "network-information",
-                "online-accounts", "keyring", "system-authentication", "screenshots", "bluetooth" };
+                "online-accounts", "keyring", "system-authentication", "screenshots", "screen-sharing", "bluetooth" };
             string[] service_labels = { _("Notifications"), _("Accessibility"), _("Location"), _("Network Information"),
-                _("Online Accounts"), _("Keyring"), _("System Authentication"), _("Screenshots"), _("Bluetooth") };
+                _("Online Accounts"), _("Keyring"), _("System Authentication"), _("Screenshots"), _("Screen Sharing"), _("Bluetooth") };
             for (int i = 0; i < services.length; i++) {
                 add_change(service_labels[i],
                     Core.SandboxConfig.service_enabled(record, services[i]) ? on : off,

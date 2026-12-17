@@ -55,6 +55,7 @@ namespace AppManager.Core {
         public bool online_accounts = false;
         public bool polkit = false;
         public bool screenshots = false;
+        public bool screen_sharing = false;
         public bool full_session_bus = false;
         public bool imported_policy = false;
         public string display = "legacy";
@@ -106,6 +107,7 @@ namespace AppManager.Core {
             m.online_accounts = record.sandbox_allow_online_accounts;
             m.polkit = record.sandbox_allow_polkit;
             m.screenshots = record.sandbox_allow_screenshots;
+            m.screen_sharing = record.sandbox_allow_screen_sharing;
             m.full_session_bus = record.sandbox_allow_dbus;
             m.imported_policy = record.sandbox_session_bus != null || record.sandbox_system_bus != null;
             m.display = record.sandbox_display ?? "legacy";
@@ -193,7 +195,7 @@ namespace AppManager.Core {
             // desktop service opened the filtered bus.
             bool session_bus_reason = m.notifications || m.tray || m.media_controls
                 || m.accessibility || m.keyring || m.online_accounts || m.screenshots
-                || m.session_rules.length > 0;
+                || m.screen_sharing || m.session_rules.length > 0;
             var ownership = new Gee.ArrayList<string>();
             if (session_bus_reason) {
                 foreach (var name in SandboxIdentity.own_names_for(record)) ownership.add(name);
@@ -276,6 +278,7 @@ namespace AppManager.Core {
                 kf.set_boolean(GROUP_PERMISSIONS, "online-accounts", online_accounts);
                 kf.set_boolean(GROUP_PERMISSIONS, "polkit", polkit);
                 kf.set_boolean(GROUP_PERMISSIONS, "screenshots", screenshots);
+                kf.set_boolean(GROUP_PERMISSIONS, "screen-sharing", screen_sharing);
                 kf.set_boolean(GROUP_PERMISSIONS, "full-session-bus", full_session_bus);
 
                 kf.set_string_list(GROUP_FILESYSTEM, "xdg-dirs", xdg_dirs);
@@ -356,6 +359,7 @@ namespace AppManager.Core {
             m.online_accounts = read_bool(kf, GROUP_PERMISSIONS, "online-accounts", false);
             m.polkit = read_bool(kf, GROUP_PERMISSIONS, "polkit", false);
             m.screenshots = read_bool(kf, GROUP_PERMISSIONS, "screenshots", false);
+            m.screen_sharing = read_bool(kf, GROUP_PERMISSIONS, "screen-sharing", false);
             m.full_session_bus = read_bool(kf, GROUP_PERMISSIONS, "full-session-bus", false);
             m.accessibility = read_bool(kf, GROUP_PERMISSIONS, "accessibility", m.version < 3 && (m.session_bus_access == "legacy" || m.full_session_bus));
 
@@ -479,7 +483,7 @@ namespace AppManager.Core {
         }
 
         public bool needs_session_bus() {
-            return !full_session_bus && (notifications || tray || media_controls || (version >= 3 && accessibility) || keyring || online_accounts || screenshots || own_names.length > 0 || session_rules.length > 0);
+            return !full_session_bus && (notifications || tray || media_controls || (version >= 3 && accessibility) || keyring || online_accounts || screenshots || screen_sharing || own_names.length > 0 || session_rules.length > 0);
         }
 
         /**

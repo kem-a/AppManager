@@ -150,6 +150,7 @@ namespace AppManager.Core {
             // Every Flatpak reaches these through portals, so a manifest that lists
             // nothing says nothing: keep the current choice, and add what it lists.
             bool screenshots = record.sandbox_allow_screenshots;
+            bool screen_sharing = record.sandbox_allow_screen_sharing;
             bool geolocation = record.sandbox_allow_location;
             bool network_info = record.sandbox_allow_network_info;
             bool keyring = record.sandbox_allow_keyring;
@@ -157,6 +158,7 @@ namespace AppManager.Core {
             SandboxConfig.apply_preset(record, SANDBOX_PROFILE_STRICT);
             record.sandbox_media_names = null;
             record.sandbox_allow_screenshots = screenshots;
+            record.sandbox_allow_screen_sharing = screen_sharing;
             record.sandbox_allow_location = geolocation;
             record.sandbox_allow_network_info = network_info;
             record.sandbox_allow_keyring = keyring;
@@ -290,7 +292,10 @@ namespace AppManager.Core {
             var reachable = reachable_paths(record);
             foreach (var entry in unmapped) {
                 int colon = entry.last_index_of_char(':');
-                var path = host_path(colon > 0 ? entry.substring(0, colon) : entry);
+                var spec = colon > 0 ? entry.substring(0, colon) : entry;
+                // Sound binds this socket itself.
+                if (spec == "xdg-run/pipewire-0" && record.sandbox_allow_audio) continue;
+                var path = host_path(spec);
                 if (path == null || !covered(reachable, path)) skipped.add("--filesystem=" + entry);
             }
 

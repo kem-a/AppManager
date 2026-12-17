@@ -59,6 +59,7 @@ namespace AppManager.Core {
             record.sandbox_allow_online_accounts = false;
             record.sandbox_allow_polkit = false;
             record.sandbox_allow_screenshots = false;
+            record.sandbox_allow_screen_sharing = false;
 
             record.sandbox_allow_documents = false;
             record.sandbox_allow_desktop = false;
@@ -138,14 +139,14 @@ namespace AppManager.Core {
                     record.sandbox_allow_notifications, record.sandbox_allow_tray, record.sandbox_allow_media_controls,
                     record.sandbox_allow_accessibility, record.sandbox_allow_network_info, record.sandbox_allow_bluetooth,
                     record.sandbox_allow_location, record.sandbox_allow_keyring, record.sandbox_allow_online_accounts,
-                    record.sandbox_allow_polkit, record.sandbox_allow_screenshots, record.sandbox_share_processes,
+                    record.sandbox_allow_polkit, record.sandbox_allow_screenshots, record.sandbox_allow_screen_sharing, record.sandbox_share_processes,
                     record.sandbox_share_ipc, record.sandbox_allow_security_keys };
                 bool[] wanted_flags = { expected.sandbox_allow_network, expected.sandbox_allow_audio, expected.sandbox_allow_x11,
                     expected.sandbox_allow_gpu, expected.sandbox_allow_camera, expected.sandbox_allow_input, expected.sandbox_allow_dbus,
                     expected.sandbox_allow_notifications, expected.sandbox_allow_tray, expected.sandbox_allow_media_controls,
                     expected.sandbox_allow_accessibility, expected.sandbox_allow_network_info, expected.sandbox_allow_bluetooth,
                     expected.sandbox_allow_location, expected.sandbox_allow_keyring, expected.sandbox_allow_online_accounts,
-                    expected.sandbox_allow_polkit, expected.sandbox_allow_screenshots, expected.sandbox_share_processes,
+                    expected.sandbox_allow_polkit, expected.sandbox_allow_screenshots, expected.sandbox_allow_screen_sharing, expected.sandbox_share_processes,
                     expected.sandbox_share_ipc, expected.sandbox_allow_security_keys };
                 for (int i = 0; i < actual_flags.length; i++) if (actual_flags[i] != wanted_flags[i]) return false;
                 foreach (var location in new string[] { "downloads", "documents", "desktop", "pictures", "videos", "music" }) {
@@ -182,6 +183,7 @@ namespace AppManager.Core {
                 && !r.sandbox_allow_online_accounts
                 && !r.sandbox_allow_polkit
                 && !r.sandbox_allow_screenshots
+                && !r.sandbox_allow_screen_sharing
                 && !r.sandbox_allow_documents
                 && !r.sandbox_allow_desktop
                 && !r.sandbox_allow_pictures
@@ -264,7 +266,7 @@ namespace AppManager.Core {
 
         public static bool service_has_full_bus(InstallationRecord r, string service) {
             if (service in new string[] { "bluetooth", "location", "network-information" }) return r.sandbox_system_bus == "full";
-            return r.sandbox_allow_dbus && service in new string[] { "notifications", "system-tray", "media-controls", "keyring", "online-accounts", "screenshots" };
+            return r.sandbox_allow_dbus && service in new string[] { "notifications", "system-tray", "media-controls", "keyring", "online-accounts", "screenshots", "screen-sharing" };
         }
 
         public static bool service_enabled(InstallationRecord r, string service) {
@@ -278,9 +280,10 @@ namespace AppManager.Core {
                 // The switch alone: a full system bus or an imported rule reaches
                 // polkit, but only the switch shares the host pids it checks.
                 case "system-authentication": return r.sandbox_allow_polkit;
-                // A rule for the whole portal grants far more than screenshots, so
-                // it does not count as this switch.
+                // A rule for the whole portal grants far more than either of these, so
+                // it does not count as their switch.
                 case "screenshots": return r.sandbox_allow_screenshots;
+                case "screen-sharing": return r.sandbox_allow_screen_sharing;
                 case "bluetooth": enabled = r.sandbox_allow_bluetooth; break;
                 case "location": enabled = r.sandbox_allow_location; break;
                 case "network-information": enabled = r.sandbox_allow_network_info; break;
@@ -417,6 +420,7 @@ namespace AppManager.Core {
                 case "online-accounts": r.sandbox_allow_online_accounts = allowed; break;
                 case "system-authentication": r.sandbox_allow_polkit = allowed; break;
                 case "screenshots": r.sandbox_allow_screenshots = allowed; break;
+                case "screen-sharing": r.sandbox_allow_screen_sharing = allowed; break;
             }
             // A user override replaces equivalent imported rules, rather than leaving
             // an invisible grant behind an Off switch. Unrelated rules stay intact.

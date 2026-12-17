@@ -54,6 +54,7 @@ namespace AppManager.Utils {
             "auth-smartcard-symbolic", "drive-removable-media-usb-pendrive-symbolic",
             "bluetooth-active-symbolic", "network-bluetooth-symbolic",
             "screen-shared-symbolic", "select-rectangular-symbolic",
+            "display-projector-symbolic", "view-presentation-symbolic",
             "web-browser-symbolic", "internet-web-browser-symbolic",
             "preferences-desktop-appearance-symbolic", "preferences-desktop-theme-global-symbolic",
             "system-software-install-symbolic", "install-symbolic",

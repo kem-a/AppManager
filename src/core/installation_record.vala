@@ -199,6 +199,9 @@ namespace AppManager.Core {
         // The Screenshot portal. Off by default: after one approval, a full-screen
         // capture needs no further confirmation.
         public bool sandbox_allow_screenshots { get; set; default = false; }
+        // The ScreenCast portal. Off by default: the desktop asks what to share, but
+        // can remember the answer.
+        public bool sandbox_allow_screen_sharing { get; set; default = false; }
         // Stable sandbox identity, generated once when sandboxing is first enabled and
         // carried across upgrades: the compositor's security context and the sandbox
         // cache dir are keyed by it, so it must never change under an app.
@@ -271,6 +274,7 @@ namespace AppManager.Core {
             sandbox_allow_online_accounts = other.sandbox_allow_online_accounts;
             sandbox_allow_polkit        = other.sandbox_allow_polkit;
             sandbox_allow_screenshots   = other.sandbox_allow_screenshots;
+            sandbox_allow_screen_sharing = other.sandbox_allow_screen_sharing;
             sandbox_allow_downloads     = other.sandbox_allow_downloads;
             sandbox_allow_documents     = other.sandbox_allow_documents;
             sandbox_allow_desktop       = other.sandbox_allow_desktop;
@@ -702,6 +706,7 @@ namespace AppManager.Core {
             put_bool(builder, "sandbox_allow_online_accounts", sandbox_allow_online_accounts);
             put_bool(builder, "sandbox_allow_polkit", sandbox_allow_polkit);
             put_bool(builder, "sandbox_allow_screenshots", sandbox_allow_screenshots);
+            put_bool(builder, "sandbox_allow_screen_sharing", sandbox_allow_screen_sharing);
             put_bool(builder, "sandbox_share_processes", sandbox_share_processes);
             put_bool(builder, "sandbox_share_ipc", sandbox_share_ipc);
             put_string(builder, "sandbox_display", sandbox_display);
@@ -785,6 +790,7 @@ namespace AppManager.Core {
             sandbox_allow_online_accounts = read_bool(obj, "sandbox_allow_online_accounts", false);
             sandbox_allow_polkit = read_bool(obj, "sandbox_allow_polkit", false);
             sandbox_allow_screenshots = read_bool(obj, "sandbox_allow_screenshots", false);
+            sandbox_allow_screen_sharing = read_bool(obj, "sandbox_allow_screen_sharing", false);
             sandbox_share_processes = read_bool(obj, "sandbox_share_processes", false);
             sandbox_share_ipc = read_bool(obj, "sandbox_share_ipc", false);
             sandbox_display = obj.has_member("sandbox_display") ? obj.get_string_member("sandbox_display") : null;

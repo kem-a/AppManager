@@ -812,6 +812,9 @@ namespace AppManager.Core {
                     foreach (var name in SandboxDbusProxy.ONLINE_ACCOUNTS_NAMES) add_rule(session_rules, name, "talk");
                 }
                 if (record.sandbox_allow_screenshots) add_rule(session_rules, "org.freedesktop.portal.Desktop", "talk");
+                // A rule for the whole portal would also hand out RemoteDesktop.
+                if (record.sandbox_allow_screen_sharing)
+                    warnings.add(_("Screen sharing needs a narrower desktop portal rule than AppHub sandbox v1 can express."));
                 if (record.sandbox_allow_tray) {
                     add_rule(session_rules, "org.kde.StatusNotifierWatcher", "talk");
                     warnings.add(_("Tray items register dynamic bus names that AppHub sandbox v1 cannot express."));

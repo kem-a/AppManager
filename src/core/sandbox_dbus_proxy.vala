@@ -290,6 +290,9 @@ namespace AppManager.Core {
             if (manifest.screenshots) {
                 rules.add_all(screenshot_rules());
             }
+            if (manifest.screen_sharing) {
+                rules.add_all(screen_sharing_rules());
+            }
             rules.add_all(settings_portal_rules());
             rules.add_all(screen_lock_rules());
             rules.add_all(idle_inhibit_rules());
@@ -394,6 +397,22 @@ namespace AppManager.Core {
             const string path = "/org/freedesktop/portal/desktop";
             rules.add("--call=%s=org.freedesktop.portal.Screenshot.*@%s".printf(service, path));
             rules.add("--call=%s=org.freedesktop.portal.Request.Close@%s/request/*".printf(service, path));
+            return rules;
+        }
+
+        /**
+         * The ScreenCast portal alone, for sharing the screen in calls and recordings.
+         * Never RemoteDesktop, which also controls the mouse and keyboard. As with
+         * screenshot_rules, properties stay refused; SandboxPortal answers the
+         * interface's own.
+         */
+        public static Gee.ArrayList<string> screen_sharing_rules() {
+            var rules = new Gee.ArrayList<string>();
+            const string service = "org.freedesktop.portal.Desktop";
+            const string path = "/org/freedesktop/portal/desktop";
+            rules.add("--call=%s=org.freedesktop.portal.ScreenCast.*@%s".printf(service, path));
+            rules.add("--call=%s=org.freedesktop.portal.Request.Close@%s/request/*".printf(service, path));
+            rules.add("--call=%s=org.freedesktop.portal.Session.Close@%s/session/*".printf(service, path));
             return rules;
         }
 
