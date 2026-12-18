@@ -537,8 +537,7 @@ namespace AppManager.Core {
                 record.apphub_developer = policy.developer;
                 record.apphub_developer_url = policy.developer_url;
                 record.apphub_page_url = policy.page_url;
-                // The catalog listed this exact file. Like verified_sha256, only while it stays an AppImage.
-                if (mode == InstallMode.PORTABLE) record.apphub_verified_sha256 = policy.sha256;
+                record.apphub_download_url = policy.download_url;
             }
             // AppHub packages without update info update from their catalog URL.
             // finalize_desktop_and_icon keeps this only when the package declares no link.

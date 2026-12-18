@@ -751,9 +751,9 @@ namespace AppManager {
                 case "manual":
                     return record.verified_sha256 != null;
                 case "auto":
-                    return record.verified_sha256 == null && record.apphub_verified_sha256 != null;
+                    return record.verified_sha256 == null && record.updates_from_apphub();
                 case "unverified":
-                    return record.verified_sha256 == null && record.apphub_verified_sha256 == null;
+                    return record.verified_sha256 == null && !record.updates_from_apphub();
                 case "unsandboxed":
                     return !record.sandbox_enabled();
                 case "extracted":

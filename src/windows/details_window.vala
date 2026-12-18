@@ -180,6 +180,8 @@ namespace AppManager {
             refresh_apphub_action();
             // Sandbox edits on this page save through here.
             header_shield.visible = record.sandbox_enabled();
+            // So do Update Link edits, which decide the blue badge.
+            refresh_header_badge();
         }
 
         // Focus-leave / Enter of a text row. Rewrites nothing unless something was typed.

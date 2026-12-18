@@ -49,6 +49,8 @@ namespace AppManager.Core {
         public string? apphub_developer { get; set; }
         public string? apphub_developer_url { get; set; }
         public string? apphub_page_url { get; set; }
+        // The catalog's download URL at the last match; the blue badge compares the update source with it.
+        public string? apphub_download_url { get; set; }
         // The Flathub app matching this one, once looked up; the Flathub profile needs it.
         public string? flathub_id { get; set; }
         public bool flathub_checked { get; set; default = false; }
@@ -76,11 +78,6 @@ namespace AppManager.Core {
         // SHA-256 the user entered and Verify matched to this file (golden badge). Never
         // carried to a new record, so an update, extraction or restore clears it.
         public string? verified_sha256 { get; set; }
-
-        // SHA-256 of this AppImage as listed by the AppHub catalog at install or update
-        // (blue badge). Unlike apphub_id, which keeps the sandbox template, it is never
-        // carried to a new record: an uncatalogued update loses it.
-        public string? apphub_verified_sha256 { get; set; }
         
         // Original values captured from AppImage's .desktop during install/update
         // original_name is the name AppManager assigns at install (base name, plus the
@@ -302,6 +299,7 @@ namespace AppManager.Core {
             apphub_developer            = other.apphub_developer;
             apphub_developer_url        = other.apphub_developer_url;
             apphub_page_url             = other.apphub_page_url;
+            apphub_download_url         = other.apphub_download_url;
             flathub_id                  = other.flathub_id;
             flathub_checked             = other.flathub_checked;
             flathub_notice              = other.flathub_notice;
@@ -376,6 +374,16 @@ namespace AppManager.Core {
 
         public string? get_effective_update_link() {
             return get_effective(custom_update_link, original_update_link);
+        }
+
+        // Blue badge: from AppHub, and updates still come from the catalog's project (zsync
+        // info first, as the updater picks it). Records from before apphub_download_url only
+        // have the catalog URL as their original link.
+        public bool updates_from_apphub() {
+            if (apphub_id == null) return false;
+            var catalog = Updater.normalize_update_url(apphub_download_url ?? original_update_link);
+            var zsync = zsync_update_info != null && zsync_update_info.strip() != "";
+            return catalog != null && catalog == Updater.normalize_update_url(zsync ? zsync_update_info : get_effective_update_link());
         }
 
         public string? get_effective_web_page() {
@@ -463,6 +471,8 @@ namespace AppManager.Core {
             builder.add_string_value(apphub_developer_url ?? "");
             builder.set_member_name("apphub_page_url");
             builder.add_string_value(apphub_page_url ?? "");
+            builder.set_member_name("apphub_download_url");
+            builder.add_string_value(apphub_download_url ?? "");
             builder.set_member_name("flathub_id");
             builder.add_string_value(flathub_id ?? "");
             put_bool(builder, "flathub_checked", flathub_checked);
@@ -498,10 +508,6 @@ namespace AppManager.Core {
             if (verified_sha256 != null) {
                 builder.set_member_name("verified_sha256");
                 builder.add_string_value(verified_sha256);
-            }
-            if (apphub_verified_sha256 != null) {
-                builder.set_member_name("apphub_verified_sha256");
-                builder.add_string_value(apphub_verified_sha256);
             }
             
             // Original values from AppImage's .desktop
@@ -877,6 +883,8 @@ namespace AppManager.Core {
             record.apphub_developer_url = apphub_developer_url == "" ? null : apphub_developer_url;
             var apphub_page_url = obj.get_string_member_with_default("apphub_page_url", "");
             record.apphub_page_url = apphub_page_url == "" ? null : apphub_page_url;
+            var apphub_download_url = obj.get_string_member_with_default("apphub_download_url", "");
+            record.apphub_download_url = apphub_download_url == "" ? null : apphub_download_url;
             var flathub_id = obj.get_string_member_with_default("flathub_id", "");
             record.flathub_id = flathub_id == "" ? null : flathub_id;
             record.flathub_checked = read_bool(obj, "flathub_checked", false);
@@ -916,8 +924,6 @@ namespace AppManager.Core {
             record.file_fingerprint = file_fingerprint == "" ? null : file_fingerprint;
             var verified_sha256 = obj.get_string_member_with_default("verified_sha256", "");
             record.verified_sha256 = verified_sha256 == "" ? null : verified_sha256;
-            var apphub_verified_sha256 = obj.get_string_member_with_default("apphub_verified_sha256", "");
-            record.apphub_verified_sha256 = apphub_verified_sha256 == "" ? null : apphub_verified_sha256;
             
             // Original values from AppImage's .desktop
             var original_name = obj.get_string_member_with_default("original_name", "");
