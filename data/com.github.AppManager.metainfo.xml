@@ -34,6 +34,28 @@
   <url type="donation">https://github.com/sponsors/kem-a</url>
   <url type="contribute">https://github.com/kem-a/AppManager/graphs/contributors</url>
   <url type="vcs-browser">https://github.com/kem-a/AppManager</url>
+  <screenshots>
+    <screenshot type="default">
+      <image type="source">https://raw.githubusercontent.com/kem-a/AppManager/main/data/screenshots/1_hero.png</image>
+      <caption>Install, update and sandbox AppImages</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/kem-a/AppManager/main/data/screenshots/2_drag_and_drop.png</image>
+      <caption>Drag, drop, installed</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/kem-a/AppManager/main/data/screenshots/3_updates.png</image>
+      <caption>Update everything in one click</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/kem-a/AppManager/main/data/screenshots/4_list_or_grid.png</image>
+      <caption>List or grid, light or dark</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/kem-a/AppManager/main/data/screenshots/5_app_details.png</image>
+      <caption>Every app, your way</caption>
+    </screenshot>
+  </screenshots>
   <provides>
     <binary>app-manager</binary>
   </provides>
