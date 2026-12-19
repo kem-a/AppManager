@@ -60,6 +60,32 @@
     <binary>app-manager</binary>
   </provides>
   <releases>
+    <release version="4.0.0" date="2026-12-19">
+      <description>
+        <ul>
+          <li>Per-app sandboxing: run portable AppImages in a bubblewrap sandbox with a private home and per-app control over files, network, devices and desktop services. Standard and Strict presets, AppHub templates or permissions imported from Flathub</li>
+          <li>AppHub: <code>appimg://</code> installs are matched to the AppHub catalog with developer links and badges, and apps can be submitted to AppHub from AppManager</li>
+          <li>Updates: animated per-app progress, cancellable checks, a bundled zsync-rs delta client, per-app asset and tag patterns, private GitHub repositories and the incoming version shown</li>
+          <li>Interface: filter sidebar, redesigned details page, native Plasma look on KDE and a GNOME HIG pass</li>
+          <li>Apps: Start at Login per app with arguments and delay, editable Categories and App ID, per-app folders hidden in file managers, Run option in quick install, CLI without a display</li>
+          <li>Many fixes, including #180, #192, #201, #209, #217, #219, #234, #250 and #251</li>
+          <li>Allow parallel AppImage update checks by @lacodingkitten</li>
+          <li>Enable GIO TLS support by adding glib-networking in nix by @Theneillsaaco</li>
+          <li>Update flake.lock to use a newer nixpkgs snapshot by @jaherron</li>
+          <li>Resolve payload offset past SquashFS metadata sidecar by @Samueru-sama</li>
+          <li>Restore AppManager icon on self-upgrade by @AJcubes</li>
+          <li>Use host drivers in the AppImage by @Samueru-sama</li>
+          <li>Resolve wrapped launchers through PATH for Exec lines by @MuntasirSZN</li>
+        </ul>
+        <p>Translations</p>
+        <ul>
+          <li>Ukrainian translation by @Dymkom</li>
+          <li>French translation by @denisrennes</li>
+          <li>Brazilian Portuguese translation by @infinite-impermanence</li>
+          <li>Spanish translation by @haggen88</li>
+        </ul>
+      </description>
+    </release>
     <release version="3.8.0" date="2026-09-02">
       <description>
         <ul>
