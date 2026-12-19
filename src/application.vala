@@ -562,6 +562,22 @@ Examples:
         }
 
         /**
+         * Installs a release picked in the catalog search. It goes through the
+         * appimg:// path so a catalog install behaves exactly like a web link.
+         */
+        public void install_from_catalog(string url, string name, string version) {
+            var uri = new StringBuilder("appimg://install?url=");
+            uri.append(Uri.escape_string(url, null, false));
+            if (name.strip() != "") {
+                uri.append("&name=").append(Uri.escape_string(name.strip(), null, false));
+            }
+            if (version.strip() != "") {
+                uri.append("&version=").append(Uri.escape_string(version.strip(), null, false));
+            }
+            handle_appimg_uri(uri.str);
+        }
+
+        /**
          * Handles an `appimg://install?url=…&sha256=…` link: download with
          * integrity checks, then hand the file to the normal install flow.
          */

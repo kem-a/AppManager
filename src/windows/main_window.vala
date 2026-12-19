@@ -595,37 +595,22 @@ namespace AppManager {
                 refresh_installations();
             });
 
-            // Store links live in their own list: they open a URL and never become the filter.
-            string[] store_titles = { _("AppHub (Recommended)"), "Anylinux AppImages", "Portable Linux Apps" };
-            string[] store_urls = {
-                "https://xlc-dev.github.io/apphub/",
-                "https://pkgforge-dev.github.io/Anylinux-AppImages/",
-                "https://portable-linux-apps.github.io//apps.html"
+            var find_more = new Gtk.Button();
+            find_more.child = new Adw.ButtonContent() {
+                icon_name = "system-search-symbolic",
+                label = _("Find More AppImages"),
+                can_shrink = true
             };
-            var links_list = new Gtk.ListBox();
-            links_list.add_css_class("navigation-sidebar");
-            links_list.selection_mode = Gtk.SelectionMode.NONE;
-            for (int i = 0; i < store_urls.length; i++) {
-                var link_row = new FilterRow(store_urls[i], store_titles[i], "external-link-symbolic", 0);
-                link_row.tooltip_text = store_urls[i];
-                links_list.append(link_row);
-            }
-            links_list.row_activated.connect((row) => {
-                UiUtils.open_url(((FilterRow) row).key);
-            });
-            // Keep the store names whole: measured once styled, so it follows the
-            // translation and text scale. The split view counts in sp.
-            links_list.realize.connect(() => {
-                int natural;
-                links_list.measure(Gtk.Orientation.HORIZONTAL, -1, null, out natural, null, null);
-                var px_per_sp = Adw.LengthUnit.SP.to_px(1.0, get_settings());
-                split_view.min_sidebar_width = double.max(split_view.min_sidebar_width, natural / px_per_sp);
-            });
+            find_more.tooltip_text = _("Search the public AppImage catalogs");
+            find_more.action_name = "win.browse_catalogs";
+            find_more.margin_top = 12;
+            find_more.margin_bottom = 12;
+            find_more.margin_start = 12;
+            find_more.margin_end = 12;
 
             var sidebar_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
             sidebar_box.append(filter_list);
-            sidebar_box.append(sidebar_heading(_("Find More AppImages")));
-            sidebar_box.append(links_list);
+            sidebar_box.append(find_more);
 
             var scroll = new Gtk.ScrolledWindow();
             scroll.hscrollbar_policy = Gtk.PolicyType.NEVER;
@@ -1247,6 +1232,7 @@ namespace AppManager {
 
             var import_section = new GLib.Menu();
             import_section.append(_("Install AppImage…"), "win.install_file");
+            import_section.append(_("Find More AppImages…"), "win.browse_catalogs");
             import_section.append(_("Import AppImages…"), "win.import_folder");
             menu.append_section(null, import_section);
 
@@ -1665,6 +1651,10 @@ namespace AppManager {
             var install_file_action = new GLib.SimpleAction("install_file", null);
             install_file_action.activate.connect(present_install_file_dialog);
             add_window_action(install_file_action);
+
+            var browse_catalogs_action = new GLib.SimpleAction("browse_catalogs", null);
+            browse_catalogs_action.activate.connect(present_catalog_search_dialog);
+            add_window_action(browse_catalogs_action);
 
             var sponsor_action = new GLib.SimpleAction("show_sponsor", null);
             sponsor_action.activate.connect(present_sponsor_dialog);
@@ -2822,6 +2812,10 @@ namespace AppManager {
             } catch (Error e) {
                 warning("Failed to load copyright from appdata: %s", e.message);
             }
+        }
+
+        private void present_catalog_search_dialog() {
+            KwinFrames.present_dialog(new CatalogSearchDialog(app_ref, settings), this);
         }
 
         // A keyboard and pointer path to install one AppImage, beside drag and drop.
