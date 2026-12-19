@@ -2,6 +2,7 @@ app_ui_sources = files(
   'application.vala',
   'windows/dialog_window.vala',
   'windows/main_window.vala',
+  'windows/catalog_search_dialog.vala',
   'windows/preferences_window.vala',
   'windows/drop_window.vala',
   'windows/app_image_info_window.vala',

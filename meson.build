@@ -136,6 +136,15 @@ core_sources = files(
   'src/core/i18n.vala',
   'src/core/version_utils.vala',
   'src/core/path_migration_service.vala',
+  'src/core/catalog_constants.vala',
+  'src/core/catalog_http.vala',
+  'src/core/catalog_text.vala',
+  'src/core/catalog_json_fields.vala',
+  'src/core/catalog_entry.vala',
+  'src/core/catalog_cache.vala',
+  'src/core/catalog_browser.vala',
+  'src/core/catalog_release_resolver.vala',
+  'src/core/catalog_reference_links.vala',
   'src/utils/file_utils.vala'
 )
 
