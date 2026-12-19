@@ -228,6 +228,12 @@ for domain in gtk40 glib20 libadwaita; do
     restore_locale_domain "$domain"
 done
 
+# ── Bundle AppStream metainfo ───────────────────────────────────────
+# quick-sharun copies a share/ folder only when its name is a string in
+# the binary, so the metainfo would be included only by chance.
+install -Dm644 /usr/share/metainfo/com.github.AppManager.metainfo.xml \
+    "$APPDIR/share/metainfo/com.github.AppManager.metainfo.xml"
+
 # ── Create AppImage ─────────────────────────────────────────────────
 # Metadata sidecar lets SquashFS-only tools like libappimage read the
 # desktop entry and icon (issue #233). Needs appimagetool >= 0.6.
