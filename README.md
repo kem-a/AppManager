@@ -17,7 +17,7 @@ AppManager doesn't require FUSE to run, thanks to the [uruntime](https://github.
 
 ## Preview
 
-<img width="1600" height="1237" alt="Screenshot From 2026-01-11 00-24-35" src="https://github.com/user-attachments/assets/acc7d1b8-6e07-4540-af6c-cf3167345252" />
+<img width="2070" height="1755" alt="readme_preview_dark" src="https://github.com/user-attachments/assets/fc2583c6-f501-417d-8d13-5ca7626573de" />
 
 ## Features
 
