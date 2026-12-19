@@ -27,16 +27,16 @@ AppManager doesn't require FUSE to run, thanks to the [uruntime](https://github.
 - **Side-by-side installs**: Install multiple copies or versions of the same app; extra copies get a numbered suffix (e.g. `Bitwarden` and `Bitwarden 2`) with their own desktop entries and icons.
 - **Desktop integration**: Extracts the bundled `.desktop` file via `unsquashfs` or `dwarfsextract`, rewrites `Exec` and `Icon`, and stores it in `~/.local/share/applications`.
 - **Simple uninstall**: Right click in app drawer and choose `Move to Trash`, can uninstall in AppManager or simply delete from `~/Applications` folder.
-- **One-click installs from the web**: Registers the `x-scheme-handler/appimg` handler, so an `appimg://install?url=…&sha256=…` link downloads the AppImage over HTTPS and verifies the supplied SHA-256 and size. Downloads matching [AppHub](https://xlc-dev.github.io/apphub/)'s catalog receive the app's sandbox template; other downloads use your normal installation defaults.
+- **One-click installs from the web**: Registers the `x-scheme-handler/appimg` handler, so an `appimg://install?url=…&sha256=…` link downloads the AppImage over HTTPS and verifies the supplied SHA-256 and size. When installed sandboxed, downloads matching [AppHub](https://xlc-dev.github.io/apphub/)'s catalog receive the app's sandbox template; other downloads use your normal installation defaults.
 - **App updates**: Update apps directly from source, GitHub, GitLab or direct links. Zsync delta updates are supported. Set to update automatically per schedule: Daily/Weekly/Monthly.
 - **Per-app customization**: Rename an app, change its icon, keywords or `StartupWMClass`, add launch arguments and environment variables, hide it from the app drawer, start it at login (with its own arguments and a delay), or add it to `$PATH`. These settings survive updates.
 - **GitHub authentication**: Optionally store a GitHub personal access token to raise the API rate limit from 60 to 5,000 requests per hour and update apps from private repositories.
 - **Submit apps to AppHub**: Allows to submit apps to [AppHub](https://xlc-dev.github.io/apphub/) (off by default, enable in preferences. Requires classic GitHub token with `public_repo` scope).
-- **Per-app sandboxing**: Give each app a private home and control its access to personal files, network, sound, devices and desktop services. Choose a preset, customize permissions, or use an AppHub template. See the [sandboxing guide](sandboxing/README.md).
+- **Per-app sandboxing**: Give each app a private home and control its access to personal files, network, sound, devices and desktop services. Choose a preset, customize permissions, use an AppHub template or import the permissions Flathub lists for the app. See the [sandboxing guide](sandboxing/README.md).
 
 ## Sandboxing
 
-Run portable AppImages with a private home and configurable access to your files, network, devices and desktop services. Choose **Standard** or **Strict** in an app's **Privacy & Security** settings, or use its AppHub template.
+Run portable AppImages with a private home and configurable access to your files, network, devices and desktop services. Choose **Standard** or **Strict** in an app's **Privacy & Security** settings, or use its AppHub template or Flathub's permissions.
 
 See the [sandboxing guide](sandboxing/README.md) for setup, profiles, requirements and known limitations.
 

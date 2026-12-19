@@ -13,16 +13,23 @@ Open an app's details, then **Privacy & Security**, and choose a profile:
   stay hidden until you grant them.
 - **Strict** disables those permissions. It still keeps hardware acceleration,
   media controls, tray integration and accessibility, as Standard does.
-- **Custom** appears when your changes no longer match a preset or saved AppHub
+- **Custom** appears when your changes no longer match a preset or a saved
   template.
 - **AppHub**, when available, restores the app's downloaded store template without
   an internet connection. Folders you added stay granted.
+- **Flathub**, when Flathub also publishes the app, applies the permissions
+  Flathub lists for it after you review them. See
+  [Permissions from Flathub](#permissions-from-flathub).
 - **Off** runs the app without AppManager's sandbox.
 
 Accessibility is on by default and has its own switch; an AppHub template can
 turn it off. Media controls and tray integration are automatic unless the template
 disables them. Host themes, icons, fonts and desktop settings are shared read-only
 so sandboxed apps keep your desktop appearance.
+
+**Screen Sharing**, off in both presets, lets an app ask the desktop to share a
+screen or window, for example in video calls. It never gives the app control of
+your desktop.
 
 Every sandboxed app is also told when the system goes to sleep or shuts down and
 when the screen locks, so password managers such as Bitwarden can lock themselves.
@@ -44,13 +51,15 @@ indicates sandboxing is enabled.
 To let an app reach a desktop service no switch covers, use **Add Session Bus
 Name** at the bottom of **Services** and type the service's exact bus name, such
 as `org.gnome.Shell`. **See** lets the app find the name, **Talk** also lets it
-send messages there, and **Own** also lets it take the name. A name a switch
-already covers, a wildcard or a repeated name is marked and not saved. Talk gives
+send messages there, and **Own** also lets it take the name. A name ending in
+`.*`, such as `org.mozilla.zen.*`, also covers the names below it. A wildcard over
+a whole vendor, such as `org.kde.*`, a name a switch already covers or a repeated
+name is marked and not saved. Talk gives
 access to everything the service offers, so add only services the app needs.
 Choosing Standard or Strict removes these names.
 
 To enable sandboxing for new non-store apps or grant a folder to all sandboxed
-apps, open **Preferences → Security & Privacy**. Global folder grants and folders
+apps, open **Preferences → Privacy & Security**. Global folder grants and folders
 you added supplement every profile, including Strict.
 
 ## Always-shared appearance files
@@ -103,9 +112,33 @@ uninstalling and reinstalling, only folders you added are restored;
 the app otherwise receives its current template or normal installation defaults.
 
 Failed catalog checks stop a web installation rather than silently choosing
-broader permissions. Templates requiring unsupported features, such as mounting
-filesystems inside the sandbox, are refused. Catalog hashes check downloaded
-bytes; they are not a guarantee that the app is safe.
+broader permissions. A template requiring unsupported features, such as mounting
+filesystems inside the sandbox, stops a sandboxed installation; with **Sandboxed**
+off, the app installs unsandboxed. Catalog hashes check downloaded bytes; they are
+not a guarantee that the app is safe.
+
+## Permissions from Flathub
+
+When Flathub also publishes an app, **Flathub** appears in its profile list.
+Choosing it fetches the permissions Flathub lists for the app and shows them
+before anything changes; **Apply** grants them as listed. AppManager finds the app
+by the ID the AppImage declares, so it cannot confirm that the AppImage is the
+same app as on Flathub. Review the list before applying.
+
+Permissions that would let the app control your system or reach other apps' data,
+such as `/tmp`, the Flatpak and GVfs services or desktop-wide settings, are never
+applied; the review lists them under **Not Applied**. Session bus names no switch
+covers become rows at the end of **Services**. Other access no switch covers, such
+as folders, devices or system bus names, appears under **Additional Imported
+Permissions**. Most entries can be removed one by one. Choosing Standard or Strict
+replaces these permissions.
+
+Flatpak apps open files through a desktop portal this sandbox does not provide, so
+an imported app may need extra folder grants. If the AppImage declares no app ID,
+or a different one than Flathub uses, set **App ID** in the app's **Advanced
+Settings** so AppManager can find it. Enter only the app's real ID: a sandboxed
+app may also take that name on the session bus, so a wrong ID lets it reach the
+app that really uses it.
 
 ## Requirements
 
@@ -122,7 +155,7 @@ installs** are supported; extracted apps cannot currently be sandboxed.
 
 - **Private settings and accounts.** The app starts with a separate home folder
   beside the AppImage (`<app>.sandbox`), so it may ask you to configure accounts
-  and settings again. File managers hide this folder while **Hide app folders**
+  and settings again. File managers hide this folder while **Hide App Folders**
   is on in Preferences. Your old real-home configuration stays intact, and turning
   sandboxing off uses it again. Existing portable `.home`/`.config` data is moved
   into the sandbox when enabled and is not moved back when disabled.
@@ -132,13 +165,14 @@ installs** are supported; extracted apps cannot currently be sandboxed.
   in the Applications folder or from a terminal, starts it through its own
   AppImage runtime outside the sandbox, with your real home folder and settings.
 - **Online accounts and mail.** Mail and calendar apps that use GNOME Online
-  Accounts need the **Online accounts** service. It also reaches Evolution Data
+  Accounts need the **Online Accounts** service. It also reaches Evolution Data
   Server, Contacts, Settings and passphrase prompts, so the app can access every
   configured account and its mail, calendar and contact data.
 - **File access and links.** File dialogs show only visible folders. Dragging a
   file from outside may give the app a path it cannot open; grant its folder
-  first. Browser links and "open containing folder" are not supported through
-  desktop handoff. Symlink targets need their own access if outside granted paths.
+  first. Web links open in your browser only for apps with network access, and
+  "open containing folder" is not supported. Symlink targets need their own access
+  if outside granted paths.
 - **Remote folders.** Network permission alone does not enable desktop remote
   filesystem browsing, such as SMB or WebDAV through GVFS.
 - **Sound includes microphone access.** Playback and recording cannot currently
@@ -150,7 +184,7 @@ installs** are supported; extracted apps cannot currently be sandboxed.
   isolation depends on your compositor.
 - **Standard needs a display.** A terminal app on Standard does not start over SSH
   or on a text console. Set its Display to **Legacy** to run it there.
-- **Security keys must be plugged in first.** The **Security keys** switch shares
+- **Security keys must be plugged in first.** The **Security Keys** switch shares
   FIDO2 and U2F keys only, not other USB or input devices. Keys are shared when
   the app starts, so plug the key in before starting the app.
 - **Broad grants weaken isolation.** Full session bus, your whole home, or device
