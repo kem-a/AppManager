@@ -1104,18 +1104,33 @@ namespace AppManager {
             if (keyboard != null) {
                 var mask = keyboard.get_modifier_state();
                 if (Gdk.ModifierType.SHIFT_MASK in mask) {
-                    // Launch the app with icon spin animation
-                    var icon_widget = cell_box.get_first_child();
-                    if (icon_widget != null) {
-                        UiUtils.spin_launch_icon(icon_widget);
-                    }
                     launch_app(record);
+                    show_launch_spinner((Gtk.Overlay) cell_box.get_first_child());
                     return;
                 }
             }
 
             // Normal click opens app details
             show_detail_page(record);
+        }
+
+        // Spinner over the dimmed icon for 3 seconds, as on the details page
+        private void show_launch_spinner(Gtk.Overlay overlay) {
+            if (overlay.get_last_child() is Adw.Spinner) {
+                return;
+            }
+            var icon = (Gtk.Image) overlay.get_child();
+            var spinner = new Adw.Spinner();
+            spinner.set_size_request(icon.pixel_size / 2, icon.pixel_size / 2);
+            spinner.halign = Gtk.Align.CENTER;
+            spinner.valign = Gtk.Align.CENTER;
+            icon.opacity = 0.3;
+            overlay.add_overlay(spinner);
+            Timeout.add(3000, () => {
+                overlay.remove_overlay(spinner);
+                icon.opacity = 1;
+                return Source.REMOVE;
+            });
         }
 
         private void launch_app(InstallationRecord record) {
