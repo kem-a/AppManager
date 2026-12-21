@@ -28,7 +28,6 @@ namespace AppManager {
         private Gtk.Button? clear_updates_button;
         private Gtk.Label? update_button_label_widget;
         private Adw.Spinner? update_button_spinner_widget;
-        private Adw.Clamp? apps_title_clamp;
         private Gtk.Image? update_button_icon_widget;
         private UpdateWorkflowState update_state = UpdateWorkflowState.READY_TO_CHECK;
         private GLib.Cancellable? update_cancellable;
@@ -583,7 +582,7 @@ namespace AppManager {
             filter_list = new Gtk.ListBox();
             filter_list.add_css_class("navigation-sidebar");
             filter_list.set_header_func(update_filter_header);
-            add_filter_row("all", _("All"), "view-app-grid-symbolic", 0);
+            add_filter_row("all", _("All"), "view-grid-symbolic", 0);
             add_filter_row("apphub", "AppHub", "system-software-install-symbolic", 0);
             add_filter_row("manual", _("Manually Verified"), "application-certificate-symbolic", 2);
             add_filter_row("auto", _("Auto Verified"), "object-select-symbolic", 2);
@@ -1463,6 +1462,8 @@ namespace AppManager {
                 // dropdown holds the sort options and the grid icon size.
                 view_sort_button = new Adw.SplitButton();
                 view_sort_button.add_css_class("flat");
+                // The hint line makes the bar taller in grid view.
+                view_sort_button.valign = Gtk.Align.START;
                 var sort_popover = new Gtk.PopoverMenu.from_model(build_sort_menu());
                 sort_popover.add_child(build_icon_size_row(), "icon-size");
                 view_sort_button.set_popover(sort_popover);
@@ -1482,12 +1483,8 @@ namespace AppManager {
 
                 apps_title_bar.append(title_column);
                 apps_title_bar.append(view_sort_button);
-                // In list view the bar lines up with the list, which the page clamps
-                // (Adw.Clamp's defaults, as Adw.PreferencesPage uses).
-                apps_title_clamp = new Adw.Clamp();
-                apps_title_clamp.maximum_size = view_mode == "list" ? 600 : int.MAX;
-                apps_title_clamp.child = apps_title_bar;
-                toolbar.add_top_bar(apps_title_clamp);
+                // Not clamped to the list, so it stays put when the view changes.
+                toolbar.add_top_bar(apps_title_bar);
             }
 
             toolbar.set_content(content);
@@ -1496,10 +1493,6 @@ namespace AppManager {
 
         private void update_view_toggle_icon() {
             update_grid_zoom_actions();
-            if (apps_title_clamp != null) {
-                // The grid is not clamped, so the bar spans the width there.
-                apps_title_clamp.maximum_size = view_mode == "list" ? 600 : int.MAX;
-            }
             if (view_sort_button == null) {
                 return;
             }
@@ -3230,6 +3223,7 @@ namespace AppManager {
             title_label.ellipsize = Pango.EllipsizeMode.END;
             count_label = new Gtk.Label(null);
             count_label.add_css_class("dim-label");
+            count_label.add_css_class("caption");
             count_label.add_css_class("numeric");
             var box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
             box.append(icon);
