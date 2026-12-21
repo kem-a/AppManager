@@ -55,6 +55,9 @@ namespace AppManager {
         private Gtk.ToggleButton? sidebar_button;
         private Adw.OverlaySplitView? split_view;
         private Adw.Breakpoint? sidebar_breakpoint;
+        private bool sidebar_folded = false;
+        private bool sidebar_fold_waiting = false;
+        private uint sidebar_fold_tick = 0;
         private int content_min_width = -1;
         private Gtk.ListBox? filter_list;
         private Gtk.Widget? filter_sidebar;
@@ -226,6 +229,7 @@ namespace AppManager {
             // Grid view: FlowBox in its own ScrolledWindow for smooth scrolling
             grid_flow_box = new Gtk.FlowBox();
             animated_grid = new AnimatedAppView(grid_flow_box);
+            animated_grid.animate_reflow = true;
             animated_grid.valign = Gtk.Align.START;
             grid_flow_box.set_valign(Gtk.Align.START);
             grid_flow_box.set_halign(Gtk.Align.FILL);
@@ -295,6 +299,12 @@ namespace AppManager {
             split_view.content = navigation_view;
             split_view.bind_property("show-sidebar", sidebar_button, "active",
                 GLib.BindingFlags.BIDIRECTIONAL | GLib.BindingFlags.SYNC_CREATE);
+            split_view.map.connect(() => {
+                if (sidebar_fold_waiting) {
+                    sidebar_fold_waiting = false;
+                    slide_sidebar();
+                }
+            });
             toast_overlay.set_child(split_view);
             update_size_limits();
 
@@ -2351,11 +2361,80 @@ namespace AppManager {
             if (sidebar_breakpoint == null) {
                 // Collapsing hides the sidebar behind the header toggle, unfolding shows it again.
                 sidebar_breakpoint = new Adw.Breakpoint((owned) condition);
-                sidebar_breakpoint.add_setter(split_view, "collapsed", true);
+                sidebar_breakpoint.apply.connect(() => fold_sidebar(true));
+                sidebar_breakpoint.unapply.connect(() => fold_sidebar(false));
                 add_breakpoint(sidebar_breakpoint);
             } else {
                 sidebar_breakpoint.condition = condition;
             }
+        }
+
+        // Collapsing alone hides or shows the sidebar at once, so slide it with
+        // show-sidebar and change collapsed while it is out of sight.
+        private void fold_sidebar(bool fold) {
+            sidebar_folded = fold;
+            sidebar_fold_waiting = false;
+            if (sidebar_fold_tick != 0) {
+                split_view.remove_tick_callback(sidebar_fold_tick);
+                sidebar_fold_tick = 0;
+            }
+            // A narrow launch, or animations off: fold at once.
+            if (split_view.get_width() == 0 || !Adw.get_enable_animations(split_view)) {
+                split_view.collapsed = fold;
+                return;
+            }
+            // AdwBreakpointBin unmaps its child for a frame on a change, which
+            // would skip the slide.
+            if (split_view.get_mapped()) {
+                slide_sidebar();
+            } else {
+                sidebar_fold_waiting = true;
+            }
+        }
+
+        private void slide_sidebar() {
+            if (!sidebar_folded) {
+                set_collapsed_pinned(false);
+                split_view.show_sidebar = true;
+                return;
+            }
+            // Beside the content the slide widens it smoothly. After a big shrink
+            // the sidebar slides out over the content instead.
+            if (!sidebar_fits()) {
+                set_collapsed_pinned(true);
+                split_view.show_sidebar = false;
+                return;
+            }
+            split_view.show_sidebar = false;
+            sidebar_fold_tick = split_view.add_tick_callback(() => {
+                // Collapse once it is out, when the window outruns the slide, or
+                // when it is shown again (F9): then it stays, as an overlay.
+                if (((Adw.Swipeable) split_view).get_progress() > 0.001 &&
+                        !split_view.show_sidebar && sidebar_fits()) {
+                    return Source.CONTINUE;
+                }
+                sidebar_fold_tick = 0;
+                set_collapsed_pinned(true);
+                return Source.REMOVE;
+            });
+        }
+
+        // Uncollapsed, the split view must fit the window, and the sliding sidebar
+        // keeps its full width, which must fit beside the content.
+        private bool sidebar_fits() {
+            int view_min, content_min, sidebar_min;
+            split_view.measure(Gtk.Orientation.HORIZONTAL, -1, out view_min, null, null, null);
+            split_view.content.measure(Gtk.Orientation.HORIZONTAL, -1, out content_min, null, null, null);
+            split_view.sidebar.measure(Gtk.Orientation.HORIZONTAL, -1, out sidebar_min, null, null, null);
+            var bin = split_view.get_ancestor(typeof(Adw.BreakpointBin));
+            return bin == null || bin.get_width() >= int.max(view_min, content_min + sidebar_min);
+        }
+
+        // pin-sidebar keeps show-sidebar as it is while collapsed changes.
+        private void set_collapsed_pinned(bool collapsed) {
+            split_view.pin_sidebar = true;
+            split_view.collapsed = collapsed;
+            split_view.pin_sidebar = false;
         }
 
         private void update_update_button_sensitive(bool force_busy = false) {
