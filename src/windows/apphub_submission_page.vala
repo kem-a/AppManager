@@ -62,7 +62,9 @@ namespace AppManager {
             group.description = _("AppHub reviews one listing per AppStream ID. Submitting creates a public manifest and pull request in your GitHub account.");
             id_row = entry(_("AppStream ID"), record.apphub_id
                 ?? (record.custom_app_id != null ? record.get_effective_app_id() : record.flathub_id ?? record.appstream_id) ?? "");
+            id_row.tooltip_text = _("Reverse-DNS ID the app uses in its AppStream metadata, for example %s").printf("org.example.App");
             slug_row = entry(_("Listing Slug"), make_slug(record.original_name ?? record.name));
+            slug_row.tooltip_text = _("Lowercase words joined by hyphens, used as the listing’s file and page name, for example %s").printf("example-app");
             source_row = new Adw.ActionRow();
             source_row.title = _("Update Source");
             source_row.subtitle = Markup.escape_text(update_url);
@@ -79,6 +81,7 @@ namespace AppManager {
             metadata_kind.model = new Gtk.StringList({ _("Flathub"), _("Public MetaInfo XML"), _("Manual metadata") });
             group.add(metadata_kind);
             metadata_row = entry(_("Public HTTPS MetaInfo URL"), "");
+            metadata_row.tooltip_text = _("HTTPS link to the raw MetaInfo XML file, for example %s").printf("https://raw.githubusercontent.com/owner/repo/main/app.metainfo.xml");
             metadata_row.visible = false;
             group.add(metadata_row);
             upstream_row = new Adw.SwitchRow();
@@ -86,6 +89,7 @@ namespace AppManager {
             upstream_row.subtitle = _("Otherwise the listing is marked third-party");
             group.add(upstream_row);
             evidence_row = entry(_("Upstream Evidence HTTPS URL"), "");
+            evidence_row.tooltip_text = _("Upstream page that publishes or links to this AppImage, for example %s").printf("https://github.com/owner/repo/releases");
             evidence_row.visible = false;
             group.add(evidence_row);
             listing_link = new Adw.ButtonRow();
