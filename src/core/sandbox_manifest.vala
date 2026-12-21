@@ -496,7 +496,7 @@ namespace AppManager.Core {
         }
 
         public bool needs_session_bus() {
-            return !full_session_bus && (notifications || tray || media_controls || (version >= 3 && accessibility) || keyring || online_accounts || screenshots || screen_sharing || own_names.length > 0 || session_rules.length > 0);
+            return !full_session_bus && (notifications || tray || media_controls || (version >= 3 && accessibility) || keyring || online_accounts || screenshots || screen_sharing || location || own_names.length > 0 || session_rules.length > 0);
         }
 
         /**

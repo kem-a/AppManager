@@ -293,6 +293,9 @@ namespace AppManager.Core {
             if (manifest.screen_sharing) {
                 rules.add_all(screen_sharing_rules());
             }
+            if (manifest.location) {
+                rules.add_all(location_portal_rules());
+            }
             rules.add_all(settings_portal_rules());
             rules.add_all(screen_lock_rules());
             rules.add_all(idle_inhibit_rules());
@@ -411,6 +414,23 @@ namespace AppManager.Core {
             const string service = "org.freedesktop.portal.Desktop";
             const string path = "/org/freedesktop/portal/desktop";
             rules.add("--call=%s=org.freedesktop.portal.ScreenCast.*@%s".printf(service, path));
+            rules.add("--call=%s=org.freedesktop.portal.Request.Close@%s/request/*".printf(service, path));
+            rules.add("--call=%s=org.freedesktop.portal.Session.Close@%s/session/*".printf(service, path));
+            return rules;
+        }
+
+        /**
+         * The Location portal, for apps that ask it instead of GeoClue2 (Kiwi Weather,
+         * ashpd and libportal apps). The portal sees the host-side proxy and treats the
+         * app as unsandboxed: exact accuracy and no dialog, so the switch is the only
+         * gate, as with geoclue_rules. LocationUpdated is addressed to the app and
+         * passes without a rule.
+         */
+        public static Gee.ArrayList<string> location_portal_rules() {
+            var rules = new Gee.ArrayList<string>();
+            const string service = "org.freedesktop.portal.Desktop";
+            const string path = "/org/freedesktop/portal/desktop";
+            rules.add("--call=%s=org.freedesktop.portal.Location.*@%s".printf(service, path));
             rules.add("--call=%s=org.freedesktop.portal.Request.Close@%s/request/*".printf(service, path));
             rules.add("--call=%s=org.freedesktop.portal.Session.Close@%s/session/*".printf(service, path));
             return rules;
