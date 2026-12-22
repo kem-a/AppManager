@@ -130,6 +130,7 @@ core_sources = files(
   'src/core/apphub_metainfo.vala',
   'src/core/apphub_submission.vala',
   'src/core/updater.vala',
+  'src/core/url_install.vala',
   'src/core/update_log.vala',
   'src/core/background_update_service.vala',
   'src/core/staged_updates.vala',

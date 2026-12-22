@@ -87,6 +87,11 @@ namespace AppManager {
             body_box.append(widget);
         }
 
+        // Above the buttons, for content that is added after them.
+        public void insert_before_actions(Gtk.Widget widget) {
+            body_box.insert_child_after(widget, action_box.get_prev_sibling());
+        }
+
         // Shown before the title, e.g. the sandbox shield. reset() removes it.
         public void set_title_prefix(Gtk.Widget prefix) {
             title_box.prepend(prefix);

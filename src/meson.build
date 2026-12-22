@@ -4,6 +4,8 @@ app_ui_sources = files(
   'windows/main_window.vala',
   'windows/preferences_window.vala',
   'windows/drop_window.vala',
+  'windows/update_url_row.vala',
+  'windows/url_install_dialog.vala',
   'windows/app_image_info_window.vala',
   'windows/details_window.vala',
   'windows/apphub_submission_page.vala',

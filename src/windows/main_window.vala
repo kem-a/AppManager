@@ -14,10 +14,12 @@ namespace AppManager {
         private Adw.PreferencesGroup updates_group;
         private Gtk.ListBox updates_list_box;
         private Adw.PreferencesGroup others_group;
+        // "Add App": looks like an app row, but in its own list above the apps.
+        private Gtk.ListBox add_app_list_box;
         private Adw.PreferencesPage general_page;
         private Gtk.Stack content_stack;
         private Adw.StatusPage empty_state_page;
-        private Gtk.Button empty_state_install_button;
+        private Gtk.Widget empty_state_buttons;
         private Gee.ArrayList<Adw.PreferencesRow> app_rows;
         private Adw.Dialog? shortcuts_window;
         private Adw.NavigationView navigation_view;
@@ -216,12 +218,22 @@ namespace AppManager {
             apps_list_box.add_css_class("boxed-list");
             others_group.add(apps_list_box);
 
+            add_app_list_box = new Gtk.ListBox();
+            add_app_list_box.selection_mode = Gtk.SelectionMode.NONE;
+            add_app_list_box.add_css_class("boxed-list");
+            add_app_list_box.append(build_add_app_row());
+
             var list_groups = new Gtk.Box(Gtk.Orientation.VERTICAL, 24);
             list_groups.append(updates_group);
             list_groups.append(others_group);
 
+            // Closer than the groups are to each other, but clearly not one of the apps.
+            var list_content = new Gtk.Box(Gtk.Orientation.VERTICAL, 12);
+            list_content.append(add_app_list_box);
+            list_content.append(list_groups);
+
             apps_group = new Adw.PreferencesGroup();
-            animated_list = new AnimatedAppView(list_groups, { updates_list_box, apps_list_box });
+            animated_list = new AnimatedAppView(list_content, { updates_list_box, apps_list_box });
             apps_group.add(animated_list);
             general_page.add(apps_group);
 
@@ -397,13 +409,94 @@ namespace AppManager {
 
         private Adw.StatusPage build_empty_state() {
             var page = new Adw.StatusPage();
-            empty_state_install_button = new Gtk.Button.with_label(_("Install AppImage…"));
-            empty_state_install_button.add_css_class("pill");
-            empty_state_install_button.add_css_class("suggested-action");
-            empty_state_install_button.halign = Gtk.Align.CENTER;
-            empty_state_install_button.action_name = "win.install_file";
-            page.child = empty_state_install_button;
+            var buttons = new Gtk.Box(Gtk.Orientation.VERTICAL, 12);
+            buttons.halign = Gtk.Align.CENTER;
+            var install_button = new Gtk.Button.with_label(_("Install AppImage…"));
+            install_button.add_css_class("pill");
+            install_button.add_css_class("suggested-action");
+            install_button.action_name = "win.install_file";
+            buttons.append(install_button);
+            var url_button = new Gtk.Button.with_label(_("Install from URL…"));
+            url_button.add_css_class("pill");
+            url_button.action_name = "win.install_url";
+            buttons.append(url_button);
+            empty_state_buttons = buttons;
+            page.child = buttons;
             return page;
+        }
+
+        // Looks like an app row, with the ways to add one in place of the arrow.
+        private Adw.ActionRow build_add_app_row() {
+            var row = new Adw.ActionRow();
+            // Labels as in populate_list(), so the text lines up with the app names.
+            var title_label = new Gtk.Label(_("Add App"));
+            title_label.xalign = 0;
+            title_label.ellipsize = Pango.EllipsizeMode.END;
+            title_label.add_css_class("title");
+            var subtitle_label = new Gtk.Label(_("Or drop an AppImage here"));
+            subtitle_label.xalign = 0;
+            subtitle_label.ellipsize = Pango.EllipsizeMode.END;
+            subtitle_label.add_css_class("subtitle");
+            subtitle_label.add_css_class("dim-label");
+            var text_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+            text_box.valign = Gtk.Align.CENTER;
+            text_box.append(title_label);
+            text_box.append(subtitle_label);
+            row.add_prefix(text_box);
+            row.add_prefix(build_add_app_icon(48));
+            row.update_property(Gtk.AccessibleProperty.LABEL, title_label.label, -1);
+
+            var sources = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 6);
+            sources.valign = Gtk.Align.CENTER;
+            sources.append(build_add_app_button(_("File"), _("Install AppImage…"), "win.install_file"));
+            sources.append(build_add_app_button(_("Folder"), _("Import AppImages…"), "win.import_folder"));
+            sources.append(build_add_app_button(_("URL"), _("Install from URL…"), "win.install_url"));
+            row.add_suffix(sources);
+            return row;
+        }
+
+        private Gtk.Button build_add_app_button(string label, string description, string action_name) {
+            var button = new Gtk.Button.with_label(label);
+            button.tooltip_text = description;
+            button.update_property(Gtk.AccessibleProperty.LABEL, description, -1);
+            button.action_name = action_name;
+            return button;
+        }
+
+        // A plus on a tile, as large as the app icons next to it.
+        private Gtk.Widget build_add_app_icon(int size) {
+            var plus = new Gtk.Image.from_icon_name("list-add-symbolic");
+            plus.pixel_size = size / 3;
+            plus.set_size_request(size * 5 / 6, size * 5 / 6);
+            plus.halign = Gtk.Align.CENTER;
+            plus.valign = Gtk.Align.CENTER;
+            plus.add_css_class("add-app-icon");
+            var tile = new Adw.Bin();
+            tile.set_size_request(size, size);
+            tile.child = plus;
+            return tile;
+        }
+
+        // The grid's "Add App" cell opens these as a menu: a cell has no room for buttons.
+        private void show_add_app_menu(Gtk.Widget cell) {
+            var menu = new GLib.Menu();
+            append_add_app_items(menu);
+            var popover = new Gtk.PopoverMenu.from_model(menu);
+            popover.set_parent(cell);
+            popover.closed.connect(() => {
+                // The chosen action still runs after this signal.
+                Idle.add(() => {
+                    popover.unparent();
+                    return Source.REMOVE;
+                });
+            });
+            popover.popup();
+        }
+
+        private static void append_add_app_items(GLib.Menu menu) {
+            menu.append(_("Install AppImage…"), "win.install_file");
+            menu.append(_("Import AppImages…"), "win.import_folder");
+            menu.append(_("Install from URL…"), "win.install_url");
         }
 
         // No apps at all invites an install; a search or filter that matches
@@ -418,7 +511,7 @@ namespace AppManager {
                 empty_state_page.title = _("No Apps Installed");
                 empty_state_page.description = _("Drop AppImages onto this window or open them to install");
             }
-            empty_state_install_button.visible = !no_results;
+            empty_state_buttons.visible = !no_results;
             if (apps_title_bar != null) {
                 apps_title_bar.set_visible(false);
             }
@@ -465,7 +558,7 @@ namespace AppManager {
             }
 
             // Show the import hint (overlay) when only AppManager itself is installed.
-            // Hide it when filtered_list is empty - the empty-state page has its own button.
+            // Hide it when filtered_list is empty - the empty-state page has its own buttons.
             bool only_self = has_only_self_records(all_records);
             if (import_hint_widget != null) {
                 import_hint_widget.set_visible(only_self && filtered_list.size > 0);
@@ -499,16 +592,19 @@ namespace AppManager {
                 }
             }
 
+            // Search results and filters only show apps.
+            bool offer_add = current_search_query == "" && current_filter == "all";
             if (view_mode == "grid") {
                 show_grid_state();
                 updates.add_all(others);
-                populate_grid(updates);
+                populate_grid(updates, offer_add);
             } else {
                 show_list_state();
                 updates_group.title = "%s (%d)".printf(_("Pending Updates"), updates.size);
                 updates_group.visible = updates.size > 0;
                 others_group.title = updates.size > 0 ? _("Updated Recently") : "";
                 others_group.visible = others.size > 0;
+                add_app_list_box.visible = offer_add;
                 populate_list(updates, updates_list_box);
                 populate_list(others, apps_list_box);
             }
@@ -997,9 +1093,15 @@ namespace AppManager {
             }
         }
 
-        private void populate_grid(Gee.ArrayList<InstallationRecord> records) {
+        private void populate_grid(Gee.ArrayList<InstallationRecord> records, bool offer_add) {
             animated_grid.begin_reorder(true);
             clear_grid_children();
+            if (offer_add) {
+                var add_child = new Gtk.FlowBoxChild();
+                add_child.set_data<string>("app-id", "add-app");
+                add_child.set_child(build_add_app_cell());
+                grid_flow_box.append(add_child);
+            }
             foreach (var record in records) {
                 var cell = build_grid_cell(record);
                 var child = new Gtk.FlowBoxChild();
@@ -1007,6 +1109,16 @@ namespace AppManager {
                 child.set_child(cell);
                 grid_flow_box.append(child);
             }
+        }
+
+        private Gtk.Widget build_add_app_cell() {
+            var cell_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
+            cell_box.add_css_class("app-grid-cell");
+            cell_box.halign = Gtk.Align.CENTER;
+            cell_box.valign = Gtk.Align.START;
+            cell_box.append(build_add_app_icon(grid_icon_size == "large" ? 96 : grid_icon_size == "small" ? 48 : 64));
+            cell_box.append(new Gtk.Label(_("Add App")));
+            return cell_box;
         }
 
         private Gtk.Widget build_grid_cell(InstallationRecord record) {
@@ -1095,7 +1207,10 @@ namespace AppManager {
             if (cell_box == null) return;
 
             var record = cell_box.get_data<InstallationRecord>("record");
-            if (record == null) return;
+            if (record == null) {
+                show_add_app_menu(cell_box);
+                return;
+            }
 
             // Shift+click launches the app
             var display = Gdk.Display.get_default();
@@ -1270,8 +1385,7 @@ namespace AppManager {
             var menu = new GLib.Menu();
 
             var import_section = new GLib.Menu();
-            import_section.append(_("Install AppImage…"), "win.install_file");
-            import_section.append(_("Import AppImages…"), "win.import_folder");
+            append_add_app_items(import_section);
             menu.append_section(null, import_section);
 
             fullscreen_menu_section = new GLib.Menu();
@@ -1679,6 +1793,14 @@ namespace AppManager {
             var import_folder_action = new GLib.SimpleAction("import_folder", null);
             import_folder_action.activate.connect(present_import_folder_dialog);
             add_window_action(import_folder_action);
+
+            var install_url_action = new GLib.SimpleAction("install_url", null);
+            install_url_action.activate.connect(() => {
+                var dialog = new UrlInstallDialog(updater);
+                dialog.target_chosen.connect((plan, target) => app_ref.install_from_url(plan, target, updater));
+                KwinFrames.present_dialog(dialog, this);
+            });
+            add_window_action(install_url_action);
 
             var install_file_action = new GLib.SimpleAction("install_file", null);
             install_file_action.activate.connect(present_install_file_dialog);

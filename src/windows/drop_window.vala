@@ -64,6 +64,15 @@ namespace AppManager {
         private string? policy_error;
         private string? download_url = null;
         private Gtk.ProgressBar? download_progress = null;
+
+        // Where updates will come from. install_link is set by "Install from URL".
+        private UpdateUrlRow update_url_row;
+        private Gtk.Widget update_url_box;
+        private string? install_link = null;
+        private string? install_asset_pattern = null;
+        private bool install_prerelease = false;
+        // Declared by the AppImage's own desktop entry.
+        private string? declared_update_url = null;
         
         // Verification state tracking
         private VerificationState verification_state = VerificationState.UNVERIFIED;
@@ -87,7 +96,7 @@ namespace AppManager {
                 title: _("AppImage Installer"),
                 modal: true,
                 default_width: 600,
-                default_height: 420,
+                default_height: 470,
                 destroy_with_parent: true);
             this.app_ref = app;
             this.registry = registry;
@@ -117,7 +126,7 @@ namespace AppManager {
                 title: _("AppImage Installer"),
                 modal: true,
                 default_width: 600,
-                default_height: 420,
+                default_height: 470,
                 destroy_with_parent: true);
             this.app_ref = app;
             this.registry = registry;
@@ -142,6 +151,14 @@ namespace AppManager {
 
             subtitle.set_text(_("Starting…"));
             verify_button.set_sensitive(false);
+        }
+
+        /** The address the user installs from also becomes the update link. */
+        public void set_install_source(string update_link, string? asset_pattern, bool prerelease) {
+            install_link = update_link;
+            install_asset_pattern = asset_pattern;
+            install_prerelease = prerelease;
+            sync_update_url_row();
         }
 
         public void set_download_progress(double fraction, string status) {
@@ -183,6 +200,7 @@ namespace AppManager {
             sync_sandbox_state();
             title = compute_window_title();
             footer_label.set_text(appimage_path);
+            sync_update_url_row();
             var install_dir_name = Path.get_basename(AppPaths.applications_dir);
             subtitle.set_text(_("Drop the app on the folder to install it in %s").printf(install_dir_name));
             verify_button.set_sensitive(true);
@@ -401,6 +419,21 @@ namespace AppManager {
             setup_drag_install(drag_box, app_column);
             sync_drag_ghost();
 
+            update_url_row = new UpdateUrlRow();
+            var update_url_list = new Gtk.ListBox();
+            update_url_list.selection_mode = Gtk.SelectionMode.NONE;
+            update_url_list.add_css_class("boxed-list");
+            update_url_list.append(update_url_row);
+            var update_url_clamp = new Adw.Clamp();
+            update_url_clamp.maximum_size = 480;
+            update_url_clamp.margin_start = 24;
+            update_url_clamp.margin_end = 24;
+            update_url_clamp.margin_bottom = 6;
+            update_url_clamp.child = update_url_list;
+            update_url_box = update_url_clamp;
+            toolbar_view.add_bottom_bar(update_url_box);
+            sync_update_url_row();
+
             // Footer showing the full path of the selected icon (hidden until selection).
             footer_bar = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 8);
             footer_bar.margin_start = 12;
@@ -470,12 +503,42 @@ namespace AppManager {
             dialog.present();
         }
 
+        // Shows the source updates will use: the embedded zsync info always wins, then the
+        // address installed from, the installed copy's link and the one the AppImage declares.
+        private void sync_update_url_row() {
+            update_url_box.visible = !is_self_app;
+            var embedded = metadata != null && metadata.update_info != null ? metadata.update_info.strip() : "";
+            if (embedded.has_prefix("zsync|") || embedded.has_prefix("gh-releases-zsync|")) {
+                update_url_row.text = Updater.normalize_update_url(embedded);
+                update_url_row.sensitive = false;
+                update_url_row.tooltip_text = _("Update link is managed by the embedded zsync update mechanism");
+                return;
+            }
+            var known = install_link;
+            if (known == null && metadata != null) {
+                var existing = detect_existing_installation();
+                if (existing != null) known = existing.get_effective_update_link();
+            }
+            update_url_row.fill(known ?? Updater.normalize_update_url(embedded != "" ? embedded : declared_update_url));
+        }
+
+        private void save_update_url(InstallationRecord record) {
+            if (install_link == null && !update_url_row.edited) return;
+            var link = update_url_row.link();
+            bool from_source = install_link != null && link == install_link;
+            installer.save_update_link(record, link, from_source ? install_asset_pattern : null, from_source && install_prerelease);
+        }
+
         private InstallationRecord? detect_existing_installation() {
             return registry.detect_existing(appimage_path, metadata.checksum, resolved_app_name);
         }
 
         private void start_install() {
             if (downloading || installing || install_prompt_visible) {
+                return;
+            }
+            if (!update_url_row.validate()) {
+                update_url_row.grab_focus();
                 return;
             }
 
@@ -693,6 +756,7 @@ namespace AppManager {
                     record.verified_sha256 = user_verified_sha256;
                     registry.update(record);
                 }
+                save_update_url(record);
                 handle_install_success(record, existing_target != null, intent, staged_dir_capture);
             }
         }
@@ -734,8 +798,9 @@ namespace AppManager {
             version_label.add_css_class("dim-label");
             dialog.append_body(version_label);
             
-            dialog.add_option("open", _("Open"), true);
-            dialog.add_option("done", _("Done"));
+            var open_button = dialog.add_option("open", _("Open"), true);
+            var done_button = dialog.add_option("done", _("Done"));
+            UpdateUrlPrompt.add_to(dialog, installer, record, { open_button, done_button });
             dialog.option_selected.connect((response) => {
                 if (response == "open") {
                     // Launch the app BEFORE closing the window to ensure spawn completes
@@ -791,6 +856,7 @@ namespace AppManager {
             if (drag_box != null) {
                 drag_box.set_sensitive(!active);
             }
+            update_url_box.sensitive = !active;
             update_drag_spinner_state();
         }
 
@@ -1254,6 +1320,7 @@ namespace AppManager {
                     if (desktop_info.appimage_version != null) {
                         resolved_app_version = desktop_info.appimage_version;
                     }
+                    declared_update_url = desktop_info.appimage_update_url;
                     is_terminal_app = desktop_info.terminal;
                     is_self_app = Path.get_basename(desktop_file) == APPLICATION_ID + ".desktop";
                 }
