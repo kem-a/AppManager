@@ -26,6 +26,8 @@ namespace AppManager {
         private HashSet<string> appimg_download_dirs = new HashSet<string>();
         private HashMap<string, AppHubPolicy> appimg_policies = new HashMap<string, AppHubPolicy>();
         private HashMap<string, string> appimg_policy_errors = new HashMap<string, string>();
+        // Downloads from "Install from URL", by the path they were saved at.
+        private HashMap<string, AppimgLink> url_install_links = new HashMap<string, AppimgLink>();
         private static bool opt_version = false;
         private static bool opt_help = false;
         private static bool opt_background_update = false;
@@ -575,6 +577,19 @@ Examples:
                 return;
             }
 
+            start_appimg_download(link);
+        }
+
+        /** Downloads an AppImage chosen in "Install from URL" and opens the installer for it. */
+        internal void install_from_url(UrlInstallPlan plan, UrlInstallTarget target, Updater updater) {
+            try {
+                start_appimg_download(AppimgLink.for_target(plan, target, updater));
+            } catch (Error e) {
+                present_appimg_error(_("Download Failed"), e.message);
+            }
+        }
+
+        private void start_appimg_download(AppimgLink link) {
             string download_dir;
             try {
                 download_dir = Utils.FileUtils.create_temp_dir("appimg-download-");
@@ -601,6 +616,9 @@ Examples:
             var destination = Path.build_filename(download_dir, link.filename);
             var window = new DropWindow.for_download(this, registry, installer, settings,
                 destination, link.display_name);
+            if (link.update_link != null) {
+                window.set_install_source(link.update_link, link.asset_pattern, link.prerelease);
+            }
             window.download_cancel_requested.connect(() => cancellable.cancel());
             window.present();
 
@@ -730,6 +748,7 @@ Examples:
                 if (window != null) {
                     window.download_completed(downloaded_path, link.url, link.sandbox_policy, link.policy_error);
                 } else {
+                    if (link.update_link != null) url_install_links.set(downloaded_path, link);
                     show_quick_install_dialog(downloaded_path, dialog);
                 }
             }
@@ -1088,6 +1107,10 @@ Examples:
             if (error != null) {
                 quick_install_show_error(error.message);
             } else if (record != null) {
+                var url_link = url_install_links.get(appimage_path);
+                if (url_link != null) {
+                    installer.save_update_link(record, url_link.update_link, url_link.asset_pattern, url_link.prerelease);
+                }
                 if (!upgraded) {
                     FlathubPermissions.check_new_install(registry, record);
                 }
@@ -1122,8 +1145,9 @@ Examples:
             version_label.add_css_class("dim-label");
             dialog.append_body(version_label);
 
-            dialog.add_option("open", _("Open"), true);
-            dialog.add_option("done", _("Done"));
+            var open_button = dialog.add_option("open", _("Open"), true);
+            var done_button = dialog.add_option("done", _("Done"));
+            UpdateUrlPrompt.add_to(dialog, installer, record, { open_button, done_button });
             dialog.option_selected.connect((response) => {
                 if (response == "open") {
                     try {

@@ -12,11 +12,14 @@ src/core/flathub_permissions.vala
 src/core/installer.vala
 src/core/path_migration_service.vala
 src/core/updater.vala
+src/core/url_install.vala
 src/windows/app_image_info_window.vala
 src/windows/details_window.vala
 src/windows/apphub_submission_page.vala
 src/windows/dialog_window.vala
 src/windows/drop_window.vala
+src/windows/update_url_row.vala
+src/windows/url_install_dialog.vala
 src/windows/main_window.vala
 src/windows/preferences_window.vala
 src/utils/ui_utils.vala

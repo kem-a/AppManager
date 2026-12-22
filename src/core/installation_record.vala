@@ -376,6 +376,27 @@ namespace AppManager.Core {
             return get_effective(custom_update_link, original_update_link);
         }
 
+        /**
+         * Stores the update link the user chose; "" turns the app's own link off.
+         * Choosing the original link again drops the custom one.
+         */
+        public void choose_update_link(string link) {
+            var old_link = get_effective_update_link();
+            if (link == (original_update_link ?? "")) {
+                custom_update_link = null;
+            } else {
+                custom_update_link = link == "" ? CLEARED_VALUE : link;
+            }
+            forget_direct_baseline(old_link);
+        }
+
+        // The stored Last-Modified/Content-Length describe the old address (issue #234).
+        public void forget_direct_baseline(string? old_link) {
+            if (get_effective_update_link() == old_link) return;
+            last_modified = null;
+            content_length = 0;
+        }
+
         // Blue badge: from AppHub, and updates still come from the catalog's project (zsync
         // info first, as the updater picks it). Records from before apphub_download_url only
         // have the catalog URL as their original link.

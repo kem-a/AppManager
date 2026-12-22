@@ -65,6 +65,12 @@
     padding: 12px 16px 0px 16px;
 }
 
+/* The plus of "Add App", in list and grid */
+.add-app-icon {
+    border-radius: 22%;
+    background-color: alpha(currentColor, 0.1);
+}
+
 /* Grid view styles */
 .app-grid flowboxchild {
     padding: 6px;

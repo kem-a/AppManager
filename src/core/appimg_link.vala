@@ -46,8 +46,48 @@ namespace AppManager.Core {
         public string? policy_error { get; private set; }
         public string? apphub_id { get; private set; }
 
+        // Set for "Install from URL" only: what the user typed is also where updates
+        // come from. A web link never sets these.
+        public string? update_link { get; private set; }
+        public string? asset_pattern { get; private set; }
+        public bool prerelease { get; private set; }
+        private string? api_url;
+        private Updater? authenticator;
+
         private AppimgLink() {
             size = -1;
+        }
+
+        /** The download of an AppImage found by UrlInstall.resolve(). */
+        public static AppimgLink for_target(UrlInstallPlan plan, UrlInstallTarget target, Updater updater) throws AppimgLinkError {
+            var link = new AppimgLink();
+            link.url = target.download_url;
+            link.host = parse_download_url(target.download_url).get_host();
+            link.filename = derive_filename(target.name);
+            link.api_url = target.api_url;
+            link.authenticator = updater;
+            link.update_link = plan.update_link;
+            link.asset_pattern = target.asset_pattern;
+            link.prerelease = plan.prerelease;
+            return link;
+        }
+
+        private static Uri parse_download_url(string download_url) throws AppimgLinkError {
+            Uri target;
+            try {
+                target = Uri.parse(download_url, UriFlags.NONE);
+            } catch (Error e) {
+                throw new AppimgLinkError.INVALID_LINK(_("The download URL in the install link is malformed."));
+            }
+            if (target.get_scheme() != "https") {
+                throw new AppimgLinkError.INSECURE_URL(
+                    _("Only https downloads are allowed, but this link points to %s.").printf(target.get_scheme() ?? "?"));
+            }
+            var target_host = target.get_host();
+            if (target_host == null || target_host.strip() == "") {
+                throw new AppimgLinkError.INVALID_LINK(_("The download URL in the install link has no host."));
+            }
+            return target;
         }
 
         public static AppimgLink parse(string link) throws AppimgLinkError {
@@ -88,24 +128,11 @@ namespace AppManager.Core {
             }
             var download_url = raw_url.strip();
 
-            Uri target;
-            try {
-                target = Uri.parse(download_url, UriFlags.NONE);
-            } catch (Error e) {
-                throw new AppimgLinkError.INVALID_LINK(_("The download URL in the install link is malformed."));
-            }
-            if (target.get_scheme() != "https") {
-                throw new AppimgLinkError.INSECURE_URL(
-                    _("Only https downloads are allowed, but this link points to %s.").printf(target.get_scheme() ?? "?"));
-            }
-            var target_host = target.get_host();
-            if (target_host == null || target_host.strip() == "") {
-                throw new AppimgLinkError.INVALID_LINK(_("The download URL in the install link has no host."));
-            }
+            var target = parse_download_url(download_url);
 
             var result = new AppimgLink();
             result.url = download_url;
-            result.host = target_host;
+            result.host = target.get_host();
             result.name = clean_text(params.lookup("name"));
             result.version = clean_text(params.lookup("version"));
             result.filename = derive_filename(target.get_path());
@@ -155,7 +182,10 @@ namespace AppManager.Core {
 
             try {
                 TlsSession.with_session(() => {
-                    var message = new Soup.Message("GET", url);
+                    // Private GitHub assets are only served by the API, with the user's token.
+                    var use_api = api_url != null && TokenStore.get_update_request_token() != null;
+                    var message = new Soup.Message("GET", use_api ? api_url : url);
+                    if (authenticator != null) authenticator.apply_github_auth(message);
                     message.request_headers.replace("Accept", "application/octet-stream");
 
                     var input = session.send(message, cancellable);

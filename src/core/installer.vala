@@ -1288,6 +1288,26 @@ namespace AppManager.Core {
                 Utils.FileUtils.remove_dir_recursive(temp_dir);
             }
         }
+        /** Stores a chosen update link right after an install, in the record and its desktop entry. */
+        public void save_update_link(InstallationRecord record, string link, string? asset_pattern = null, bool prerelease = false) {
+            if (prerelease) record.prerelease_enabled = true;
+            // The embedded zsync info always wins, so a link next to it would do nothing.
+            if (record.zsync_update_info != null && record.zsync_update_info.strip() != "") {
+                if (prerelease) registry.update(record);
+                return;
+            }
+            var old_link = record.get_effective_update_link();
+            record.choose_update_link(link);
+            // The patterns describe the releases of the old address.
+            if (record.get_effective_update_link() != old_link) {
+                record.update_asset_pattern = null;
+                record.update_tag_pattern = null;
+            }
+            if (asset_pattern != null) record.update_asset_pattern = asset_pattern;
+            registry.update(record);
+            apply_record_customizations_to_desktop(record);
+        }
+
         public void uninstall(InstallationRecord record, bool permanently = false, bool preserve_portable = false) throws Error {
             uninstall_sync(record, permanently, preserve_portable);
         }
