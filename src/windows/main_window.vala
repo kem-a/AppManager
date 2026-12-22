@@ -72,7 +72,6 @@ namespace AppManager {
 
         // Grid view fields
         private Gtk.FlowBox? grid_flow_box;
-        private AnimatedAppView? animated_grid;
         private Gtk.ScrolledWindow? grid_scroll;
         private Adw.SplitButton? view_sort_button;
         private Gtk.Box? apps_title_bar;
@@ -227,9 +226,6 @@ namespace AppManager {
 
             // Grid view: FlowBox in its own ScrolledWindow for smooth scrolling
             grid_flow_box = new Gtk.FlowBox();
-            animated_grid = new AnimatedAppView(grid_flow_box);
-            animated_grid.animate_reflow = true;
-            animated_grid.valign = Gtk.Align.START;
             grid_flow_box.set_valign(Gtk.Align.START);
             grid_flow_box.set_halign(Gtk.Align.FILL);
             grid_flow_box.set_homogeneous(true);
@@ -246,7 +242,7 @@ namespace AppManager {
             grid_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC);
             grid_scroll.set_hexpand(true);
             grid_scroll.set_vexpand(true);
-            grid_scroll.set_child(animated_grid);
+            grid_scroll.set_child(grid_flow_box);
 
             empty_state_page = build_empty_state();
 
@@ -441,10 +437,10 @@ namespace AppManager {
             content_stack.set_visible_child_name("grid");
         }
 
-        private void refresh_installations() {
+        private void refresh_installations(bool animate = true) {
             debug("MainWindow: refresh_installations called");
             ensure_apps_group_present();
-            animated_list.begin_reorder(view_mode == "list");
+            animated_list.begin_reorder(animate && view_mode == "list");
             clear_apps_group_rows();
 
             var all_records = with_updating_records(registry.list());
@@ -603,7 +599,7 @@ namespace AppManager {
                 // The list is what a filter changes, so leave an open details page.
                 navigation_view.pop_to_page(root_page);
                 if (split_view.collapsed) split_view.show_sidebar = false;
-                refresh_installations();
+                refresh_installations(false);
             });
 
             // Store links live in their own list: they open a URL and never become the filter.
@@ -1000,12 +996,10 @@ namespace AppManager {
         }
 
         private void populate_grid(Gee.ArrayList<InstallationRecord> records) {
-            animated_grid.begin_reorder(true);
             clear_grid_children();
             foreach (var record in records) {
                 var cell = build_grid_cell(record);
                 var child = new Gtk.FlowBoxChild();
-                child.set_data<string>("app-id", record_state_key(record));
                 child.set_child(cell);
                 grid_flow_box.append(child);
             }
@@ -1643,7 +1637,7 @@ namespace AppManager {
             settings.set_string("app-list-sort-mode", sort_mode);
             settings.set_boolean("app-list-sort-size-ascending", size_sort_ascending);
             settings.set_boolean("app-list-sort-name-ascending", name_sort_ascending);
-            refresh_installations();
+            refresh_installations(false);
         }
 
         // Warn only when an installed app actually needs FUSE bits this system
@@ -1671,7 +1665,7 @@ namespace AppManager {
         private void on_search_changed() {
             if (search_entry != null) {
                 current_search_query = search_entry.text.strip().down();
-                refresh_installations();
+                refresh_installations(false);
             }
         }
 

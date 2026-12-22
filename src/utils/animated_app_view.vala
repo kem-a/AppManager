@@ -1,5 +1,5 @@
 namespace AppManager.Utils {
-    /** Animates stable app identities across rebuilds of a grid or list. */
+    /** Animates stable app identities across rebuilds of a list. */
     public class AnimatedAppView : Gtk.Widget {
         public Gtk.Widget items { get; private set; }
         // Widgets whose children are animated. Positions are compared in
@@ -21,12 +21,6 @@ namespace AppManager.Utils {
         private Adw.TimedAnimation animation;
         private double progress = 1;
         private bool reorder_pending = false;
-        // Untransformed positions and width of the last allocation, for reflows.
-        private Gee.HashMap<string, Position> natural_positions = new Gee.HashMap<string, Position>();
-        private int last_width = 0;
-
-        /** Also slide the cells a width change moves to another row or column. */
-        public bool animate_reflow { get; set; default = false; }
 
         public AnimatedAppView(Gtk.Widget items, Gtk.Widget[]? containers = null) {
             this.items = items;
@@ -88,31 +82,6 @@ namespace AppManager.Utils {
             return children;
         }
 
-        private Gee.HashMap<string, Position> child_positions() {
-            var positions = new Gee.HashMap<string, Position>();
-            foreach (var child in tracked_children()) {
-                var id = child.get_data<string>("app-id");
-                var bounds = Graphene.Rect();
-                if (id != null && child.compute_bounds(items, out bounds)) {
-                    positions.set(id, new Position(bounds.origin.x, bounds.origin.y));
-                }
-            }
-            return positions;
-        }
-
-        // A width change shifts a cell by at most that much. A row change or a
-        // larger jump means the cells reflowed.
-        private bool reflowed(Gee.HashMap<string, Position> positions, int width_change) {
-            foreach (var entry in positions.entries) {
-                var last = natural_positions.get(entry.key);
-                if (last != null && ((entry.value.y - last.y).abs() > 0.5f ||
-                        (entry.value.x - last.x).abs() > width_change.abs() + 2)) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
         public override Gtk.SizeRequestMode get_request_mode() {
             return items.get_request_mode();
         }
@@ -125,12 +94,6 @@ namespace AppManager.Utils {
         }
 
         public override void size_allocate(int width, int height, int baseline) {
-            // Where the cells are drawn now, in case the new width reflows them.
-            Gee.HashMap<string, Position>? drawn = null;
-            if (animate_reflow && !reorder_pending && last_width > 0 && width != last_width) {
-                drawn = child_positions();
-            }
-
             // Restore the container's natural allocations before applying this
             // frame's transforms. Moving allocations also keeps pointer picking
             // and focus outlines aligned with the animated cells.
@@ -144,26 +107,11 @@ namespace AppManager.Utils {
                 previous_positions.clear();
                 offsets.clear();
                 reorder_pending = false;
-                natural_positions.clear();
-                last_width = 0;
                 return;
             }
 
             bool start_animation = reorder_pending;
             reorder_pending = false;
-            if (animate_reflow) {
-                var natural = child_positions();
-                if (drawn != null && reflowed(natural, width - last_width)) {
-                    // Restart from the drawn positions, so a reflow during a
-                    // running animation continues without a jump.
-                    previous_positions = drawn;
-                    offsets.clear();
-                    progress = 0;
-                    start_animation = true;
-                }
-                natural_positions = natural;
-                last_width = width;
-            }
             foreach (var child in tracked_children()) {
                 var id = child.get_data<string>("app-id");
                 var bounds = Graphene.Rect();
@@ -208,9 +156,6 @@ namespace AppManager.Utils {
             previous_positions.clear();
             offsets.clear();
             reorder_pending = false;
-            // The next allocation after a map starts fresh, never slides.
-            natural_positions.clear();
-            last_width = 0;
             base.unmap();
         }
 
