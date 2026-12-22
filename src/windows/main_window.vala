@@ -234,6 +234,8 @@ namespace AppManager {
             grid_flow_box.set_halign(Gtk.Align.FILL);
             grid_flow_box.set_homogeneous(true);
             grid_flow_box.set_min_children_per_line(2);
+            // GTK stops at 7, which spreads the columns in a wide window.
+            grid_flow_box.set_max_children_per_line(20);
             grid_flow_box.set_column_spacing(6);
             grid_flow_box.set_row_spacing(6);
             grid_flow_box.set_selection_mode(Gtk.SelectionMode.NONE);
@@ -1011,21 +1013,25 @@ namespace AppManager {
 
         private Gtk.Widget build_grid_cell(InstallationRecord record) {
             var cell_box = new Gtk.Box(Gtk.Orientation.VERTICAL, 0);
-            cell_box.add_css_class("app-grid-cell");
             cell_box.set_halign(Gtk.Align.CENTER);
             cell_box.set_valign(Gtk.Align.START);
 
-            // The label caps set the column width, so they shrink with the icon.
-            int icon_size = 64, badge_size = 20, name_chars = 12;
+            // Sizes and spacing of the Nautilus icon view: small, small-plus, medium.
+            int icon_size = 64, badge_size = 20;
             if (grid_icon_size == "large") {
-                icon_size = 96; badge_size = 24; name_chars = 16;
+                icon_size = 96; badge_size = 24;
             } else if (grid_icon_size == "small") {
-                icon_size = 48; badge_size = 16; name_chars = 10;
+                icon_size = 48; badge_size = 16;
             }
+            // Nautilus: icon + 2 * 18 inside 6px padding. Here 4px of each side
+            // padding goes to the name, which shares its line with the shield.
+            int cell_width = icon_size + 2 * (18 + 4);
+            cell_box.set_size_request(cell_width, -1);
 
             // Icon with overlay for status indicators
             var overlay = new Gtk.Overlay();
             overlay.set_halign(Gtk.Align.CENTER);
+            overlay.margin_bottom = 6;
 
             Gtk.Image icon_image = null;
             if (record.icon_path != null && record.icon_path.strip() != "") {
@@ -1067,12 +1073,20 @@ namespace AppManager {
             name_label.set_wrap(true);
             name_label.set_wrap_mode(Pango.WrapMode.WORD_CHAR);
             name_label.set_lines(2);
-            name_label.set_max_width_chars(name_chars);
+            var name_attrs = new Pango.AttrList();
+            name_attrs.insert(Pango.attr_insert_hyphens_new(false));
+            name_label.set_attributes(name_attrs);
             name_label.set_justify(Gtk.Justification.CENTER);
             name_label.set_halign(Gtk.Align.CENTER);
             var name_box = build_app_name_box(name_label, record.sandbox_enabled());
             name_box.halign = Gtk.Align.CENTER;
-            cell_box.append(name_box);
+            // Long names wrap instead of widening every column.
+            var name_clamp = new Adw.Clamp();
+            name_clamp.unit = Adw.LengthUnit.PX;
+            name_clamp.maximum_size = cell_width;
+            name_clamp.tightening_threshold = cell_width;
+            name_clamp.child = name_box;
+            cell_box.append(name_clamp);
 
             // Size line
             var size_text = format_record_size(record);

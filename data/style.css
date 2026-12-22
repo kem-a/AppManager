@@ -65,17 +65,17 @@
     padding: 12px 16px 0px 16px;
 }
 
-/* Grid view styles */
+/* Grid view styles, spacing as in the Nautilus icon view */
+.app-grid {
+    padding: 18px;
+}
 .app-grid flowboxchild {
-    padding: 6px;
+    padding: 6px 2px;
     border-radius: 12px;
     transition: background-color 200ms ease;
 }
 .app-grid flowboxchild:hover {
     background-color: alpha(currentColor, 0.07);
-}
-.app-grid-cell {
-    padding: 12px 8px 8px 8px;
 }
 .grid-update-indicator {
     color: var(--accent-color);
