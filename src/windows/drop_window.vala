@@ -704,7 +704,8 @@ namespace AppManager {
             cleanup_staging_dir(staging_dir);
             // Replacing an AppImage that was opened from its installed place puts the
             // new file at that same path: it is then the installation, not a source.
-            if (!Utils.FileUtils.same_file(appimage_path, record.installed_path)) {
+            if (!app_ref.keeps_original(appimage_path)
+                && !Utils.FileUtils.same_file(appimage_path, record.installed_path)) {
                 remove_source_appimage();
             }
             if (!upgraded) {

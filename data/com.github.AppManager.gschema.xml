@@ -51,6 +51,11 @@
       <summary>Skip drag-and-drop installer window</summary>
       <description>When enabled, opening an AppImage shows a confirmation dialog directly instead of the drag-and-drop installer window.</description>
     </key>
+    <key name="keep-original-file" type="b">
+      <default>false</default>
+      <summary>Keep the original AppImage after installing</summary>
+      <description>When enabled, installing an AppImage copies it to the applications folder and leaves the original file where it was, instead of moving it. Files downloaded through an appimg:// link are still removed.</description>
+    </key>
     <key name="portable-home-default" type="b">
       <default>false</default>
       <summary>Create a portable .home folder for new installations</summary>

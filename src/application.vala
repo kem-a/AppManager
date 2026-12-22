@@ -253,10 +253,18 @@ Examples:
                         cmd_install, AppPaths.applications_dir);
                     return 2;
                 }
+                string? staged_dir = null;
                 try {
+                    var input = cmd_install;
+                    if (keeps_original(cmd_install)) {
+                        // The installer consumes its input.
+                        staged_dir = Utils.FileUtils.create_temp_dir("appmgr-stage-");
+                        input = Path.build_filename(staged_dir, Path.get_basename(cmd_install));
+                        Utils.FileUtils.file_copy(cmd_install, input);
+                    }
                     bool is_upgrade;
                     bool keep_both = options.contains("keep-both");
-                    var record = installer.install_or_upgrade(cmd_install, out is_upgrade, keep_both);
+                    var record = installer.install_or_upgrade(input, out is_upgrade, keep_both);
                     if (is_upgrade) {
                         print("Updated %s\n", record.name);
                     } else {
@@ -280,6 +288,8 @@ Examples:
                         printerr("Install failed: %s\n", e.message);
                     }
                     return 2;
+                } finally {
+                    if (staged_dir != null) Utils.FileUtils.remove_dir_recursive(staged_dir);
                 }
             }
 
@@ -737,6 +747,12 @@ Examples:
             this.release();
         }
 
+        /** Whether installing `path` leaves it in place. appimg:// downloads are temporary and never kept. */
+        public bool keeps_original(string path) {
+            return settings.get_boolean("keep-original-file")
+                && !appimg_download_dirs.contains(Path.get_dirname(path));
+        }
+
         private void present_appimg_error(string title, string message) {
             var dialog = new Adw.AlertDialog(title, message);
             dialog.add_response("close", _("Close"));
@@ -1071,8 +1087,9 @@ Examples:
 
             Utils.FileUtils.remove_dir_recursive(staged_dir);
 
-            // Delete source AppImage on success, unless it is the installation itself
-            if (error == null && !(record != null && Utils.FileUtils.same_file(appimage_path, record.installed_path))) {
+            // Delete source AppImage on success, unless it is kept or is the installation itself
+            if (error == null && !keeps_original(appimage_path)
+                && !(record != null && Utils.FileUtils.same_file(appimage_path, record.installed_path))) {
                 try {
                     var source = File.new_for_path(appimage_path);
                     if (source.query_exists()) {

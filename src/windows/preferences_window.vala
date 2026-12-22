@@ -107,6 +107,12 @@ namespace AppManager {
             skip_drop_row.add_prefix(new Gtk.Image.from_icon_name("window-new-symbolic"));
             settings.bind("skip-drop-window", skip_drop_row, "active", GLib.SettingsBindFlags.DEFAULT);
 
+            var keep_original_row = new Adw.SwitchRow();
+            keep_original_row.title = _("Keep Original File");
+            keep_original_row.subtitle = _("Copy AppImages to the install folder instead of moving them");
+            keep_original_row.add_prefix(new Gtk.Image.from_icon_name("edit-copy-symbolic"));
+            settings.bind("keep-original-file", keep_original_row, "active", GLib.SettingsBindFlags.DEFAULT);
+
             var sanitize_filenames_row = new Adw.SwitchRow();
             sanitize_filenames_row.title = _("Terminal-Friendly File Names");
             sanitize_filenames_row.subtitle = _("Replace spaces with underscores in installed filenames and keep the .AppImage extension");
@@ -121,6 +127,7 @@ namespace AppManager {
 
             install_group.add(install_dir_row);
             install_group.add(skip_drop_row);
+            install_group.add(keep_original_row);
             install_group.add(sanitize_filenames_row);
             install_group.add(hide_folders_row);
             page.add(install_group);
