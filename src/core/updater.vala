@@ -15,7 +15,8 @@ namespace AppManager.Core {
         MISSING_ASSET,
         API_UNAVAILABLE,
         NO_TRACKING_HEADERS,
-        APP_IDENTITY_MISMATCH
+        APP_IDENTITY_MISMATCH,
+        CANCELLED
     }
 
     public class UpdateResult : Object {
@@ -1721,8 +1722,53 @@ namespace AppManager.Core {
             public string? version { get; set; }
             public string? sha1 { get; set; }
 
-            public ZsyncFileInfo() {
+            public ZsyncFileInfo(Bytes bytes) throws IOError {
                 Object();
+                // The text header ends before the binary block checksums.
+                var input = new DataInputStream(new MemoryInputStream.from_bytes(bytes));
+                string? line;
+                while ((line = input.read_line()) != null) {
+                    var trimmed = line.strip();
+
+                    // Empty line marks end of header
+                    if (trimmed == "") {
+                        break;
+                    }
+
+                    // Check for binary data (zsync header lines are ASCII)
+                    bool has_binary = false;
+                    for (int i = 0; i < trimmed.length && i < 20; i++) {
+                        char c = trimmed[i];
+                        if (c < 32 && c != '\t') {
+                            has_binary = true;
+                            break;
+                        }
+                    }
+                    if (has_binary) {
+                        break;
+                    }
+
+                    // Parse header fields
+                    var colon_pos = trimmed.index_of(":");
+                    if (colon_pos > 0) {
+                        var key = trimmed.substring(0, colon_pos).strip().down();
+                        var value = trimmed.substring(colon_pos + 1).strip();
+
+                        if (key == "filename" && value != "") {
+                            this.filename = value;
+                        } else if (key == "url" && value != "") {
+                            this.url = value;
+                        } else if (key == "sha-1" && value != "") {
+                            this.sha1 = value;
+                        }
+                    }
+                }
+
+                debug("zsync header parsed: filename=%s, version=%s, sha1=%s, url=%s",
+                    this.filename ?? "(null)",
+                    this.version ?? "(null)",
+                    this.sha1 ?? "(null)",
+                    this.url ?? "(null)");
             }
         }
 
@@ -1738,80 +1784,22 @@ namespace AppManager.Core {
          *   <blank line>
          *   <binary data>
          */
-        private ZsyncFileInfo? fetch_zsync_file_info(string zsync_url, GLib.Cancellable? cancellable) {
-            try {
-                // Fetch just the first 2KB - zsync headers are typically < 1KB
-                var message = new Soup.Message("GET", zsync_url);
-                message.request_headers.replace("Range", "bytes=0-2047");
-                message.request_headers.replace("User-Agent", user_agent);
-                
-                var bytes = session.send_and_read(message, cancellable);
-                var status = message.get_status();
+        private ZsyncFileInfo fetch_zsync_file_info(string zsync_url, GLib.Cancellable? cancellable) throws Error {
+            // Fetch just the first 2KB - zsync headers are typically < 1KB
+            var message = new Soup.Message("GET", zsync_url);
+            message.request_headers.replace("Range", "bytes=0-2047");
+            message.request_headers.replace("User-Agent", user_agent);
 
-                // Accept both 200 (full content) and 206 (partial content)
-                if (status != 200 && status != 206) {
-                    return null;
-                }
+            var bytes = session.send_and_read(message, cancellable);
+            cancellable?.set_error_if_cancelled();
+            var status = message.get_status();
 
-                var content = (string) bytes.get_data();
-                if (content == null || content.length == 0) {
-                    return null;
-                }
-
-                var info = new ZsyncFileInfo();
-
-                // Parse line by line until we hit a blank line or binary data
-                var lines = content.split("\n");
-                foreach (var line in lines) {
-                    var trimmed = line.strip();
-                    
-                    // Empty line marks end of header
-                    if (trimmed == "") {
-                        break;
-                    }
-                    
-                    // Check for binary data (zsync header lines are ASCII)
-                    bool has_binary = false;
-                    for (int i = 0; i < trimmed.length && i < 20; i++) {
-                        char c = trimmed[i];
-                        if (c < 32 && c != '\t') {
-                            has_binary = true;
-                            break;
-                        }
-                    }
-                    if (has_binary) {
-                        break;
-                    }
-                    
-                    // Parse header fields
-                    var colon_pos = trimmed.index_of(":");
-                    if (colon_pos > 0) {
-                        var key = trimmed.substring(0, colon_pos).strip().down();
-                        var value = trimmed.substring(colon_pos + 1).strip();
-                        
-                        if (key == "filename" && value != "") {
-                            info.filename = value;
-                        } else if (key == "url" && value != "") {
-                            info.url = value;
-                        } else if (key == "sha-1" && value != "") {
-                            info.sha1 = value;
-                        }
-                    }
-                }
-                
-                debug("zsync header parsed: filename=%s, version=%s, sha1=%s, url=%s",
-                    info.filename ?? "(null)",
-                    info.version ?? "(null)",
-                    info.sha1 ?? "(null)",
-                    info.url ?? "(null)");
-                
-                return info;
-            } catch (Error e) {
-                if (!(e is IOError.CANCELLED)) {
-                    warning("Failed to fetch zsync file info from %s: %s", zsync_url, e.message);
-                }
-                return null;
+            // Accept both 200 (full content) and 206 (partial content)
+            if (status != 200 && status != 206) {
+                throw new IOError.FAILED(_("HTTP error %u").printf(status));
             }
+
+            return new ZsyncFileInfo(bytes);
         }
 
         /**
@@ -1834,15 +1822,18 @@ namespace AppManager.Core {
                 zsync_source.zsync_url);
             
             // Fetch zsync file info (contains SHA-1 of the remote AppImage)
-            var zsync_info = fetch_zsync_file_info(zsync_source.zsync_url, cancellable);
-            // A cancelled fetch returns no header; that is not a malformed file.
-            if (cancellable != null && cancellable.is_cancelled()) {
-                return new UpdateProbeResult(record, false);
+            ZsyncFileInfo zsync_info;
+            try {
+                zsync_info = fetch_zsync_file_info(zsync_source.zsync_url, cancellable);
+            } catch (IOError.CANCELLED e) {
+                return new UpdateProbeResult(record, false, null, UpdateSkipReason.CANCELLED);
+            } catch (Error e) {
+                return new UpdateProbeResult(record, false, null, UpdateSkipReason.API_UNAVAILABLE, e.message);
             }
 
             // Resolve remote SHA-1 from zsync header (required for update checks)
             string? remote_sha1 = null;
-            if (zsync_info != null && zsync_info.sha1 != null && zsync_info.sha1.strip() != "") {
+            if (zsync_info.sha1 != null && zsync_info.sha1.strip() != "") {
                 remote_sha1 = zsync_info.sha1.strip().down();
             }
             
@@ -1954,14 +1945,24 @@ namespace AppManager.Core {
             var zsync_url = zsync_source.zsync_url;
             
             // Fetch zsync file info (contains version and SHA-1)
-            var zsync_info = fetch_zsync_file_info(zsync_url, null);
+            ZsyncFileInfo zsync_info;
+            try {
+                zsync_info = fetch_zsync_file_info(zsync_url, cancellable);
+            } catch (IOError.CANCELLED e) {
+                return update_cancelled(record);
+            } catch (Error e) {
+                // No update was confirmed. A failed install would stage one for retry.
+                record_skipped(record, UpdateSkipReason.API_UNAVAILABLE);
+                log_update_event(record, "SKIP", e.message);
+                return new UpdateResult(record, UpdateStatus.SKIPPED, e.message, null, UpdateSkipReason.API_UNAVAILABLE);
+            }
             
             // Get version info for display (from GitHub tag)
             string? new_version = zsync_source.remote_version;
             
             // Get SHA-1 from zsync header (required for update checks)
             string? remote_sha1 = null;
-            if (zsync_info != null && zsync_info.sha1 != null && zsync_info.sha1.strip() != "") {
+            if (zsync_info.sha1 != null && zsync_info.sha1.strip() != "") {
                 remote_sha1 = zsync_info.sha1.strip().down();
             }
             
@@ -2001,7 +2002,7 @@ namespace AppManager.Core {
             if (zsync_bin == null) {
                 // Fall back to full download if zsync is not available
                 warning("zsync client not available, falling back to full download for %s", record.name);
-                return update_zsync_fallback(record, zsync_url, new_version, cancellable);
+                return update_zsync_fallback(record, zsync_url, zsync_info, new_version, cancellable);
             }
 
             try {
@@ -2032,7 +2033,7 @@ namespace AppManager.Core {
                         // the update, just without the bandwidth savings.
                         warning("zsync delta failed for %s (%s); falling back to full download", record.name, zerr.message);
                         log_update_event(record, "FALLBACK", "zsync failed: %s".printf(zerr.message));
-                        return update_zsync_fallback(record, zsync_url, new_version, cancellable);
+                        return update_zsync_fallback(record, zsync_url, zsync_info, new_version, cancellable);
                     }
 
                     // Upgrade using the downloaded file
@@ -2091,32 +2092,31 @@ namespace AppManager.Core {
         /**
          * Fallback to full download when zsync is not available.
          */
-        private UpdateResult update_zsync_fallback(InstallationRecord record, string zsync_url, string? new_version, GLib.Cancellable? cancellable) {
+        private UpdateResult update_zsync_fallback(InstallationRecord record, string zsync_url, ZsyncFileInfo zsync_info,
+                                                   string? new_version, GLib.Cancellable? cancellable) {
             try {
                 // Try to get actual download URL from zsync file header first
                 string? download_url = null;
                 string? remote_sha1 = null;
-                var zsync_info = fetch_zsync_file_info(zsync_url, cancellable);
-                if (zsync_info != null) {
-                    if (zsync_info.url != null && zsync_info.url.strip() != "") {
-                        var header_url = zsync_info.url.strip();
-                        if (header_url.has_prefix("http://") || header_url.has_prefix("https://")) {
-                            download_url = header_url;
-                        } else {
-                            // Relative URL - resolve against the zsync URL
-                            var clean_zsync = zsync_url;
-                            var q = clean_zsync.index_of_char('?');
-                            if (q >= 0) clean_zsync = clean_zsync.substring(0, q);
-                            var last_slash = clean_zsync.last_index_of("/");
-                            if (last_slash >= 0) {
-                                download_url = clean_zsync.substring(0, last_slash + 1) + header_url;
-                            }
+                cancellable?.set_error_if_cancelled();
+                if (zsync_info.url != null && zsync_info.url.strip() != "") {
+                    var header_url = zsync_info.url.strip();
+                    if (header_url.has_prefix("http://") || header_url.has_prefix("https://")) {
+                        download_url = header_url;
+                    } else {
+                        // Relative URL - resolve against the zsync URL
+                        var clean_zsync = zsync_url;
+                        var q = clean_zsync.index_of_char('?');
+                        if (q >= 0) clean_zsync = clean_zsync.substring(0, q);
+                        var last_slash = clean_zsync.last_index_of("/");
+                        if (last_slash >= 0) {
+                            download_url = clean_zsync.substring(0, last_slash + 1) + header_url;
                         }
                     }
-                    // Get SHA-1 for storage after update
-                    if (zsync_info.sha1 != null && zsync_info.sha1.strip() != "") {
-                        remote_sha1 = zsync_info.sha1.strip().down();
-                    }
+                }
+                // Get SHA-1 for storage after update
+                if (zsync_info.sha1 != null && zsync_info.sha1.strip() != "") {
+                    remote_sha1 = zsync_info.sha1.strip().down();
                 }
                 
                 // Fallback: derive AppImage URL from zsync URL (remove .zsync suffix)

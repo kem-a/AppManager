@@ -2056,8 +2056,16 @@ namespace AppManager {
         private void handle_probe_results(Gee.ArrayList<UpdateProbeResult> probes) {
             // A check that failed for an app keeps the update staged for it before.
             var unknown = new Gee.HashMap<string, StagedUpdate>();
+            int failed = 0;
+            string? first_error = null;
             foreach (var result in probes) {
-                var staged = result.failed ? staged_updates.get_for_record(result.record.id) : null;
+                if (!result.failed) continue;
+                failed++;
+                if (first_error == null) {
+                    first_error = "%s: %s".printf(result.record.name ?? result.record.id,
+                        result.message ?? _("Update check failed"));
+                }
+                var staged = staged_updates.get_for_record(result.record.id);
                 if (staged != null) {
                     unknown.set(result.record.id, staged);
                 }
@@ -2083,13 +2091,19 @@ namespace AppManager {
             staged_updates.save();
             
             refresh_installations();
-            if (available > 0) {
-                add_toast(_("%d app(s) have updates").printf(available));
-                set_update_button_state(UpdateWorkflowState.READY_TO_UPDATE);
-            } else {
+            int confirmed = available - unknown.size;
+            if (confirmed > 0) {
+                add_toast(_("%d app(s) have updates").printf(confirmed));
+            } else if (failed == 0) {
                 add_toast(_("No updates available right now"));
-                set_update_button_state(UpdateWorkflowState.READY_TO_CHECK);
             }
+            if (first_error != null) {
+                var message = failed == 1 ? first_error
+                    : _("Failed to check %d app(s). First error: %s").printf(failed, first_error);
+                add_toast(Markup.escape_text(message));
+            }
+            set_update_button_state(pending_update_keys.size > 0
+                ? UpdateWorkflowState.READY_TO_UPDATE : UpdateWorkflowState.READY_TO_CHECK);
         }
 
         private void start_update_install() {

@@ -376,6 +376,13 @@ subdir('data')
 subdir('po')
 subdir('src')
 
+python = find_program('python3', required: false)
+if python.found()
+  test('update-check', python,
+    args: [files('scripts/test-update-check.py'), app_executable, meson.current_build_dir() / 'data'],
+    depends: compiled_schemas, timeout: 60)
+endif
+
 if get_option('build_tests')
   apphub_ui_test = executable('apphub-ui-test',
     core_sources + app_ui_sources + app_resources + files('tests/apphub_ui_test.vala'),
