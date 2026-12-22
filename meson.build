@@ -1,5 +1,5 @@
 project('app-manager', ['vala', 'c'],
-  version: '4.0.1',
+  version: '4.0.2',
   meson_version: '>=0.64.0'
 )
 
