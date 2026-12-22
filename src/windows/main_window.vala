@@ -2044,7 +2044,8 @@ namespace AppManager {
 
             if (cancellable != null && cancellable.is_cancelled()) {
                 add_toast(_("Update check cancelled"));
-                set_update_button_state(UpdateWorkflowState.READY_TO_CHECK);
+                set_update_button_state(pending_update_keys.size > 0
+                    ? UpdateWorkflowState.READY_TO_UPDATE : UpdateWorkflowState.READY_TO_CHECK);
                 return;
             }
 
@@ -2071,10 +2072,12 @@ namespace AppManager {
                 var kept = unknown.get(result.record.id);
                 if (result.has_update || kept != null) {
                     pending_update_keys.add(record_state_key(result.record));
-                    // Stage the update so it persists across app restarts
-                    staged_updates.add(result.record.id, result.record.name,
-                        result.has_update ? result.available_version : kept.available_version,
-                        result.has_update ? result.version_is_release : kept.version_is_release);
+                    if (kept != null) {
+                        staged_updates.restore(kept);
+                    } else {
+                        staged_updates.add(result.record.id, result.record.name,
+                            result.available_version, result.version_is_release);
+                    }
                     available++;
                 }
                 sync_details_window_state(result.record);
@@ -2235,7 +2238,7 @@ namespace AppManager {
             updating_records.unset(key);
             finish_update_indicator(key, result.status, result.message);
             // A failed app stays pending (and staged) so it can be retried.
-            if (result.status != UpdateStatus.FAILED) {
+            if (result.status != UpdateStatus.FAILED && result.skip_reason != UpdateSkipReason.API_UNAVAILABLE) {
                 pending_update_keys.remove(key);
             }
             if (result.status == UpdateStatus.UPDATED) {
@@ -2271,7 +2274,7 @@ namespace AppManager {
                     mark_update_failed(result.record, result.message ?? _("Update failed"));
                 }
                 // A failed app stays pending (and staged) so it can be retried.
-                if (result.status != UpdateStatus.FAILED) {
+                if (result.status != UpdateStatus.FAILED && result.skip_reason != UpdateSkipReason.API_UNAVAILABLE) {
                     pending_update_keys.remove(key);
                 }
                 sync_details_window_state(result.record);
@@ -2481,6 +2484,9 @@ namespace AppManager {
                             break;
                         }
                         switch (result.skip_reason) {
+                            case UpdateSkipReason.API_UNAVAILABLE:
+                                add_toast(Markup.escape_text("%s: %s".printf(result.record.name ?? result.record.id, result.message)));
+                                break;
                             case UpdateSkipReason.NO_UPDATE_URL:
                                 missing_address++;
                                 break;
@@ -2542,14 +2548,8 @@ namespace AppManager {
         }
 
         private void start_single_probe(InstallationRecord record, DetailsWindow? source = null) {
-            // Clear any previous failure when re-checking
-            var key = record_state_key(record);
-            failed_update_keys.unset(key);
-            update_indicators.unset(key);
             if (source != null) {
-                source.set_update_progress(null);
                 source.set_update_loading(true);
-                source.set_update_failed(null);
             }
             single_probe_count++;
             refresh_installations();
@@ -2583,7 +2583,14 @@ namespace AppManager {
         }
 
         private void handle_single_probe_result(UpdateProbeResult result, DetailsWindow? source) {
+            if (result.failed) {
+                // The previous update and its install failure are still relevant.
+                if (result.message != null) add_toast(Markup.escape_text(result.message));
+                return;
+            }
             var key = record_state_key(result.record);
+            failed_update_keys.unset(key);
+            update_indicators.unset(key);
             if (result.has_update) {
                 pending_update_keys.add(key);
                 // Stage the update so it persists across app restarts
@@ -2762,7 +2769,7 @@ namespace AppManager {
             updater.record_installing.connect((r) => post_update_phase(r, UpdatePhase.INSTALLING));
             updater.record_succeeded.connect((r) => post_update_finished(r, UpdateStatus.UPDATED));
             updater.record_failed.connect((r, reason) => post_update_finished(r, UpdateStatus.FAILED, reason));
-            updater.record_skipped.connect((r, reason) => post_update_finished(r, UpdateStatus.SKIPPED));
+            updater.record_skipped.connect((r, reason) => post_update_finished(r, UpdateStatus.SKIPPED, null, reason));
         }
 
         private void post_update_phase(InstallationRecord record, UpdatePhase phase, int64 received = 0, int64 total = 0) {
@@ -2777,7 +2784,8 @@ namespace AppManager {
         }
 
         // Settles one app as soon as it finishes, so the batch does not hold every indicator.
-        private void post_update_finished(InstallationRecord record, UpdateStatus status, string? reason = null) {
+        private void post_update_finished(InstallationRecord record, UpdateStatus status, string? reason = null,
+                                          UpdateSkipReason? skip_reason = null) {
             var key = record_state_key(record);
             Idle.add(() => {
                 if (!updating_records.has_key(key)) {
@@ -2806,7 +2814,7 @@ namespace AppManager {
                         // Cancelled and failed apps stay pending (and staged) so they can be retried.
                         if (status == UpdateStatus.FAILED) {
                             mark_update_failed(record, reason ?? _("Update failed"));
-                        } else {
+                        } else if (skip_reason != UpdateSkipReason.API_UNAVAILABLE) {
                             pending_update_keys.remove(key);
                         }
                     }

@@ -315,6 +315,13 @@ if get_option('build_tests') and fs.is_file('tests/github_update_test.vala') and
     env: github_test_env, timeout: 90)
 endif
 
+update_state_test = executable('update-state-test',
+  core_sources + files('scripts/test-update-state.vala'),
+  dependencies: [gio_dep, gio_unix_dep, glib_dep, gmodule_dep, json_glib_dep, gee_dep, libsoup_dep, libsecret_dep],
+  link_with: [crypto_shim_lib, seccomp_filter_lib, wayland_sc_lib],
+  include_directories: crypto_shim_inc,
+  build_by_default: false)
+
 # Fetch and install DwarFS tools if requested and supported
 if bundle_dwarfs and dwarfs_arch != ''
   fetch_script = files('scripts/fetch-dwarfs-tools.sh')
@@ -388,6 +395,10 @@ if get_option('build_tests')
     args: [files('tests/apphub_ui_test.py'), apphub_ui_test, meson.project_build_root() / 'data'],
     timeout: 30)
 endif
+
+test('update-state', update_state_test,
+  depends: compiled_schemas,
+  env: ['GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir() / 'data', 'GSETTINGS_BACKEND=memory'])
 
 if local_tests_available
   test('sandbox-lifecycle', python,
