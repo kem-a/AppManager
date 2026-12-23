@@ -221,7 +221,8 @@ namespace AppManager.Core {
         // processes. Imported from Flathub only.
         public bool sandbox_allow_devel { get; set; default = false; }
         // User namespaces for the app's own sandbox: null (Chromium-based apps only),
-        // "on" or "off". See SandboxBwrap.wants_own_sandbox.
+        // "on" or "off". See SandboxBwrap.wants_own_sandbox. Not part of any profile:
+        // presets and templates neither set nor compare it.
         public string? sandbox_own_sandbox { get; set; }
         // Null bus mode retains legacy semantic toggles and automatic own names.
         public string? sandbox_session_bus { get; set; }

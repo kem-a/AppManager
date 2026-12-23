@@ -2204,7 +2204,6 @@ namespace AppManager {
                     record.sandbox_display = display == "legacy" ? null : display;
                     record.sandbox_allow_x11 = display == "legacy" || display == "wayland-or-x11" || display == "x11";
                 }
-                record.sandbox_own_sandbox = own_sandbox_row.selected == 0 ? null : SANDBOX_OWN_SANDBOX_ORDER[own_sandbox_row.selected];
                 if (record.sandbox_session_bus != null && record.sandbox_allow_dbus != dbus_row.active) {
                     record.sandbox_session_bus = dbus_row.active ? "full" : "filtered";
                 }
@@ -2438,7 +2437,14 @@ namespace AppManager {
             network_row.notify["active"].connect(() => on_permission_toggled());
             audio_row.notify["active"].connect(() => on_permission_toggled());
             display_row.notify["selected"].connect(() => on_permission_toggled());
-            own_sandbox_row.notify["selected"].connect(() => on_permission_toggled());
+            // No profile sets this one, so the profile and its AppHub marker stay.
+            own_sandbox_row.notify["selected"].connect(() => {
+                if (suppress) {
+                    return;
+                }
+                record.sandbox_own_sandbox = own_sandbox_row.selected == 0 ? null : SANDBOX_OWN_SANDBOX_ORDER[own_sandbox_row.selected];
+                commit(false);
+            });
             dbus_row.notify["active"].connect(() => on_permission_toggled());
             gpu_row.notify["active"].connect(() => on_permission_toggled());
             camera_row.notify["active"].connect(() => on_permission_toggled());
@@ -2747,9 +2753,6 @@ namespace AppManager {
             }
             var displays = sandbox_display_labels();
             add_change(_("Display"), displays[sandbox_display_index(record)], displays[sandbox_display_index(preview)]);
-            var own_sandbox = sandbox_own_sandbox_labels();
-            add_change(_("App’s Own Sandbox"), own_sandbox[sandbox_own_sandbox_index(record)],
-                own_sandbox[sandbox_own_sandbox_index(preview)]);
 
             string[] services = { "notifications", "accessibility", "location", "network-information",
                 "online-accounts", "keyring", "system-authentication", "screenshots", "screen-sharing", "bluetooth" };
