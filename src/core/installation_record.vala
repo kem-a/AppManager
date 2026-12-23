@@ -220,6 +220,9 @@ namespace AppManager.Core {
         // Flatpak's --allow=devel: debuggers, Wine and crash reporters trace their own
         // processes. Imported from Flathub only.
         public bool sandbox_allow_devel { get; set; default = false; }
+        // User namespaces for the app's own sandbox: null (Chromium-based apps only),
+        // "on" or "off". See SandboxBwrap.wants_own_sandbox.
+        public string? sandbox_own_sandbox { get; set; }
         // Null bus mode retains legacy semantic toggles and automatic own names.
         public string? sandbox_session_bus { get; set; }
         public string? sandbox_system_bus { get; set; }
@@ -288,6 +291,7 @@ namespace AppManager.Core {
             sandbox_share_processes     = other.sandbox_share_processes;
             sandbox_share_ipc           = other.sandbox_share_ipc;
             sandbox_allow_devel         = other.sandbox_allow_devel;
+            sandbox_own_sandbox         = other.sandbox_own_sandbox;
             sandbox_session_bus         = other.sandbox_session_bus;
             sandbox_system_bus          = other.sandbox_system_bus;
             sandbox_session_rules       = other.sandbox_session_rules;
@@ -720,6 +724,7 @@ namespace AppManager.Core {
             put_bool(builder, "sandbox_share_processes", sandbox_share_processes);
             put_bool(builder, "sandbox_share_ipc", sandbox_share_ipc);
             put_bool(builder, "sandbox_allow_devel", sandbox_allow_devel);
+            put_string(builder, "sandbox_own_sandbox", sandbox_own_sandbox);
             put_string(builder, "sandbox_display", sandbox_display);
             put_string(builder, "sandbox_session_bus", sandbox_session_bus);
             put_string(builder, "sandbox_system_bus", sandbox_system_bus);
@@ -805,6 +810,7 @@ namespace AppManager.Core {
             sandbox_share_processes = read_bool(obj, "sandbox_share_processes", false);
             sandbox_share_ipc = read_bool(obj, "sandbox_share_ipc", false);
             sandbox_allow_devel = read_bool(obj, "sandbox_allow_devel", false);
+            sandbox_own_sandbox = obj.has_member("sandbox_own_sandbox") ? obj.get_string_member("sandbox_own_sandbox") : null;
             sandbox_display = obj.has_member("sandbox_display") ? obj.get_string_member("sandbox_display") : null;
             sandbox_session_bus = obj.has_member("sandbox_session_bus") ? obj.get_string_member("sandbox_session_bus") : null;
             sandbox_system_bus = obj.has_member("sandbox_system_bus") ? obj.get_string_member("sandbox_system_bus") : null;

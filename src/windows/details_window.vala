@@ -1365,6 +1365,27 @@ namespace AppManager {
             };
         }
 
+        private const string[] SANDBOX_OWN_SANDBOX_ORDER = { "auto", "on", "off" };
+
+        private int sandbox_own_sandbox_index(InstallationRecord r) {
+            for (int i = 1; i < SANDBOX_OWN_SANDBOX_ORDER.length; i++) {
+                if (SANDBOX_OWN_SANDBOX_ORDER[i] == r.sandbox_own_sandbox) return i;
+            }
+            return 0;
+        }
+
+        private static string[] sandbox_own_sandbox_labels() {
+            return { _("Automatic"), _("On"), _("Off") };
+        }
+
+        private static string[] sandbox_own_sandbox_tooltips() {
+            return {
+                _("Chromium-based apps keep their own sandbox for web content. Other apps cannot create user namespaces."),
+                _("The app can create user namespaces to sandbox parts of itself. This exposes more of the kernel to it."),
+                _("No user namespaces. A Chromium-based app runs with its own sandbox off.")
+            };
+        }
+
         private Adw.ComboRow build_folder_permission_row(string title, string icon_name, string location) {
             var row = new Adw.ComboRow();
             row.title = title;
@@ -1561,6 +1582,19 @@ namespace AppManager {
             });
             display_row.add_prefix(UiUtils.symbolic_image("video-display-symbolic"));
             access_group.add(display_row);
+
+            var own_sandbox_row = new Adw.ComboRow();
+            own_sandbox_row.title = _("App’s Own Sandbox");
+            own_sandbox_row.use_subtitle = true;
+            own_sandbox_row.subtitle_lines = 0;
+            own_sandbox_row.model = new Gtk.StringList(sandbox_own_sandbox_labels());
+            own_sandbox_row.selected = sandbox_own_sandbox_index(record);
+            own_sandbox_row.tooltip_text = sandbox_own_sandbox_tooltips()[own_sandbox_row.selected];
+            own_sandbox_row.notify["selected"].connect(() => {
+                own_sandbox_row.tooltip_text = sandbox_own_sandbox_tooltips()[own_sandbox_row.selected];
+            });
+            own_sandbox_row.add_prefix(UiUtils.symbolic_image("security-medium-symbolic"));
+            access_group.add(own_sandbox_row);
 
             var dbus_row = build_permission_row(
                 _("Full Session Bus"),
@@ -1789,6 +1823,7 @@ namespace AppManager {
                 network_row.active       = record.sandbox_allow_network;
                 audio_row.active         = record.sandbox_allow_audio;
                 display_row.selected     = sandbox_display_index(record);
+                own_sandbox_row.selected = sandbox_own_sandbox_index(record);
                 dbus_row.active          = record.sandbox_allow_dbus;
                 gpu_row.active           = record.sandbox_allow_gpu;
                 camera_row.active        = record.sandbox_allow_camera;
@@ -2169,6 +2204,7 @@ namespace AppManager {
                     record.sandbox_display = display == "legacy" ? null : display;
                     record.sandbox_allow_x11 = display == "legacy" || display == "wayland-or-x11" || display == "x11";
                 }
+                record.sandbox_own_sandbox = own_sandbox_row.selected == 0 ? null : SANDBOX_OWN_SANDBOX_ORDER[own_sandbox_row.selected];
                 if (record.sandbox_session_bus != null && record.sandbox_allow_dbus != dbus_row.active) {
                     record.sandbox_session_bus = dbus_row.active ? "full" : "filtered";
                 }
@@ -2402,6 +2438,7 @@ namespace AppManager {
             network_row.notify["active"].connect(() => on_permission_toggled());
             audio_row.notify["active"].connect(() => on_permission_toggled());
             display_row.notify["selected"].connect(() => on_permission_toggled());
+            own_sandbox_row.notify["selected"].connect(() => on_permission_toggled());
             dbus_row.notify["active"].connect(() => on_permission_toggled());
             gpu_row.notify["active"].connect(() => on_permission_toggled());
             camera_row.notify["active"].connect(() => on_permission_toggled());
@@ -2710,6 +2747,9 @@ namespace AppManager {
             }
             var displays = sandbox_display_labels();
             add_change(_("Display"), displays[sandbox_display_index(record)], displays[sandbox_display_index(preview)]);
+            var own_sandbox = sandbox_own_sandbox_labels();
+            add_change(_("App’s Own Sandbox"), own_sandbox[sandbox_own_sandbox_index(record)],
+                own_sandbox[sandbox_own_sandbox_index(preview)]);
 
             string[] services = { "notifications", "accessibility", "location", "network-information",
                 "online-accounts", "keyring", "system-authentication", "screenshots", "screen-sharing", "bluetooth" };

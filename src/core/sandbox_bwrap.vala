@@ -35,12 +35,14 @@ namespace AppManager.Core {
         public int info_fd = -1;                    // bwrap reports the app's pid here
         public int block_fd = -1;                   // bwrap waits on this before the app runs
         public string? shared_runtime_dir = null;   // $XDG_RUNTIME_DIR shared by running instances
+        public bool? nested_userns = null;          // null: probed when an app wants its own sandbox
 
         private SandboxManifest manifest;
         private string mount_dir;
         private string home;
         private string runtime_base;
         private bool chromium_compat;
+        private bool own_sandbox;
         private Gee.ArrayList<string> args = new Gee.ArrayList<string>();
         // Read ends of pipes carrying generated file content. They must stay open
         // until bwrap has been started, and are closed by close_fds() afterwards.
@@ -90,7 +92,13 @@ namespace AppManager.Core {
             }
             args.add(bwrap);
             var argv0 = argv0_for(target);
-            chromium_compat = needs_no_sandbox();
+            chromium_compat = detect_chromium();
+            own_sandbox = wants_own_sandbox();
+            add_seccomp();
+            // The filter is what keeps mounts closed once user namespaces are open.
+            if (seccomp_fd < 0) {
+                own_sandbox = false;
+            }
 
             add_namespaces();
             add_host_root();
@@ -113,7 +121,6 @@ namespace AppManager.Core {
             add_ssh_config();
             add_buses();
             add_a11y_bus();
-            add_seccomp();
 
             if (seccomp_fd >= 0) {
                 add("--seccomp", seccomp_fd.to_string());
@@ -141,10 +148,15 @@ namespace AppManager.Core {
             args.add(Path.build_filename(mount_dir, "AppRun"));
             // Before the app's own arguments: a Chromium command line takes switches
             // anywhere, but an argument list ending in a URL reads better this way.
-            if (chromium_compat) {
+            if (chromium_compat && !own_sandbox) {
                 args.add("--no-sandbox");
             }
             foreach (var arg in app_args) {
+                // Many Electron Exec lines carry it. It would switch the app's sandbox
+                // off while user namespaces are open.
+                if (own_sandbox && arg == "--no-sandbox") {
+                    continue;
+                }
                 args.add(arg);
             }
 
@@ -204,24 +216,17 @@ namespace AppManager.Core {
         }
 
         /**
-         * Whether this is a Chromium-based app, which has to be told not to sandbox
-         * itself because it cannot.
+         * Whether this is a Chromium-based app (Chromium, Electron, CEF).
          *
          * Chromium sandboxes its own renderers by creating a user namespace, and falls
-         * back to a setuid helper binary when it cannot. Inside this sandbox both are
-         * closed off - user namespaces by --disable-userns and by the seccomp filter,
-         * the helper because bwrap mounts nosuid and the AppImage's copy is not
-         * root-owned. Chromium's response to that is to abort with "The SUID sandbox
-         * helper binary was found, but is not configured correctly", which is how
-         * every Electron app that does not already pass --no-sandbox itself fails to
-         * start. Verified: removing *both* the filter and --disable-userns lets it
-         * through, and removing either alone does not - so there is nothing to relax
-         * here short of giving up the syscall filter, which is not a trade worth
-         * making for an app already confined by it.
+         * back to a setuid helper binary when it cannot. The helper never works here:
+         * bwrap mounts nosuid and the AppImage's copy is not root-owned. So the app
+         * either gets user namespaces (wants_own_sandbox) or is told --no-sandbox.
+         * With neither it aborts with "No usable sandbox!" or "The SUID sandbox helper
+         * binary was found, but is not configured correctly".
          *
-         * The renderers then run unsandboxed *within* this sandbox, which is the same
-         * position flatpak's Electron apps are in without zypak: the outer sandbox is
-         * the boundary that matters.
+         * With --no-sandbox the renderers run unsandboxed *within* this sandbox: one
+         * renderer bug then reaches everything the app can.
          *
          * Where the helper sits depends on who built the AppImage: electron-builder
          * leaves it at the AppDir root, sharun puts it in bin/, and CEF apps (Karere)
@@ -230,8 +235,48 @@ namespace AppManager.Core {
          * Helium then aborts with "No usable sandbox!", so the resource pack counts
          * as well.
          */
-        private bool needs_no_sandbox() {
+        private bool detect_chromium() {
             return has_chromium_file(mount_dir, 4);
+        }
+
+        /**
+         * Whether the app builds a sandbox of its own inside this one: no
+         * --disable-userns, and a filter that lets unshare, chroot and
+         * clone(CLONE_NEWUSER) through. That is all Chromium's namespace layer calls
+         * (measured 2026-12-23); its renderers then run under both filters. Mount calls
+         * stay filtered. The price is kernel code that only a namespace's own root
+         * reaches, such as netfilter.
+         */
+        private bool wants_own_sandbox() {
+            if (manifest.own_sandbox != "on" && !(manifest.own_sandbox == "auto" && chromium_compat)) {
+                return false;
+            }
+            if (nested_userns == null) {
+                nested_userns = probe_nested_userns();
+            }
+            return nested_userns == true;
+        }
+
+        /**
+         * Not every host lets bwrap's children use a new user namespace: Ubuntu's
+         * AppArmor profile for bwrap is expected to deny them every capability in one
+         * (not tested there), and Chromium aborts when its sandbox cannot start. So try
+         * it the way electron-builder's AppRun does.
+         */
+        private static bool probe_nested_userns() {
+            var bwrap = AppPaths.bwrap_path;
+            if (bwrap == null) {
+                return false;
+            }
+            try {
+                int status;
+                Process.spawn_sync(null, new string[] { bwrap, "--unshare-user", "--unshare-pid",
+                        "--ro-bind", "/", "/", "--proc", "/proc", "unshare", "-Ur", "true" }, null,
+                    SpawnFlags.STDOUT_TO_DEV_NULL | SpawnFlags.STDERR_TO_DEV_NULL, null, null, null, out status);
+                return status == 0;
+            } catch (SpawnError e) {
+                return false;
+            }
         }
 
         private const string[] CHROMIUM_FILES = { "chrome-sandbox", "chrome_100_percent.pak" };
@@ -277,11 +322,10 @@ namespace AppManager.Core {
                 if (!manifest.share_ipc) add1("--unshare-ipc");
                 if (!manifest.network) add1("--unshare-net");
             }
-            // Belt and braces on top of --unshare-all: without a user namespace of its
-            // own the app cannot restructure its mounts, so it cannot mount its way out
-            // of the read-only binds this sandbox is built from.
+            // No further user namespaces: inside one the app is root over kernel code it
+            // cannot reach otherwise. Left open only for an app's own sandbox.
             add1("--unshare-user");
-            if (supports_flag("--disable-userns")) {
+            if (!own_sandbox && supports_flag("--disable-userns")) {
                 add1("--disable-userns");
             }
             // In its own pid namespace bwrap's pid 1 stays until the last process
@@ -1571,6 +1615,7 @@ x-scheme-handler/https=app-manager-open-uri.desktop
          * A build without libseccomp gets no filter. That is a weaker sandbox, not a
          * broken one - the mount and user-namespace routes are already closed by
          * --unshare-user and --disable-userns - so it is logged rather than refused.
+         * compose() keeps --disable-userns then, whatever the app wants.
          */
         private void add_seccomp() {
             if (seccomp_fd >= 0) {
@@ -1578,7 +1623,7 @@ x-scheme-handler/https=app-manager-open-uri.desktop
             }
             // Tracing stays off with host pids shared: the app could attach to any of
             // the user's programs, not only its own.
-            var fd = Seccomp.build_fd(manifest.bluetooth, manifest.devel && !manifest.share_processes);
+            var fd = Seccomp.build_fd(manifest.bluetooth, manifest.devel && !manifest.share_processes, own_sandbox);
             if (fd < 0) {
                 debug("Sandbox: no seccomp filter available; syscall filtering is off");
                 return;

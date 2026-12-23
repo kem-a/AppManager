@@ -90,7 +90,7 @@ add_rules (scmp_filter_ctx ctx, const struct am_rule *rules, size_t n)
 }
 
 int
-am_seccomp_build_fd (int allow_bluetooth, int allow_devel)
+am_seccomp_build_fd (int allow_bluetooth, int allow_devel, int allow_userns)
 {
   /* Everything is allowed except what follows. An allowlist would be stronger
    * and would also break every app that uses a syscall nobody thought of. */
@@ -123,15 +123,11 @@ am_seccomp_build_fd (int allow_bluetooth, int allow_devel)
     { SCMP_SYS (migrate_pages),  EPERM, 0, { 0 } },
     /* Namespace and mount manipulation: the route to rewriting the sandbox's
      * own view of the filesystem. */
-    { SCMP_SYS (unshare),        EPERM, 0, { 0 } },
     { SCMP_SYS (setns),          EPERM, 0, { 0 } },
     { SCMP_SYS (mount),          EPERM, 0, { 0 } },
     { SCMP_SYS (umount),         EPERM, 0, { 0 } },
     { SCMP_SYS (umount2),        EPERM, 0, { 0 } },
     { SCMP_SYS (pivot_root),     EPERM, 0, { 0 } },
-    { SCMP_SYS (chroot),         EPERM, 0, { 0 } },
-    /* A new user namespace would let the app become root inside it and mount. */
-    { SCMP_SYS (clone),          EPERM, 1, AM_CLONE_NEWUSER_CMP },
     /* TIOCSTI injects keystrokes into the controlling terminal, which is how a
      * sandboxed command-line app escapes into the shell that started it
      * (CVE-2017-5226). TIOCLINUX is the same trick on the console
@@ -152,6 +148,15 @@ am_seccomp_build_fd (int allow_bluetooth, int allow_devel)
     { SCMP_SYS (fsmount),        ENOSYS, 0, { 0 } },
     { SCMP_SYS (fspick),         ENOSYS, 0, { 0 } },
     { SCMP_SYS (mount_setattr),  ENOSYS, 0, { 0 } },
+  };
+
+  /* What an app needs to build a sandbox of its own (Chromium: a user namespace,
+   * then chroot into an empty directory). Lifted with allow_userns; the mount
+   * calls above stay blocked either way. */
+  const struct am_rule blocked_without_userns[] = {
+    { SCMP_SYS (unshare),        EPERM, 0, { 0 } },
+    { SCMP_SYS (chroot),         EPERM, 0, { 0 } },
+    { SCMP_SYS (clone),          EPERM, 1, AM_CLONE_NEWUSER_CMP },
   };
 
   /* What flatpak's --allow=devel lifts, for debuggers, Wine and crash reporters. */
@@ -182,6 +187,9 @@ am_seccomp_build_fd (int allow_bluetooth, int allow_devel)
     goto out;
 
   r = add_rules (ctx, blocked, sizeof (blocked) / sizeof (blocked[0]));
+  if (r >= 0 && !allow_userns)
+    r = add_rules (ctx, blocked_without_userns,
+                   sizeof (blocked_without_userns) / sizeof (blocked_without_userns[0]));
   if (r >= 0 && !allow_devel)
     r = add_rules (ctx, blocked_without_devel,
                    sizeof (blocked_without_devel) / sizeof (blocked_without_devel[0]));
@@ -255,10 +263,11 @@ out:
 #else /* !HAVE_LIBSECCOMP */
 
 int
-am_seccomp_build_fd (int allow_bluetooth, int allow_devel)
+am_seccomp_build_fd (int allow_bluetooth, int allow_devel, int allow_userns)
 {
   (void) allow_bluetooth;
   (void) allow_devel;
+  (void) allow_userns;
   return -1;
 }
 

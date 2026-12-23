@@ -73,6 +73,7 @@ namespace AppManager.Core {
             record.sandbox_share_processes = false;
             record.sandbox_share_ipc = false;
             record.sandbox_allow_devel = false;
+            record.sandbox_own_sandbox = null;
             record.sandbox_session_bus = null;
             record.sandbox_system_bus = null;
             record.sandbox_session_rules = null;
@@ -154,6 +155,7 @@ namespace AppManager.Core {
                     if (folder_access(record, location) != folder_access(expected, location)) return false;
                 }
                 return record.sandbox_display == expected.sandbox_display
+                    && record.sandbox_own_sandbox == expected.sandbox_own_sandbox
                     && (record.sandbox_system_bus == "full") == (expected.sandbox_system_bus == "full")
                     && same_set(record.sandbox_other_dirs, expected.sandbox_other_dirs)
                     && same_set(record.sandbox_session_rules, expected.sandbox_session_rules)
@@ -192,6 +194,7 @@ namespace AppManager.Core {
                 && !r.sandbox_allow_music
                 && !r.sandbox_share_processes && !r.sandbox_share_ipc && !r.sandbox_allow_devel
                 && r.sandbox_display == (open ? "wayland-or-x11" : null)
+                && r.sandbox_own_sandbox == null
                 && r.sandbox_session_bus == null && r.sandbox_system_bus == null
                 && (r.sandbox_read_only_dirs == null || r.sandbox_read_only_dirs.length == 0)
                 && (r.sandbox_other_dirs == null || r.sandbox_other_dirs.length == 0)

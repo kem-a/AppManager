@@ -48,6 +48,13 @@ fallback, or neither. **Legacy** shares both and lets the app choose; apps set t
 Standard by an older AppManager keep it. A small shield beside an app's icon
 indicates sandboxing is enabled.
 
+**App's Own Sandbox** decides whether an app may build a sandbox of its own inside
+AppManager's. Browsers and other Chromium-based apps, such as Electron apps, use one
+to keep web content away from the rest of the app. **Automatic** allows it for those
+apps, **On** for any app, and **Off** never, in which case a Chromium-based app runs
+with its own sandbox off. Allowing it lets the app create user namespaces, which
+exposes more of the Linux kernel to it.
+
 To let an app reach a desktop service no switch covers, use **Add Session Bus
 Name** at the bottom of **Services** and type the service's exact bus name, such
 as `org.gnome.Shell`. **See** lets the app find the name, **Talk** also lets it
@@ -214,14 +221,15 @@ installs** are supported; extracted apps cannot currently be sandboxed.
   logind; without them the app still runs, unprotected. Apps that are not
   sandboxed start through their own AppImage runtime and are not protected.
 - **No containers or toolbox inside the sandbox.** A terminal in a sandboxed app,
-  such as VS Code's, cannot run `toolbox` or `podman`. Both need to create or join
-  user namespaces, which the sandbox blocks so an app cannot undo its own
-  restrictions. On Fedora, `toolbox` even reports "command not found", because
+  such as VS Code's, cannot run `toolbox` or `podman`. Both need to mount file
+  systems and join namespaces, which the sandbox blocks so an app cannot undo its own
+  restrictions, also when App's Own Sandbox is on. On Fedora, `toolbox` even reports "command not found", because
   its loader path under `/run/host` does not exist inside. Use a host terminal for
   these tools, or turn sandboxing off for development apps that depend on them.
-- **Some apps need compatibility adjustments.** Detected Chromium/Electron and
-  WebKitGTK apps run with their internal sandbox disabled because it conflicts
-  with this one; AppManager's outer sandbox remains active. Custom themes
+- **Some apps need compatibility adjustments.** WebKitGTK apps run with their
+  internal sandbox disabled because it conflicts with this one, and so do
+  Chromium-based apps when App's Own Sandbox is Off or the system does not allow
+  nested user namespaces; AppManager's outer sandbox remains active. Custom themes
   importing files from other folders may need an extra folder grant. Some apps
   can still fail with restricted permissions.
 

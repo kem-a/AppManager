@@ -62,6 +62,7 @@ namespace AppManager.Core {
         public bool share_processes = false;
         public bool share_ipc = false;
         public bool devel = false;
+        public string own_sandbox = "auto";         // auto: Chromium-based apps only
         public string session_bus_access = "legacy";
         public string system_bus_access = "legacy";
         public string[] session_rules = new string[0];
@@ -117,6 +118,7 @@ namespace AppManager.Core {
             m.share_processes = record.sandbox_share_processes || record.sandbox_allow_polkit;
             m.share_ipc = record.sandbox_share_ipc;
             m.devel = record.sandbox_allow_devel;
+            m.own_sandbox = record.sandbox_own_sandbox ?? "auto";
             m.session_bus_access = record.sandbox_session_bus ?? "legacy";
             m.system_bus_access = record.sandbox_system_bus ?? "legacy";
             m.session_rules = record.sandbox_session_rules ?? new string[0];
@@ -256,6 +258,7 @@ namespace AppManager.Core {
                 kf.set_boolean(GROUP_PERMISSIONS, "share-processes", share_processes);
                 kf.set_boolean(GROUP_PERMISSIONS, "share-ipc", share_ipc);
                 kf.set_boolean(GROUP_PERMISSIONS, "devel", devel);
+                kf.set_string(GROUP_PERMISSIONS, "own-sandbox", own_sandbox);
                 kf.set_string(GROUP_PERMISSIONS, "session-bus-access", session_bus_access);
                 kf.set_string(GROUP_PERMISSIONS, "system-bus-access", system_bus_access);
                 kf.set_string_list(GROUP_PERMISSIONS, "session-rules", session_rules);
@@ -339,6 +342,7 @@ namespace AppManager.Core {
             m.share_processes = read_bool(kf, GROUP_PERMISSIONS, "share-processes", false);
             m.share_ipc = read_bool(kf, GROUP_PERMISSIONS, "share-ipc", false);
             m.devel = read_bool(kf, GROUP_PERMISSIONS, "devel", false);
+            m.own_sandbox = read_string(kf, GROUP_PERMISSIONS, "own-sandbox", "auto");
             m.session_bus_access = read_string(kf, GROUP_PERMISSIONS, "session-bus-access", "legacy");
             m.system_bus_access = read_string(kf, GROUP_PERMISSIONS, "system-bus-access", "legacy");
             m.session_rules = read_list(kf, GROUP_PERMISSIONS, "session-rules");
@@ -372,6 +376,7 @@ namespace AppManager.Core {
             m.env = read_list(kf, GROUP_SANDBOX, "env");
             m.own_names = read_list(kf, GROUP_SANDBOX, "own-names");
             if (!(m.display in new string[] { "legacy", "none", "wayland", "x11", "wayland-or-x11" })
+                || !(m.own_sandbox in new string[] { "auto", "on", "off" })
                 || !(m.session_bus_access in new string[] { "legacy", "none", "filtered", "full" })
                 || !(m.system_bus_access in new string[] { "legacy", "none", "filtered", "full" })
                 || (m.imported_policy && m.version < 2)
