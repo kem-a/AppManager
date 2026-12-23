@@ -53,7 +53,9 @@ AppManager's. Browsers and other Chromium-based apps, such as Electron apps, use
 to keep web content away from the rest of the app. **Automatic** allows it for those
 apps, **On** for any app, and **Off** never, in which case a Chromium-based app runs
 with its own sandbox off. Allowing it lets the app create user namespaces, which
-exposes more of the Linux kernel to it.
+exposes more of the Linux kernel to it. Leave it on Automatic unless an app fails to
+start or is known to switch its own sandbox off anyway. Changing the profile leaves
+this choice as it is.
 
 To let an app reach a desktop service no switch covers, use **Add Session Bus
 Name** at the bottom of **Services** and type the service's exact bus name, such
