@@ -226,16 +226,21 @@ namespace AppManager.Core {
          * Where the helper sits depends on who built the AppImage: electron-builder
          * leaves it at the AppDir root, sharun puts it in bin/, and CEF apps (Karere)
          * nest it in usr/lib/cef/ - so the AppDir is searched rather than one path
-         * probed.
+         * probed. Some builds ship no helper at all (Helium, ChatGPT, Spotify), and
+         * Helium then aborts with "No usable sandbox!", so the resource pack counts
+         * as well.
          */
         private bool needs_no_sandbox() {
-            return has_chrome_sandbox(mount_dir, 4);
+            return has_chromium_file(mount_dir, 4);
         }
 
-        private bool has_chrome_sandbox(string dir, int depth) {
-            if (GLib.FileUtils.test(Path.build_filename(dir, "chrome-sandbox"),
-                                    FileTest.EXISTS)) {
-                return true;
+        private const string[] CHROMIUM_FILES = { "chrome-sandbox", "chrome_100_percent.pak" };
+
+        private bool has_chromium_file(string dir, int depth) {
+            foreach (unowned string marker in CHROMIUM_FILES) {
+                if (GLib.FileUtils.test(Path.build_filename(dir, marker), FileTest.EXISTS)) {
+                    return true;
+                }
             }
             if (depth <= 1) {
                 return false;
@@ -249,7 +254,7 @@ namespace AppManager.Core {
                         || !GLib.FileUtils.test(child, FileTest.IS_DIR)) {
                         continue;
                     }
-                    if (has_chrome_sandbox(child, depth - 1)) {
+                    if (has_chromium_file(child, depth - 1)) {
                         return true;
                     }
                 }
