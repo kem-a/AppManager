@@ -1308,6 +1308,7 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                 add_folder_alias(flag, requested, path);
             }
             hide_host_state(host_home_access != null);
+            add_own_appimage(host_home_access != null);
             string? storage = null;
             if (host_home_access != null) {
                 // Host-home access must not remove the app's private writable storage.
@@ -1493,6 +1494,53 @@ x-scheme-handler/https=app-manager-open-uri.desktop
                     break;
                 }
             }
+        }
+
+        /**
+         * The app's own file, read-only where $APPIMAGE names it: apps read it, or
+         * run it again for a new instance. The folder around it stays hidden or is
+         * not in the sandbox at all, so the file is bound alone, after the hiding.
+         */
+        private void add_own_appimage(bool home_shared) {
+            if (!GLib.FileUtils.test(manifest.appimage, FileTest.IS_REGULAR)) return;
+            var file = SandboxConfig.canonicalize(manifest.appimage);
+            var dir = Path.get_dirname(file);
+            var dests = new Gee.ArrayList<string>();
+            // A private home has none of the host's links: there the path as named.
+            bool as_named = !home_shared && manifest.appimage.has_prefix(home + "/");
+            foreach (var bind in folder_binds) {
+                var source = SandboxConfig.canonicalize(bind.source);
+                // A grant of the apps folder itself shows the file, as that grant allows.
+                if (!bind.broad && source == dir) return;
+                // Wherever a grant shows the folder: emptied above, or the home itself.
+                if (dir == source || dir.has_prefix(source + "/")) dests.add(bind.dest + file.substring(source.length));
+                // A granted folder is on the way, and a link in it would stop bwrap.
+                if (manifest.appimage.has_prefix(bind.dest + "/")) as_named = false;
+            }
+            var dest = as_named ? manifest.appimage : file;
+            if (!(dest in dests) && private_home_mount_point(dest, home_shared)) dests.add(dest);
+            foreach (var path in dests) ro_bind_try(file, path);
+        }
+
+        /**
+         * Whether bwrap can make a file's mount point at `dest`. In the private home
+         * the app owns the way there, and bwrap does not start when a link or a
+         * folder sits on it: the app then goes without the file. Nothing is made
+         * here, since a link on the way could lead out of the private home.
+         */
+        private bool private_home_mount_point(string dest, bool home_shared) {
+            if (home_shared || !dest.has_prefix(home + "/")) return true;
+            var point = manifest.home;
+            var names = dest.substring(home.length + 1).split("/");
+            for (int i = 0; i < names.length; i++) {
+                point = Path.build_filename(point, names[i]);
+                if (GLib.FileUtils.test(point, FileTest.IS_SYMLINK)) return false;
+                // bwrap makes what is missing from here on.
+                if (!GLib.FileUtils.test(point, FileTest.EXISTS)) return true;
+                // Folders on the way, a file at the end.
+                if (GLib.FileUtils.test(point, FileTest.IS_DIR) == (i == names.length - 1)) return false;
+            }
+            return true;
         }
 
         /**
