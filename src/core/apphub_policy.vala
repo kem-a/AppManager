@@ -383,7 +383,8 @@ namespace AppManager.Core {
                 uint8[] buffer = new uint8[8192];
                 ssize_t read;
                 while ((read = input.read(buffer, cancellable)) > 0) {
-                    if (output.get_data_size() + read > 4 * 1024 * 1024) fail("AppHub response too large");
+                    // The catalog file is about 3 KB per app.
+                    if (output.get_data_size() + read > 32 * 1024 * 1024) fail("AppHub response too large");
                     output.write_all(buffer[0:read], null, cancellable);
                 }
                 input.close(cancellable);
@@ -392,6 +393,71 @@ namespace AppManager.Core {
                 result = (string) output.steal_data();
             });
             return result;
+        }
+
+        // Every catalog artifact comes in one file, which tuf/targets.json names by hash.
+        // Reading a detail per app took close to a minute. No signature is checked:
+        // the hash only ties the body to targets.json.
+        private static Json.Array fetch_index(AppHubFetch loader, Cancellable? cancellable, string? cache_path) throws Error {
+            var targets = new Json.Parser();
+            targets.load_from_data(loader("tuf/targets.json", cancellable));
+            if (targets.get_root().get_node_type() != Json.NodeType.OBJECT) fail("invalid targets response");
+            var target = object_value(object_value(object_value(targets.get_root().get_object(), "signed"), "targets"), "catalog.json");
+            var hash = string_value(object_value(target, "hashes"), "sha256");
+            if (!Regex.match_simple("^[0-9a-f]{64}$", hash)) fail("invalid catalog hash");
+            var data = loader("tuf/" + hash + ".catalog.json", cancellable);
+            if (Checksum.compute_for_string(ChecksumType.SHA256, data) != hash) fail("catalog hash mismatch");
+            var parser = new Json.Parser();
+            parser.load_from_data(data);
+            if (parser.get_root().get_node_type() != Json.NodeType.OBJECT) fail("invalid catalog response");
+            var index = new Json.Array();
+            foreach (var item in array_value(parser.get_root().get_object(), "apps", 100000).get_elements()) {
+                if (item.get_node_type() != Json.NodeType.OBJECT) fail("invalid catalog entry");
+                var app = item.get_object();
+                var id = string_value(app, "id");
+                if (!valid_id(id)) fail("invalid catalog ID");
+                var release = app.get_member("release");
+                if (release == null || release.get_node_type() == Json.NodeType.NULL) continue;
+                if (release.get_node_type() != Json.NodeType.OBJECT) fail("invalid release");
+                foreach (var asset in array_value(release.get_object(), "artifacts", 10).get_elements()) {
+                    if (asset.get_node_type() != Json.NodeType.OBJECT) fail("invalid artifact");
+                    var entry = new Json.Object();
+                    entry.set_string_member("id", id);
+                    entry.set_string_member("url", string_value(asset.get_object(), "url"));
+                    entry.set_string_member("sha256", string_value(asset.get_object(), "sha256"));
+                    index.add_object_element(entry);
+                }
+            }
+            if (cache_path != null) {
+                try {
+                    DirUtils.create_with_parents(Path.get_dirname(cache_path), 0700);
+                    var object = new Json.Object();
+                    object.set_int_member("expires", get_real_time() + 3600 * 1000000LL);
+                    object.set_array_member("entries", index);
+                    var node = new Json.Node(Json.NodeType.OBJECT);
+                    node.set_object(object);
+                    var generator = new Json.Generator();
+                    generator.set_root(node);
+                    AppManager.Utils.FileUtils.write_json_file(cache_path, generator.to_data(null));
+                } catch (Error e) {
+                    debug("Could not cache AppHub discovery: %s", e.message);
+                }
+            }
+            return index;
+        }
+
+        private static string? match_index(Json.Array index, string? url, string sha256) throws Error {
+            string? matched_id = null;
+            foreach (var node in index.get_elements()) {
+                if (node.get_node_type() != Json.NodeType.OBJECT) fail("invalid cached AppHub entry");
+                var entry = node.get_object();
+                if (string_value(entry, "sha256") != sha256 || (url != null && string_value(entry, "url") != url)) continue;
+                var id = string_value(entry, "id");
+                if (!valid_id(id)) fail("invalid cached AppHub ID");
+                if (matched_id != null && matched_id != id) fail("ambiguous AppHub artifact");
+                matched_id = id;
+            }
+            return matched_id;
         }
 
         /** Current AppHub links lack a referrer/app ID: match catalog URL + digest.
@@ -437,78 +503,15 @@ namespace AppManager.Core {
                     debug("AppHub index cache unavailable: %s", e.message);
                 }
             }
-            if (index == null) {
-                index = new Json.Array();
-                string page = "apps.json";
-                int pages = 0;
-                do {
-                    if (++pages > 100) fail("too many catalog pages");
-                    var parser = new Json.Parser();
-                    parser.load_from_data(loader(page, cancellable));
-                    if (parser.get_root().get_node_type() != Json.NodeType.OBJECT) fail("invalid catalog response");
-                    var root = parser.get_root().get_object();
-                    foreach (var item in array_value(root, "items", 1000).get_elements()) {
-                        if (item.get_node_type() != Json.NodeType.OBJECT) fail("invalid catalog entry");
-                        var id = string_value(item.get_object(), "id");
-                        if (!valid_id(id)) fail("invalid catalog ID");
-                        var detail = new Json.Parser();
-                        detail.load_from_data(loader("apps/" + id + ".json", cancellable));
-                        if (detail.get_root().get_node_type() != Json.NodeType.OBJECT) fail("invalid detail response");
-                        var app = object_value(detail.get_root().get_object(), "app");
-                        if (string_value(app, "id") != id) fail("catalog identity mismatch");
-                        var release = app.get_member("latestRelease");
-                        if (release == null || release.get_node_type() == Json.NodeType.NULL) continue;
-                        if (release.get_node_type() != Json.NodeType.OBJECT) fail("invalid release");
-                        foreach (var asset in array_value(release.get_object(), "artifacts", 10).get_elements()) {
-                            if (asset.get_node_type() != Json.NodeType.OBJECT) fail("invalid artifact");
-                            var entry = new Json.Object();
-                            entry.set_string_member("id", id);
-                            entry.set_string_member("url", string_value(asset.get_object(), "url"));
-                            entry.set_string_member("sha256", string_value(asset.get_object(), "sha256"));
-                            index.add_object_element(entry);
-                        }
-                    }
-                    var pagination = object_value(root, "pagination");
-                    var next = pagination.get_member("next");
-                    page = (next != null && next.get_node_type() == Json.NodeType.NULL) ? "" : string_value(pagination, "next");
-                    if (page.has_prefix("/apphub/api/v1/")) page = page.substring("/apphub/api/v1/".length);
-                    if (page != "" && (!page.has_prefix("apps/page/") || page.contains("..") || page.contains(":"))) fail("invalid catalog pagination");
-                } while (page != "");
-                if (fetch == null) {
-                    try {
-                        DirUtils.create_with_parents(Path.get_dirname(cache_path), 0700);
-                        var object = new Json.Object();
-                        object.set_int_member("expires", get_real_time() + 3600 * 1000000LL);
-                        object.set_array_member("entries", index);
-                        var node = new Json.Node(Json.NodeType.OBJECT);
-                        node.set_object(object);
-                        var generator = new Json.Generator();
-                        generator.set_root(node);
-                        AppManager.Utils.FileUtils.write_json_file(cache_path, generator.to_data(null));
-                    } catch (Error e) {
-                        debug("Could not cache AppHub discovery: %s", e.message);
-                    }
-                }
-            }
-            string? matched_id = null;
-            foreach (var node in index.get_elements()) {
-                if (node.get_node_type() != Json.NodeType.OBJECT) fail("invalid cached AppHub entry");
-                var entry = node.get_object();
-                if (string_value(entry, "sha256") != sha256 || (url != null && string_value(entry, "url") != url)) continue;
-                var id = string_value(entry, "id");
-                if (!valid_id(id)) fail("invalid cached AppHub ID");
-                if (matched_id != null && matched_id != id) fail("ambiguous AppHub artifact");
-                matched_id = id;
-            }
-            if (matched_id == null) {
+            if (index == null) index = fetch_index(loader, cancellable, fetch == null ? cache_path : null);
+            var matched_id = match_index(index, url, sha256);
+            if (matched_id == null && cached_index) {
                 // A new catalog release must not receive Standard because an older
-                // discovery index lacks its URL/digest. Rebuild once on cache misses.
-                if (cached_index) {
-                    GLib.FileUtils.unlink(cache_path);
-                    return resolve(url, sha256, null, cancellable, loader);
-                }
-                return null;
+                // discovery index lacks its URL/digest. Read the catalog once more on cache misses.
+                index = fetch_index(loader, cancellable, cache_path);
+                matched_id = match_index(index, url, sha256);
             }
+            if (matched_id == null) return null;
             var policy = resolve(url, sha256, matched_id, cancellable, loader);
             if (policy == null) throw new AppHubPolicyError.ARTIFACT_MISMATCH(_("The AppHub sandbox policy could not be matched to this download."));
             return policy;
