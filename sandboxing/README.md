@@ -202,9 +202,18 @@ installs** are supported; extracted apps cannot currently be sandboxed.
 - **Your whole home still hides AppManager's folders.** An app with access to
   your whole home cannot see the applications folder (other apps, their private
   folders and AppManager itself), `~/.local/share/app-manager` (the app list and
-  sandbox settings) or `~/.cache/app-manager` (other sandboxed apps' caches). It
+  sandbox settings) or `~/.cache/app-manager` (other sandboxed apps' caches). Its
+  own AppImage file is the exception: the app can read it, but not change it. It
   can still change files that run outside the sandbox, such as your shell startup
   files, so give write access to your whole home only to apps you trust.
+- **Apps that start themselves again.** Every sandboxed app can read its own
+  AppImage file and run it again, for example to open another window or to
+  restart. The sandbox cannot mount an AppImage inside itself, so that second
+  start has to unpack the app into the sandbox's temporary folder, which is kept
+  in memory. AppImages built with uruntime do this by themselves. Others fail to
+  start again unless the app asks for it with `--appimage-extract-and-run`. The
+  file is read-only, so an app's built-in updater cannot replace it. Update the
+  app with AppManager.
 - **Location uses AppManager's switch.** Your desktop may not prompt or list the
   app separately because requests pass through AppManager's proxy. Use its
   Location switch to control that app; the desktop's global switch still applies.
