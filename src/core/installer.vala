@@ -1041,11 +1041,14 @@ namespace AppManager.Core {
                 if (rename_for_extracted) {
                     renamed_path = ensure_install_name(record.installed_path, slug, true);
                 } else {
+                    // The runtime puts the file name into its mount path, and a colon
+                    // there cuts LD_LIBRARY_PATH-style lists (issue #272)
                     var app_name = naming_name.strip()
                         .replace("/", " ")
                         .replace("\\", " ")
                         .replace("\n", " ")
-                        .replace("\r", " ");
+                        .replace("\r", " ")
+                        .replace(":", "_");
                     if (app_name == "") {
                         app_name = slug;
                     }
