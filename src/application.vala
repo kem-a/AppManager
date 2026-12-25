@@ -139,7 +139,14 @@ Examples:
                     return 0;
                 }
                 int available = 0;
+                bool failed = false;
                 foreach (var p in probes) {
+                    if (p.failed) {
+                        failed = true;
+                        printerr("%s: %s\n", p.record.name ?? p.record.id,
+                            p.message ?? "Update check failed");
+                        continue;
+                    }
                     if (!p.has_update) continue;
                     available++;
                     var name = p.record.name ?? p.record.id;
@@ -147,10 +154,10 @@ Examples:
                     var latest = p.available_version ?? "?";
                     print("%s: %s -> %s\n", name, current, latest);
                 }
-                if (available == 0) {
+                if (available == 0 && !failed) {
                     print("All apps up to date\n");
                 }
-                return 0;
+                return failed ? 1 : 0;
             }
 
             if (opt_update_all) {
