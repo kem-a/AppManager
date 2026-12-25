@@ -335,10 +335,6 @@ X-XDP-Autostart=com.github.AppManager
 
             // Clear previous staged updates and add newly discovered ones
             staged_updates.clear();
-            foreach (var staged in unknown) {
-                staged_updates.add(staged.record_id, staged.record_name, staged.available_version, staged.version_is_release);
-            }
-
             foreach (var result in probe_results) {
                 if (result.has_update) {
                     updates_available++;
@@ -361,6 +357,10 @@ X-XDP-Autostart=com.github.AppManager
                 }
             }
             int fresh = staged_updates.take_unannounced();
+            // A failed check must not mark a previous finding as announced.
+            foreach (var staged in unknown) {
+                staged_updates.restore(staged);
+            }
 
             // Save staged updates to disk
             staged_updates.save();

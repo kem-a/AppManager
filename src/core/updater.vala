@@ -62,6 +62,10 @@ namespace AppManager.Core {
         }
     }
 
+    internal errordomain UpdateSourceError {
+        UNAVAILABLE
+    }
+
     public class Updater : Object {
         public signal void record_checking(InstallationRecord record);
         public signal void record_downloading(InstallationRecord record);
@@ -152,7 +156,10 @@ namespace AppManager.Core {
                     result = probe_updates_parallel(filtered.to_array(), cancellable);
                 });
             } catch (Error e) {
-                warning("probe_updates: TLS session error: %s", e.message);
+                // An empty batch would discard all previously staged updates.
+                foreach (var record in filtered) {
+                    result.add(new UpdateProbeResult(record, false, null, UpdateSkipReason.API_UNAVAILABLE, e.message));
+                }
             }
             return result;
         }
@@ -448,22 +455,32 @@ namespace AppManager.Core {
         }
 
         internal UpdateSource? resolve_record_source(InstallationRecord record, GLib.Cancellable? cancellable) throws Error {
+            UpdateSourceError? lookup_error = null;
             if (record.zsync_update_info != null && record.zsync_update_info.strip() != "") {
-                var source = resolve_zsync_source(record.zsync_update_info, record.prerelease_enabled, cancellable, record.version);
-                if (source != null) return source;
+                try {
+                    var source = resolve_zsync_source(record.zsync_update_info, record.prerelease_enabled, cancellable, record.version);
+                    if (source != null) return source;
+                } catch (UpdateSourceError e) {
+                    // A separately configured link can still answer the check.
+                    lookup_error = e;
+                }
             }
             var update_url = read_update_url(record);
-            if (update_url == null || update_url.strip() == "") return null;
-            return resolve_update_source(update_url, record.version, record.prerelease_enabled, cancellable, record.update_asset_pattern,
-                                         record.update_tag_pattern);
+            if (update_url != null && update_url.strip() != "") {
+                var source = resolve_update_source(update_url, record.version, record.prerelease_enabled, cancellable,
+                                                   record.update_asset_pattern, record.update_tag_pattern);
+                if (source != null) return source;
+            }
+            if (lookup_error != null) throw lookup_error;
+            return null;
         }
 
         /**
          * Resolve gh-releases-zsync format to actual zsync download URL and version.
          * Format: gh-releases-zsync|owner|repo|tag|filename-pattern
-         * Returns the resolved ZsyncDirectSource with version, or null if resolution fails.
+         * Returns null for invalid input or a release without a matching asset.
          */
-        private ZsyncDirectSource? resolve_gh_releases_zsync_source(string update_info, bool include_prerelease = false, GLib.Cancellable? cancellable = null) {
+        private ZsyncDirectSource? resolve_gh_releases_zsync_source(string update_info, bool include_prerelease = false, GLib.Cancellable? cancellable = null) throws Error {
             if (!update_info.has_prefix("gh-releases-zsync|")) {
                 return null;
             }
@@ -500,6 +517,7 @@ namespace AppManager.Core {
                         if (source != null) return source;
                     }
                 } catch (Error e) {
+                    if (e is IOError.CANCELLED) throw e;
                     // Unknown tag (404) or API failure: fall through to the
                     // prefix-tolerant list scan below.
                     debug("gh-releases-zsync: tag lookup for %s failed: %s", tag, e.message);
@@ -551,9 +569,8 @@ namespace AppManager.Core {
                     }
                 }
             } catch (Error e) {
-                if (!(e is IOError.CANCELLED)) {
-                    warning("Failed to resolve gh-releases-zsync: %s", e.message);
-                }
+                if (e is IOError.CANCELLED) throw e;
+                throw new UpdateSourceError.UNAVAILABLE(e.message);
             }
 
             return null;
@@ -900,6 +917,10 @@ namespace AppManager.Core {
                 record_failed(record, last_mismatch_msg ?? _("App identity mismatch"));
                 log_update_event(record, "FAILED", "identity mismatch after %d candidate(s)".printf(depth));
                 return new UpdateResult(record, UpdateStatus.FAILED, last_mismatch_msg ?? _("App identity mismatch"), latest, UpdateSkipReason.APP_IDENTITY_MISMATCH);
+            } catch (UpdateSourceError e) {
+                record_skipped(record, UpdateSkipReason.API_UNAVAILABLE);
+                log_update_event(record, "SKIP", e.message);
+                return new UpdateResult(record, UpdateStatus.SKIPPED, e.message, null, UpdateSkipReason.API_UNAVAILABLE);
             } catch (Error e) {
                 if (e is IOError.CANCELLED) {
                     return update_cancelled(record);
