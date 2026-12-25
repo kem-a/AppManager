@@ -1828,6 +1828,7 @@ namespace AppManager.Core {
             } catch (IOError.CANCELLED e) {
                 return new UpdateProbeResult(record, false, null, UpdateSkipReason.CANCELLED);
             } catch (Error e) {
+                warning("probe_zsync[%s]: failed to fetch zsync file info: %s", record.name ?? record.id, e.message);
                 return new UpdateProbeResult(record, false, null, UpdateSkipReason.API_UNAVAILABLE, e.message);
             }
 

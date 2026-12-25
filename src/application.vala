@@ -144,7 +144,7 @@ Examples:
                     if (p.failed) {
                         failed = true;
                         printerr("%s: %s\n", p.record.name ?? p.record.id,
-                            p.message ?? _("Update check failed"));
+                            p.message ?? "Update check failed");
                         continue;
                     }
                     if (!p.has_update) continue;
