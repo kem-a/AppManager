@@ -2470,6 +2470,8 @@ namespace AppManager {
             int missing_address = 0;
             int unsupported = 0;
             int already_current = 0;
+            int unavailable = 0;
+            string? first_error = null;
 
             foreach (var result in results) {
                 switch (result.status) {
@@ -2485,7 +2487,10 @@ namespace AppManager {
                         }
                         switch (result.skip_reason) {
                             case UpdateSkipReason.API_UNAVAILABLE:
-                                add_toast(Markup.escape_text("%s: %s".printf(result.record.name ?? result.record.id, result.message)));
+                                unavailable++;
+                                if (first_error == null) {
+                                    first_error = "%s: %s".printf(result.record.name ?? result.record.id, result.message);
+                                }
                                 break;
                             case UpdateSkipReason.NO_UPDATE_URL:
                                 missing_address++;
@@ -2508,6 +2513,11 @@ namespace AppManager {
             }
             if (failed > 0) {
                 add_toast(_("%d update(s) failed").printf(failed));
+            }
+            if (first_error != null) {
+                var message = unavailable == 1 ? first_error
+                    : _("Failed to check %d app(s). First error: %s").printf(unavailable, first_error);
+                add_toast(Markup.escape_text(message));
             }
 
             var total = results.size;
@@ -2549,6 +2559,7 @@ namespace AppManager {
 
         private void start_single_probe(InstallationRecord record, DetailsWindow? source = null) {
             if (source != null) {
+                source.set_update_progress(null);
                 source.set_update_loading(true);
             }
             single_probe_count++;
@@ -2585,6 +2596,7 @@ namespace AppManager {
         private void handle_single_probe_result(UpdateProbeResult result, DetailsWindow? source) {
             if (result.failed) {
                 // The previous update and its install failure are still relevant.
+                sync_details_window_state(result.record);
                 if (result.message != null) add_toast(Markup.escape_text(result.message));
                 return;
             }

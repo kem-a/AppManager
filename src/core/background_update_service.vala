@@ -312,7 +312,7 @@ X-XDP-Autostart=com.github.AppManager
          * Stages the updates a probe found and sends a notification if any.
          * Does not download or install updates. Saves staged updates to disk.
          */
-        internal void handle_probe_results(ArrayList<UpdateProbeResult> probe_results) {
+        private void handle_probe_results(ArrayList<UpdateProbeResult> probe_results) {
             int updates_available = 0;
             var app_names = new Gee.ArrayList<string>();
 
