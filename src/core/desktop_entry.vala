@@ -56,7 +56,8 @@ namespace AppManager.Core {
         public void load(string path) throws Error {
             file_path = path;
             key_file.load_from_file(path, KeyFileFlags.KEEP_COMMENTS | KeyFileFlags.KEEP_TRANSLATIONS);
-            
+            drop_duplicate_keys();
+
             // Standard keys
             name = get_string("Name");
             comment = get_localized_string("Comment");
@@ -74,6 +75,27 @@ namespace AppManager.Core {
             appimage_homepage = get_string("X-AppImage-Homepage");
             appimage_update_url = get_string("X-AppImage-UpdateURL");
             appimage_version = get_string("X-AppImage-Version") ?? find_key_in_any_group("X-AppImage-Version");
+        }
+
+        // GKeyFile keeps both of two same-named keys in a group, reads and writes only the
+        // last and cannot remove the first, which would be saved as shipped. Such a file is
+        // rebuilt with one of each; its comments are lost.
+        private void drop_duplicate_keys() throws Error {
+            bool duplicate = false;
+            foreach (var group in key_file.get_groups()) {
+                var seen = new Gee.HashSet<string>();
+                foreach (var key in key_file.get_keys(group)) {
+                    if (!seen.add(key)) duplicate = true;
+                }
+            }
+            if (!duplicate) return;
+            var clean = new KeyFile();
+            foreach (var group in key_file.get_groups()) {
+                foreach (var key in key_file.get_keys(group)) {
+                    clean.set_value(group, key, key_file.get_value(group, key));
+                }
+            }
+            key_file = clean;
         }
 
         public void save(string? path = null) throws Error {

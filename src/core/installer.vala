@@ -1545,6 +1545,97 @@ namespace AppManager.Core {
             return "%s%s".printf(env_prefix, launcher);
         }
 
+        /**
+         * Points everything in a sandboxed app's desktop entry that can start a program at
+         * sandbox-run. The callers set the main Exec, and the primary one the actions captured
+         * at install; any other Exec would run on the host as the AppImage shipped it.
+         *
+         * An Exec that cannot be parsed starts the app without arguments. KDE prefers a
+         * localized Exec, puts TerminalOptions on the terminal's command line and decodes
+         * backslash escapes in key and group names, so those are dropped: key names in the
+         * desktop entry specification are letters, digits and hyphens.
+         */
+        private void confine_desktop_entry(DesktopEntry entry, string exec_target, InstallationRecord record) throws Error {
+            if (!record.sandbox_enabled()) {
+                return;
+            }
+            var keyfile = entry.get_key_file();
+            var spec_name = new Regex("^[A-Za-z0-9-]+$");
+            // The id is the AppImage's checksum, so a bundled entry cannot carry it.
+            var confined = " %s --id=%s ".printf(SANDBOX_RUN_VERB, record.id);
+            foreach (var group in keyfile.get_groups()) {
+                if (group.contains("\\")) {
+                    keyfile.remove_group(group);
+                    continue;
+                }
+                foreach (var key in keyfile.get_keys(group)) {
+                    var name = key.split("[")[0];
+                    if (!spec_name.match(name) || name == "TerminalOptions" || (name == "Exec" && key != "Exec")) {
+                        keyfile.remove_key(group, key);
+                    }
+                }
+                // The main Exec is the caller's, the Uninstall action is AppManager's own.
+                if (group == "Desktop Entry" || group == "Desktop Action Uninstall" || !keyfile.has_key(group, "Exec")) {
+                    continue;
+                }
+                var parsed = new DesktopExec();
+                try {
+                    var exec = keyfile.get_string(group, "Exec");
+                    if (exec.contains(confined)) {
+                        continue;
+                    }
+                    parsed = DesktopEntry.parse_exec(exec);
+                } catch (Error e) {
+                    debug("confine_desktop_entry %s: %s", group, e.message);
+                }
+                var env_vars = record.get_effective_env_vars(parsed.env_vars);
+                keyfile.set_string(group, "Exec",
+                    "%s %s".printf(launch_tokens(record, exec_target, env_vars), parsed.arguments ?? "").strip());
+            }
+        }
+
+        /**
+         * Confines the desktop files of sandboxed apps that an AppManager before 4.0.2 wrote.
+         * A file that needs no change is not written.
+         */
+        public void confine_installed_entries() {
+            foreach (var record in registry.list()) {
+                if (!record.sandbox_enabled()) {
+                    continue;
+                }
+                confine_installed_entry(record.desktop_file, resolve_exec_path_for_record(record), record);
+                var desktops = record.extra_desktop_files;
+                var symlinks = record.extra_bin_symlinks;
+                if (desktops == null || symlinks == null || desktops.length != symlinks.length) {
+                    continue;
+                }
+                for (int i = 0; i < desktops.length; i++) {
+                    if (desktops[i] != record.desktop_file) {
+                        confine_installed_entry(desktops[i], symlinks[i], record);
+                    }
+                }
+            }
+        }
+
+        private void confine_installed_entry(string? path, string exec_target, InstallationRecord record) {
+            if (path == null || !File.new_for_path(path).query_exists()) {
+                return;
+            }
+            try {
+                string before;
+                GLib.FileUtils.get_contents(path, out before);
+                var entry = new DesktopEntry(path);
+                confine_desktop_entry(entry, exec_target, record);
+                // Not entry.to_data(): it would also write the localized Comment back.
+                var after = entry.get_key_file().to_data();
+                if (after != before) {
+                    GLib.FileUtils.set_contents(path, after);
+                }
+            } catch (Error e) {
+                warning("Failed to confine desktop file %s: %s", path, e.message);
+            }
+        }
+
         private string rewrite_desktop(string desktop_path, string exec_target, InstallationRecord record, bool is_terminal, string slug, bool is_upgrade, string? effective_icon_name, string? effective_keywords, string? effective_startup_wm_class, string? effective_commandline_args, string? effective_update_link, string? effective_web_page, string? effective_name = null) throws Error {
             var entry = new DesktopEntry(desktop_path);
 
@@ -1583,7 +1674,9 @@ namespace AppManager.Core {
                     keyfile.set_string(group, "Exec", line);
                 }
             }
-            
+
+            confine_desktop_entry(entry, exec_target, record);
+
             // Update Icon
             entry.icon = (effective_icon_name != null && effective_icon_name.strip() != "") ? effective_icon_name : null;
             
@@ -1684,6 +1777,7 @@ namespace AppManager.Core {
                 exec_line = "%s%s".printf(env_prefix, launcher);
             }
             entry.exec = exec_line;
+            confine_desktop_entry(entry, sub_binary_symlink_path, record);
 
             if (sub_icon_name != null && sub_icon_name.strip() != "") {
                 entry.icon = sub_icon_name;

@@ -68,6 +68,8 @@ namespace AppManager {
             if (Core.AppAutostart.refresh(registry.list())) {
                 registry.persist(false);
             }
+            // Desktop files written before 4.0.2 can hold lines that skip the sandbox.
+            installer.confine_installed_entries();
 
             add_main_option_entries(options);
             set_option_context_parameter_string("[FILE...]");
