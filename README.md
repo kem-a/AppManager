@@ -13,7 +13,7 @@
 
 > **This AppImage bundles everything and it should work on any Linux distro, including old and musl-based ones.**
 
-AppManager doesn't require FUSE to run, thanks to the [uruntime](https://github.com/VHSgunzo/uruntime)
+AppManager doesn't require FUSE to run, thanks to the [uruntime](https://github.com/VHSgunzo/uruntime). The AppImage uses [a fork of it](https://github.com/kem-a/uruntime) with a suspend guard: the app is frozen ahead of its FUSE mount, so it cannot block a system suspend.
 
 ## Preview
 
