@@ -77,6 +77,19 @@
         </ul>
       </description>
     </release>
+    <release version="4.0.1" date="2026-12-21">
+      <description>
+        <ul>
+          <li>Show launch spinner instead of icon spin on launch</li>
+          <li>Align apps title bar across views and reduce side panel counter font size</li>
+          <li>Add tooltips to AppHub submission form fields</li>
+          <li>Grant Location portal access when Location is enabled</li>
+          <li>Animate grid reflow and sidebar folding on window resize</li>
+          <li>Enable app updates by default for new installations</li>
+          <li>Bundle AppStream metainfo in the AppImage explicitly</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.0.0" date="2026-12-19">
       <description>
         <ul>
