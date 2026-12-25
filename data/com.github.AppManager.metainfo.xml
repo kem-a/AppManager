@@ -60,6 +60,23 @@
     <binary>app-manager</binary>
   </provides>
   <releases>
+    <release version="4.0.2" date="2026-12-25">
+      <description>
+        <ul>
+          <li>Security: route every launch line of a sandboxed app's desktop files through the sandbox. Installed apps are fixed at the next start. GHSA-p6wj-57mp-96vc, reported by @Mitchx-Dev</li>
+          <li>Allow Chromium-based apps to run their own sandbox</li>
+          <li>Detect Chromium apps by resource pack when they ship no sandbox helper</li>
+          <li>Keep the app's own sandbox setting out of profiles and presets</li>
+          <li>Bind an AppImage read-only where <code>$APPIMAGE</code> names it</li>
+          <li>Resolve AppHub sandbox policies from the single catalog file. The policy check now takes about 1 s instead of 50+ s</li>
+          <li>Add option to keep the original AppImage after installing. Fixes #270</li>
+          <li>Replace colons in portable AppImage file names. Colons in mount paths could break <code>LD_LIBRARY_PATH</code>-style lists. Fixes #272</li>
+          <li>Remove animated grid cell reflow and list view search and sort animations</li>
+          <li>Improve cell spacing for grid view</li>
+          <li>Build the AppImage with the kem-a uruntime fork that has the suspend guard</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.0.0" date="2026-12-19">
       <description>
         <ul>
