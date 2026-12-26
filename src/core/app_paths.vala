@@ -379,10 +379,11 @@ namespace AppManager.Core {
 
             string[] candidates = {
                 Path.build_filename(xdg_data_home, DATA_DIRNAME, "dwarfs", program),
-                Path.build_filename(Environment.get_home_dir(), ".local", "share", DATA_DIRNAME, "dwarfs", program),
-                Path.build_filename("/usr/lib/appimage-thumbnailer", program),
-                Path.build_filename("/usr/lib/app-manager", program)
+                Path.build_filename(Environment.get_home_dir(), ".local", "share", DATA_DIRNAME, "dwarfs", program)
             };
+            foreach (var dir in system_tool_dirs()) {
+                candidates += Path.build_filename(dir, program);
+            }
             foreach (var path in candidates) {
                 if (FileUtils.test(path, FileTest.IS_EXECUTABLE)) {
                     return path;
@@ -394,6 +395,20 @@ namespace AppManager.Core {
                 return found;
             }
             return null;
+        }
+
+        /**
+         * Folders a system package may keep the helper tools in. None in an
+         * AppImage: quick-sharun rewrites "/usr/lib" in the AnyLinux binary to a
+         * /tmp name any local user can create, so a program planted there would
+         * run as this user. The bundled tools are in $APPDIR/bin, on PATH.
+         */
+        public static string[] system_tool_dirs() {
+            var appdir = Environment.get_variable("APPDIR");
+            if (appdir != null && appdir.strip() != "") {
+                return new string[0];
+            }
+            return { "/usr/lib/appimage-thumbnailer", "/usr/lib/app-manager" };
         }
 
         public static string? current_executable_path {

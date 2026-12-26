@@ -887,12 +887,8 @@ namespace AppManager.Core {
             unsquashfs_checked = true;
 
             // Check well-known locations
-            string[] candidates = {
-                "/usr/lib/appimage-thumbnailer/unsquashfs",
-                "/usr/lib/app-manager/unsquashfs"
-            };
-
-            foreach (var path in candidates) {
+            foreach (var dir in AppPaths.system_tool_dirs()) {
+                var path = Path.build_filename(dir, "unsquashfs");
                 if (FileUtils.test(path, FileTest.IS_EXECUTABLE)) {
                     unsquashfs_path = path;
                     return;
@@ -916,10 +912,10 @@ namespace AppManager.Core {
                 }
             }
 
-            string[] candidates = {
-                "/usr/lib/appimage-thumbnailer/dwarfsextract",
-                "/usr/lib/app-manager/dwarfsextract"
-            };
+            string[] candidates = {};
+            foreach (var dir in AppPaths.system_tool_dirs()) {
+                candidates += Path.build_filename(dir, "dwarfsextract");
+            }
 
             var xdg_data_home = Environment.get_variable("XDG_DATA_HOME");
             if (xdg_data_home == null || xdg_data_home.strip() == "") {

@@ -189,7 +189,7 @@ X-XDP-Autostart=com.github.AppManager
             // Migration must not race a live daemon. If the graceful SIGTERM
             // didn't land in time (e.g. daemon blocked mid update-check), escalate
             // to SIGKILL. This can orphan the dwarfs mount, but a safe migration
-            // outweighs a stale /tmp symlink that cleanup_stale() reaps next launch.
+            // outweighs that.
             warning("Background daemon did not terminate within 5 seconds; sending SIGKILL");
             try {
                 string[] argv = { "pkill", "-9", "-f", "-u", current_uid(), "--", DAEMON_PATTERN };

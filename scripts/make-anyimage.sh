@@ -186,23 +186,22 @@ echo "---------------------------------------------------------------"
 # ── Neutralize quick-sharun's startup /tmp symlink creation ──────────
 # quick-sharun's path-mapping hook creates fixed /tmp/<token> symlinks at
 # AppRun startup. On multi-user hosts the second user is blocked by /tmp's
-# sticky bit. AppManager now manages these symlinks on demand inside Vala
-# (src/core/tls_session.vala) — they only exist while a network fetch is
-# active, and the app cleans them up afterward. See appmanager-tls-issue.md.
-echo "Neutralizing startup TLS symlinks (managed on-demand by app)..."
+# sticky bit, and whoever makes them first chooses what is loaded from
+# there. AppManager makes none and uses none: TLS gets the host CA bundle
+# directly (src/core/tls_session.vala) and helper tools are not looked up
+# there (AppPaths.system_tool_dirs).
+echo "Neutralizing startup /tmp symlinks (TLS reads the host CA bundle)..."
 
-# 1) Keep the _tmp_* variable assignments so TlsSession can read the
-#    tokens; strip the if/ln -sfn blocks so AppRun startup writes nothing.
+# 1) Keep only the literal _tmp_* token assignments, a record of this
+#    build's /tmp names, so AppRun startup writes nothing. Matching the
+#    link code instead broke unnoticed when quick-sharun rewrote it (4.0.2
+#    shipped the hook whole).
 #    Abort if the hook is missing: a silent skip here ships the symlink
 #    leak unnoticed (the .src.hook misnaming that did exactly that).
 path_hook="$APPDIR/bin/01-path-mapping-hardcoded.hook"
 [ -f "$path_hook" ] || { echo "Error: $path_hook missing; TLS neutralization aborted." >&2; exit 1; }
-awk '
-    /^if \[ -n "\$_tmp_/ { skip=1; next }
-    skip && /^fi$/        { skip=0; next }
-    skip                  { next }
-    { print }
-' "$path_hook" > "$path_hook.tmp" && mv "$path_hook.tmp" "$path_hook"
+grep -E '^_tmp_(bin|lib|share)=[A-Za-z0-9_="-]*$' "$path_hook" > "$path_hook.tmp" || :
+mv "$path_hook.tmp" "$path_hook"
 
 # 2) Replace the cert hook with a comment-only stub. TlsSession ensures the
 #    persistent XDG_CONFIG_HOME/anylinux-ca/trust-anchors.pem link before TLS.
