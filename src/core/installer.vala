@@ -1652,7 +1652,13 @@ namespace AppManager.Core {
                 }
                 var is_main = group == "Desktop Entry";
                 // save() writes the entry's own exec over the key file's.
-                var exec = is_main ? entry.exec : (keyfile.has_key(group, "Exec") ? keyfile.get_string(group, "Exec") : null);
+                // Not a nested ?: since Vala before 0.56.19 frees its string too early (vala #1648).
+                string? exec = null;
+                if (is_main) {
+                    exec = entry.exec;
+                } else if (keyfile.has_key(group, "Exec")) {
+                    exec = keyfile.get_string(group, "Exec");
+                }
                 if (exec == null) {
                     continue;
                 }

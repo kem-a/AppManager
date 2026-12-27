@@ -312,7 +312,11 @@ namespace AppManager.Core {
         }
 
         public async void verify() {
-            var token = !enabled ? null : submissions ? TokenStore.get_apphub_request_token() : TokenStore.get_token();
+            // No nested ?: here and below: Vala before 0.56.19 frees its string too early (vala #1648).
+            string? token = null;
+            if (enabled) {
+                token = submissions ? TokenStore.get_apphub_request_token() : TokenStore.get_token();
+            }
             yield verify_client(new GitHubClient(token ?? "", null, enabled_key), token != null && token != "");
         }
 
@@ -323,7 +327,11 @@ namespace AppManager.Core {
             uint attempt = ++generation;
             ready = false;
             checking = enabled && has_token;
-            status = !enabled ? _("Token use is disabled.") : checking ? _("Testing GitHub authentication…") : missing_token_status();
+            if (!enabled) {
+                status = _("Token use is disabled.");
+            } else {
+                status = checking ? _("Testing GitHub authentication…") : missing_token_status();
+            }
             changed();
             if (!checking) return;
             string result = "";
@@ -335,9 +343,12 @@ namespace AppManager.Core {
                     var login = GitHubClient.authenticate(reply);
                     allowed = !submissions || GitHubClient.submission_scope(reply.scopes);
                     var usage = reply.usage_summary();
-                    result = !submissions ? (usage != "" ? usage : _("Token is valid"))
-                        : allowed ? _("Authenticated as %s — AppHub submissions available.").printf(login)
-                        : _("Authenticated as %s. AppHub requires a classic token with public_repo scope.").printf(login);
+                    if (!submissions) {
+                        result = usage != "" ? usage : _("Token is valid");
+                    } else {
+                        result = allowed ? _("Authenticated as %s — AppHub submissions available.").printf(login)
+                            : _("Authenticated as %s. AppHub requires a classic token with public_repo scope.").printf(login);
+                    }
                 } catch (Error e) { result = e.message; }
                 Idle.add((owned) callback);
             });
