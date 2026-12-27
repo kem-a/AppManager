@@ -143,6 +143,11 @@ namespace AppManager.Core {
             staged.set(record_id, new StagedUpdate(record_id, record_name, available_version, version_is_release));
         }
 
+        /** Restore a previously staged update with its metadata intact. */
+        internal void restore(StagedUpdate update) {
+            staged.set(update.record_id, update);
+        }
+
         /**
          * Records why installing a record's update failed, staging it first if
          * needed, or clears the reason when failure is null.
