@@ -60,6 +60,14 @@
     <binary>app-manager</binary>
   </provides>
   <releases>
+    <release version="4.0.3" date="2026-12-27">
+      <description>
+        <ul>
+          <li>Quote <code>Exec</code> lines that KDE would run through a shell</li>
+          <li>Use the host CA bundle as the default TLS database instead of <code>/tmp</code> symlinks</li>
+        </ul>
+      </description>
+    </release>
     <release version="4.0.2" date="2026-12-25">
       <description>
         <ul>

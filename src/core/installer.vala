@@ -1545,6 +1545,81 @@ namespace AppManager.Core {
             return "%s%s".printf(env_prefix, launcher);
         }
 
+        private static bool is_plain_exec_char(char c) {
+            return c.isalnum() || (c != '\0' && "_@%+=:,./-".index_of_char(c) >= 0);
+        }
+
+        /**
+         * Whether a shell would read the line as one command of plain words: anything special
+         * sits inside double quotes, with $ and ` escaped there.
+         */
+        private static bool exec_line_is_plain(string exec) {
+            bool quoted = false;
+            for (int i = 0; exec[i] != '\0'; i++) {
+                var c = exec[i];
+                if (!quoted) {
+                    if (c == '"') {
+                        quoted = true;
+                    } else if (c != ' ' && !is_plain_exec_char(c)) {
+                        return false;
+                    }
+                } else if (c == '"') {
+                    quoted = false;
+                } else if (c == '\\') {
+                    i++;
+                    if (exec[i] == '\0' || "\\\"$`".index_of_char(exec[i]) < 0) {
+                        return false;
+                    }
+                } else if (c == '$' || c == '`') {
+                    return false;
+                }
+            }
+            return !quoted;
+        }
+
+        private static string quote_exec_text(string text) {
+            for (int i = 0; text[i] != '\0'; i++) {
+                if (!is_plain_exec_char(text[i])) {
+                    return "\"%s\"".printf(Utils.FileUtils.escape_exec_arg(text));
+                }
+            }
+            return text;
+        }
+
+        /**
+         * The line with each word quoted for a shell. KDE hands an Exec with shell syntax to
+         * /bin/sh, which would run what an AppImage put behind our launcher next to it,
+         * outside the sandbox. GLib splits the line without a shell, so its words are kept and
+         * the app gets the same arguments. Field codes stay outside the quotes, where
+         * launchers expand them.
+         */
+        private static string quote_exec_line(string exec) throws ShellError {
+            string[] words;
+            Shell.parse_argv(exec, out words);
+            var line = new StringBuilder();
+            foreach (var word in words) {
+                if (line.len > 0) {
+                    line.append_c(' ');
+                }
+                if (word == "") {
+                    line.append("\"\"");
+                    continue;
+                }
+                var text = new StringBuilder();
+                for (int i = 0; word[i] != '\0'; i++) {
+                    if (word[i] == '%' && (word[i + 1].isalpha() || word[i + 1] == '%')) {
+                        line.append(quote_exec_text(text.str)).append(word.substring(i, 2));
+                        text.truncate(0);
+                        i++;
+                    } else {
+                        text.append_c(word[i]);
+                    }
+                }
+                line.append(quote_exec_text(text.str));
+            }
+            return line.str;
+        }
+
         /**
          * Points everything in a sandboxed app's desktop entry that can start a program at
          * sandbox-run. The callers set the main Exec, and the primary one the actions captured
@@ -1553,7 +1628,8 @@ namespace AppManager.Core {
          * An Exec that cannot be parsed starts the app without arguments. KDE prefers a
          * localized Exec, puts TerminalOptions on the terminal's command line and decodes
          * backslash escapes in key and group names, so those are dropped: key names in the
-         * desktop entry specification are letters, digits and hyphens.
+         * desktop entry specification are letters, digits and hyphens. It also runs a line
+         * with shell syntax through /bin/sh, so every Exec that has any is quoted again.
          */
         private void confine_desktop_entry(DesktopEntry entry, string exec_target, InstallationRecord record) throws Error {
             if (!record.sandbox_enabled()) {
@@ -1574,28 +1650,39 @@ namespace AppManager.Core {
                         keyfile.remove_key(group, key);
                     }
                 }
-                // The main Exec is the caller's, the Uninstall action is AppManager's own.
-                if (group == "Desktop Entry" || group == "Desktop Action Uninstall" || !keyfile.has_key(group, "Exec")) {
+                var is_main = group == "Desktop Entry";
+                // save() writes the entry's own exec over the key file's.
+                var exec = is_main ? entry.exec : (keyfile.has_key(group, "Exec") ? keyfile.get_string(group, "Exec") : null);
+                if (exec == null) {
                     continue;
                 }
-                var parsed = new DesktopExec();
+                var uninstall = group == "Desktop Action Uninstall";
                 try {
-                    var exec = keyfile.get_string(group, "Exec");
-                    if (exec.contains(confined)) {
-                        continue;
+                    // The main Exec is the caller's, the Uninstall action is AppManager's own.
+                    if (!is_main && !uninstall && !exec.contains(confined)) {
+                        var parsed = DesktopEntry.parse_exec(exec);
+                        var env_vars = record.get_effective_env_vars(parsed.env_vars);
+                        exec = "%s %s".printf(launch_tokens(record, exec_target, env_vars), parsed.arguments ?? "").strip();
                     }
-                    parsed = DesktopEntry.parse_exec(exec);
+                    if (!exec_line_is_plain(exec)) {
+                        exec = quote_exec_line(exec);
+                    }
                 } catch (Error e) {
                     debug("confine_desktop_entry %s: %s", group, e.message);
+                    if (uninstall) {
+                        continue;
+                    }
+                    exec = launch_tokens(record, exec_target, record.get_effective_env_vars());
                 }
-                var env_vars = record.get_effective_env_vars(parsed.env_vars);
-                keyfile.set_string(group, "Exec",
-                    "%s %s".printf(launch_tokens(record, exec_target, env_vars), parsed.arguments ?? "").strip());
+                if (is_main) {
+                    entry.exec = exec;
+                }
+                keyfile.set_string(group, "Exec", exec);
             }
         }
 
         /**
-         * Confines the desktop files of sandboxed apps that an AppManager before 4.0.2 wrote.
+         * Confines the desktop files of sandboxed apps that an AppManager before 4.0.3 wrote.
          * A file that needs no change is not written.
          */
         public void confine_installed_entries() {

@@ -390,8 +390,10 @@ namespace AppManager.Utils {
             return best_match;
         }
 
+        // For text inside the double quotes of an Exec line. KDE runs a line through
+        // /bin/sh when it sees a bare $ or ` there.
         public static string escape_exec_arg(string value) {
-            return value.replace("\"", "\\\"");
+            return value.replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$").replace("`", "\\`");
         }
 
         public static string quote_exec_token(string token) {
