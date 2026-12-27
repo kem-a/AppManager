@@ -147,7 +147,7 @@ By default the build bundles its helper tools: it downloads `dwarfsextract` and 
 - Uninstall by path: `app-manager uninstall /path/to/app.AppImage`
 - Update a single installed AppImage: `app-manager update /path/to/app.AppImage`
 - Update all installed AppImages: `app-manager --update-all`
-- List available updates (no install): `app-manager --update-check`
+- List available updates (no install): `app-manager --update-check`. Exit status 100 when updates are available, 1 when none were found and a check failed, 0 otherwise
 - Check if installed: `app-manager --is-installed /path/to/app.AppImage`
 - Run the background update service (started by its autostart entry): `app-manager --background-update`
 - Show version or help: `app-manager --version` / `app-manager --help`

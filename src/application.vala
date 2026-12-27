@@ -40,7 +40,7 @@ namespace AppManager {
             { "version", 0, 0, OptionArg.NONE, ref opt_version, "Display version number", null },
             { "background-update", 0, 0, OptionArg.NONE, ref opt_background_update, "Run background update check", null },
             { "update-all", 0, 0, OptionArg.NONE, ref opt_update_all, "Update all installed apps and exit", null },
-            { "update-check", 0, 0, OptionArg.NONE, ref opt_update_check, "List available updates and exit", null },
+            { "update-check", 0, 0, OptionArg.NONE, ref opt_update_check, "List available updates; exit 100 if any, 1 if a check failed", null },
             { "install", 0, OptionFlags.HIDDEN, OptionArg.FILENAME, null, null, "PATH" },
             { "keep-both", 0, 0, OptionArg.NONE, null, "With install: keep the existing app and install side by side", null },
             { "uninstall", 0, OptionFlags.HIDDEN, OptionArg.STRING, null, null, "PATH" },
@@ -97,7 +97,7 @@ Options:
   --version                   Display version number
   --background-update         Run background update check
   --update-all                Update all installed apps and exit
-  --update-check              List available updates and exit
+  --update-check              List available updates; exit 100 if any, 1 if a check failed
   --is-installed PATH         Check if an AppImage is installed
   --keep-both                 With install: keep the existing app and install side by side
 
@@ -160,6 +160,8 @@ Examples:
                 if (available == 0 && !failed) {
                     print("All apps up to date\n");
                 }
+                // 100 as dnf check-update does, so a script can tell updates from a failed check (issue #268).
+                if (available > 0) return 100;
                 return failed ? 1 : 0;
             }
 
