@@ -179,8 +179,9 @@ installs** are supported; extracted apps cannot currently be sandboxed.
   configured account and its mail, calendar and contact data.
 - **File access and links.** File dialogs show only visible folders. Dragging a
   file from outside may give the app a path it cannot open; grant its folder
-  first. Web links open in your browser only for apps with network access, and
-  "open containing folder" is not supported. Symlink targets need their own access
+  first. Web links open in your browser only for apps with network access. Map
+  links (`maps:` and `geo:`) open the same way if you have a maps application.
+  "Open containing folder" is not supported. Symlink targets need their own access
   if outside granted paths.
 - **Remote folders.** Network permission alone does not enable desktop remote
   filesystem browsing, such as SMB or WebDAV through GVFS.

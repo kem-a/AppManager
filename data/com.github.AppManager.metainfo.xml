@@ -60,15 +60,17 @@
     <binary>app-manager</binary>
   </provides>
   <releases>
-    <release version="4.0.3" date="2026-12-27">
+    <release version="4.0.3" date="2026-12-28">
       <description>
         <ul>
-          <li>Quote <code>Exec</code> lines that KDE would run through a shell</li>
-          <li>Use the host CA bundle as the default TLS database instead of <code>/tmp</code> symlinks</li>
-          <li>Preserve staged updates when checks are inconclusive</li>
-          <li>Report failed zsync checks and return a nonzero status</li>
-          <li>Exit 100 from <code>--update-check</code> when updates are available. Match <code>dnf check-update</code> so scripts can distinguish available updates from a failed check. Fixes #268</li>
-          <li>Avoid nested ternary expressions that crash builds made with Vala older than 0.56.19</li>
+          <li>Quote the <code>Exec</code> lines of sandboxed apps, so KDE does not run parts of them through a shell. Installed apps are fixed at the next start</li>
+          <li>Use the host CA bundle for TLS instead of <code>/tmp</code> symlinks, which could break connections for a second user on the same computer</li>
+          <li>Report failed update checks and keep previously found updates when a check fails by @crnisamuraj</li>
+          <li>Exit 100 from <code>--update-check</code> when updates are available, as <code>dnf check-update</code> does, and 1 when none were found and a check failed. Fixes #268</li>
+          <li>Fix "No .desktop file found" when installing or updating AppImages packed with read-only folders, such as Nix builds. Fixes #277</li>
+          <li>Fix version comparison for long build numbers, such as CI run ids</li>
+          <li>Open <code>maps:</code> and <code>geo:</code> links from sandboxed apps in the host's maps application</li>
+          <li>Fix crashes in builds made with Vala older than 0.56.19</li>
         </ul>
       </description>
     </release>
