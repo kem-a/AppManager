@@ -273,8 +273,11 @@ if local_tests_available
     link_with: [crypto_shim_lib, seccomp_filter_lib, wayland_sc_lib],
     include_directories: crypto_shim_inc
   )
-  test('core-regressions', core_regression_test,
-    env: ['GSETTINGS_SCHEMA_DIR=' + meson.current_build_dir() / 'data', 'GSETTINGS_BACKEND=memory'])
+  core_test_env = environment()
+  core_test_env.set('GSETTINGS_SCHEMA_DIR', meson.current_build_dir() / 'data')
+  core_test_env.set('GSETTINGS_BACKEND', 'memory')
+  core_test_env.prepend('PATH', meson.current_build_dir())
+  test('core-regressions', core_regression_test, env: core_test_env)
 
   workflow_driver = executable('sandbox-workflow-driver',
     core_sources + files('tests/sandbox_workflow_driver.vala'),

@@ -86,6 +86,8 @@ namespace AppManager.Utils {
                     return;
                 }
                 
+                // A read-only directory cannot be emptied.
+                Posix.chmod(path, 0700);
                 var enumerator = File.new_for_path(path).enumerate_children(
                     "standard::name,standard::type", FileQueryInfoFlags.NOFOLLOW_SYMLINKS);
                 FileInfo info;

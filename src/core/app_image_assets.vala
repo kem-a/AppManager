@@ -988,6 +988,8 @@ namespace AppManager.Core {
                     return false;
                 }
 
+                make_dirs_writable(extract_dir);
+
                 // Move extracted files from squashfs-root to output_dir
                 move_extracted_files(extract_dir, output_dir);
                 return true;
@@ -1028,11 +1030,31 @@ namespace AppManager.Core {
                     return false;
                 }
 
+                make_dirs_writable(output_dir);
                 return true;
 
             } catch (Error e) {
                 debug("Failed to run dwarfsextract: %s", e.message);
                 return false;
+            }
+        }
+
+        // The extractors keep the packed directory modes, and nothing can be moved out of or
+        // added to a read-only directory. Nix builds pack all of them as 0555 (issue #277).
+        private static void make_dirs_writable(string path) {
+            Posix.Stat info;
+            if (Posix.lstat(path, out info) != 0 || !Posix.S_ISDIR(info.st_mode)) {
+                return;
+            }
+            Posix.chmod(path, (info.st_mode & 0777) | 0700);
+            try {
+                var dir = Dir.open(path);
+                string? name;
+                while ((name = dir.read_name()) != null) {
+                    make_dirs_writable(Path.build_filename(path, name));
+                }
+            } catch (Error e) {
+                debug("Failed to open %s: %s", path, e.message);
             }
         }
 
