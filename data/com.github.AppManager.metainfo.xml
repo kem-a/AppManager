@@ -63,8 +63,8 @@
     <release version="4.0.3" date="2026-12-28">
       <description>
         <ul>
-          <li>Quote the <code>Exec</code> lines of sandboxed apps, so KDE does not run parts of them through a shell. Installed apps are fixed at the next start</li>
-          <li>Use the host CA bundle for TLS instead of <code>/tmp</code> symlinks, which could break connections for a second user on the same computer</li>
+          <li>Security: quote the <code>Exec</code> lines of sandboxed apps. On KDE, shell syntax in them could run commands outside the sandbox. Installed apps are fixed at the next start. GHSA-j7pm-qc49-vpcg, reported by @Mitchx-Dev</li>
+          <li>Security: stop the AppImage from loading TLS modules and helper tools from fixed <code>/tmp</code> paths, where another local user could plant code. TLS now uses the host CA bundle, which also fixes broken connections for a second user on the same computer</li>
           <li>Report failed update checks and keep previously found updates when a check fails by @crnisamuraj</li>
           <li>Exit 100 from <code>--update-check</code> when updates are available, as <code>dnf check-update</code> does, and 1 when none were found and a check failed. Fixes #268</li>
           <li>Fix "No .desktop file found" when installing or updating AppImages packed with read-only folders, such as Nix builds. Fixes #277</li>
