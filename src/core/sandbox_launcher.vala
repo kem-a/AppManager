@@ -377,12 +377,15 @@ namespace AppManager.Core {
         // A longer URL is refused rather than truncated into a different one.
         private const int MAX_LINK_LENGTH = 8192;
 
+        // Map links, opened in the host's maps application.
+        public const string[] MAP_SCHEMES = { "maps", "geo" };
+
         /**
          * Opens the web links a sandboxed app asks for in the host's default browser,
          * which the sandbox cannot reach. The app writes one URL per line to a FIFO
          * bound into the sandbox (SandboxBwrap.add_link_opener) and a thread here
-         * reads them. Only http(s) is opened, and the check runs out here, where the
-         * app cannot change it. Returns the FIFO's host path, or null.
+         * reads them. Only http(s) and map links are opened, and the check runs out
+         * here, where the app cannot change it. Returns the FIFO's host path, or null.
          */
         private static string? start_link_opener(string instance_id) {
             var dir = Path.build_filename(AppPaths.sandbox_runtime_dir, "open-uri");
@@ -432,8 +435,9 @@ namespace AppManager.Core {
                 }
                 var uri = Uri.parse(text, UriFlags.NONE);
                 var scheme = uri.get_scheme().ascii_down();
-                if ((scheme != "http" && scheme != "https") || (uri.get_host() ?? "") == "") {
-                    throw new UriError.BAD_SCHEME("only http and https links are opened");
+                bool web = (scheme == "http" || scheme == "https") && (uri.get_host() ?? "") != "";
+                if (!web && !(scheme in MAP_SCHEMES)) {
+                    throw new UriError.BAD_SCHEME("only http, https, maps and geo links are opened");
                 }
                 AppInfo.launch_default_for_uri(uri.to_string(), null);
             } catch (Error e) {

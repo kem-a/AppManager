@@ -518,6 +518,9 @@ namespace AppManager.Core {
          * the URL to the bound FIFO: an xdg-open first on PATH for Electron, Chromium
          * and Qt, and a GIO default handler for http(s) for GTK. Any other xdg-open
          * call goes to the real one and still resolves inside the sandbox.
+         * Map links (maps:, geo:) leave the same way while the host has an
+         * application for them. The app cannot see a link fail out there, so
+         * without one it keeps its own error and can fall back.
          */
         private void add_link_opener() {
             if (link_pipe == null) {
@@ -526,23 +529,33 @@ namespace AppManager.Core {
             var dir = helper_dir();
             var pipe = Path.build_filename(dir, "open-uri");
             var opener = Path.build_filename(dir, "bin", "xdg-open");
+            var patterns = "http://*|https://*";
+            var types = "x-scheme-handler/http;x-scheme-handler/https;";
+            var mimeapps = """[Default Applications]
+x-scheme-handler/http=app-manager-open-uri.desktop
+x-scheme-handler/https=app-manager-open-uri.desktop
+""";
+            foreach (var scheme in SandboxLauncher.MAP_SCHEMES) {
+                if (AppInfo.get_default_for_uri_scheme(scheme) == null) {
+                    continue;
+                }
+                patterns += "|%s:*".printf(scheme);
+                types += "x-scheme-handler/%s;".printf(scheme);
+                mimeapps += "x-scheme-handler/%s=app-manager-open-uri.desktop\n".printf(scheme);
+            }
             var script = """#!/bin/sh
 case "$1" in
-    http://*|https://*) printf '%s\n' "$1" > '@PIPE@'; exit $? ;;
+    @PATTERNS@) printf '%s\n' "$1" > '@PIPE@'; exit $? ;;
 esac
 exec /usr/bin/xdg-open "$@"
-""".replace("@PIPE@", pipe);
+""".replace("@PATTERNS@", patterns).replace("@PIPE@", pipe);
             var desktop = """[Desktop Entry]
 Type=Application
 Name=Host browser
 Exec=@OPENER@ %u
 NoDisplay=true
-MimeType=x-scheme-handler/http;x-scheme-handler/https;
-""".replace("@OPENER@", opener);
-            var mimeapps = """[Default Applications]
-x-scheme-handler/http=app-manager-open-uri.desktop
-x-scheme-handler/https=app-manager-open-uri.desktop
-""";
+MimeType=@TYPES@
+""".replace("@OPENER@", opener).replace("@TYPES@", types);
             int script_fd = data_fd(script);
             int desktop_fd = data_fd(desktop);
             int mimeapps_fd = data_fd(mimeapps);
