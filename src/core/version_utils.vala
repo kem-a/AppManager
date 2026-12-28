@@ -78,15 +78,17 @@ namespace AppManager.Core {
             var max_parts = int.max(left_parts.length, right_parts.length);
 
             for (int i = 0; i < max_parts; i++) {
-                var lv = i < left_parts.length ? int.parse(left_parts[i]) : 0;
-                var rv = i < right_parts.length ? int.parse(right_parts[i]) : 0;
+                // CI run ids and timestamps exceed 32 bits. Base 10, or "08" is read as octal.
+                int64 lv = i < left_parts.length ? int64.parse(left_parts[i], 10) : 0;
+                int64 rv = i < right_parts.length ? int64.parse(right_parts[i], 10) : 0;
                 if (lv != rv) {
                     return lv > rv ? 1 : -1;
                 }
             }
             // Same numbers: a pre-release ("2.0.0-beta1") is older than the release
             // ("2.0.0"), and beta1 is older than beta2. Any other suffix is ignored.
-            int left_stage, left_number, right_stage, right_number;
+            int left_stage, right_stage;
+            int64 left_number, right_number;
             prerelease(left, out left_stage, out left_number);
             prerelease(right, out right_stage, out right_number);
             if (left_stage != right_stage) {
@@ -107,7 +109,7 @@ namespace AppManager.Core {
          * alpha < beta < rc < release) and its number. A marker only counts when a
          * digit, a separator or the end follows, so "amd64" or "appimage" is no alpha.
          */
-        private static void prerelease(string? value, out int stage, out int number) {
+        private static void prerelease(string? value, out int stage, out int64 number) {
             stage = RELEASE_STAGE;
             number = 0;
             if (value == null) return;
@@ -124,7 +126,7 @@ namespace AppManager.Core {
                 while (after.length > 0 && (after[0] == '-' || after[0] == '_' || after[0] == '.')) after = after.substring(1);
                 if (after.length > 0 && !(after[0] >= '0' && after[0] <= '9')) continue;
                 stage = PRERELEASE_STAGES[m];
-                number = int.parse(after);
+                number = int64.parse(after, 10);
                 return;
             }
         }
