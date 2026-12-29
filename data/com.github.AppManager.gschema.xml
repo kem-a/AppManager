@@ -155,5 +155,10 @@
       <summary>Match the Plasma desktop</summary>
       <description>On KDE Plasma, use the Plasma color scheme, Breeze buttons and switches, and KWin title bars. Read at startup.</description>
     </key>
+    <key name="catalog-search-history" type="aa{sv}">
+      <default>[]</default>
+      <summary>Recent catalog searches</summary>
+      <description>Searches typed into Find More AppImages, newest first, up to 20. Each entry stores term (s), source (s), and when (s, ISO-8601 local time).</description>
+    </key>
   </schema>
 </schemalist>
