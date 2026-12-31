@@ -1215,6 +1215,8 @@ namespace AppManager {
             if (record.get_effective_update_link() == old_link) return;
             record.last_modified = null;
             record.content_length = 0;
+            record.last_release_tag = null;
+            record.last_release_asset = null;
         }
 
         private Adw.EntryRow build_webpage_row() {
