@@ -760,16 +760,31 @@ namespace AppManager.Core {
                 var current = record.version;
                 // Sanitize current version - treat unparseable values (e.g. "UNKNOWN") as null
                 var current_sanitized = VersionUtils.sanitize(current);
-                
+                var asset_fingerprint = release_asset_fingerprint(asset);
+
                 // The tag we last installed is authoritative. Upstreams that tag by
                 // date (e.g. "weekly-2026.08.26") never match the app's own version,
                 // so magnitude comparison alone reports an update on every check.
-                if (release.tag_name != null && record.last_release_tag == release.tag_name) {
-                    return new UpdateProbeResult(record, false, latest ?? release.tag_name, UpdateSkipReason.ALREADY_CURRENT, _("Already up to date"));
+                bool same_tag = release.tag_name != null && record.last_release_tag == release.tag_name;
+                bool same_tag_new_asset = false;
+                if (same_tag) {
+                    if (record.last_release_asset == null || record.last_release_asset.strip() == "") {
+                        // Baseline old records without reporting an update.
+                        if (asset != null && asset_fingerprint != "") {
+                            record.last_release_asset = asset_fingerprint;
+                            registry.persist(false);
+                        }
+                        return new UpdateProbeResult(record, false, latest ?? release.tag_name, UpdateSkipReason.ALREADY_CURRENT, _("Already up to date"));
+                    }
+                    if (asset == null || asset_fingerprint == "" || record.last_release_asset == asset_fingerprint) {
+                        return new UpdateProbeResult(record, false, latest ?? release.tag_name, UpdateSkipReason.ALREADY_CURRENT, _("Already up to date"));
+                    }
+                    // Same tag, new asset upload.
+                    same_tag_new_asset = true;
                 }
 
-                // Version comparison: if both have valid versions, compare them
-                if (latest != null && current_sanitized != null && compare_versions(latest, current) <= 0) {
+                // A replaced asset under the same tag is an update.
+                if (!same_tag_new_asset && latest != null && current_sanitized != null && compare_versions(latest, current) <= 0) {
                     return new UpdateProbeResult(record, false, latest, UpdateSkipReason.ALREADY_CURRENT, _("Already up to date"));
                 }
 
@@ -822,18 +837,36 @@ namespace AppManager.Core {
                 var current = record.version;
                 // Sanitize current version - treat unparseable values (e.g. "UNKNOWN") as null
                 var current_sanitized = VersionUtils.sanitize(current);
-                
+                var selected_asset = select_appimage_asset(release.assets);
+                var selected_fingerprint = release_asset_fingerprint(selected_asset);
+
                 // The tag we last installed is authoritative. Upstreams that tag by
                 // date (e.g. "weekly-2026.08.26") never match the app's own version,
                 // so magnitude comparison alone reports an update on every check.
-                if (release.tag_name != null && record.last_release_tag == release.tag_name) {
-                    record_skipped(record, UpdateSkipReason.ALREADY_CURRENT);
-                    log_update_event(record, "SKIP", "release tag unchanged");
-                    return new UpdateResult(record, UpdateStatus.SKIPPED, _("Already up to date"), latest ?? release.tag_name, UpdateSkipReason.ALREADY_CURRENT);
+                bool same_tag = release.tag_name != null && record.last_release_tag == release.tag_name;
+                bool same_tag_new_asset = false;
+                if (same_tag) {
+                    if (record.last_release_asset == null || record.last_release_asset.strip() == "") {
+                        // Baseline old records without reporting an update.
+                        if (selected_asset != null && selected_fingerprint != "") {
+                            record.last_release_asset = selected_fingerprint;
+                            registry.persist(false);
+                        }
+                        record_skipped(record, UpdateSkipReason.ALREADY_CURRENT);
+                        log_update_event(record, "SKIP", "release tag unchanged");
+                        return new UpdateResult(record, UpdateStatus.SKIPPED, _("Already up to date"), latest ?? release.tag_name, UpdateSkipReason.ALREADY_CURRENT);
+                    }
+                    if (selected_asset == null || selected_fingerprint == "" || record.last_release_asset == selected_fingerprint) {
+                        record_skipped(record, UpdateSkipReason.ALREADY_CURRENT);
+                        log_update_event(record, "SKIP", "release tag unchanged");
+                        return new UpdateResult(record, UpdateStatus.SKIPPED, _("Already up to date"), latest ?? release.tag_name, UpdateSkipReason.ALREADY_CURRENT);
+                    }
+                    // Same tag, new asset upload.
+                    same_tag_new_asset = true;
                 }
 
-                // Version comparison: if both have valid versions, compare them
-                if (latest != null && current_sanitized != null && compare_versions(latest, current) <= 0) {
+                // A replaced asset under the same tag is an update.
+                if (!same_tag_new_asset && latest != null && current_sanitized != null && compare_versions(latest, current) <= 0) {
                     record_skipped(record, UpdateSkipReason.ALREADY_CURRENT);
                     log_update_event(record, "SKIP", "already current");
                     return new UpdateResult(record, UpdateStatus.SKIPPED, _("Already up to date"), latest, UpdateSkipReason.ALREADY_CURRENT);
@@ -891,6 +924,8 @@ namespace AppManager.Core {
                         if (new_record != null) {
                             if (release.tag_name != null) {
                                 new_record.last_release_tag = release.tag_name;
+                                // Match the candidate probe compares against.
+                                new_record.last_release_asset = selected_fingerprint;
                             }
                             // Store version from release API if installer didn't detect a meaningful one
                             if ((new_record.version == null || new_record.version.strip() == "" || VersionUtils.sanitize(new_record.version) == null) &&
@@ -1528,12 +1563,58 @@ namespace AppManager.Core {
                     
                     assets.add(new ReleaseAsset(
                         name,
-                        asset_obj.get_string_member("browser_download_url"), api_url
+                        asset_obj.get_string_member("browser_download_url"), api_url,
+                        github_asset_fingerprint(asset_obj, name)
                     ));
                 }
             }
 
             return new ReleaseInfo(tag, VersionUtils.sanitize(tag), is_prerelease, assets);
+        }
+
+        private static string? optional_string_member(Json.Object obj, string key) {
+            if (!obj.has_member(key)) return null;
+            var node = obj.get_member(key);
+            if (node == null || node.get_node_type() != Json.NodeType.VALUE
+                || node.get_value_type() != typeof(string)) return null;
+            return node.get_string();
+        }
+
+        private static bool optional_int_member(Json.Object obj, string key, out int64 value) {
+            value = 0;
+            if (!obj.has_member(key)) return false;
+            var node = obj.get_member(key);
+            if (node == null || node.get_node_type() != Json.NodeType.VALUE
+                || node.get_value_type() != typeof(int64)) return false;
+            value = node.get_int();
+            return true;
+        }
+
+        private static string github_asset_fingerprint(Json.Object asset_obj, string name) {
+            var parts = new StringBuilder(name);
+            int64 id;
+            if (optional_int_member(asset_obj, "id", out id)) {
+                parts.append_printf("|id=%lld", id);
+            }
+            int64 size;
+            if (optional_int_member(asset_obj, "size", out size)) {
+                parts.append_printf("|size=%lld", size);
+            }
+            var updated_at = optional_string_member(asset_obj, "updated_at");
+            if (updated_at != null && updated_at.strip() != "") {
+                parts.append("|updated=").append(updated_at.strip());
+            }
+            var digest = optional_string_member(asset_obj, "digest");
+            if (digest != null && digest.strip() != "") {
+                parts.append("|digest=").append(digest.strip());
+            }
+            return parts.str;
+        }
+
+        private static string release_asset_fingerprint(ReleaseAsset? asset) {
+            if (asset == null) return "";
+            if (asset.fingerprint != null && asset.fingerprint.strip() != "") return asset.fingerprint;
+            return asset.name;
         }
 
         private ReleaseInfo? fetch_gitlab_release(GitlabSource source, GLib.Cancellable? cancellable) throws Error {
@@ -1632,8 +1713,10 @@ namespace AppManager.Core {
         // suffixes known to differ between .desktop X-AppImage-Version and the
         // git tag without a real change: "@<timestamp>" (pkgforge tag suffix),
         // "+<build-meta>" (SemVer, e.g. claude-desktop-debian), and leading v/V.
+        // Channel tags like "continuous-nightly" are not versions and must not match.
         private static string? normalize_zsync_version(string? value) {
             if (value == null) return null;
+            if (VersionUtils.sanitize(value) == null) return null;
             var v = value.strip();
             if (v.length == 0) return null;
             int at_pos = v.index_of("@");
@@ -1890,7 +1973,8 @@ namespace AppManager.Core {
             // bumps are preserved by normalize_for_equality and therefore treated
             // as updates.
             if (remote_version != null && remote_version.strip() != "" &&
-                current_version != null && current_version.strip() != "") {
+                current_version != null && current_version.strip() != "" &&
+                current_version.strip() != remote_version.strip()) {
                 var remote_norm = normalize_zsync_version(remote_version);
                 var current_norm = normalize_zsync_version(current_version);
                 if (remote_norm != null && current_norm != null &&
@@ -2009,7 +2093,8 @@ namespace AppManager.Core {
             }
 
             if (new_version != null && new_version.strip() != "" &&
-                current_version != null && current_version.strip() != "") {
+                current_version != null && current_version.strip() != "" &&
+                current_version.strip() != new_version.strip()) {
                 var remote_norm = normalize_zsync_version(new_version);
                 var current_norm = normalize_zsync_version(current_version);
                 if (remote_norm != null && current_norm != null &&
@@ -2072,7 +2157,7 @@ namespace AppManager.Core {
                     
                     // Store version from GitHub API if installer didn't detect one
                     if (new_record != null && (new_record.version == null || new_record.version.strip() == "") &&
-                        new_version != null && new_version.strip() != "") {
+                        new_version != null && VersionUtils.sanitize(new_version) != null) {
                         debug("update_zsync[%s]: storing version from GitHub API: %s", record.name ?? record.id, new_version);
                         new_record.version = new_version;
                     }
@@ -2172,7 +2257,7 @@ namespace AppManager.Core {
                 
                 // Store version from GitHub API if installer didn't detect one
                 if (new_record != null && (new_record.version == null || new_record.version.strip() == "") &&
-                    new_version != null && new_version.strip() != "") {
+                    new_version != null && VersionUtils.sanitize(new_version) != null) {
                     debug("update_zsync_fallback[%s]: storing version from GitHub API: %s", record.name ?? record.id, new_version);
                     new_record.version = new_version;
                 }
@@ -2361,12 +2446,15 @@ namespace AppManager.Core {
             public string name { get; private set; }
             public string download_url { get; private set; }
             public string? api_url { get; private set; }
+            // Identifies this upload, including re-uploads with the same name.
+            public string? fingerprint { get; private set; }
 
-            public ReleaseAsset(string name, string download_url, string? api_url = null) {
+            public ReleaseAsset(string name, string download_url, string? api_url = null, string? fingerprint = null) {
                 Object();
                 this.name = name;
                 this.download_url = download_url;
                 this.api_url = api_url;
+                this.fingerprint = fingerprint;
             }
         }
 

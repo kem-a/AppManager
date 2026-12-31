@@ -59,6 +59,7 @@ namespace AppManager.Core {
         public string? last_modified { get; set; }  // HTTP Last-Modified header for change detection
         public int64 content_length { get; set; default = 0; }  // HTTP Content-Length for change detection
         public string? last_release_tag { get; set; }  // Stores release tag_name for apps without version
+        public string? last_release_asset { get; set; }  // Release asset fingerprint for same-tag re-uploads
         
         // Zsync update info from .upd_info section (e.g., gh-releases-zsync|owner|repo|latest|*.zsync)
         // If set, app uses zsync delta updates instead of full downloads
@@ -488,6 +489,8 @@ namespace AppManager.Core {
             builder.add_int_value(content_length);
             builder.set_member_name("last_release_tag");
             builder.add_string_value(last_release_tag ?? "");
+            builder.set_member_name("last_release_asset");
+            builder.add_string_value(last_release_asset ?? "");
             builder.set_member_name("entry_exec");
             builder.add_string_value(entry_exec ?? "");
             builder.set_member_name("is_terminal");
@@ -901,6 +904,8 @@ namespace AppManager.Core {
             record.content_length = (int64)obj.get_int_member_with_default("content_length", 0);
             var last_release_tag = obj.get_string_member_with_default("last_release_tag", "");
             record.last_release_tag = last_release_tag == "" ? null : last_release_tag;
+            var last_release_asset = obj.get_string_member_with_default("last_release_asset", "");
+            record.last_release_asset = last_release_asset == "" ? null : last_release_asset;
             var entry_exec = obj.get_string_member_with_default("entry_exec", "");
             record.entry_exec = entry_exec == "" ? null : entry_exec;
             if (obj.has_member("is_terminal")) {

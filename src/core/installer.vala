@@ -481,10 +481,11 @@ namespace AppManager.Core {
                 // Carry over last_modified and content_length from old record
                 record.last_modified = old_record.last_modified;
                 record.content_length = old_record.content_length;
-                // Note: last_release_tag is intentionally NOT carried over. The
-                // updater sets it after a successful release-based update; for other
-                // upgrade paths (manual reinstall, zsync) a stale tag would make the
-                // next probe report "already current" for a release never installed.
+                // Note: last_release_tag and last_release_asset are intentionally NOT
+                // carried over. The updater sets them after a successful release-based
+                // update; for other upgrade paths (manual reinstall, zsync) a stale
+                // tag would make the next probe report "already current" for a release
+                // never installed.
 
                 // Carry over zsync_update_info from old record as safety net
                 // (also re-extracted from new AppImage in finalize_desktop_and_icon)
