@@ -2,12 +2,13 @@
 # ---------------------------------------------------------------------------
 # translations.sh — Manage AppManager translation files
 #
-# Extracts translatable strings from Vala sources and AppStream metadata,
+# Extracts translatable strings from Rust sources and AppStream metadata,
 # regenerates the .pot template, merges it into every .po file, and validates
-# each one with msgfmt.  Designed to work with the GLib / Meson i18n preset.
+# each one with msgfmt.
 #
 # Usage:
 #   ./scripts/translations.sh              # full update + merge + stats
+#   ./scripts/translations.sh --pot-only   # regenerate the .pot, do not touch .po
 #   ./scripts/translations.sh --check-only # validate only, no changes
 #   ./scripts/translations.sh --fix        # fix common errors (fuzzy broken entries)
 #   ./scripts/translations.sh --export XX  # export untranslated strings → po/XX.yaml
@@ -43,20 +44,16 @@ POT_FILE="$PO_DIR/app-manager.pot"
 LINGUAS_FILE="$PO_DIR/LINGUAS"
 POTFILES_FILE="$PO_DIR/POTFILES"
 
-# xgettext keywords matching GLib preset (Vala / C gettext conventions)
+# src/core/i18n.rs
 XGETTEXT_KEYWORDS=(
-    --keyword=_
-    --keyword=N_
-    --keyword=Q_:1g
-    --keyword=C_:1c,2
-    --keyword=NC_:1c,2
-    --keyword=ngettext:1,2
-    --keyword=g_dngettext:2,3
+    --keyword=gettext
+    --keyword=i18n_f:1
 )
 
 # ---- argument parsing ------------------------------------------------------
 
 CHECK_ONLY=false
+POT_ONLY=false
 FIX_MODE=false
 SHOW_HELP=false
 EXPORT_LANG=""
@@ -65,6 +62,7 @@ IMPORT_LANG=""
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --check-only) CHECK_ONLY=true ;;
+        --pot-only)   POT_ONLY=true ;;
         --fix)        FIX_MODE=true ;;
         --export)     EXPORT_LANG="$2"; shift ;;
         --import)     IMPORT_LANG="$2"; shift ;;
@@ -377,10 +375,10 @@ fi
 
 msg "Checking required tools..."
 
-for tool in xgettext msgmerge msgfmt; do
+for tool in xgettext msgmerge msgfmt python3; do
     command -v "$tool" &>/dev/null || die "'$tool' not found — install gettext package"
 done
-ok "xgettext, msgmerge, msgfmt found"
+ok "xgettext, msgmerge, msgfmt, python3 found"
 
 # itstool is needed for extracting strings from .metainfo.xml
 if command -v itstool &>/dev/null; then
@@ -422,17 +420,17 @@ if $CHECK_ONLY; then
 else
     msg "Extracting translatable strings…"
 
-    # 2a. Source files (Vala)
+    # 2a. Source files (Rust)
     if [[ ${#SRC_FILES[@]} -gt 0 ]]; then
         # Build a temp file list with paths relative to project root so
-        # xgettext emits clean "#: src/foo.vala:NN" references.
+        # xgettext emits clean "#: src/foo.rs:NN" references.
         SRC_LIST=$(mktemp)
         for f in "${SRC_FILES[@]}"; do
             printf '%s\n' "$f"
         done > "$SRC_LIST"
 
         xgettext \
-            --language=C \
+            --language=Rust \
             --from-code=UTF-8 \
             --package-name=app-manager \
             --package-version=1.0 \
@@ -442,6 +440,35 @@ else
             --directory="$PROJECT_DIR" \
             --files-from="$SRC_LIST" \
             --output="$POT_FILE.tmp"
+
+        # xgettext knows no printf formats in Rust, and it does not look into
+        # closures inside glib::clone!.
+        (cd "$PROJECT_DIR" && python3 -I - "$POT_FILE.tmp" "$SRC_LIST" << 'PYEOF'
+import re, sys
+
+pot_path, list_path = sys.argv[1:]
+call = re.compile(r'\b(gettext|i18n_f)\(\s*"((?:[^"\\]|\\.)*)"')
+used = {}
+for path in open(list_path, encoding='utf-8').read().split():
+    text = open(path, encoding='utf-8').read()
+    for match in call.finditer(text):
+        line = text.count('\n', 0, match.start()) + 1
+        used[match[2]] = (match[1] == 'i18n_f', f'{path}:{line}')
+
+entries = open(pot_path, encoding='utf-8').read().split('\n\n')
+for number, entry in enumerate(entries):
+    match = re.search(r'^msgid ((?:"(?:[^"\\]|\\.)*"\n?)+)', entry, re.M)
+    msgid = ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', match[1])) if match else ''
+    is_format, _ = used.pop(msgid, (False, None))
+    if is_format and 'c-format' not in entry:
+        entries[number] = re.sub(r'^msgid', '#, c-format\nmsgid', entry, count=1, flags=re.M)
+for msgid, (_, place) in used.items():
+    print(f'{place}: move this text out of the closure, xgettext misses it: {msgid}')
+if used:
+    sys.exit(1)
+open(pot_path, 'w', encoding='utf-8').write('\n\n'.join(entries))
+PYEOF
+        ) || die "Some texts were not extracted"
 
         rm -f "$SRC_LIST"
         ok "Source strings extracted"
@@ -489,6 +516,11 @@ else
     else
         die "Failed to generate .pot file"
     fi
+fi
+
+if $POT_ONLY; then
+    ok ".po files left untouched (--pot-only)"
+    exit 0
 fi
 
 # ---- step 3: read language list ---------------------------------------------

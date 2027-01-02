@@ -1,4 +1,5 @@
 AppDir/
+/target/
 build*/
 dist/
 squashfs-root/
@@ -12,4 +13,3 @@ appimagetool
 *.log
 samples/
 docs/
-tests/

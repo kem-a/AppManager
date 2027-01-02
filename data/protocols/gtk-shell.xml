@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The part of GTK's gtk-shell.xml that AppManager uses: finishing a launch without a
+     surface. Requests keep GTK's order, which is what goes over the wire. -->
+<protocol name="gtk">
+  <interface name="gtk_shell1" version="1">
+    <request name="get_gtk_surface">
+      <arg name="gtk_surface" type="new_id" interface="gtk_surface1"/>
+      <arg name="surface" type="object" interface="wl_surface"/>
+    </request>
+    <request name="set_startup_id">
+      <arg name="startup_id" type="string" allow-null="true"/>
+    </request>
+    <request name="system_bell">
+      <arg name="surface" type="object" interface="gtk_surface1" allow-null="true"/>
+    </request>
+    <event name="capabilities">
+      <arg name="capabilities" type="uint"/>
+    </event>
+  </interface>
+  <interface name="gtk_surface1" version="1"/>
+</protocol>

@@ -62,16 +62,12 @@ echo "Installing build dependencies..."
 echo "---------------------------------------------------------------"
 pacman -Syu --noconfirm \
     base-devel \
-    meson \
-    vala \
     glib2 \
     gtk4 \
     libadwaita \
-    json-glib \
-    libgee \
     libsoup3 \
     libsecret \
-    gnutls \
+    gettext \
     gvfs \
     desktop-file-utils \
     squashfs-tools \
@@ -102,19 +98,17 @@ fi
 # ── Build and install app-manager ────────────────────────────────────
 echo "Building app-manager..."
 echo "---------------------------------------------------------------"
-# Use a separate build dir to avoid conflicts with the host build/
+# A separate target dir keeps this build apart from the host's target/
 rm -rf build-anyimage
-meson setup build-anyimage --prefix=/usr \
-    -Dbuild_tests=false \
-    -Dbundle_dwarfs=true \
-    -Dbundle_zsync=true \
-    -Dbundle_unsquashfs=false
-meson compile -C build-anyimage
-meson install -C build-anyimage
+export CARGO_TARGET_DIR="$PWD/build-anyimage/target"
+export BUNDLE="dwarfs squashfuse zsync-rs"
+# Fail instead of shipping a sandbox without its system call filter
+export APP_MANAGER_SECCOMP=enabled
+make
+make install PREFIX=/usr
 
 # ── Get version ──────────────────────────────────────────────────────
-VERSION=$(meson introspect build-anyimage --projectinfo 2>/dev/null \
-    | awk -F'"' '/"version"/{print $4}')
+VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 
 # ── Configure AppImage ───────────────────────────────────────────────
 export ARCH VERSION
@@ -158,7 +152,7 @@ echo "---------------------------------------------------------------"
 # Bundle main binary + helper tools invoked as subprocesses.
 # quick-sharun will auto-detect GTK4, libadwaita, and all their deps.
 # The helper tools (dwarfs, zsync-rs, unsquashfs) are installed
-# by meson to /usr/bin — they need to be passed explicitly since the
+# by make to /usr/bin — they need to be passed explicitly since the
 # app invokes them as child processes, not via dynamic linking.
 #
 # Additional notes:
@@ -188,8 +182,8 @@ echo "---------------------------------------------------------------"
 # AppRun startup. On multi-user hosts the second user is blocked by /tmp's
 # sticky bit, and whoever makes them first chooses what is loaded from
 # there. AppManager makes none and uses none: TLS gets the host CA bundle
-# directly (src/core/tls_session.vala) and helper tools are not looked up
-# there (AppPaths.system_tool_dirs).
+# directly (src/core/tls_session.rs) and helper tools are not looked up
+# there (app_paths::system_tool_dirs).
 echo "Neutralizing startup /tmp symlinks (TLS reads the host CA bundle)..."
 
 # 1) Keep only the literal _tmp_* token assignments, a record of this
@@ -205,13 +199,13 @@ mv "$path_hook.tmp" "$path_hook"
 
 # 2) Replace the cert hook with a comment-only stub. TlsSession ensures the
 #    persistent XDG_CONFIG_HOME/anylinux-ca/trust-anchors.pem link before TLS.
-#    Do this in the app, after main.vala restores non-portable user dirs.
+#    Do this in the app, after main.rs restores non-portable user dirs.
 cert_hook="$APPDIR/bin/01-check-ca-certs.hook"
 [ -f "$cert_hook" ] || { echo "Error: $cert_hook missing; TLS neutralization aborted." >&2; exit 1; }
 cat > "$cert_hook" <<'HOOK_EOF'
 #!/bin/sh
 # AppManager: the persistent per-user anylinux-ca/trust-anchors.pem link is
-# ensured before TLS by src/core/tls_session.vala, after user dirs are restored.
+# ensured before TLS by src/core/tls_session.rs, after user dirs are restored.
 # This hook is intentionally a no-op.
 HOOK_EOF
 

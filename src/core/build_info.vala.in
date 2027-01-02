@@ -1,3 +1,0 @@
-namespace AppManager.Core {
-    public const string APPLICATION_VERSION = "@VERSION@";
-}

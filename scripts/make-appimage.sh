@@ -2,10 +2,10 @@
 #
 # Build AppImage for AppManager using appimagetool
 #
-# Usage: ./scripts/make-appimage.sh [build_dir]
+# Usage: ./scripts/make-appimage.sh [target_dir]
 #
 # Requirements:
-#   - Compiled build in the build directory
+#   - A finished `make` in the target directory
 #   - appimagetool (will be downloaded if not found)
 #   - desktop-file-utils (for validation)
 #   - chrpath (optional, for removing rpath)
@@ -14,19 +14,14 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
-BUILD_DIR="${1:-$PROJECT_DIR/build}"
+BUILD_DIR="$(realpath -m "${1:-${CARGO_TARGET_DIR:-$PROJECT_DIR/target}}")"
 
 # App info
 APP_NAME="AppManager"
 APP_ID="com.github.AppManager"
 BINARY_NAME="app-manager"
 
-# Get version from meson introspect or fallback to meson.build
-if command -v jq &>/dev/null && [ -f "$BUILD_DIR/meson-info/intro-projectinfo.json" ]; then
-    VERSION=$(jq -r '.version' "$BUILD_DIR/meson-info/intro-projectinfo.json")
-else
-    VERSION=$(grep -oP "version:\s*'\K[^']+" "$PROJECT_DIR/meson.build" | head -1)
-fi
+VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' "$PROJECT_DIR/Cargo.toml" | head -1)
 ARCH=$(uname -m)
 
 # Output
@@ -38,9 +33,9 @@ echo "Build directory: $BUILD_DIR"
 echo "Output: $PACKAGE_DIR/$APPIMAGE_NAME"
 
 # Verify build exists
-if [ ! -f "$BUILD_DIR/src/$BINARY_NAME" ]; then
-    echo "Error: Binary not found at $BUILD_DIR/src/$BINARY_NAME"
-    echo "Please run 'meson compile -C build' first."
+if [ ! -f "$BUILD_DIR/release/$BINARY_NAME" ]; then
+    echo "Error: Binary not found at $BUILD_DIR/release/$BINARY_NAME"
+    echo "Please run 'make' first."
     exit 1
 fi
 
@@ -57,38 +52,14 @@ else
     APPIMAGETOOL="$PROJECT_DIR/appimagetool"
 fi
 
-# Create temporary install tree using meson install
-DESTDIR=$(mktemp -d)
 APPDIR=$(mktemp -d)
-trap "rm -rf '$DESTDIR' '$APPDIR'" EXIT
+trap "rm -rf '$APPDIR'" EXIT
 # mktemp creates 0700 dirs; appimagetool requires the AppDir to be world-readable
 chmod 755 "$APPDIR"
 
-# Get the prefix from the build configuration
-PREFIX=$(meson introspect "$BUILD_DIR" --buildoptions | jq -r '.[] | select(.name == "prefix") | .value')
-echo "Build prefix: $PREFIX"
-
-echo "Installing to staging directory..."
-meson install -C "$BUILD_DIR" --destdir "$DESTDIR" --quiet 2>/dev/null || \
-    meson install -C "$BUILD_DIR" --destdir "$DESTDIR"
-
-# Installed files are at DESTDIR + PREFIX, we need them under APPDIR/usr
-INSTALL_ROOT="$DESTDIR$PREFIX"
-
-if [ ! -d "$INSTALL_ROOT" ]; then
-    echo "Error: Install root not found at $INSTALL_ROOT"
-    echo "Contents of DESTDIR:"
-    find "$DESTDIR" -type d | head -20
-    exit 1
-fi
-
+# The prefix is /usr in the desktop file as well, as in a distro package
 echo "Creating AppDir structure..."
-
-# Copy installed files to AppDir/usr
-mkdir -p "$APPDIR/usr"
-cp -a "$INSTALL_ROOT"/* "$APPDIR/usr/"
-
-# DwarFS tools are now installed directly to bin via meson
+make -C "$PROJECT_DIR" install TARGET="$BUILD_DIR" DESTDIR="$APPDIR" PREFIX=/usr
 
 # Bundle shared libraries that may not be present on non-GNOME systems
 # (e.g. KDE-based distros like CachyOS KDE)
@@ -98,7 +69,7 @@ bundle_lib() {
     local lib_name="$1"
     local lib_path
     # Resolve the versioned .so path using the linker (most reliable)
-    lib_path=$(ldd "$BUILD_DIR/src/$BINARY_NAME" 2>/dev/null | grep "$lib_name" | awk '{print $3}' | head -1)
+    lib_path=$(ldd "$BUILD_DIR/release/$BINARY_NAME" 2>/dev/null | grep "$lib_name" | awk '{print $3}' | head -1)
     if [ -n "$lib_path" ] && [ -f "$lib_path" ]; then
         cp -L "$lib_path" "$APPDIR/usr/lib/"
         echo "Bundled: $lib_name → $(basename "$lib_path") ($lib_path)"
@@ -113,7 +84,6 @@ bundle_lib() {
     fi
 }
 
-bundle_lib "libgee-0.8.so"
 bundle_lib "libsoup-3.0.so"
 
 # Create AppRun script that sets up environment for GSettings schemas

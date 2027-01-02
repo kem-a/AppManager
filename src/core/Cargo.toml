@@ -1,0 +1,32 @@
+[package]
+name = "app-manager-core"
+description = "AppManager's logic, without GTK"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "app_manager_core"
+path = "lib.rs"
+
+[dependencies]
+aes-gcm = "0.11"
+getrandom = "0.4"
+gio.workspace = true
+glib.workspace = true
+glib-unix = "0.22"
+hkdf = "0.13"
+libc.workspace = true
+libsecret = "0.9"
+serde_json.workspace = true
+sha2 = "0.11"
+soup.workspace = true
+wayland-client.workspace = true
+wayland-protocols = { workspace = true, features = ["client"] }
+wayland-scanner.workspace = true
+
+[build-dependencies]
+pkg-config = "0.3"

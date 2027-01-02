@@ -1,26 +1,21 @@
 { lib
 , stdenv
-, meson
-, ninja
+, cargo
+, rustc
 , pkg-config
-, vala
+, gettext
 , desktop-file-utils
 , wrapGAppsHook4
-, gobject-introspection
 , makeWrapper
 , gtk4
 , libadwaita
 , glib
 , glib-networking
-, json-glib
-, libgee
 , libsoup_3
 , libsecret
-, gnutls
 , zstd
 , libseccomp
 , wayland
-, wayland-scanner
 , squashfsTools
 , squashfuse
 , dwarfs
@@ -32,7 +27,7 @@
 
 let
   # Delta update client, installed as zsync-rs like the bundled build.
-  # Keep the version in step with zsync_rs_version in meson.build.
+  # Keep the version in step with ZSYNC_RS_VERSION in the Makefile.
   zsync-rs = rustPlatform.buildRustPackage rec {
     pname = "zsync-rs";
     version = "0.3.0";
@@ -50,23 +45,21 @@ let
 in
 stdenv.mkDerivation(finalAttrs: {
   pname = "app-manager";
-  version = let
-    # Match only the project version, including prerelease suffixes.
-    match = builtins.match ".*project\\([^)]*[[:space:]]version: '([^']+)'.*" (builtins.readFile ./meson.build);
-  in lib.head match;
+  version = (lib.importTOML ./Cargo.toml).workspace.package.version;
 
   src = ./.;
 
+  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
+
   nativeBuildInputs = [
-    meson
-    ninja
+    rustPlatform.cargoSetupHook
+    cargo
+    rustc
     pkg-config
-    vala
+    gettext
     desktop-file-utils
-    gobject-introspection
     wrapGAppsHook4
     makeWrapper
-    wayland-scanner
   ];
 
   buildInputs = [
@@ -74,25 +67,17 @@ stdenv.mkDerivation(finalAttrs: {
     libadwaita
     glib
     glib-networking
-    json-glib
-    libgee
     libsoup_3
     libsecret
-    gnutls
     zstd
-    # Sandbox hardening: seccomp filter and Wayland security context.
-    libseccomp
     wayland
+    # Sandbox hardening: seccomp filter.
+    libseccomp
   ];
 
-  mesonFlags = [
-    "-Dbundle_dwarfs=false"
-    "-Dbundle_zsync=false"
-    "-Dbundle_unsquashfs=false"
-    "-Dbundle_squashfuse=false"
-    "-Dseccomp=enabled"
-    "-Dwayland_security_context=enabled"
-  ];
+  env.APP_MANAGER_SECCOMP = "enabled";
+
+  makeFlags = [ "PREFIX=${placeholder "out"}" "BUNDLE=" ];
 
   dontWrapGApps = true;
 

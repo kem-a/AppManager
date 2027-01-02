@@ -1,0 +1,65 @@
+[workspace]
+members = ["src/core", "tests"]
+exclude = ["docs"]
+
+[workspace.package]
+version = "4.0.4"
+edition = "2024"
+rust-version = "1.92"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/kem-a/AppManager"
+publish = false
+
+[workspace.dependencies]
+adw = { package = "libadwaita", version = "0.9", features = ["v1_6"] }
+gio = { version = "0.22", features = ["v2_74"] }
+gio-unix = "0.22"
+gdk-wayland = { package = "gdk4-wayland", version = "0.11" }
+glib = { version = "0.22", features = ["v2_74"] }
+gtk = { package = "gtk4", version = "0.11", features = ["v4_22"] }
+libc = "0.2"
+# preserve_order: members keep file order on load and insertion order on save
+serde_json = { version = "1", features = ["preserve_order"] }
+soup = { package = "soup3", version = "0.9" }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["staging"] }
+wayland-scanner = "0.31"
+
+[package]
+name = "app-manager"
+description = "AppImage installer and manager"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+# tests/ is a crate of its own
+autotests = false
+
+[lib]
+name = "app_manager"
+path = "src/lib.rs"
+
+[[bin]]
+name = "app-manager"
+path = "src/main.rs"
+
+[dependencies]
+app-manager-core = { path = "src/core" }
+adw.workspace = true
+gdk-wayland.workspace = true
+gio-unix.workspace = true
+gtk.workspace = true
+libc.workspace = true
+serde_json.workspace = true
+wayland-client.workspace = true
+wayland-scanner.workspace = true
+
+[build-dependencies]
+glib-build-tools = "0.22"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

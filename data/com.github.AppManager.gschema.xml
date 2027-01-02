@@ -146,6 +146,11 @@
       <summary>Folders granted to every sandboxed app</summary>
       <description>Folder paths every sandboxed app may read and write, in addition to its own permissions. Each entry may carry a ':rw' suffix for write access.</description>
     </key>
+    <key name="show-sidebar" type="b">
+      <default>true</default>
+      <summary>Show the filter sidebar beside the app list</summary>
+      <description>The last choice made while the window had room for both. A narrow window starts with the sidebar hidden.</description>
+    </key>
     <key name="sidebar-accent-icons" type="b">
       <default>true</default>
       <summary>Color sidebar icons with the accent color</summary>

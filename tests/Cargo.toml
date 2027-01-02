@@ -1,0 +1,58 @@
+[package]
+name = "app-manager-tests"
+description = "Test drivers for AppManager"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+adw.workspace = true
+app-manager = { path = ".." }
+app-manager-core = { path = "../src/core" }
+gio.workspace = true
+gio-unix.workspace = true
+glib.workspace = true
+gtk.workspace = true
+libc.workspace = true
+serde_json.workspace = true
+soup.workspace = true
+wayland-protocols = { workspace = true, features = ["server"] }
+wayland-scanner.workspace = true
+wayland-server = "0.31"
+
+[[bin]]
+name = "apphub-submission-test"
+path = "apphub_submission_test.rs"
+
+[[bin]]
+name = "apphub-ui-test"
+path = "apphub_ui_test.rs"
+
+[[bin]]
+name = "core-regression-test"
+path = "core_regression/main.rs"
+
+[[bin]]
+name = "desktop-env-test"
+path = "desktop_env_test.rs"
+
+[[bin]]
+name = "github-update-test"
+path = "github_update_test.rs"
+
+[[bin]]
+name = "sandbox-own-names-test"
+path = "sandbox_own_names_test.rs"
+
+[[bin]]
+name = "sandbox-workflow-driver"
+path = "sandbox_workflow_driver.rs"
+
+[[bin]]
+name = "tls-session-test"
+path = "tls_session_test.rs"

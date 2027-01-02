@@ -35,10 +35,10 @@ Open the generated YAML file and fill in the `msgstr` fields:
 entries:
   - msgid: "Keep Both"
     msgstr: "Paturēt abus"
-    locations: "src/application.vala:508, src/windows/drop_window.vala:460"
+    locations: "src/application.rs:508, src/windows/drop_window.rs:460"
   - msgid: "Ignore"
     msgstr: "Ignorēt"
-    locations: "src/application.vala:766"
+    locations: "src/application.rs:766"
 ```
 
 ### 3. Import translations
@@ -104,12 +104,11 @@ Counted with `./scripts/translations.sh --check-only` on 2026-12-15, out of 757 
 
 ## Testing Translations Locally
 
-After building with meson, translations are compiled automatically. To test:
+`make` compiles the translations as well. To test:
 
 ```bash
-meson setup build --prefix=$HOME/.local
-meson compile -C build
-meson install -C build
+make
+make install PREFIX=$HOME/.local
 ```
 
 Then run the app with a specific locale:
@@ -121,4 +120,3 @@ LANGUAGE=de app-manager
 ## Further Reading
 
 - [GNU gettext Manual](https://www.gnu.org/software/gettext/manual/gettext.html)
-- [Meson i18n module](https://mesonbuild.com/i18n-module.html)

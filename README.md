@@ -6,10 +6,10 @@
 [![License](https://img.shields.io/github/license/kem-a/AppManager)](https://github.com/kem-a/AppManager/blob/main/LICENSE)
 [![AnyLinux](https://img.shields.io/badge/AnyLinux-compatible-green?logo=linux&logoColor=white)](https://pkgforge-dev.github.io/Anylinux-AppImages/)
 ![GTK 4](https://img.shields.io/badge/GTK-4-blue?logo=gtk)
-![Vala](https://img.shields.io/badge/Vala-compiler-blue?logo=vala)
+![Rust](https://img.shields.io/badge/Rust-1.92%2B-blue?logo=rust)
 [![Stars](https://img.shields.io/github/stars/kem-a/AppManager?style=social)](https://github.com/kem-a/AppManager/stargazers)
 
-**AppManager** is a GTK/Libadwaita developed desktop utility in **Vala** that makes installing and uninstalling AppImages on Linux desktop painless. It supports both SquashFS and DwarFS AppImage formats, features a seamless background **auto-update** process, and leverages **zsync** delta updates for efficient bandwidth usage. Double-click any `.AppImage` to open a macOS-style drag-and-drop window, just drag to install and AppManager will move the app, wire up desktop entries, and copy icons.
+**AppManager** is a GTK/Libadwaita desktop utility that makes installing and uninstalling AppImages on Linux desktop painless. It supports both SquashFS and DwarFS AppImage formats, features a seamless background **auto-update** process, and leverages **zsync** delta updates for efficient bandwidth usage. Double-click any `.AppImage` to open a macOS-style drag-and-drop window, just drag to install and AppManager will move the app, wire up desktop entries, and copy icons.
 
 > **This AppImage bundles everything and it should work on any Linux distro, including old and musl-based ones.**
 
@@ -40,22 +40,11 @@ Run portable AppImages with a private home and configurable access to your files
 
 See the [sandboxing guide](sandboxing/README.md) for setup, profiles, requirements and known limitations.
 
-## Requirements
-
-- Build tools: a C compiler, `valac`, `meson` (>= 0.64), `ninja`, `pkg-config`, `gettext`, `glib-compile-resources`, `glib-compile-schemas`
-- Installation tools: `gtk4-update-icon-cache` (or `gtk-update-icon-cache`, depending on the distribution) and `update-desktop-database` (from `desktop-file-utils`)
-- Libraries (with development headers): `libadwaita-1` (>= 1.6), `gtk4` (>= 4.22), `glib-2.0` (>= 2.84, required by GTK 4.22), `gio-2.0`, `gio-unix-2.0`, `gmodule-2.0`, `json-glib-1.0`, `gee-0.8`, `libsoup-3.0`, `libsecret-1`, `gnutls` (>= 3.6.13)
-- Default bundled helpers: `curl`, `tar`, `gzip`, `xz`, `make`, Rust (`rustc` and `cargo`, >= 1.85; current stable recommended), and development headers for zlib, liblzma and zstd. See the build options below to use host tools instead.
-- AppImage packaging with `scripts/make-appimage.sh`: `bash`, `jq` and `appimagetool` (downloaded automatically if missing)
-- Optional, for sandbox hardening: `libseccomp` (syscall filtering), `wayland-client` plus `wayland-scanner` (compositor-side isolation). Both are found automatically and can be turned off with `-Dseccomp=disabled` and `-Dwayland_security_context=disabled`.
-- Runtime tools: `unsquashfs`, `dwarfsextract`; optionally `zsync-rs` (0.2.2 or newer, for its `--json` progress) for delta updates
-- Runtime tools for sandboxing: `bwrap`, `xdg-dbus-proxy`, `fusermount3`, `squashfuse`, `dwarfs`
-
 ## Install
 
 Simply [download](https://github.com/kem-a/AppManager/releases) latest app version, enable execute and double click to install it.
 
-## Nix / NixOS
+<details> <summary> <H4>Nix / NixOS</H4> <b>(click to open)</b> </summary>
 
 ### Run without installation
 
@@ -77,38 +66,51 @@ inputs.app-manager.url = "github:kem-a/AppManager";
 inputs.app-manager.packages.x86_64-linux.default
 ```
 
-## Build
+</details>
+
+## Requirements
+
+- Build tools: Rust (`rustc` and `cargo`, >= 1.92), a C compiler, `make`, `pkg-config`, `gettext`, `glib-compile-resources`, `glib-compile-schemas`
+- Installation tools: `gtk4-update-icon-cache` (or `gtk-update-icon-cache`, depending on the distribution) and `update-desktop-database` (from `desktop-file-utils`)
+- Libraries (with development headers): `libadwaita-1` (>= 1.6), `gtk4` (>= 4.22, with its Wayland backend), `glib-2.0` (>= 2.84, required by GTK 4.22), `gio-2.0`, `gio-unix-2.0`, `libsoup-3.0`, `libsecret-1`, `wayland-client`
+- Default bundled helpers: `curl`, `tar`, `gzip`, `xz`, and development headers for zlib, liblzma and zstd. See the build options below to use host tools instead.
+- AppImage packaging with `scripts/make-appimage.sh`: `bash` and `appimagetool` (downloaded automatically if missing)
+- Optional, for sandbox hardening: `libseccomp` (>= 2.5.3, syscall filtering). It is found automatically and can be turned off with the environment variable `APP_MANAGER_SECCOMP=disabled`.
+- Runtime tools: `unsquashfs`, `dwarfsextract`; optionally `zsync-rs` (0.2.2 or newer, for its `--json` progress) for delta updates
+- Runtime tools for sandboxing: `bwrap`, `xdg-dbus-proxy`, `fusermount3`, `squashfuse`, `dwarfs`
+
+## Development
 
 <details> <summary> <H4>Install development dependencies</H4> <b>(click to open)</b> </summary>
 
-Install the packages below for the default build, including bundled helpers and `jq` for AppImage packaging. Your distribution must provide the minimum library versions listed above, especially GTK >= 4.22 and libadwaita >= 1.6. The lists also include the optional sandbox-hardening libraries.
+Install the packages below for the default build, including bundled helpers. Your distribution must provide the minimum library versions listed above, especially GTK >= 4.22, libadwaita >= 1.6 and Rust >= 1.92. The lists also include the optional sandbox-hardening library.
 
 - **Debian / Ubuntu:**
 
 ```bash
-sudo apt install build-essential valac meson ninja-build pkg-config gettext \
+sudo apt install build-essential rustc cargo pkg-config gettext \
   desktop-file-utils libgtk-4-bin libadwaita-1-dev libgtk-4-dev libglib2.0-dev \
-  libjson-glib-dev libgee-0.8-dev libsoup-3.0-dev libsecret-1-dev libgnutls28-dev \
-  libseccomp-dev libwayland-dev curl tar gzip xz-utils rustc cargo jq \
+  libsoup-3.0-dev libsecret-1-dev \
+  libseccomp-dev libwayland-dev curl tar gzip xz-utils \
   zlib1g-dev liblzma-dev libzstd-dev
 ```
 
 - **Fedora:**
 
 ```bash
-sudo dnf install gcc make vala meson ninja-build pkgconf-pkg-config gettext \
+sudo dnf install gcc make rust cargo pkgconf-pkg-config gettext \
   desktop-file-utils gtk-update-icon-cache gtk4-devel libadwaita-devel glib2-devel \
-  json-glib-devel libgee-devel libsoup3-devel libsecret-devel gnutls-devel \
-  libseccomp-devel wayland-devel curl tar gzip xz rust cargo jq \
+  libsoup3-devel libsecret-devel \
+  libseccomp-devel wayland-devel curl tar gzip xz \
   zlib-devel xz-devel libzstd-devel
 ```
 
 - **Arch Linux / Manjaro:**
 
 ```bash
-sudo pacman -S --needed base-devel vala meson ninja gettext desktop-file-utils \
-  gtk4 libadwaita glib2 json-glib libgee libsoup3 libsecret gnutls libseccomp \
-  wayland curl tar gzip xz rust jq zlib zstd
+sudo pacman -S --needed base-devel rust gettext desktop-file-utils \
+  gtk4 libadwaita glib2 libsoup3 libsecret libseccomp \
+  wayland curl tar gzip xz zlib zstd
 ```
 
 On Arch Linux / Manjaro, `base-devel` supplies the C compiler, `make` and `pkgconf`, and `rust` supplies both `rustc` and `cargo`.
@@ -118,26 +120,21 @@ The helper-specific dependencies are:
 - `curl` for downloading DwarFS, squashfuse and the unsquashfs source.
 - `tar` and `xz` (`xz-utils` on Debian / Ubuntu) for extracting the DwarFS `.tar.xz` archive.
 - `make`, `tar`, `gzip`, and the zlib/liblzma/zstd development headers for building `unsquashfs`. XZ support is enabled in `scripts/build-unsquashfs.sh`, so `liblzma-dev` / `xz-devel` / `xz` is still needed. LZ4 and LZO support are disabled and need no development packages.
-- Rust and Cargo for building `zsync-rs`. The bundled 0.3.0 release uses Rust edition 2024, which requires Rust >= 1.85; use a current stable toolchain for its locked dependencies.
 
-`desktop-file-utils` is needed for the desktop database update during installation. `jq` is needed by `scripts/make-appimage.sh`, but not by the Meson build itself.
+`desktop-file-utils` is needed for the desktop database update during installation.
 
 </details>
-
-Default setup
-
-```bash
-meson setup build --prefix=$HOME/.local
-```
 
 Build and install
 
 ```bash
-meson compile -C build
-meson install -C build
+make
+make install PREFIX=$HOME/.local
 ```
 
-By default the build bundles its helper tools: it downloads `dwarfsextract` and the `dwarfs` FUSE driver and `squashfuse`, compiles `unsquashfs` from source, and builds `zsync-rs` from crates.io with `cargo`. This needs network access. To use the host's tools instead, pass any of `-Dbundle_dwarfs=false`, `-Dbundle_zsync=false`, `-Dbundle_squashfuse=false`, `-Dbundle_unsquashfs=false`.
+Without `PREFIX`, `sudo make install` installs into `/usr/local`. `make uninstall` with the same `PREFIX` removes the files again.
+
+By default the build bundles its helper tools: it downloads `dwarfsextract` and the `dwarfs` FUSE driver and `squashfuse`, compiles `unsquashfs` from source, and builds `zsync-rs` from crates.io with `cargo`. This needs network access. To use the host's tools instead, pass `BUNDLE=` to both commands, or name only the ones to bundle: `BUNDLE="dwarfs squashfuse unsquashfs zsync-rs"` is the default.
 
 ## CLI helpers
 
